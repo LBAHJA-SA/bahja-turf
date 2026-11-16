@@ -999,6 +999,16 @@ async function cycle() {
   log(` jour ${aujourdhui()}`)
   await collecterJour(aujourdhui())
   await archiverLesCourses(aujourdhui())
+  /* 04/11/2026 - LE COLLECTEUR DE CARRIÈRE (gain · valeur · poids · corde · victoires).
+   * Snapshot append-only, horodaté, avantCourse/aprèsCourse : la fuite
+   * d'information vers le futur est ainsi rendue impossible sur l'analyse. */
+  try {
+    const code = await new Promise((res) => {
+      const p = spawn(process.execPath, [path.join(ICI, 'collecte-carriere.mjs'), aujourdhui()], { stdio: 'inherit' })
+      p.on('exit', res); p.on('error', () => res(1))
+    })
+    log(` collecte-carriere ${code === 0 ? 'ok' : 'KO (code ' + code + ') — le cycle continue'}`)
+  } catch (e) { log(` collecte-carriere impossible : ${e.message}`) }
   await mesurerTrio()
   await mesurerEmpreinte()
   await publierMaroc()
