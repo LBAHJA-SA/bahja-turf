@@ -47,6 +47,18 @@ export const ETAT = {
  *  53 908 musiques, 462 343 courses lues — `Q` citée 1 051 fois, `J` 150).
  *  Avant l'audit, ces courses étaient SILENCIEUSEMENT perdues par le parser. */
 export const CODES_NON_CLASSE = new Set(['D', 'A', 'T', 'R', 'Q', 'J'])
+/** Catégories EXACTES (révisées le 04/11/2026) :
+ *  D DISQUALIFIÉ · A ARRÊTÉ · T TOMBÉ · R RETIRÉ · Q DISTANCÉ · J NON_CLASSÉ.
+ *  « 0 » en musique = NON_PLACE (aucune place d'arrivée) — il NE fait PAS partie
+ *  des codes de course et n'a jamais été une disqualification. */
+export const TYPES_NON_NUMERIQUES = {
+  D: 'DISQUALIFIE',
+  A: 'ARRETE',
+  T: 'TOMBE',
+  R: 'RETIRE',
+  Q: 'DISTANCE',
+  J: 'NON_CLASSE',
+}
 export const LETTRE_DISC = { a: 'ATTELE', m: 'MONTE', p: 'PLAT', h: 'HAIE', s: 'STEEPLE', c: 'CROSS' }
 
 export function parseMusique(m) {
@@ -56,11 +68,15 @@ export function parseMusique(m) {
   while ((x = re.exec(String(m || '')))) {
     const code = x[1].toUpperCase()
     const numerique = /^[0-9]+$/.test(code)
+    const place = numerique ? Number(code) : null
     out.push({
-      place: numerique ? Number(code) : 0,       // 0 = pas de classement
-      positionne: numerique,
       code,
+      place,
       lettre: x[2].toLowerCase(),
+      type: numerique ? (place >= 1 ? 'CLASSE' : 'NON_PLACE') : TYPES_NON_NUMERIQUES[code],
+      positionne: numerique && place >= 1,
+      disqualifie: code === 'D',
+      nonClasse: !numerique,
     })
   }
   return out
@@ -73,20 +89,26 @@ export const PTS_PLACE = (p) =>
 
 /** État d'un participant AU MOMENT DU CALCUL.
  *  PLACE = admissible à un classement (le résultat réel est inconnu avant la course).
- *  DISQUALIFIE / NON_PLACE ne sont connus qu'après la course, ou, dans les
- *  archives, via `rang`. */
+ *  rang = 0 / rang absent en musique → NON_PLACE (jamais "disqualifié" par défaut).
+ *  DISQUALIFIE n'est prononcé que pour un code D dans la MUSICALE (course passée),
+ *  ou un statut du départ explicite. VIGILANCE n'est jamais classé comme tel. */
 export function etatPartant(p) {
   const np = p?.nonPartant ?? p?.non_partant ?? null
-  if (np || /NON[_\s-]?PARTANT/i.test(String(p?.statut || '')) || /NON_PARTANT/.test(String(p?.codeStatut || '')) || /NON_PARTANT/i.test(String(p?.ordreArrivee ?? ''))) {
+  const npBool = np === true || np === 1 || np === '1' || /^(true|yes|oui|o)$/i.test(String(np ?? '').trim())
+  if (npBool || /NON[_\s-]?PARTANT/i.test(String(p?.statut || '')) || /NON_PARTANT/.test(String(p?.codeStatut || ''))) {
     return ETAT.NON_PARTANT
   }
   const st = String(p?.statut || '').toUpperCase()
-  if (/DISQ|ELIMINE|RADI|VIGILANCE/.test(st)) return ETAT.DISQUALIFIE
+  if (/DISQ|DISQUAL/.test(st)) return ETAT.DISQUALIFIE
   const rang = p?.rang ?? p?.place ?? p?.position ?? null
-  if (rang != null) return Number(rang) >= 1 ? ETAT.PLACE : ETAT.DISQUALIFIE
+  if (rang != null) {
+    const r = Number(rang)
+    if (Number.isFinite(r) && r >= 1) return ETAT.PLACE
+    return ETAT.NON_PLACE           // rang = 0 → n'a pas été classé, PAS disqualifié
+  }
   const mus = String(p?.musique || '').trim()
-  const rien = !mus && p?.age == null && (p?.gain == null || !p.gain) &&
-    (p?.nombreCourses == null || !p.nombreCourses) && p?.cote == null
+  const rien = !mus && p?.age == null && (p?.gain == null || !Number(p?.gain)) &&
+    (p?.nombreCourses == null || !Number(p?.nombreCourses)) && p?.cote == null
   if (rien) return ETAT.ABSENT
   return ETAT.PLACE
 }
@@ -134,7 +156,10 @@ export function empreinteFeats(p, disc) {
     forme: moyenne(mus.slice(0, 5)),
     formeDisc: lettre ? moyenne(mus.filter((r) => r.lettre === lettre).slice(0, 5)) : null,
     placeRate: last8.length ? last8.filter((r) => r.place >= 1 && r.place <= 3).length / last8.length : null,
-    disq: last8.length ? last8.filter((r) => !r.positionne).length / last8.length : null,
+    /* disq = uniquement les DISQUALIFICATIONS (code D) — plus jamais toutes les
+       absences de classement mélangées : celles-ci sont désormais `nonClasse`. */
+    disq: last8.length ? last8.filter((r) => r.disqualifie).length / last8.length : null,
+    nonClasse: last8.length ? last8.filter((r) => r.nonClasse).length / last8.length : null,
     best: b3.length ? 1 / Math.min(...b3.map((r) => r.place)) : null,
     age: p?.age == null ? null : Number(p.age),
     jeune: p?.age == null ? null : -Math.abs(Number(p.age) - 6),
@@ -173,7 +198,7 @@ export function tableDe(course, modele) {
   )
 }
 
-const KEYS_DEFAUT = ['forme', 'formeDisc', 'placeRate', 'disq', 'best', 'age', 'jeune', 'deferre']
+const KEYS_DEFAUT = ['forme', 'formeDisc', 'placeRate', 'disq', 'nonClasse', 'best', 'age', 'jeune', 'deferre']
 
 /** s_i = Σ θ_k · x_ik, x_i = percentiles À L'INTÉRIEUR de la course. */
 export function scoresDe(partants, course, modele) {
