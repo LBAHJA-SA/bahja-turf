@@ -6,7 +6,7 @@
  *   node tools\maroc.mjs --date=2026-10-23
  *
  * POURQUOI CE FICHIER EXISTE
- *   `backend/DNA/morocco.js` lit la SOREC en direct (`e-sorec.ma`) à travers
+ *   `backend/MAROC/morocco.js` lit la SOREC en direct (`e-sorec.ma`) à travers
  *   le relais `/api/ma`. Ça marche depuis le poste (au Maroc) et dans le
  *   navigateur. Ça NE MARCHE PAS depuis Vercel : e-sorec est injoignable de
  *   là-bas (504 en runtime edge, 502 en Node, mesuré le 23/10/2026 — alors que
@@ -32,7 +32,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { reglerSource, collecter } from '../backend/DNA/morocco.js'
+import { reglerSource, collecter } from '../backend/MAROC/morocco.js'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const RACINE = path.resolve(ICI, '..')

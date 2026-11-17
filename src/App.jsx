@@ -3,12 +3,10 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Article from '../frontend/ARTICLE/Article.jsx'
 import QuinteGrille from '../frontend/QUINTE/QuinteGrille.jsx'
 import GenerateurBahjaTurf from '../frontend/GENERATEUR/GenerateurBahjaTurf.jsx'
-import GenerateurCoupleBahjaTurf from '../frontend/GENERATEUR-COUPLE/GenerateurCoupleBahjaTurf.jsx'
 
 import Analyse from '../frontend/ANALYSE/Analyse.jsx'
 import Presse from '../frontend/PRESSE/Presse.jsx'
 import Lives from '../frontend/LIVES/Lives.jsx'
-import DnaCourse from '../frontend/DNA/DnaCourse.jsx'
 import Resultats from '../frontend/RESULTATS/Resultats.jsx'
 import Admin from '../frontend/ADMIN/Admin.jsx'
 import Portail from './Portail.jsx'
@@ -56,11 +54,7 @@ export default function App(){
 
         <Route path="/quinte" element={<Portail cle="quinte"><QuinteGrille /></Portail>} />
 
-        {/* ⚠ 13/11/2026 — GENERATEUR QUINTE BAHJA TURF arrive.
-         *  L'accès suit le droit Analyse course, comme l'ancienne page
-         *  PRONOSTIQUE BAHJA TURF. Le contenu de la page est à définir. */}
         <Route path="/generateur-bahja-turf" element={<Portail cle="analyse"><GenerateurBahjaTurf /></Portail>} />
-        <Route path="/generateur-couple-bahja-turf" element={<Portail cle="analyse"><GenerateurCoupleBahjaTurf /></Portail>} />
 
         {/* ⚠ 13/11/2026 — LA PAGE « PRONOSTIQUE BAHJA TURF » EST SUPPRIMÉE.
  *  /pronostique-bahja-turf tombe dans l'adresse inconnue → retour à
@@ -80,16 +74,6 @@ export default function App(){
          * ══════════════════════════════════════════════════════════════════════ */}
         <Route path="/lives" element={<Portail cle="lives"><Lives /></Portail>} />
         <Route path="/live" element={<Portail cle="lives"><Lives /></Portail>} />
-
-        {/* ══════════════════════════════════════════════════════════════════════
-         *  DNA COURSE — le moteur marché-ancré (23/10/2026)
-         *  Une page du site comme les autres : `frontend/DNA/` prend le
-         *  programme et les partants ici (backend/DNA/donnees.js) et envoie les
-         *  chevaux au moteur par `/api/dna`. Plus de cadre, plus d'application
-         *  à part. L'alias /dna-course reste valable.
-         * ══════════════════════════════════════════════════════════════════════ */}
-        <Route path="/dna" element={<Portail cle="dna"><DnaCourse /></Portail>} />
-        <Route path="/dna-course" element={<Portail cle="dna"><DnaCourse /></Portail>} />
 
         {/* ══════════════════════════════════════════════════════════════════════
          *  RÉSULTATS & RAPPORTS (24/10/2026)

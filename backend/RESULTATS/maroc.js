@@ -44,7 +44,7 @@ export function reglerSource(base) {
 const DELAI_DIRECT = 6000
 const DELAI_COURSE = 15000
 
-/** `type` de e-sorec → la discipline (mêmes codes que backend/DNA/morocco.js). */
+/** `type` de e-sorec → la discipline (mêmes codes que backend/MAROC/morocco.js). */
 const DISCIPLINES = {
   T: 'PLAT', P: 'PLAT', H: 'ATTELE', M: 'MONTE',
   S: 'STEEPLE', A: 'HAIE', C: 'CROSS',

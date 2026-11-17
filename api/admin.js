@@ -55,7 +55,7 @@ import crypto from 'node:crypto'
 
 const VERCEL_TEAM_ID = 'team_hNLmwUkmGtwVFYfSED5UMvpr'
 const VERCEL_PROJECT_ID = 'prj_FZFNbBzmLKfzQeAfNa6SNjXt3q2q'
-const PAGES_AUTORISEES = new Set(['analyse', 'quinte', 'presse', 'lives', 'dna', 'resultats', 'article', 'admin'])
+const PAGES_AUTORISEES = new Set(['analyse', 'quinte', 'presse', 'lives', 'resultats', 'article', 'admin'])
 
 async function appelVercel(path, options = {}) {
   const token = String(process.env.VERCEL_TOKEN || '').trim()

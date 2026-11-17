@@ -1,5 +1,5 @@
 /* =============================================================================
- * backend/DNA/morocco.js — LA RÉUNION DU MAROC (SOREC, e-sorec.ma)
+ * backend/MAROC/morocco.js — LA RÉUNION DU MAROC (SOREC, e-sorec.ma)
  *
  * ⛔ CE FICHIER TOURNE DANS LE NAVIGATEUR. Aucun import `node:*`.
  *   Il est aussi importé par `tools/maroc.mjs` (Node 18+) : c'est la MÊME

@@ -115,7 +115,7 @@ export function premierePage(pages) {
   const p = Array.isArray(pages) ? pages : []
   const ordre = [
     ['analyse', '/'], ['quinte', '/quinte'], ['presse', '/presse'],
-    ['lives', '/lives'], ['dna', '/dna'], ['resultats', '/resultats'],
+    ['lives', '/lives'],  ['resultats', '/resultats'],
   ]
   const trouve = ordre.find(([cle]) => p.includes(cle) || p.includes('admin'))
   return trouve ? { cle: trouve[0], to: trouve[1] } : null

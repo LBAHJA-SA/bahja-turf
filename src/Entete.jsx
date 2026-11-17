@@ -26,15 +26,8 @@ const LIENS = [
   /* 13/11/2026 — GENERATEUR QUINTE BAHJA TURF : le générateur de Bahja TURF,
    *   son propre onglet, sa propre lumière (l'or du logo). */
   { cle: 'generateur', droit: 'analyse', to: '/generateur-bahja-turf', libelleKey: 'nav_generateur', libelle: 'GENERATEUR QUINTE BAHJA TURF', icone: 'bi-magic' },
-  { cle: 'coupleGenerateur', droit: 'analyse', to: '/generateur-couple-bahja-turf', libelleKey: 'nav_couple_generateur', libelle: 'GENERATEUR COUPLE BAHJA TURF', icone: 'bi-bullseye' },
   { cle: 'presse', to: '/presse', libelleKey: 'nav_presse', libelle: 'Presse', icone: 'bi-newspaper' },
   { cle: 'lives', to: '/lives', libelleKey: 'nav_lives', libelle: 'Lives', icone: 'bi-broadcast' },
-  /* 23/10/2026 — le moteur DNA COURSE, comme les autres pages.
-   * La page ne cadre plus une application à part : c'est `frontend/DNA/`, elle
-   * prend le programme et les partants du site (backend/DNA/donnees.js) et
-   * envoie les chevaux au moteur par `/api/dna` — le même relais en local et en
-   * ligne, comme `/api/tf` pour turf-france. Elle s'affiche donc partout. */
-  { cle: 'dna', to: '/dna', libelleKey: 'nav_dna', libelle: 'DNA COURSE', icone: 'bi-cpu' },
   /* 24/10/2026 — LES RÉSULTATS ET LES RAPPORTS. La page ne montre que les
    * courses terminées : l'arrivée des 5 premiers et ce que paie chaque pari. */
   { cle: 'resultats', to: '/resultats', libelleKey: 'nav_resultats', libelle: 'Resultats', icone: 'bi-list-ol' },

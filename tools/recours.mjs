@@ -105,7 +105,7 @@ const compte = {
   sel,
   iter: ITER,
   hash,
-  pages: ['analyse', 'quinte', 'presse', 'lives', 'dna', 'resultats', 'article', 'admin'],
+  pages: ['analyse', 'quinte', 'presse', 'lives', 'resultats', 'article', 'admin'],
   actif: true,
   etudesFrance: true,
   debut: '',

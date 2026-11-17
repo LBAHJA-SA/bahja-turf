@@ -35,7 +35,6 @@ export const PAGES = [
   { cle: 'quinte', nom: 'Quinté', route: '/quinte', icone: 'bi-trophy', bandeau: true, teinte: '#e879f9' },
   { cle: 'presse', nom: 'Presse', route: '/presse', icone: 'bi-newspaper', bandeau: true, teinte: '#fbbf24' },
   { cle: 'lives', nom: 'Lives', route: '/lives', icone: 'bi-broadcast', bandeau: true, teinte: '#f472b6' },
-  { cle: 'dna', nom: 'DNA COURSE', route: '/dna', icone: 'bi-cpu', bandeau: true, teinte: '#38bdf8' },
   { cle: 'resultats', nom: 'Résultats', route: '/resultats', icone: 'bi-list-ol', bandeau: true, teinte: '#34d399' },
   { cle: 'article', nom: 'Fiche de course', route: '/r/:slug', icone: 'bi-file-earmark-text', bandeau: false, teinte: '#a78bfa' },
   { cle: 'admin', nom: 'Administration', route: '/admin', icone: 'bi-shield-lock', bandeau: false, teinte: '#94a3b8', prive: true },

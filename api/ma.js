@@ -7,7 +7,7 @@
  *
  * ⚠ POURQUOI IL EXISTE
  *   e-sorec.ma n'envoie AUCUN en-tête CORS (mesuré le 23/10/2026 : ni
- *   `Access-Control-Allow-Origin`, ni préflight). La page `/dna` ne peut donc
+ *   `Access-Control-Allow-Origin`, ni préflight). La page `/page` ne peut donc
  *   pas lire la réunion marocaine en direct — d'où ce relais, comme `/api/eq`
  *   pour equidia.
  *

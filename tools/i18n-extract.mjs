@@ -14,7 +14,7 @@ import { parse } from '@babel/parser'
 const RACINE = path.resolve('.')
 
 /* ── les dossiers à fouiller ─────────────────────────────────────────────── */
-const DOSSIERS = ['src', 'frontend', 'backend/QUINTE', 'backend/DNA', 'backend/PRESSE', 'api']
+const DOSSIERS = ['src', 'frontend', 'backend/QUINTE', 'backend/PRESSE', 'api']
 const EXT = new Set(['.js', '.jsx', '.mjs'])
 
 function lister(dir, out = []) {
