@@ -45,7 +45,13 @@
     "hippodrome": "CHANTILLY",
     "distance": 1600,
     "courseId": "2026-11-17_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      8,
+      1,
+      14,
+      2,
+      7
+    ],
     "ticket": [
       2,
       3,
@@ -107,9 +113,9 @@
       14,
       5
     ],
-    "cloture": null,
+    "cloture": "2026-11-17T23:46:45.442Z",
     "scores": null,
-    "collecte": "2026-11-17T02:35:24.056Z",
+    "collecte": "2026-11-17T23:46:45.442Z",
     "cle": "2026-11-17_R1_C4"
   },
   "2026-11-14": {
