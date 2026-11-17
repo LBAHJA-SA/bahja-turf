@@ -54,7 +54,7 @@ function readFile(p) {
       nv: Number(x.nombreVictoires) || 0, np: Number(x.nombrePlaces) || 0,
       v: x.valeur == null ? null : Number(x.valeur), p: x.poids == null ? null : Number(x.poids),
       cd: x.corde == null ? null : Number(x.corde), d: x.deferre || '',
-      j: x.jockey || '', t: x.trainer || '', s: x.sexe || '',
+      j: x.jockey || '', t: x.trainer || '', s: x.sexe || '', o: x.proprietaire || '',
     })
   }
   if (!ps.length) { bad++; return }

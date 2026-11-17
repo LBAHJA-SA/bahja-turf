@@ -15,7 +15,7 @@
  * Sélection sur 2025 (val) → NOTATION sur 2026 (test, une fois).
  * ============================================================================= */
 import fs from 'node:fs'
-import { percentiles } from '../src/lib/moteur-couple.js'
+import { percentiles } from './reference/moteur-couple.empreinte-legacy.js'
 
 const idx = JSON.parse(fs.readFileSync('data/dna-index3.json', 'utf8'))
 const f2 = (x) => (100 * x).toFixed(1) + '%'

@@ -15,9 +15,7 @@
  * Sortie : affichage + data/moteur-validation.json (jamais livré sur l'archive).
  * ============================================================================= */
 import fs from 'node:fs'
-import {
-  calculerMoteur, scoresDe, ETAT, etatPartant,
-} from '../src/lib/moteur-couple.js'
+import { calculerMoteur, scoresDe } from './reference/moteur-couple.empreinte-legacy.js'
 
 const idx = JSON.parse(fs.readFileSync('data/dna-index2.json', 'utf8'))
 const f2 = (x) => (100 * x).toFixed(1) + '%'

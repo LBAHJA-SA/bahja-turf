@@ -16,7 +16,7 @@
  * par discipline en effectifs n. Rien n'est adopté sans gain hors échantillon.
  * ============================================================================= */
 import fs from 'node:fs'
-import { percentiles } from '../src/lib/moteur-couple.js'
+import { percentiles } from './reference/moteur-couple.empreinte-legacy.js'
 
 const idx = JSON.parse(fs.readFileSync('data/dna-index2.json', 'utf8'))
 const f2 = (x) => (100 * x).toFixed(1) + '%'
