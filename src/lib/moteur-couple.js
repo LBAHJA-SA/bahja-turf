@@ -39,6 +39,9 @@ export const ETAT = {
   DISQUALIFIE: 'DISQUALIFIE',
   NON_PLACE: 'NON_PLACE',
   PLACE: 'PLACE',
+  /** marché indisponible pour ce partant (avant l'ouverture des cotes) :
+   *  n'entre JAMAIS dans W, n'obtient JAMAIS d'éventuelle probabilité. */
+  SANS_MARCHE: 'SANS_MARCHE',
 }
 
 /* ------------------------------------------------------------ Couche 0 --- */
@@ -117,6 +120,13 @@ export function etatPartant(p) {
 export const admissible = (p) => {
   const e = etatPartant(p)
   return e !== ETAT.NON_PARTANT && e !== ETAT.ABSENT
+}
+
+/** En mode MARCHÉ : seul un cheval ayant une cote valide entre dans W. */
+export const admissibleMarche = (p) => {
+  if (!admissible(p)) return false
+  const c = Number(p?.cote ?? p?.coteLive ?? p?.cote_pmu)
+  return Number.isFinite(c) && c > 0
 }
 
 /* ------------------------------------------------------------ Couche 1 --- */
@@ -245,20 +255,43 @@ const p23 = (w, W, n, i, j) => {
 
 /* ------------------------------------------------------------ Moteur ----- */
 
-export function calculerMoteur({ partants, course = {}, modele, beta = 1.75, delta = 0 }) {
+/**
+ * Mode : 'marche' (défaut, décision 04/11/2026 : AVEC LES SEULS MARCHÉS — aucun poids appris)
+ *      | 'empreinte' (conservé pour référence et comparaison, non déployé)
+ *
+ * marche : w_i = 1/cote_i   — ni β, ni θ, ni feature. La population = partants
+ * avec cote valide, et UNIQUEMENT ceux-là.
+ */
+export function calculerMoteur({ partants, course = {}, modele, beta = 1.75, delta = 0, poids = 'marche' }) {
   if (delta !== 0) {
     throw new Error('delta (interaction) doit rester 0 tant qu’une interaction n’est pas validée sur un échantillon indépendant')
   }
 
   const entries = partants.map((p, i) => ({ p, i, etat: etatPartant(p) }))
-  const admissibles = entries.filter((e) => e.etat !== ETAT.NON_PARTANT && e.etat !== ETAT.ABSENT)
+  /* marché : hors-marche = SANS_MARCHE (jamais dans W) */
+  if (poids === 'marche') {
+    for (const e of entries) {
+      if (e.etat === ETAT.NON_PARTANT || e.etat === ETAT.ABSENT) continue
+      const c = Number(e.p?.cote ?? e.p?.coteLive ?? e.p?.cote_pmu)
+      if (!Number.isFinite(c) || c <= 0) e.etat = ETAT.SANS_MARCHE
+    }
+  }
+  const admissibles = entries.filter((e) => e.etat !== ETAT.NON_PARTANT && e.etat !== ETAT.ABSENT && e.etat !== ETAT.SANS_MARCHE)
   const n = admissibles.length
 
-  const nbIn = admissibles.length > 0 ? admissibles[0].p.depart ?? null : null
-  void nbIn
-
-  const { s, F, P, table, disc } = scoresDe(admissibles.map((e) => e.p), course, modele)
-  const w = s.map((v) => Math.exp(beta * v))
+  let s = null, table = null, disc = null
+  let w
+  if (poids === 'empreinte') {
+    const scored = scoresDe(admissibles.map((e) => e.p), course, modele)
+    s = scored.s; table = scored.table; disc = scored.disc
+    w = s.map((v) => Math.exp(beta * v))
+  } else {
+    disc = discKey(course?.discipline)
+    w = admissibles.map((e) => {
+      const c = Number(e.p?.cote ?? e.p?.coteLive ?? e.p?.cote_pmu)
+      return 1 / c
+    })
+  }
   const W = w.reduce((a, b) => a + b, 0)
   const num = (k) => admissibles[k].p.num ?? k + 1
 
@@ -353,7 +386,7 @@ export function calculerMoteur({ partants, course = {}, modele, beta = 1.75, del
     const ok = sIdx >= 0
     return {
       num: e.p.num, nom: e.p.nom || e.p.horse || '', etat: e.etat, admissible: ok,
-      score: ok ? s[sIdx] : null, poids: ok ? w[sIdx] : null,
+      score: ok && s ? s[sIdx] : null, poids: ok ? w[sIdx] : null,
       partPeloton: ok ? w[sIdx] / W : 0,
       p: ok ? pGagne[sIdx] : 0,
       rangP: null,
@@ -367,6 +400,8 @@ export function calculerMoteur({ partants, course = {}, modele, beta = 1.75, del
       ...course, n, admissibles: n,
       exclusNonPartants: entries.filter((e) => e.etat === ETAT.NON_PARTANT).length,
       absents: entries.filter((e) => e.etat === ETAT.ABSENT).length,
+      sansMarche: entries.filter((e) => e.etat === ETAT.SANS_MARCHE).length,
+      source: poids === 'marche' ? 'marché (1/cote, sans aucun poids appris)' : 'empreinte (référence)',
       W, beta, delta, disc,
     },
     chevaux,

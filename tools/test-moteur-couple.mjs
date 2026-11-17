@@ -45,7 +45,7 @@ const partants5 = w5.map((x, i) => ({
   num: i + 1, nom: 'H' + (i + 1), musique: '1a2a3a', age: 2 + i,
 }))
 const mode5 = { KEYS: ['age'], universal: { age: 1 }, tables: {} }
-const moteur5 = calculerMoteur({ partants: partants5, course: { discipline: 'PLAT', distance: 1600, nbPartants: 5 }, modele: mode5, beta: BETA })
+const moteur5 = calculerMoteur({ partants: partants5, course: { discipline: 'PLAT', distance: 1600, nbPartants: 5 }, modele: mode5, beta: BETA, poids: 'empreinte' })
 /* w moteur = exp(β·percentil(age)) = exp(β·i/4)  ;  comparé aux poids PL attendus */
 const W5 = w5.reduce((a, b) => a + b, 0)
 const wExp = w5.map((_, i) => Math.exp(BETA * i / 4))
@@ -124,7 +124,7 @@ check(proche(moteur5.controle.sommeP, 1, 1e-9), 'Σ P gagnant = 1')
 
 /* --- Couche 0 : états --- */
 const nonPartuno = { num: 1, nom: 'NP', musique: '1a2a3a', age: 6, nonPartant: true }
-const ca = calculerMoteur({ partants: [nonPartuno, { num: 2, nom: 'H', musique: '1a2a3a', age: 5 }, { num: 3, nom: 'H', musique: '1a2a3a', age: 7 }, { num: 4, nom: 'H', musique: '1a2a3a', age: 8 }, { num: 5, nom: 'H', musique: '1a2a3a', age: 6 }], course: { discipline: 'PLAT', distance: 1600, nbPartants: 5 }, modele: { KEYS: ['age'], universal: { age: 1 }, tables: {} }, beta: BETA })
+const ca = calculerMoteur({ partants: [nonPartuno, { num: 2, nom: 'H', musique: '1a2a3a', age: 5 }, { num: 3, nom: 'H', musique: '1a2a3a', age: 7 }, { num: 4, nom: 'H', musique: '1a2a3a', age: 8 }, { num: 5, nom: 'H', musique: '1a2a3a', age: 6 }], course: { discipline: 'PLAT', distance: 1600, nbPartants: 5 }, modele: { KEYS: ['age'], universal: { age: 1 }, tables: {} }, beta: BETA, poids: 'empreinte' })
 check(ca.course.exclusNonPartants === 1, 'non-partant exclu du peloton')
 check(ca.couples.every((c) => c.i !== 1 && c.j !== 1), 'aucun couple avec le non-partant')
 check(ca.chevaux.find((c) => c.num === 1).p === 0, 'non-partant : P = 0')
