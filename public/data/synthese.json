@@ -174,6 +174,225 @@
     "collecte": "2026-11-17T23:46:45.485Z",
     "cle": "2026-11-17_R1_C4"
   },
+  "2026-11-16": {
+    "date": "2026-11-16",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      4,
+      10,
+      6,
+      8,
+      3,
+      2,
+      5,
+      14,
+      15,
+      9,
+      1,
+      7,
+      13,
+      11,
+      12
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nbPartants": 15,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2100,
+    "courseId": "2026-11-16_R1_C1",
+    "arrivee": [
+      6,
+      4,
+      13,
+      10,
+      14
+    ],
+    "ticket": [
+      4,
+      2,
+      3,
+      6,
+      8,
+      10,
+      13,
+      14
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          4,
+          3,
+          10
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          2
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          14
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          13
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-11-16T00:29:44.773Z",
+    "ticketMoteur": [
+      4,
+      2,
+      3,
+      6,
+      8,
+      10,
+      13,
+      14
+    ],
+    "cloture": "2026-11-18T07:08:09.693Z",
+    "scores": null,
+    "collecte": "2026-11-16T00:29:44.775Z"
+  },
+  "2026-11-15": {
+    "date": "2026-11-15",
+    "found": true,
+    "race": null,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      4,
+      9,
+      7,
+      1,
+      3,
+      13,
+      8,
+      11,
+      12,
+      5,
+      2,
+      15,
+      6,
+      10,
+      14
+    ],
+    "savedAt": "2026-11-15T00:20:00.095Z",
+    "arrivee": [
+      9,
+      4,
+      15,
+      10,
+      1
+    ],
+    "ticket": [
+      4,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "sourceImport": "page",
+    "hippodrome": "AUTEUIL",
+    "discipline": "STEEPLECHASE",
+    "distance": 5500,
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nbPartants": 15,
+    "courseId": "2026-11-15_R1_C6",
+    "cle": "2026-11-15_R1_C6",
+    "cloture": "2026-11-16T00:29:23.514Z",
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          4,
+          9,
+          7
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          13
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          11
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          5
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-11-16T00:29:26.157Z"
+  },
   "2026-11-14": {
     "date": "2026-11-14",
     "found": true,
@@ -220,7 +439,7 @@
     "nbPartants": 18,
     "discipline": "ATTELE",
     "hippodrome": "VINCENNES",
-    "distance": 2100,
+    "distance": 2700,
     "courseId": "2026-11-14_R1_C4",
     "arrivee": [
       8,
@@ -229,14 +448,57 @@
       3,
       2
     ],
-    "ticket": [],
-    "ticketMode": null,
-    "groupes": [],
-    "ticketSource": null,
+    "ticket": [
+      15,
+      3,
+      5,
+      7,
+      8,
+      11,
+      13,
+      17
+    ],
+    "ticketMode": "defaut+marche",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          15,
+          8,
+          3
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          17,
+          11
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          7
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          5
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          13
+        ]
+      }
+    ],
+    "ticketSource": "auto",
     "surprises": [],
-    "ticketPoseLe": null,
+    "ticketPoseLe": "2026-11-18T07:08:08.374Z",
     "ticketMoteur": [],
-    "cloture": null,
+    "cloture": "2026-11-18T07:08:06.552Z",
     "scores": null,
     "collecte": null,
     "cle": "2026-11-14_R1_C4"
@@ -2777,14 +3039,30 @@
       12
     ],
     "savedAt": null,
-    "arrivee": null,
-    "ticket": null,
+    "arrivee": [
+      1,
+      5,
+      3,
+      6,
+      11
+    ],
+    "ticket": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      11,
+      15,
+      16,
+      4
+    ],
     "discipline": "PLAT",
     "distance": 1600,
     "nbPartants": 16,
     "hippodrome": "FONTAINEBLEAU",
     "prix": "PRIX DE LA SEINE ET MARNE",
-    "courseId": "pmu-R1C3",
+    "courseId": "2026-11-02_R1_C3",
     "cle": "2026-11-02_R1_C3",
     "runners": [
       1,
@@ -2805,9 +3083,9 @@
       16
     ],
     "sourceImport": "page",
-    "ticketSource": null,
-    "ticketPoseLe": null,
-    "ticketMode": null,
+    "ticketSource": "auto",
+    "ticketPoseLe": "2026-11-18T07:08:04.789Z",
+    "ticketMode": "defaut+siege-plat",
     "syntheseChangee": false,
     "scores": [
       {
@@ -3031,7 +3309,44 @@
         ],
         "pris": false
       }
-    ]
+    ],
+    "cloture": "2026-11-18T07:08:04.565Z",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          1,
+          6,
+          5
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          11,
+          3
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          16
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          15
+        ]
+      }
+    ],
+    "surprises": []
   },
   "2026-10-31": {
     "date": "2026-10-31",
@@ -4153,6 +4468,82 @@
         "pris": false
       }
     ]
+  },
+  "2026-10-28": {
+    "date": "2026-10-28",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      3,
+      8,
+      10,
+      6,
+      9,
+      2,
+      14,
+      11,
+      12,
+      1,
+      5,
+      4,
+      7,
+      13,
+      15
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nbPartants": 15,
+    "discipline": "HAIE",
+    "hippodrome": "AUTEUIL",
+    "distance": 3600,
+    "courseId": "2026-10-28_R1_C4",
+    "cle": "2026-10-28_R1_C4",
+    "arrivee": [
+      14,
+      12,
+      11,
+      7,
+      4
+    ],
+    "ticket": [
+      3,
+      2,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+    ],
+    "ticketMode": null,
+    "ticketSource": "page",
+    "ticketPoseLe": "2026-10-28T21:09:00.000Z",
+    "surprises": [],
+    "ticketMoteur": null,
+    "ticketMatin": null,
+    "cloture": "2026-11-18T07:08:02.575Z",
+    "scores": null,
+    "collecte": null,
+    "sourceImport": "page",
+    "syntheseChangee": false,
+    "note": "Entrée rétablie le 18/11/2026 depuis l’affichage de la page — la collecte du 28/10 avait échoué (site en panne) et cette ligne existait seulement dans le navigateur."
   },
   "2026-10-27": {
     "date": "2026-10-27",
