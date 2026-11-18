@@ -40,7 +40,7 @@
     "nbPartants": 18,
     "hippodrome": "MAUQUENCHY",
     "prix": "GRAND NATIONAL DU TROT",
-    "courseId": "pmu-R1C1",
+    "courseId": "2026-11-18_R1_C1",
     "cle": "2026-11-18_R1_C1",
     "runners": [
       1,
@@ -65,7 +65,14 @@
     "sourceImport": "page",
     "ticketSource": "page",
     "ticketPoseLe": null,
-    "ticketMode": null
+    "ticketMode": null,
+    "placeholder": false,
+    "groupes": null,
+    "surprises": [],
+    "ticketMoteur": null,
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-11-18T08:45:06.367Z"
   },
   "2026-11-17": {
     "date": "2026-11-17",
@@ -181,7 +188,7 @@
       14,
       5
     ],
-    "cloture": "2026-11-17T23:46:45.485Z",
+    "cloture": "2026-11-18T08:45:05.301Z",
     "scores": null,
     "collecte": "2026-11-17T23:46:45.485Z",
     "cle": "2026-11-17_R1_C4"
