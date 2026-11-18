@@ -18,29 +18,6 @@
  },
  "participants": [
   {
-   "num": 1,
-   "cheval": "SKA DE L'AIGLE",
-   "nom": "SKA DE L'AIGLE",
-   "poids": 62,
-   "driver": "G.GUEDJ-GAY",
-   "jockey": "G.GUEDJ-GAY",
-   "entraineur": "X.THOMAS-DEMEAULTE (S)",
-   "valeur": 49.5,
-   "sexe": "H",
-   "age": 7,
-   "couleur": "",
-   "proprietaire": "AL LEITH RACING",
-   "cote": 1.5,
-   "coteRef": 1.5,
-   "depart": "6",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p1-png-1",
-   "dernierPassage": "7p4p(25)5p3p9p6p0p(24)3p",
-   "gains": 497755,
-   "musique": "7p4p(25)5p3p9p6p0p(24)3p",
-   "place": null
-  },
-  {
    "num": 2,
    "cheval": "ZAKYNA AL ZARAYAN",
    "nom": "ZAKYNA AL ZARAYAN",
@@ -53,15 +30,15 @@
    "age": 5,
    "couleur": "",
    "proprietaire": "A.LEZAMA MENENDEZ",
-   "cote": 7.8,
-   "coteRef": 7.8,
+   "cote": 11,
+   "coteRef": 11,
    "depart": "3",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p2-png-1",
    "dernierPassage": "5p5p9p4p1p7p(25)1p8p6p",
    "gains": 47555,
    "musique": "5p5p9p4p1p7p(25)1p8p6p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 3,
@@ -84,7 +61,7 @@
    "dernierPassage": "5p6p6p5p4p0p(25)2p",
    "gains": 7320,
    "musique": "5p6p6p5p4p0p(25)2p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 4,
@@ -99,15 +76,38 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "HARAS DE MANDORE",
-   "cote": 5,
-   "coteRef": 5,
+   "cote": 4.7,
+   "coteRef": 4.7,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p4-png-1",
    "dernierPassage": "7p3p3p2p6p3p0p(25)4p5p",
    "gains": 11720,
    "musique": "7p3p3p2p6p3p0p(25)4p5p",
-   "place": null
+   "place": "03"
+  },
+  {
+   "num": 1,
+   "cheval": "SKA DE L'AIGLE",
+   "nom": "SKA DE L'AIGLE",
+   "poids": 62,
+   "driver": "G.GUEDJ-GAY",
+   "jockey": "G.GUEDJ-GAY",
+   "entraineur": "X.THOMAS-DEMEAULTE (S)",
+   "valeur": 49.5,
+   "sexe": "H",
+   "age": 7,
+   "couleur": "",
+   "proprietaire": "AL LEITH RACING",
+   "cote": 1.6,
+   "coteRef": 1.6,
+   "depart": "6",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p1-png-1",
+   "dernierPassage": "7p4p(25)5p3p9p6p0p(24)3p",
+   "gains": 497755,
+   "musique": "7p4p(25)5p3p9p6p0p(24)3p",
+   "place": "04"
   },
   {
    "num": 5,
@@ -122,15 +122,15 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "JM.VALERIO",
-   "cote": 25,
-   "coteRef": 25,
+   "cote": 24,
+   "coteRef": 24,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p5-png-1",
    "dernierPassage": "0p4p7p0p1p5p(25)0p6p",
    "gains": 8080,
    "musique": "0p4p7p0p1p5p(25)0p6p",
-   "place": null
+   "place": "05"
   },
   {
    "num": 6,
@@ -145,17 +145,25 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "AL LEITH RACING",
-   "cote": 13,
-   "coteRef": 13,
+   "cote": 8.6,
+   "coteRef": 8.6,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r2c2p6-png-1",
    "dernierPassage": "(25)6p1p5p1p4p",
    "gains": 5368,
    "musique": "(25)6p1p5p1p4p",
-   "place": null
+   "place": "06"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-11-18T09:30:25.955Z"
+ "arrivee": [
+  2,
+  3,
+  4,
+  1,
+  5,
+  6
+ ],
+ "collecteLe": "2026-11-18T23:17:57.560Z",
+ "collecteApresCourse": true
 }

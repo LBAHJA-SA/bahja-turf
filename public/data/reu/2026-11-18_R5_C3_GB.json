@@ -18,6 +18,29 @@
  },
  "participants": [
   {
+   "num": 5,
+   "cheval": "NIGHTBLOOM",
+   "nom": "NIGHTBLOOM",
+   "poids": 57,
+   "driver": "LAURA PEARSON",
+   "jockey": "LAURA PEARSON",
+   "entraineur": "KEVIN PHILIPPART DE FOY",
+   "valeur": null,
+   "sexe": "F",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "AMO RACING LIMITED",
+   "cote": 2.9,
+   "coteRef": 2.9,
+   "depart": "4",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p5-png-1",
+   "dernierPassage": "1p6p6p",
+   "gains": null,
+   "musique": "1p6p6p",
+   "place": "01"
+  },
+  {
    "num": 1,
    "cheval": "DIVINE WHISPER",
    "nom": "DIVINE WHISPER",
@@ -30,15 +53,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "MR M. FITZPATRICK & PARTNER",
-   "cote": 1.6,
-   "coteRef": 1.6,
+   "cote": 2.9,
+   "coteRef": 2.9,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p1-png-1",
    "dernierPassage": "9p3p1p2p",
    "gains": null,
    "musique": "9p3p1p2p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 2,
@@ -53,15 +76,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "AMO RACING LIMITED",
-   "cote": 6.3,
-   "coteRef": 6.3,
+   "cote": 4.7,
+   "coteRef": 4.7,
    "depart": "3",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p2-png-1",
    "dernierPassage": "8p1p3p",
    "gains": null,
    "musique": "8p1p3p",
-   "place": null
+   "place": "03"
   },
   {
    "num": 3,
@@ -76,15 +99,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "MR KEVIN QUINN",
-   "cote": 5.3,
-   "coteRef": 5.3,
+   "cote": 5.8,
+   "coteRef": 5.8,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p3-png-1",
    "dernierPassage": "7p2p0p1p3p",
    "gains": null,
    "musique": "7p2p0p1p3p",
-   "place": null
+   "place": "04"
   },
   {
    "num": 4,
@@ -99,40 +122,24 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "MIDDLEHAM PARK RACING LXXIX & PA",
-   "cote": 11,
-   "coteRef": 11,
+   "cote": 9.7,
+   "coteRef": 9.7,
    "depart": "2",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p4-png-1",
    "dernierPassage": "6p6p3p9p1p",
    "gains": null,
    "musique": "6p6p3p9p1p",
-   "place": null
-  },
-  {
-   "num": 5,
-   "cheval": "NIGHTBLOOM",
-   "nom": "NIGHTBLOOM",
-   "poids": 57,
-   "driver": "LAURA PEARSON",
-   "jockey": "LAURA PEARSON",
-   "entraineur": "KEVIN PHILIPPART DE FOY",
-   "valeur": null,
-   "sexe": "F",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "AMO RACING LIMITED",
-   "cote": 8.9,
-   "coteRef": 8.9,
-   "depart": "4",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r5c3p5-png-1",
-   "dernierPassage": "1p6p6p",
-   "gains": null,
-   "musique": "1p6p6p",
-   "place": null
+   "place": "05"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-11-18T09:31:32.674Z"
+ "arrivee": [
+  5,
+  1,
+  2,
+  3,
+  4
+ ],
+ "collecteLe": "2026-11-18T23:19:42.458Z",
+ "collecteApresCourse": true
 }
