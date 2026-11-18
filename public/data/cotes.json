@@ -3683,188 +3683,373 @@
             "heure": "2026-11-18T10:30:00+01:00"
           }
         ]
+      },
+      "h_moins_2": {
+        "heure": "2026-11-18T10:45:53.583Z",
+        "cotes": [
+          {
+            "num": 9,
+            "nom": "ISOFOU DU CHENE",
+            "cote": 4,
+            "ouverture": 4,
+            "tendance": "+",
+            "favori": true,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "HULYSSE DIGEO",
+            "cote": 5.8,
+            "ouverture": 5.8,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "IDEAL DU ROCHER",
+            "cote": 7,
+            "ouverture": 7,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "KEMIA DU CHENE",
+            "cote": 8,
+            "ouverture": 8,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "JINGLE DU PONT",
+            "cote": 8.1,
+            "ouverture": 8.1,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "IALTO D'HERTALS",
+            "cote": 9.4,
+            "ouverture": 9.4,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "IGUANE DE CAPONET",
+            "cote": 12,
+            "ouverture": 12,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "LIGHT MY FIRE",
+            "cote": 19,
+            "ouverture": 19,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "ILEO PIERJI",
+            "cote": 21,
+            "ouverture": 21,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "J'AIME LE FOOT",
+            "cote": 82,
+            "ouverture": 82,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "LOULOU DE MYE",
+            "cote": 86,
+            "ouverture": 86,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "HAMILTON DU HAM",
+            "cote": 98,
+            "ouverture": 98,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "HIDALGO DES NOES",
+            "cote": 110,
+            "ouverture": 110,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "HELIOS SI",
+            "cote": 147,
+            "ouverture": 148,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "JUSTIN BOLD",
+            "cote": 164,
+            "ouverture": 164,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 18,
+            "nom": "INA DU RIB",
+            "cote": 172,
+            "ouverture": 172,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 16,
+            "nom": "JEROBOAM D'ERABLE",
+            "cote": 208,
+            "ouverture": 208,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          },
+          {
+            "num": 17,
+            "nom": "JEAN BALTHAZAR",
+            "cote": 237,
+            "ouverture": 237,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 71939,
+            "heure": "2026-11-18T11:30:00+01:00"
+          }
+        ]
       }
     },
     "cotes": [
       {
         "num": 9,
         "nom": "ISOFOU DU CHENE",
-        "cote": 3.9,
-        "ouverture": 4.1,
+        "cote": 4,
+        "ouverture": 4,
         "tendance": "+",
         "favori": true,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 14,
         "nom": "HULYSSE DIGEO",
-        "cote": 5.6,
-        "ouverture": 5,
+        "cote": 5.8,
+        "ouverture": 5.8,
         "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 13,
         "nom": "IDEAL DU ROCHER",
-        "cote": 7.4,
-        "ouverture": 7.3,
+        "cote": 7,
+        "ouverture": 7,
         "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 1,
         "nom": "KEMIA DU CHENE",
-        "cote": 7.8,
-        "ouverture": 7.7,
+        "cote": 8,
+        "ouverture": 8,
         "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 12,
         "nom": "JINGLE DU PONT",
-        "cote": 7.9,
-        "ouverture": 8.3,
-        "tendance": "-",
+        "cote": 8.1,
+        "ouverture": 8.1,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 8,
         "nom": "IALTO D'HERTALS",
-        "cote": 10,
-        "ouverture": 11,
-        "tendance": "+",
+        "cote": 9.4,
+        "ouverture": 9.4,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 6,
         "nom": "IGUANE DE CAPONET",
         "cote": 12,
         "ouverture": 12,
-        "tendance": "-",
+        "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 3,
         "nom": "LIGHT MY FIRE",
-        "cote": 18,
-        "ouverture": 21,
+        "cote": 19,
+        "ouverture": 19,
         "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 2,
         "nom": "ILEO PIERJI",
-        "cote": 22,
-        "ouverture": 19,
+        "cote": 21,
+        "ouverture": 21,
         "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 10,
         "nom": "J'AIME LE FOOT",
-        "cote": 75,
-        "ouverture": 87,
-        "tendance": "-",
+        "cote": 82,
+        "ouverture": 82,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 5,
         "nom": "LOULOU DE MYE",
-        "cote": 82,
-        "ouverture": 67,
-        "tendance": "-",
+        "cote": 86,
+        "ouverture": 86,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 7,
         "nom": "HAMILTON DU HAM",
-        "cote": 104,
-        "ouverture": 101,
-        "tendance": "+",
+        "cote": 98,
+        "ouverture": 98,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 11,
         "nom": "HIDALGO DES NOES",
-        "cote": 114,
-        "ouverture": 100,
+        "cote": 110,
+        "ouverture": 110,
         "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
-      },
-      {
-        "num": 18,
-        "nom": "INA DU RIB",
-        "cote": 152,
-        "ouverture": 146,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 4,
         "nom": "HELIOS SI",
-        "cote": 171,
-        "ouverture": 125,
-        "tendance": "+",
+        "cote": 147,
+        "ouverture": 148,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 15,
         "nom": "JUSTIN BOLD",
-        "cote": 180,
-        "ouverture": 169,
+        "cote": 164,
+        "ouverture": 164,
         "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
+      },
+      {
+        "num": 18,
+        "nom": "INA DU RIB",
+        "cote": 172,
+        "ouverture": 172,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 16,
         "nom": "JEROBOAM D'ERABLE",
-        "cote": 210,
-        "ouverture": 165,
+        "cote": 208,
+        "ouverture": 208,
         "tendance": "+",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       },
       {
         "num": 17,
         "nom": "JEAN BALTHAZAR",
-        "cote": 225,
-        "ouverture": 215,
+        "cote": 237,
+        "ouverture": 237,
         "tendance": "-",
         "favori": false,
-        "enjeu": 44405,
-        "heure": "2026-11-18T10:30:00+01:00"
+        "enjeu": 71939,
+        "heure": "2026-11-18T11:30:00+01:00"
       }
     ]
   }
