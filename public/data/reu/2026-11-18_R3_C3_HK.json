@@ -30,8 +30,8 @@
    "age": 6,
    "couleur": "",
    "proprietaire": "RANJAN TIKAM MAHTANI",
-   "cote": 10,
-   "coteRef": 10,
+   "cote": 9.9,
+   "coteRef": 9.9,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r3c3p1-png-1",
@@ -122,8 +122,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "MR & MRS TAM KWOK CHEUNG",
-   "cote": 14,
-   "coteRef": 14,
+   "cote": 13,
+   "coteRef": 13,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261118-r3c3p5-png-1",
@@ -295,5 +295,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-11-18T08:45:16.790Z"
+ "collecteLe": "2026-11-18T09:30:10.010Z"
 }
