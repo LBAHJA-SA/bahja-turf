@@ -25,7 +25,16 @@
     ],
     "savedAt": "2026-11-18T00:35:32.797Z",
     "arrivee": null,
-    "ticket": null,
+    "ticket": [
+      13,
+      1,
+      2,
+      7,
+      8,
+      12,
+      14,
+      18
+    ],
     "discipline": "ATTELE",
     "distance": 2850,
     "nbPartants": 18,
@@ -53,7 +62,10 @@
       17,
       18
     ],
-    "sourceImport": "page"
+    "sourceImport": "page",
+    "ticketSource": "page",
+    "ticketPoseLe": null,
+    "ticketMode": null
   },
   "2026-11-17": {
     "date": "2026-11-17",
