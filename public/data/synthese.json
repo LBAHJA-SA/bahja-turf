@@ -31,9 +31,9 @@
       2,
       7,
       8,
+      11,
       12,
-      14,
-      18
+      14
     ],
     "discipline": "ATTELE",
     "distance": 2850,
@@ -63,16 +63,69 @@
       18
     ],
     "sourceImport": "page",
-    "ticketSource": "page",
-    "ticketPoseLe": null,
-    "ticketMode": null,
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-11-18T11:00:09.008Z",
+    "ticketMode": "defaut+marche",
     "placeholder": false,
-    "groupes": null,
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          13,
+          8,
+          12
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          1,
+          14
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          2
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          11
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          7
+        ]
+      }
+    ],
     "surprises": [],
-    "ticketMoteur": null,
+    "ticketMoteur": [
+      13,
+      1,
+      2,
+      7,
+      8,
+      11,
+      12,
+      14
+    ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-11-18T08:45:06.367Z"
+    "collecte": "2026-11-18T11:00:09.102Z",
+    "ticketMatin": [
+      13,
+      1,
+      2,
+      7,
+      8,
+      12,
+      14,
+      18
+    ]
   },
   "2026-11-17": {
     "date": "2026-11-17",
