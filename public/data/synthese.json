@@ -35,8 +35,8 @@
       16,
       9
     ],
-    "ticketSource": "page",
-    "ticketPoseLe": "2026-11-19T04:39:52.736Z",
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-11-19T11:00:06.719Z",
     "discipline": "PLAT",
     "distance": 2000,
     "nbPartants": 16,
@@ -64,13 +64,68 @@
     ],
     "sourceImport": "page",
     "placeholder": false,
-    "ticketMode": null,
-    "groupes": null,
+    "ticketMode": "defaut+marche+siege-plat",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          6,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          14,
+          16
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          7
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          3
+        ]
+      }
+    ],
     "surprises": [],
-    "ticketMoteur": null,
+    "ticketMoteur": [
+      6,
+      1,
+      2,
+      3,
+      7,
+      8,
+      14,
+      16,
+      9
+    ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-11-19T08:45:08.637Z"
+    "collecte": "2026-11-19T11:00:06.733Z",
+    "ticketMatin": [
+      6,
+      1,
+      2,
+      3,
+      7,
+      8,
+      14,
+      16,
+      9
+    ]
   },
   "2026-11-18": {
     "date": "2026-11-18",

@@ -4221,6 +4221,171 @@
             "heure": "2026-11-19T10:45:00+01:00"
           }
         ]
+      },
+      "h_moins_2": {
+        "heure": "2026-11-19T11:00:06.108Z",
+        "cotes": [
+          {
+            "num": 6,
+            "nom": "ZARAMIX",
+            "cote": 4.1,
+            "ouverture": 4.2,
+            "tendance": "-",
+            "favori": true,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 16,
+            "nom": "JUST JIM",
+            "cote": 6.7,
+            "ouverture": 6.9,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "COMME QUOI",
+            "cote": 7.9,
+            "ouverture": 7.9,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "BAYAMOON",
+            "cote": 9.9,
+            "ouverture": 9.8,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "DOUBLE UP",
+            "cote": 13,
+            "ouverture": 13,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "TRABUCO",
+            "cote": 13,
+            "ouverture": 13,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "MR FLEURANT",
+            "cote": 14,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "AMERICAN GLORY",
+            "cote": 15,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "HOMO DEUS",
+            "cote": 20,
+            "ouverture": 20,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "FLASH GIRL",
+            "cote": 21,
+            "ouverture": 21,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "GET SET",
+            "cote": 23,
+            "ouverture": 22,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "GUILLERETTE",
+            "cote": 27,
+            "ouverture": 27,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "DOURIANN",
+            "cote": 27,
+            "ouverture": 27,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "CENTRICAL",
+            "cote": 43,
+            "ouverture": 44,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "BON VIVEUR",
+            "cote": 48,
+            "ouverture": 49,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "PLATA D OCTOBRE",
+            "cote": 51,
+            "ouverture": 50,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 87429,
+            "heure": "2026-11-19T11:45:00+01:00"
+          }
+        ]
       }
     },
     "cotes": [
@@ -4229,40 +4394,50 @@
         "nom": "ZARAMIX",
         "cote": 4.1,
         "ouverture": 4.2,
-        "tendance": "+",
+        "tendance": "-",
         "favori": true,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 16,
         "nom": "JUST JIM",
-        "cote": 7.7,
-        "ouverture": 7.7,
+        "cote": 6.7,
+        "ouverture": 6.9,
         "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 14,
         "nom": "COMME QUOI",
-        "cote": 7.8,
-        "ouverture": 7.8,
+        "cote": 7.9,
+        "ouverture": 7.9,
         "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 2,
         "nom": "BAYAMOON",
-        "cote": 9.7,
-        "ouverture": 9.7,
+        "cote": 9.9,
+        "ouverture": 9.8,
         "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
+      },
+      {
+        "num": 1,
+        "nom": "DOUBLE UP",
+        "cote": 13,
+        "ouverture": 13,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 15,
@@ -4271,18 +4446,8 @@
         "ouverture": 13,
         "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
-      },
-      {
-        "num": 1,
-        "nom": "DOUBLE UP",
-        "cote": 14,
-        "ouverture": 14,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 5,
@@ -4291,98 +4456,98 @@
         "ouverture": 14,
         "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 9,
         "nom": "AMERICAN GLORY",
         "cote": 15,
-        "ouverture": 15,
-        "tendance": "-",
+        "ouverture": 14,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 7,
         "nom": "HOMO DEUS",
-        "cote": 19,
-        "ouverture": 18,
-        "tendance": "-",
+        "cote": 20,
+        "ouverture": 20,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 8,
         "nom": "FLASH GIRL",
-        "cote": 20,
-        "ouverture": 20,
-        "tendance": "-",
-        "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
-      },
-      {
-        "num": 3,
-        "nom": "GET SET",
         "cote": 21,
         "ouverture": 21,
         "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
+      },
+      {
+        "num": 3,
+        "nom": "GET SET",
+        "cote": 23,
+        "ouverture": 22,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 10,
         "nom": "GUILLERETTE",
-        "cote": 26,
-        "ouverture": 26,
-        "tendance": "-",
+        "cote": 27,
+        "ouverture": 27,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 13,
         "nom": "DOURIANN",
-        "cote": 28,
-        "ouverture": 28,
+        "cote": 27,
+        "ouverture": 27,
         "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 4,
         "nom": "CENTRICAL",
-        "cote": 41,
-        "ouverture": 41,
-        "tendance": "+",
+        "cote": 43,
+        "ouverture": 44,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
-      },
-      {
-        "num": 11,
-        "nom": "PLATA D OCTOBRE",
-        "cote": 46,
-        "ouverture": 46,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       },
       {
         "num": 12,
         "nom": "BON VIVEUR",
-        "cote": 50,
-        "ouverture": 50,
+        "cote": 48,
+        "ouverture": 49,
         "tendance": "-",
         "favori": false,
-        "enjeu": 53705,
-        "heure": "2026-11-19T10:45:00+01:00"
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
+      },
+      {
+        "num": 11,
+        "nom": "PLATA D OCTOBRE",
+        "cote": 51,
+        "ouverture": 50,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 87429,
+        "heure": "2026-11-19T11:45:00+01:00"
       }
     ]
   }
