@@ -42,7 +42,7 @@
     "nbPartants": 16,
     "hippodrome": "SAINT-CLOUD",
     "prix": "PRIX DE WINDSOR",
-    "courseId": "pmu-R1C6",
+    "courseId": "2026-11-19_R1_C6",
     "cle": "2026-11-19_R1_C6",
     "runners": [
       1,
@@ -62,7 +62,15 @@
       15,
       16
     ],
-    "sourceImport": "page"
+    "sourceImport": "page",
+    "placeholder": false,
+    "ticketMode": null,
+    "groupes": null,
+    "surprises": [],
+    "ticketMoteur": null,
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-11-19T08:45:08.637Z"
   },
   "2026-11-18": {
     "date": "2026-11-18",
@@ -184,7 +192,7 @@
       12,
       14
     ],
-    "cloture": "2026-11-18T23:17:12.186Z",
+    "cloture": "2026-11-19T08:45:07.155Z",
     "scores": null,
     "collecte": "2026-11-18T23:17:12.186Z",
     "ticketMatin": [
