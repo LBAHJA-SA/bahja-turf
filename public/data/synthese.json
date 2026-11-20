@@ -53,7 +53,7 @@
       11,
       13
     ],
-    "ticketMode": "defaut",
+    "ticketMode": "defaut+marche",
     "groupes": [
       {
         "id": "G1",
@@ -89,9 +89,9 @@
         ]
       }
     ],
-    "ticketSource": "auto",
+    "ticketSource": "final",
     "surprises": [],
-    "ticketPoseLe": "2026-11-20T01:42:49.826Z",
+    "ticketPoseLe": "2026-11-20T17:30:09.649Z",
     "ticketMoteur": [
       14,
       1,
@@ -104,7 +104,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-11-20T16:23:08.365Z",
+    "collecte": "2026-11-20T17:30:09.668Z",
     "cle": "2026-11-20_R1_C4",
     "genTicket": [
       14,
@@ -223,7 +223,17 @@
     },
     "genMode": "u1/ATTELÉ",
     "genBilan": null,
-    "genPoseLe": "2026-11-20T16:36:13.759Z"
+    "genPoseLe": "2026-11-20T16:36:13.759Z",
+    "ticketMatin": [
+      14,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ]
   },
   "2026-11-19": {
     "date": "2026-11-19",
