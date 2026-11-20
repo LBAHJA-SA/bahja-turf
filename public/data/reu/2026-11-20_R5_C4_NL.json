@@ -38,7 +38,7 @@
    "dernierPassage": "0a4a1a1a5a",
    "gains": 12870,
    "musique": "0a4a1a1a5a",
-   "place": null
+   "place": "01"
   },
   {
    "num": 2,
@@ -61,7 +61,30 @@
    "dernierPassage": "2a2a4a0a0a",
    "gains": 10230,
    "musique": "2a2a4a0a0a",
-   "place": null
+   "place": "02"
+  },
+  {
+   "num": 5,
+   "cheval": "MYSTICAL SPELL S",
+   "nom": "MYSTICAL SPELL S",
+   "poids": null,
+   "driver": "DION TESSELAAR",
+   "jockey": "DION TESSELAAR",
+   "entraineur": "D.P. TESSELAAR",
+   "valeur": null,
+   "sexe": "H",
+   "age": 7,
+   "couleur": "",
+   "proprietaire": "J.E.C. LOMAN",
+   "cote": null,
+   "coteRef": null,
+   "depart": "5",
+   "def": "3",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261120-r5c4p5-png-1",
+   "dernierPassage": "5a4a2a0a5a",
+   "gains": 18690,
+   "musique": "5a4a2a0a5a",
+   "place": "03"
   },
   {
    "num": 3,
@@ -84,7 +107,30 @@
    "dernierPassage": "4a0a0a0a0a",
    "gains": 17995,
    "musique": "4a0a0a0a0a",
-   "place": null
+   "place": "04"
+  },
+  {
+   "num": 6,
+   "cheval": "NAVAAH LIN",
+   "nom": "NAVAAH LIN",
+   "poids": null,
+   "driver": "NIELS JONGEJANS",
+   "jockey": "NIELS JONGEJANS",
+   "entraineur": "H. HAMMING",
+   "valeur": null,
+   "sexe": "F",
+   "age": 6,
+   "couleur": "",
+   "proprietaire": "H.P. POSTHUMUS",
+   "cote": null,
+   "coteRef": null,
+   "depart": "6",
+   "def": "2",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261120-r5c4p6-png-1",
+   "dernierPassage": "0a0a3a0a1a",
+   "gains": 11865,
+   "musique": "0a0a3a0a1a",
+   "place": "05"
   },
   {
    "num": 4,
@@ -108,54 +154,15 @@
    "gains": 11050,
    "musique": "3a2a0a0a0a",
    "place": null
-  },
-  {
-   "num": 5,
-   "cheval": "MYSTICAL SPELL S",
-   "nom": "MYSTICAL SPELL S",
-   "poids": null,
-   "driver": "DION TESSELAAR",
-   "jockey": "DION TESSELAAR",
-   "entraineur": "D.P. TESSELAAR",
-   "valeur": null,
-   "sexe": "H",
-   "age": 7,
-   "couleur": "",
-   "proprietaire": "J.E.C. LOMAN",
-   "cote": null,
-   "coteRef": null,
-   "depart": "5",
-   "def": "3",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261120-r5c4p5-png-1",
-   "dernierPassage": "5a4a2a0a5a",
-   "gains": 18690,
-   "musique": "5a4a2a0a5a",
-   "place": null
-  },
-  {
-   "num": 6,
-   "cheval": "NAVAAH LIN",
-   "nom": "NAVAAH LIN",
-   "poids": null,
-   "driver": "NIELS JONGEJANS",
-   "jockey": "NIELS JONGEJANS",
-   "entraineur": "H. HAMMING",
-   "valeur": null,
-   "sexe": "F",
-   "age": 6,
-   "couleur": "",
-   "proprietaire": "H.P. POSTHUMUS",
-   "cote": null,
-   "coteRef": null,
-   "depart": "6",
-   "def": "2",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261120-r5c4p6-png-1",
-   "dernierPassage": "0a0a3a0a1a",
-   "gains": 11865,
-   "musique": "0a0a3a0a1a",
-   "place": null
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-11-20T16:24:15.815Z"
+ "arrivee": [
+  1,
+  2,
+  5,
+  3,
+  6
+ ],
+ "collecteLe": "2026-11-20T22:57:08.352Z",
+ "collecteApresCourse": true
 }

@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 7,
    "couleur": "",
-   "proprietaire": "MME C.LEONI",
+   "proprietaire": "MME C.LEONI/J.GENTILE",
    "cote": 6.4,
    "coteRef": 6.4,
    "depart": "6",
@@ -236,7 +236,7 @@
    "sexe": "F",
    "age": 4,
    "couleur": "",
-   "proprietaire": "G.AUGUSTIN-NORMAND",
+   "proprietaire": "M. G. AUGUSTIN-NORMAND",
    "cote": 17,
    "coteRef": 17,
    "depart": "5",
@@ -260,6 +260,6 @@
   4,
   3
  ],
- "collecteLe": "2026-11-20T16:23:23.729Z",
+ "collecteLe": "2026-11-20T22:49:51.545Z",
  "collecteApresCourse": true
 }

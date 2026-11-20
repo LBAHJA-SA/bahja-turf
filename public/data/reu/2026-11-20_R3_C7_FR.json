@@ -52,7 +52,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "ECURIE NICOLATO",
+   "proprietaire": "ECURIE NICOLATO/J.P. DELAPORTE",
    "cote": 16,
    "coteRef": 16,
    "depart": "9",
@@ -98,7 +98,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "C.KAIRIS/TOLMI RACING/NIGHTCHILL",
+   "proprietaire": "MME C.KAIRIS/TOLMI RACING",
    "cote": 18,
    "coteRef": 18,
    "depart": "11",
@@ -121,7 +121,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "STARS OF FORTUNE/EC.JML/BERQUIER",
+   "proprietaire": "STARS OF FORTUNE",
    "cote": 5,
    "coteRef": 5,
    "depart": "7",
@@ -190,7 +190,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "ECURIE MICHEL DOINEAU/F.QUINTIN",
+   "proprietaire": "ECURIE MICHEL DOINEAU",
    "cote": 40,
    "coteRef": 40,
    "depart": "2",
@@ -404,6 +404,6 @@
   3,
   4
  ],
- "collecteLe": "2026-11-20T16:23:38.533Z",
+ "collecteLe": "2026-11-20T22:50:19.943Z",
  "collecteApresCourse": true
 }
