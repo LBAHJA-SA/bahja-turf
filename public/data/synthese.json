@@ -107,21 +107,22 @@
     "collecte": "2026-11-20T17:30:09.668Z",
     "cle": "2026-11-20_R1_C4",
     "genTicket": [
-      14,
       6,
-      13,
+      14,
       4,
+      13,
       1,
       9,
-      11
+      11,
+      2
     ],
     "genCards": {
       "t1": {
         "section": "BASE TIERCE",
         "label": "BASE TIERCE LOGIQUE 1",
         "laBase": [
-          14,
-          6
+          6,
+          14
         ],
         "x": [],
         "prefs": [
@@ -135,8 +136,8 @@
         "section": "BASE TIERCE",
         "label": "BASE TIERCE SPECULATIVE",
         "laBase": [
-          15,
-          14
+          14,
+          15
         ],
         "x": [],
         "prefs": [
@@ -150,8 +151,8 @@
         "section": "BASE QUARTE",
         "label": "BASE QUARTE LOGIQUE 1",
         "laBase": [
-          14,
           6,
+          14,
           13
         ],
         "x": [
@@ -168,9 +169,9 @@
         "section": "BASE QUARTE",
         "label": "BASE QUARTE SPECULATIVE",
         "laBase": [
-          15,
+          6,
           14,
-          6
+          15
         ],
         "x": [
           4
@@ -186,10 +187,10 @@
         "section": "BASE QUINTE+",
         "label": "BASE QUINTE+ LOGIQUE 1",
         "laBase": [
-          14,
           6,
-          13,
-          4
+          14,
+          4,
+          13
         ],
         "x": [
           5
@@ -205,10 +206,10 @@
         "section": "BASE QUINTE+",
         "label": "BASE QUINTE+ SPECULATIVE",
         "laBase": [
-          15,
-          14,
           6,
-          4
+          14,
+          4,
+          15
         ],
         "x": [
           13
@@ -223,7 +224,7 @@
     },
     "genMode": "u1/ATTELÉ",
     "genBilan": null,
-    "genPoseLe": "2026-11-20T16:36:13.759Z",
+    "genPoseLe": "2026-11-20T19:01:12.689Z",
     "ticketMatin": [
       14,
       1,
