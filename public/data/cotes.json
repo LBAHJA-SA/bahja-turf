@@ -4689,138 +4689,313 @@
             "heure": "2026-11-20T05:28:00+01:00"
           }
         ]
+      },
+      "h_moins_3": {
+        "heure": "2026-11-20T16:00:10.153Z",
+        "cotes": [
+          {
+            "num": 5,
+            "nom": "KELLER DE L'ITON",
+            "cote": 3.9,
+            "ouverture": 3.9,
+            "tendance": "-",
+            "favori": true,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "KING D'HERMES",
+            "cote": 6,
+            "ouverture": 6.1,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "KERVELEAN",
+            "cote": 7,
+            "ouverture": 7,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "KANCALAIS",
+            "cote": 7.4,
+            "ouverture": 7.4,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "KANNABIS JELOCA",
+            "cote": 10,
+            "ouverture": 11,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "KER POULGWEN",
+            "cote": 14,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "KING FROMENTRO",
+            "cote": 15,
+            "ouverture": 14,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "KARMA",
+            "cote": 17,
+            "ouverture": 18,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "KIKI AND CO",
+            "cote": 21,
+            "ouverture": 21,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "KETBERNY",
+            "cote": 22,
+            "ouverture": 20,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "KHARNAS",
+            "cote": 28,
+            "ouverture": 28,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "IVON DE LA MONERIE",
+            "cote": 41,
+            "ouverture": 40,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "KOQUERY DU BUISSON",
+            "cote": 61,
+            "ouverture": 67,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "JORLANDO",
+            "cote": 92,
+            "ouverture": 82,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "JACK DES MALBERAUX",
+            "cote": 100,
+            "ouverture": 87,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 99991,
+            "heure": "2026-11-20T16:45:00+01:00"
+          }
+        ]
       }
     },
     "cotes": [
       {
         "num": 5,
         "nom": "KELLER DE L'ITON",
-        "cote": 1.7,
-        "ouverture": null,
-        "tendance": "+",
+        "cote": 3.9,
+        "ouverture": 3.9,
+        "tendance": "-",
         "favori": true,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 13,
         "nom": "KING D'HERMES",
-        "cote": 6.8,
-        "ouverture": null,
+        "cote": 6,
+        "ouverture": 6.1,
         "tendance": "-",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
-      },
-      {
-        "num": 9,
-        "nom": "KANNABIS JELOCA",
-        "cote": 11,
-        "ouverture": null,
-        "tendance": "-",
-        "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
-      },
-      {
-        "num": 14,
-        "nom": "KANCALAIS",
-        "cote": 12,
-        "ouverture": null,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
-      },
-      {
-        "num": 1,
-        "nom": "KING FROMENTRO",
-        "cote": 20,
-        "ouverture": null,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 4,
         "nom": "KERVELEAN",
-        "cote": 20,
-        "ouverture": null,
-        "tendance": "-",
-        "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
-      },
-      {
-        "num": 3,
-        "nom": "IVON DE LA MONERIE",
-        "cote": 23,
-        "ouverture": null,
-        "tendance": "-",
-        "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
-      },
-      {
-        "num": 6,
-        "nom": "KETBERNY",
-        "cote": 29,
-        "ouverture": null,
+        "cote": 7,
+        "ouverture": 7,
         "tendance": "+",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 14,
+        "nom": "KANCALAIS",
+        "cote": 7.4,
+        "ouverture": 7.4,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 9,
+        "nom": "KANNABIS JELOCA",
+        "cote": 10,
+        "ouverture": 11,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 11,
         "nom": "KER POULGWEN",
-        "cote": 39,
-        "ouverture": null,
+        "cote": 14,
+        "ouverture": 14,
         "tendance": "+",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 1,
+        "nom": "KING FROMENTRO",
+        "cote": 15,
+        "ouverture": 14,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 10,
+        "nom": "KARMA",
+        "cote": 17,
+        "ouverture": 18,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 12,
         "nom": "KIKI AND CO",
-        "cote": 41,
-        "ouverture": null,
-        "tendance": "+",
+        "cote": 21,
+        "ouverture": 21,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 6,
+        "nom": "KETBERNY",
+        "cote": 22,
+        "ouverture": 20,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 7,
         "nom": "KHARNAS",
-        "cote": 42,
-        "ouverture": null,
+        "cote": 28,
+        "ouverture": 28,
         "tendance": "+",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
-        "num": 15,
-        "nom": "JACK DES MALBERAUX",
-        "cote": 42,
-        "ouverture": null,
+        "num": 3,
+        "nom": "IVON DE LA MONERIE",
+        "cote": 41,
+        "ouverture": 40,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 2,
+        "nom": "KOQUERY DU BUISSON",
+        "cote": 61,
+        "ouverture": 67,
         "tendance": "+",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       },
       {
         "num": 8,
         "nom": "JORLANDO",
-        "cote": 74,
-        "ouverture": null,
+        "cote": 92,
+        "ouverture": 82,
         "tendance": "+",
         "favori": false,
-        "enjeu": 138,
-        "heure": "2026-11-20T05:28:00+01:00"
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
+      },
+      {
+        "num": 15,
+        "nom": "JACK DES MALBERAUX",
+        "cote": 100,
+        "ouverture": 87,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 99991,
+        "heure": "2026-11-20T16:45:00+01:00"
       }
     ]
   }
