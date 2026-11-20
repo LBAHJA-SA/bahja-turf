@@ -104,8 +104,128 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-11-20T08:45:09.302Z",
-    "cle": "2026-11-20_R1_C4"
+    "collecte": "2026-11-20T16:23:08.365Z",
+    "cle": "2026-11-20_R1_C4",
+    "genTicket": [
+      14,
+      6,
+      13,
+      4,
+      5,
+      1,
+      9,
+      11,
+      2
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          14,
+          6
+        ],
+        "x": [],
+        "prefs": [
+          13,
+          4,
+          5,
+          1
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          15,
+          14
+        ],
+        "x": [],
+        "prefs": [
+          6,
+          4,
+          13,
+          5
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          14,
+          6,
+          13
+        ],
+        "x": [
+          4
+        ],
+        "prefs": [
+          5,
+          1,
+          11,
+          9
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          15,
+          14,
+          6
+        ],
+        "x": [
+          4
+        ],
+        "prefs": [
+          13,
+          5,
+          1,
+          9
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          14,
+          6,
+          13,
+          4
+        ],
+        "x": [
+          5
+        ],
+        "prefs": [
+          1,
+          9,
+          11,
+          2
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          15,
+          14,
+          6,
+          4
+        ],
+        "x": [
+          13
+        ],
+        "prefs": [
+          5,
+          1,
+          9,
+          11
+        ]
+      }
+    },
+    "genMode": "u1/ATTELÉ",
+    "genBilan": null,
+    "genPoseLe": "2026-11-20T16:23:08.365Z"
   },
   "2026-11-19": {
     "date": "2026-11-19",
@@ -226,7 +346,7 @@
       16,
       9
     ],
-    "cloture": "2026-11-20T08:45:07.334Z",
+    "cloture": "2026-11-20T16:23:06.550Z",
     "scores": null,
     "collecte": "2026-11-19T11:00:06.733Z",
     "ticketMatin": [
