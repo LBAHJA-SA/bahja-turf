@@ -5153,5 +5153,141 @@
     "heure": "2026-11-20T18:15:00+01:00"
    }
   ]
+ },
+ "2026-11-21_R1_C6": {
+  "source": "equidia.fr",
+  "favori": 6,
+  "cotes": [
+   {
+    "num": 6,
+    "nom": "TIGRESS DU BERLAIS",
+    "cote": 4.4,
+    "ouverture": 4.4,
+    "tendance": "+",
+    "favori": true,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "PAREIL PAREIL",
+    "cote": 6.2,
+    "ouverture": 6.6,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "SILAWAY",
+    "cote": 7.6,
+    "ouverture": 7,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "EH MAN",
+    "cote": 9.7,
+    "ouverture": 10,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "FALCON JET",
+    "cote": 10,
+    "ouverture": 10,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 9,
+    "nom": "MOUSSE DU CHEF",
+    "cote": 10,
+    "ouverture": 11,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 7,
+    "nom": "RAFFLES PRINCESS",
+    "cote": 12,
+    "ouverture": 12,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "BLIDA",
+    "cote": 15,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "LOUMINOS",
+    "cote": 17,
+    "ouverture": 18,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "NORMANDY MAN",
+    "cote": 19,
+    "ouverture": 19,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "ELLE A TOUT CA",
+    "cote": 23,
+    "ouverture": 22,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "OPTIMUS",
+    "cote": 29,
+    "ouverture": 29,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   },
+   {
+    "num": 4,
+    "nom": "HELL STORM",
+    "cote": 32,
+    "ouverture": 32,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 124460,
+    "heure": "2026-11-21T13:45:00+01:00"
+   }
+  ]
  }
 }
