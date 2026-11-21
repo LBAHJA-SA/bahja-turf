@@ -161,14 +161,12 @@
           14,
           13
         ],
-        "x": [
-          4
-        ],
+        "x": [],
         "prefs": [
+          4,
           5,
           1,
-          11,
-          9
+          11
         ]
       },
       "q3": {
@@ -179,14 +177,12 @@
           14,
           15
         ],
-        "x": [
-          4
-        ],
+        "x": [],
         "prefs": [
+          4,
           13,
           5,
-          1,
-          9
+          1
         ]
       },
       "u1": {
@@ -198,14 +194,12 @@
           4,
           13
         ],
-        "x": [
-          5
-        ],
+        "x": [],
         "prefs": [
+          5,
           1,
           9,
-          11,
-          2
+          11
         ]
       },
       "u3": {
@@ -217,14 +211,12 @@
           4,
           15
         ],
-        "x": [
-          13
-        ],
+        "x": [],
         "prefs": [
+          13,
           5,
           1,
-          9,
-          11
+          9
         ]
       }
     },
@@ -508,7 +500,118 @@
       12,
       14,
       18
-    ]
+    ],
+    "genTicket": [
+      1,
+      13,
+      9,
+      12,
+      6,
+      14,
+      2,
+      11
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          1,
+          13
+        ],
+        "x": [],
+        "prefs": [
+          9,
+          8,
+          12,
+          6
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          13,
+          17
+        ],
+        "x": [],
+        "prefs": [
+          1,
+          9,
+          12,
+          8
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          1,
+          13,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          12,
+          8,
+          6,
+          14
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          1,
+          13,
+          17
+        ],
+        "x": [],
+        "prefs": [
+          9,
+          12,
+          8,
+          6
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          1,
+          13,
+          9,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          8,
+          6,
+          14,
+          2
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          1,
+          13,
+          9,
+          17
+        ],
+        "x": [],
+        "prefs": [
+          12,
+          8,
+          6,
+          14
+        ]
+      }
+    },
+    "genMode": "u1/ATTELÉ",
+    "genBilan": "bonus3",
+    "genPoseLe": "2026-11-21T01:47:46.211Z"
   },
   "2026-11-17": {
     "date": "2026-11-17",
@@ -956,7 +1059,118 @@
     "cloture": "2026-11-18T07:08:06.552Z",
     "scores": null,
     "collecte": null,
-    "cle": "2026-11-14_R1_C4"
+    "cle": "2026-11-14_R1_C4",
+    "genTicket": [
+      17,
+      15,
+      3,
+      2,
+      10,
+      6,
+      14,
+      5
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          17,
+          15
+        ],
+        "x": [],
+        "prefs": [
+          3,
+          2,
+          8,
+          10
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          15,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          17,
+          3,
+          2,
+          8
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          17,
+          15,
+          3
+        ],
+        "x": [],
+        "prefs": [
+          2,
+          8,
+          10,
+          6
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          17,
+          15,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          3,
+          2,
+          8,
+          10
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          17,
+          15,
+          3,
+          2
+        ],
+        "x": [],
+        "prefs": [
+          8,
+          10,
+          6,
+          14
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          17,
+          15,
+          3,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          2,
+          8,
+          10,
+          6
+        ]
+      }
+    },
+    "genMode": "u1/ATTELÉ",
+    "genBilan": "perdu",
+    "genPoseLe": "2026-11-21T01:47:46.239Z"
   },
   "2026-11-13": {
     "date": "2026-11-13",
@@ -3801,7 +4015,118 @@
         ]
       }
     ],
-    "surprises": []
+    "surprises": [],
+    "genTicket": [
+      4,
+      1,
+      5,
+      16,
+      10,
+      3,
+      8,
+      7
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          4,
+          1
+        ],
+        "x": [],
+        "prefs": [
+          5,
+          16,
+          2,
+          10
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          4,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          1,
+          5,
+          16,
+          2
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          4,
+          1,
+          5
+        ],
+        "x": [],
+        "prefs": [
+          16,
+          2,
+          10,
+          3
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          4,
+          1,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          5,
+          16,
+          2,
+          10
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          4,
+          1,
+          5,
+          16
+        ],
+        "x": [],
+        "prefs": [
+          2,
+          10,
+          3,
+          8
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          4,
+          1,
+          5,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          16,
+          2,
+          10,
+          3
+        ]
+      }
+    },
+    "genMode": "u1/PLAT",
+    "genBilan": "bonus3",
+    "genPoseLe": "2026-11-21T01:47:46.245Z"
   },
   "2026-10-31": {
     "date": "2026-10-31",
