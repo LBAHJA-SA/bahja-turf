@@ -52,7 +52,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "T.JONES/J.FINCH/N.GOFF",
+   "proprietaire": "T.JONES",
    "cote": 3.4,
    "coteRef": 3.4,
    "depart": null,
@@ -133,29 +133,6 @@
    "place": "05"
   },
   {
-   "num": 4,
-   "cheval": "NUIT DU LARGE",
-   "nom": "NUIT DU LARGE",
-   "poids": 70,
-   "driver": "A.DUVACHER",
-   "jockey": "A.DUVACHER",
-   "entraineur": "SOURDEAU DE BEAUREGARD (S",
-   "valeur": null,
-   "sexe": "F",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "P.NOUE",
-   "cote": 7.4,
-   "coteRef": 7.4,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c2p4-png-1",
-   "dernierPassage": "4h",
-   "gains": 1710,
-   "musique": "4h",
-   "place": null
-  },
-  {
    "num": 6,
    "cheval": "NO PAIN NO GAIN",
    "nom": "NO PAIN NO GAIN",
@@ -176,7 +153,30 @@
    "dernierPassage": "6p6p8h",
    "gains": 480,
    "musique": "6p6p8h",
-   "place": null
+   "place": "06"
+  },
+  {
+   "num": 4,
+   "cheval": "NUIT DU LARGE",
+   "nom": "NUIT DU LARGE",
+   "poids": 70,
+   "driver": "A.DUVACHER",
+   "jockey": "A.DUVACHER",
+   "entraineur": "SOURDEAU DE BEAUREGARD (S",
+   "valeur": null,
+   "sexe": "F",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "P.NOUE",
+   "cote": 7.4,
+   "coteRef": 7.4,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c2p4-png-1",
+   "dernierPassage": "4h",
+   "gains": 1710,
+   "musique": "4h",
+   "place": "07"
   },
   {
    "num": 7,
@@ -199,7 +199,7 @@
    "dernierPassage": "0h8h",
    "gains": null,
    "musique": "0h8h",
-   "place": null
+   "place": "08"
   },
   {
    "num": 8,
@@ -230,8 +230,11 @@
   5,
   3,
   1,
-  2
+  2,
+  6,
+  4,
+  7
  ],
- "collecteLe": "2026-11-22T10:27:37.018Z",
+ "collecteLe": "2026-11-22T20:30:15.803Z",
  "collecteApresCourse": true
 }

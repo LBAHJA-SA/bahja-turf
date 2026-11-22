@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "SEARCHING",
+   "proprietaire": "SEARCHING SNC/C.MARCELLIN",
    "cote": 4.7,
    "coteRef": 4.7,
    "depart": null,
@@ -188,6 +188,6 @@
   7,
   6
  ],
- "collecteLe": "2026-11-22T10:27:32.648Z",
+ "collecteLe": "2026-11-22T20:30:13.624Z",
  "collecteApresCourse": true
 }

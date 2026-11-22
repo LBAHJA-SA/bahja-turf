@@ -18,6 +18,29 @@
  },
  "participants": [
   {
+   "num": 5,
+   "cheval": "AVAYA",
+   "nom": "AVAYA",
+   "poids": 65,
+   "driver": "K.DUBOURG",
+   "jockey": "K.DUBOURG",
+   "entraineur": "LAGENESTE & MACAIRE (S)",
+   "valeur": null,
+   "sexe": "F",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "ECURIE HUGO ET PIERRE PIL",
+   "cote": 2.6,
+   "coteRef": 2.6,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p5-png-1",
+   "dernierPassage": "3h1h0h1h",
+   "gains": 21400,
+   "musique": "3h1h0h1h",
+   "place": "01"
+  },
+  {
    "num": 1,
    "cheval": "DON DINO",
    "nom": "DON DINO",
@@ -30,15 +53,15 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "MME H.DEVIN",
-   "cote": 4.6,
-   "coteRef": 4.6,
+   "cote": 4,
+   "coteRef": 4,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p1-png-1",
    "dernierPassage": "6h3h5h",
    "gains": 4530,
    "musique": "6h3h5h",
-   "place": null
+   "place": "02"
   },
   {
    "num": 2,
@@ -53,15 +76,15 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "E.RIFFAUD",
-   "cote": 2.2,
-   "coteRef": 2.2,
+   "cote": 2.1,
+   "coteRef": 2.1,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p2-png-1",
    "dernierPassage": "7h4h6h1h1h3h(25)0p7p",
    "gains": 52340,
    "musique": "7h4h6h1h1h3h(25)0p7p",
-   "place": null
+   "place": "03"
   },
   {
    "num": 3,
@@ -76,15 +99,15 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "E.RUIZ COLECHAR",
-   "cote": 15,
-   "coteRef": 15,
+   "cote": 32,
+   "coteRef": 32,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p3-png-1",
    "dernierPassage": "Ah6h0p9p(25)9p0p",
    "gains": 570,
    "musique": "Ah6h0p9p(25)9p0p",
-   "place": null
+   "place": "04"
   },
   {
    "num": 4,
@@ -99,40 +122,24 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "J.BUEZ",
-   "cote": 12,
-   "coteRef": 12,
+   "cote": 28,
+   "coteRef": 28,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p4-png-1",
    "dernierPassage": "AhAh8p",
    "gains": null,
    "musique": "AhAh8p",
-   "place": null
-  },
-  {
-   "num": 5,
-   "cheval": "AVAYA",
-   "nom": "AVAYA",
-   "poids": 65,
-   "driver": "K.DUBOURG",
-   "jockey": "K.DUBOURG",
-   "entraineur": "LAGENESTE & MACAIRE (S)",
-   "valeur": null,
-   "sexe": "F",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "ECURIE HUGO ET PIERRE PIL",
-   "cote": 2.7,
-   "coteRef": 2.7,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r3c6p5-png-1",
-   "dernierPassage": "3h1h0h1h",
-   "gains": 21400,
-   "musique": "3h1h0h1h",
-   "place": null
+   "place": "05"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-11-22T10:28:02.574Z"
+ "arrivee": [
+  5,
+  1,
+  2,
+  3,
+  4
+ ],
+ "collecteLe": "2026-11-22T20:30:23.977Z",
+ "collecteApresCourse": true
 }

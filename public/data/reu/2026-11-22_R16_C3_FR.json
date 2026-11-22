@@ -30,15 +30,38 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "ECURIE JUMELLE",
-   "cote": null,
-   "coteRef": null,
+   "cote": 2.6,
+   "coteRef": 2.6,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p1-png-1",
    "dernierPassage": "5h2hAs0hTs3h",
    "gains": 7040,
    "musique": "5h2hAs0hTs3h",
-   "place": null
+   "place": "01"
+  },
+  {
+   "num": 7,
+   "cheval": "MI AMI JAP",
+   "nom": "MI AMI JAP",
+   "poids": 65,
+   "driver": "D.GALLON",
+   "jockey": "D.GALLON",
+   "entraineur": "CH.DUBOURG (S)",
+   "valeur": null,
+   "sexe": "F",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "S.C.E.A. ECURIE DES JAP",
+   "cote": 2.3,
+   "coteRef": 2.3,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p7-png-1",
+   "dernierPassage": "8h6h5h1p",
+   "gains": 3735,
+   "musique": "8h6h5h1p",
+   "place": "02"
   },
   {
    "num": 2,
@@ -53,15 +76,15 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "FJ.GUIMARD",
-   "cote": null,
-   "coteRef": null,
+   "cote": 9.9,
+   "coteRef": 9.9,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p2-png-1",
    "dernierPassage": "6h(25)Ah7p",
    "gains": null,
    "musique": "6h(25)Ah7p",
-   "place": null
+   "place": "03"
   },
   {
    "num": 3,
@@ -76,15 +99,15 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "P.LEPEU/R.GUIBERT",
-   "cote": null,
-   "coteRef": null,
+   "cote": 7.8,
+   "coteRef": 7.8,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p3-png-1",
    "dernierPassage": "6h6h7p",
    "gains": null,
    "musique": "6h6h7p",
-   "place": null
+   "place": "04"
   },
   {
    "num": 4,
@@ -99,15 +122,15 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "SCEA DES SENS",
-   "cote": null,
-   "coteRef": null,
+   "cote": 7,
+   "coteRef": 7,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p4-png-1",
    "dernierPassage": "8h6h(25)3h",
    "gains": 5140,
    "musique": "8h6h(25)3h",
-   "place": null
+   "place": "05"
   },
   {
    "num": 5,
@@ -130,7 +153,7 @@
    "dernierPassage": "3p2p4p2p4p",
    "gains": 5900,
    "musique": "3p2p4p2p4p",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 6,
@@ -153,32 +176,18 @@
    "dernierPassage": "2h6h7h1h4h5h6p7p(25)8p",
    "gains": 11175,
    "musique": "2h6h7h1h4h5h6p7p(25)8p",
-   "place": null
-  },
-  {
-   "num": 7,
-   "cheval": "MI AMI JAP",
-   "nom": "MI AMI JAP",
-   "poids": 65,
-   "driver": "D.GALLON",
-   "jockey": "D.GALLON",
-   "entraineur": "CH.DUBOURG (S)",
-   "valeur": null,
-   "sexe": "F",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "S.C.E.A. ECURIE DES JAP",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261122-r16c3p7-png-1",
-   "dernierPassage": "8h6h5h1p",
-   "gains": 3735,
-   "musique": "8h6h5h1p",
-   "place": null
+   "place": "Non partant"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-11-22T10:30:54.473Z"
+ "arrivee": [
+  1,
+  7,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "collecteLe": "2026-11-22T20:31:28.549Z",
+ "collecteApresCourse": true
 }
