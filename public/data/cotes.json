@@ -5289,5 +5289,191 @@
     "heure": "2026-11-21T13:45:00+01:00"
    }
   ]
+ },
+ "2026-11-22_R1_C4": {
+  "source": "equidia.fr",
+  "favori": 16,
+  "cotes": [
+   {
+    "num": 16,
+    "nom": "FRANK GIO",
+    "cote": 3.4,
+    "ouverture": 3.3,
+    "tendance": "+",
+    "favori": true,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "FREE TIME JEPSON",
+    "cote": 8,
+    "ouverture": 8.5,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 15,
+    "nom": "BORUPS VICTORY",
+    "cote": 8.8,
+    "ouverture": 8.7,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "KANTO AVIS",
+    "cote": 9,
+    "ouverture": 9.2,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 14,
+    "nom": "INMAROSA",
+    "cote": 14,
+    "ouverture": 15,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "LOMBOK JIEL",
+    "cote": 15,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 7,
+    "nom": "HARLEY GEMA",
+    "cote": 17,
+    "ouverture": 17,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "KRACK TIME ATOUT",
+    "cote": 18,
+    "ouverture": 17,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 6,
+    "nom": "HARMONY DU RABUTIN",
+    "cote": 19,
+    "ouverture": 19,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "KEEP GOING",
+    "cote": 21,
+    "ouverture": 21,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "KUIPER",
+    "cote": 22,
+    "ouverture": 21,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "IDEAL LIGNERIES",
+    "cote": 25,
+    "ouverture": 23,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "JEANNETTE PRIORY",
+    "cote": 27,
+    "ouverture": 29,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 17,
+    "nom": "HOKKAIDO JIEL",
+    "cote": 60,
+    "ouverture": 58,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 4,
+    "nom": "KING OPERA",
+    "cote": 66,
+    "ouverture": 65,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 9,
+    "nom": "LIONHEART",
+    "cote": 70,
+    "ouverture": 72,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 18,
+    "nom": "HOOKER BERRY",
+    "cote": 109,
+    "ouverture": 109,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "HORATIUS D'ELA",
+    "cote": 124,
+    "ouverture": 121,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 116761.12,
+    "heure": "2026-11-22T11:16:00+01:00"
+   }
+  ]
  }
 }

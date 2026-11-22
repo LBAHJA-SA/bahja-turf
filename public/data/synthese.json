@@ -1,4 +1,228 @@
 {
+  "2026-11-22": {
+    "date": "2026-11-22",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      15,
+      16,
+      12,
+      10,
+      5,
+      14,
+      6,
+      7,
+      8,
+      1,
+      11,
+      17,
+      13,
+      3,
+      9,
+      4,
+      18
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "nbPartants": 18,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2026-11-22_R1_C4",
+    "arrivee": null,
+    "ticket": [
+      15,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14,
+      16
+    ],
+    "ticketMode": "defaut+marche",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          15,
+          16,
+          12
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          10,
+          14
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          13
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-11-22T10:25:51.450Z",
+    "ticketMoteur": [
+      15,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14,
+      16
+    ],
+    "genTicket": [
+      7,
+      15,
+      5,
+      12,
+      16,
+      6,
+      10,
+      17
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          7,
+          15
+        ],
+        "x": [],
+        "prefs": [
+          5,
+          16,
+          12,
+          6
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          15,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          7,
+          5,
+          12,
+          16
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          7,
+          15,
+          5
+        ],
+        "x": [],
+        "prefs": [
+          12,
+          16,
+          6,
+          10
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          7,
+          15,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          5,
+          12,
+          16,
+          6
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          7,
+          15,
+          5,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          16,
+          6,
+          10,
+          14
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          7,
+          15,
+          5,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          12,
+          16,
+          6,
+          10
+        ]
+      }
+    },
+    "genMode": "u1/ATTELÉ",
+    "genBilan": null,
+    "genPoseLe": "2026-11-22T10:25:52.118Z",
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-11-22T10:25:52.119Z"
+  },
   "2026-11-21": {
     "date": "2026-11-21",
     "found": true,
@@ -218,7 +442,7 @@
     "genMode": "u1/HAIE",
     "genBilan": "perdu",
     "genPoseLe": "2026-11-21T12:53:00.526Z",
-    "cloture": "2026-11-21T22:20:54.166Z",
+    "cloture": "2026-11-22T10:25:07.236Z",
     "scores": null,
     "collecte": "2026-11-21T22:20:54.166Z"
   },
