@@ -5674,168 +5674,168 @@
         "ouverture": 3,
         "tendance": "+",
         "favori": true,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 17,
         "nom": "IDYLLE EXPRESS",
-        "cote": 6.6,
+        "cote": 6.5,
         "ouverture": 6.6,
-        "tendance": "+",
+        "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 77509,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 3,
         "nom": "CHITCHAT",
-        "cote": 7.8,
+        "cote": 7.7,
         "ouverture": 7.8,
-        "tendance": "+",
+        "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 11,
         "nom": "JET EXPRESS",
-        "cote": 8,
-        "ouverture": 8,
+        "cote": 7.7,
+        "ouverture": 7.6,
         "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 12,
         "nom": "JE REVE DU BOIS",
-        "cote": 10,
-        "ouverture": 10,
-        "tendance": "-",
+        "cote": 11,
+        "ouverture": 11,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 13,
         "nom": "HOMARD LAND",
-        "cote": 13,
+        "cote": 12,
         "ouverture": 13,
         "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 16,
         "nom": "IBIZA BELLA",
-        "cote": 20,
-        "ouverture": 20,
+        "cote": 19,
+        "ouverture": 19,
         "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 9,
         "nom": "JONGLEUSE DE LUNE",
-        "cote": 22,
-        "ouverture": 22,
-        "tendance": "+",
+        "cote": 23,
+        "ouverture": 23,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
-      },
-      {
-        "num": 15,
-        "nom": "INDY ROCK",
-        "cote": 35,
-        "ouverture": 35,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 10,
         "nom": "RIKITA JP",
-        "cote": 36,
+        "cote": 35,
         "ouverture": 36,
         "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
+      },
+      {
+        "num": 15,
+        "nom": "INDY ROCK",
+        "cote": 40,
+        "ouverture": 39,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 2,
         "nom": "FREEDOM (NOR)",
-        "cote": 42,
+        "cote": 41,
         "ouverture": 42,
         "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 6,
         "nom": "ELEGANCE KRONOS",
-        "cote": 45,
-        "ouverture": 45,
+        "cote": 44,
+        "ouverture": 44,
         "tendance": "-",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 5,
         "nom": "NINEPOINTS LASSE",
-        "cote": 49,
-        "ouverture": 49,
-        "tendance": "-",
+        "cote": 53,
+        "ouverture": 51,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 4,
         "nom": "KAMEHAMEHA",
-        "cote": 55,
+        "cote": 58,
         "ouverture": 56,
         "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 7,
         "nom": "IN RED",
-        "cote": 63,
-        "ouverture": 63,
+        "cote": 70,
+        "ouverture": 67,
         "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 1,
         "nom": "KELMEC",
-        "cote": 91,
-        "ouverture": 91,
-        "tendance": "-",
+        "cote": 105,
+        "ouverture": 100,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       },
       {
         "num": 8,
         "nom": "HEADSCOTT",
-        "cote": 120,
-        "ouverture": 120,
-        "tendance": "-",
+        "cote": 112,
+        "ouverture": 106,
+        "tendance": "+",
         "favori": false,
-        "enjeu": 74663.07,
-        "heure": "2026-11-23T10:45:00+01:00"
+        "enjeu": 123992.8,
+        "heure": "2026-11-23T11:45:00+01:00"
       }
     ],
     "snapshots": {
@@ -6011,6 +6011,181 @@
             "favori": false,
             "enjeu": 74663.07,
             "heure": "2026-11-23T10:45:00+01:00"
+          }
+        ]
+      },
+      "h_moins_2": {
+        "heure": "2026-11-23T11:00:13.142Z",
+        "cotes": [
+          {
+            "num": 14,
+            "nom": "KARAMBAR",
+            "cote": 3,
+            "ouverture": 3,
+            "tendance": "+",
+            "favori": true,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 17,
+            "nom": "IDYLLE EXPRESS",
+            "cote": 6.5,
+            "ouverture": 6.6,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 77509,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "CHITCHAT",
+            "cote": 7.7,
+            "ouverture": 7.8,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "JET EXPRESS",
+            "cote": 7.7,
+            "ouverture": 7.6,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "JE REVE DU BOIS",
+            "cote": 11,
+            "ouverture": 11,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "HOMARD LAND",
+            "cote": 12,
+            "ouverture": 13,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 16,
+            "nom": "IBIZA BELLA",
+            "cote": 19,
+            "ouverture": 19,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "JONGLEUSE DE LUNE",
+            "cote": 23,
+            "ouverture": 23,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "RIKITA JP",
+            "cote": 35,
+            "ouverture": 36,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "INDY ROCK",
+            "cote": 40,
+            "ouverture": 39,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "FREEDOM (NOR)",
+            "cote": 41,
+            "ouverture": 42,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "ELEGANCE KRONOS",
+            "cote": 44,
+            "ouverture": 44,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "NINEPOINTS LASSE",
+            "cote": 53,
+            "ouverture": 51,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "KAMEHAMEHA",
+            "cote": 58,
+            "ouverture": 56,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "IN RED",
+            "cote": 70,
+            "ouverture": 67,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "KELMEC",
+            "cote": 105,
+            "ouverture": 100,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "HEADSCOTT",
+            "cote": 112,
+            "ouverture": 106,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 123992.8,
+            "heure": "2026-11-23T11:45:00+01:00"
           }
         ]
       }
