@@ -1,4 +1,224 @@
 {
+  "2026-11-24": {
+    "date": "2026-11-24",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      12,
+      3,
+      16,
+      1,
+      13,
+      8,
+      4,
+      2,
+      6,
+      11,
+      15,
+      14,
+      10,
+      5,
+      9,
+      7
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "PLAT",
+    "hippodrome": "DEAUVILLE",
+    "distance": 2500,
+    "courseId": "2026-11-24_R1_C1",
+    "arrivee": null,
+    "ticket": [
+      12,
+      2,
+      3,
+      6,
+      8,
+      13,
+      14,
+      16,
+      1
+    ],
+    "ticketMode": "defaut+siege-plat",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          12,
+          3,
+          16
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          8,
+          13
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          2
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          14
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-11-24T00:02:06.887Z",
+    "ticketMoteur": [
+      12,
+      2,
+      3,
+      6,
+      8,
+      13,
+      14,
+      16,
+      1
+    ],
+    "genTicket": [
+      1,
+      12,
+      16,
+      9,
+      13,
+      4,
+      7,
+      15
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          12,
+          15
+        ],
+        "x": [],
+        "prefs": [
+          1,
+          2,
+          7,
+          6
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          15
+        ],
+        "x": [],
+        "prefs": [
+          16,
+          1,
+          2,
+          10
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          12,
+          16,
+          6
+        ],
+        "x": [],
+        "prefs": [
+          15,
+          13,
+          5,
+          2
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          12,
+          15
+        ],
+        "x": [],
+        "prefs": [
+          1,
+          5,
+          2,
+          10
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          1,
+          12,
+          16,
+          9
+        ],
+        "x": [],
+        "prefs": [
+          13,
+          4,
+          7,
+          14
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          12,
+          16,
+          5
+        ],
+        "x": [],
+        "prefs": [
+          15,
+          13,
+          14,
+          10
+        ]
+      }
+    },
+    "genMode": "u1/PLAT",
+    "genBilan": null,
+    "genPoseLe": "2026-11-24T00:02:10.544Z",
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-11-24T00:02:10.547Z"
+  },
   "2026-11-23": {
     "date": "2026-11-23",
     "found": true,
@@ -47,7 +267,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-11-23_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      15,
+      13,
+      3,
+      16,
+      9
+    ],
     "ticket": [
       3,
       2,
@@ -216,9 +442,9 @@
       }
     },
     "genMode": "u1/ATTELÉ",
-    "genBilan": null,
+    "genBilan": "perdu",
     "genPoseLe": "2026-11-23T08:45:09.235Z",
-    "cloture": null,
+    "cloture": "2026-11-24T00:00:32.857Z",
     "scores": null,
     "collecte": "2026-11-23T11:00:15.400Z",
     "ticketMatin": [
@@ -458,7 +684,7 @@
     "genMode": "u1/ATTELÉ",
     "genBilan": "perdu",
     "genPoseLe": "2026-11-22T10:25:52.118Z",
-    "cloture": "2026-11-23T08:45:03.604Z",
+    "cloture": "2026-11-23T23:59:59.053Z",
     "scores": null,
     "collecte": "2026-11-22T20:30:08.473Z"
   },
