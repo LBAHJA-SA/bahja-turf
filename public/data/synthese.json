@@ -45,7 +45,13 @@
     "hippodrome": "DEAUVILLE",
     "distance": 2500,
     "courseId": "2026-11-24_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      16,
+      8,
+      3,
+      2,
+      1
+    ],
     "ticket": [
       12,
       2,
@@ -213,11 +219,11 @@
       }
     },
     "genMode": "u1/PLAT",
-    "genBilan": null,
+    "genBilan": "perdu",
     "genPoseLe": "2026-11-24T00:02:10.544Z",
-    "cloture": null,
+    "cloture": "2026-11-24T13:20:01.496Z",
     "scores": null,
-    "collecte": "2026-11-24T00:02:10.547Z"
+    "collecte": "2026-11-24T13:20:01.496Z"
   },
   "2026-11-23": {
     "date": "2026-11-23",
@@ -444,7 +450,7 @@
     "genMode": "u1/ATTELÉ",
     "genBilan": "perdu",
     "genPoseLe": "2026-11-23T08:45:09.235Z",
-    "cloture": "2026-11-24T00:00:32.857Z",
+    "cloture": "2026-11-24T13:17:52.162Z",
     "scores": null,
     "collecte": "2026-11-23T11:00:15.400Z",
     "ticketMatin": [
