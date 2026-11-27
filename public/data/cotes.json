@@ -7342,142 +7342,132 @@
       {
         "num": 8,
         "nom": "KISS ME DU LIVET",
-        "cote": 4,
-        "ouverture": 4,
-        "tendance": "+",
+        "cote": 3.6,
+        "ouverture": 3.6,
+        "tendance": "-",
         "favori": true,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 5,
         "nom": "KALIAKIE PHEDO",
-        "cote": 6,
-        "ouverture": 7,
-        "tendance": "+",
+        "cote": 5.3,
+        "ouverture": 6.4,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 4,
         "nom": "KUNAMATATA",
-        "cote": 8.2,
-        "ouverture": 8,
-        "tendance": "+",
-        "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
-      },
-      {
-        "num": 11,
-        "nom": "KELLY JANE",
-        "cote": 9.7,
-        "ouverture": 10,
+        "cote": 7.6,
+        "ouverture": 7.4,
         "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 161765.1,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 14,
         "nom": "KIPHYLE DESBOIS",
-        "cote": 10,
-        "ouverture": 10,
-        "tendance": "+",
+        "cote": 9.7,
+        "ouverture": 9.2,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 10,
         "nom": "JACINTHE DU BOIRON",
-        "cote": 11,
-        "ouverture": 11,
+        "cote": 10,
+        "ouverture": 10,
         "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 7,
         "nom": "KYNTE FLUSH",
-        "cote": 13,
-        "ouverture": 13,
+        "cote": 12,
+        "ouverture": 11,
         "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 12,
         "nom": "JUNE D'ERABLE",
         "cote": 13,
-        "ouverture": 12,
-        "tendance": "+",
+        "ouverture": 11,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 3,
         "nom": "KARA D'OR",
-        "cote": 20,
-        "ouverture": 20,
+        "cote": 18,
+        "ouverture": 18,
         "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 161765.1,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 13,
         "nom": "KALINKA DU GRENAT",
-        "cote": 21,
-        "ouverture": 21,
+        "cote": 20,
+        "ouverture": 19,
         "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 2,
         "nom": "KISS ME DE NAVARY",
-        "cote": 23,
-        "ouverture": 22,
-        "tendance": "+",
+        "cote": 22,
+        "ouverture": 20,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 161765.1,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 6,
         "nom": "KELLY GEDE",
         "cote": 38,
-        "ouverture": 34,
-        "tendance": "+",
+        "ouverture": 31,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 9,
         "nom": "JADE DE NAVARY",
-        "cote": 47,
-        "ouverture": 42,
-        "tendance": "+",
+        "cote": 46,
+        "ouverture": 38,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 114315,
+        "heure": "2026-11-27T17:47:00+01:00"
       },
       {
         "num": 1,
         "nom": "JONGLEUSE DE BRY",
-        "cote": 73,
-        "ouverture": 70,
-        "tendance": "+",
+        "cote": 72,
+        "ouverture": 64,
+        "tendance": "-",
         "favori": false,
-        "enjeu": 145867.67,
-        "heure": "2026-11-27T16:45:00+01:00"
+        "enjeu": 161765.1,
+        "heure": "2026-11-27T17:47:00+01:00"
       }
     ],
     "snapshots": {
@@ -7623,6 +7613,141 @@
             "favori": false,
             "enjeu": 145867.67,
             "heure": "2026-11-27T16:45:00+01:00"
+          }
+        ]
+      },
+      "h_moins_2": {
+        "heure": "2026-11-27T17:00:09.804Z",
+        "cotes": [
+          {
+            "num": 8,
+            "nom": "KISS ME DU LIVET",
+            "cote": 3.6,
+            "ouverture": 3.6,
+            "tendance": "-",
+            "favori": true,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "KALIAKIE PHEDO",
+            "cote": 5.3,
+            "ouverture": 6.4,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "KUNAMATATA",
+            "cote": 7.6,
+            "ouverture": 7.4,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 161765.1,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "KIPHYLE DESBOIS",
+            "cote": 9.7,
+            "ouverture": 9.2,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "JACINTHE DU BOIRON",
+            "cote": 10,
+            "ouverture": 10,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "KYNTE FLUSH",
+            "cote": 12,
+            "ouverture": 11,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "JUNE D'ERABLE",
+            "cote": 13,
+            "ouverture": 11,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "KARA D'OR",
+            "cote": 18,
+            "ouverture": 18,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 161765.1,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "KALINKA DU GRENAT",
+            "cote": 20,
+            "ouverture": 19,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "KISS ME DE NAVARY",
+            "cote": 22,
+            "ouverture": 20,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 161765.1,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "KELLY GEDE",
+            "cote": 38,
+            "ouverture": 31,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "JADE DE NAVARY",
+            "cote": 46,
+            "ouverture": 38,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 114315,
+            "heure": "2026-11-27T17:47:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "JONGLEUSE DE BRY",
+            "cote": 72,
+            "ouverture": 64,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 161765.1,
+            "heure": "2026-11-27T17:47:00+01:00"
           }
         ]
       }
