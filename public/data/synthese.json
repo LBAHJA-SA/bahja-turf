@@ -88,9 +88,9 @@
         ]
       }
     ],
-    "ticketSource": "auto",
+    "ticketSource": "final",
     "surprises": [],
-    "ticketPoseLe": "2026-11-27T08:45:07.199Z",
+    "ticketPoseLe": "2026-11-27T17:30:09.876Z",
     "ticketMoteur": [
       5,
       2,
@@ -211,7 +211,17 @@
     "genPoseLe": "2026-11-27T08:45:07.262Z",
     "cloture": null,
     "scores": null,
-    "collecte": "2026-11-27T08:45:07.272Z"
+    "collecte": "2026-11-27T17:30:09.879Z",
+    "ticketMatin": [
+      5,
+      2,
+      4,
+      6,
+      7,
+      8,
+      11,
+      14
+    ]
   },
   "2026-11-26": {
     "date": "2026-11-26",
