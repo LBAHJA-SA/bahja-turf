@@ -220,6 +220,79 @@
     "scores": null,
     "collecte": "2026-11-30T00:53:38.962Z"
   },
+  "2026-11-29": {
+    "synthese": [
+      7,
+      5,
+      11,
+      1,
+      3,
+      2,
+      6,
+      14,
+      8,
+      15,
+      4,
+      10,
+      9,
+      12,
+      16,
+      13
+    ],
+    "datePage": "29-11-2026",
+    "source": "saisie-utilisateur",
+    "restaureLe": "2026-11-30T01:43:24.972Z",
+    "arrivee": [
+      3,
+      15,
+      7,
+      5,
+      16
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "HAIE",
+    "distance": 3600,
+    "hippodrome": "AUTEUIL",
+    "courseId": "pmu-R1C6",
+    "clotureCloud": "2026-11-30T01:43:27.376Z",
+    "ticket": [
+      7,
+      1,
+      2,
+      3,
+      5,
+      9,
+      11,
+      15
+    ],
+    "ticketMode": "defaut",
+    "ticketSource": "reconstitue-apres-coup",
+    "bilan": {
+      "finds": 4,
+      "manquants": [
+        16
+      ],
+      "complet": false
+    }
+  },
   "2026-11-28": {
     "date": "2026-11-28",
     "found": true,
