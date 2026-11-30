@@ -48,7 +48,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-11-30_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      15,
+      10,
+      14,
+      17,
+      2
+    ],
     "ticket": [
       5,
       6,
@@ -214,11 +220,11 @@
       }
     },
     "genMode": "u1/ATTELÉ",
-    "genBilan": null,
+    "genBilan": "perdu",
     "genPoseLe": "2026-11-30T00:53:38.956Z",
-    "cloture": null,
+    "cloture": "2026-11-30T15:19:17.159Z",
     "scores": null,
-    "collecte": "2026-11-30T00:53:38.962Z"
+    "collecte": "2026-11-30T15:19:17.159Z"
   },
   "2026-11-29": {
     "synthese": [
@@ -269,9 +275,9 @@
     ],
     "nbPartants": 16,
     "discipline": "HAIE",
-    "distance": "3600 m",
+    "distance": 3600,
     "hippodrome": "AUTEUIL",
-    "courseId": "pmu-R1C6",
+    "courseId": "2026-11-29_R1_C6",
     "clotureCloud": "2026-11-30T02:06:29.143Z",
     "ticket": [
       7,
@@ -299,7 +305,8 @@
     "allocation": "98000",
     "reunion": 1,
     "course": 6,
-    "dateLongue": "dimanche 29 novembre 2026"
+    "dateLongue": "dimanche 29 novembre 2026",
+    "cloture": "2026-11-30T15:19:06.303Z"
   },
   "2026-11-28": {
     "date": "2026-11-28",
