@@ -1,4 +1,225 @@
 {
+  "2026-11-30": {
+    "date": "2026-11-30",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      5,
+      15,
+      8,
+      9,
+      13,
+      17,
+      14,
+      10,
+      11,
+      4,
+      16,
+      18,
+      6,
+      7,
+      2,
+      1,
+      12
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "nbPartants": 18,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2026-11-30_R1_C1",
+    "arrivee": null,
+    "ticket": [
+      5,
+      6,
+      8,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          5,
+          8,
+          15
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          9,
+          13
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          17
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          11
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          6
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-11-30T00:53:38.866Z",
+    "ticketMoteur": [
+      5,
+      6,
+      8,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "genTicket": [
+      9,
+      5,
+      14,
+      6,
+      8,
+      4,
+      18,
+      16
+    ],
+    "genCards": {
+      "t1": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE LOGIQUE 1",
+        "laBase": [
+          5,
+          12
+        ],
+        "x": [],
+        "prefs": [
+          14,
+          8,
+          16,
+          17
+        ]
+      },
+      "t3": {
+        "section": "BASE TIERCE",
+        "label": "BASE TIERCE SPECULATIVE",
+        "laBase": [
+          12
+        ],
+        "x": [],
+        "prefs": [
+          9,
+          14,
+          16,
+          17
+        ]
+      },
+      "q1": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE LOGIQUE 1",
+        "laBase": [
+          9,
+          5,
+          1
+        ],
+        "x": [],
+        "prefs": [
+          15,
+          8,
+          11,
+          18
+        ]
+      },
+      "q3": {
+        "section": "BASE QUARTE",
+        "label": "BASE QUARTE SPECULATIVE",
+        "laBase": [
+          5,
+          1
+        ],
+        "x": [],
+        "prefs": [
+          14,
+          15,
+          11,
+          18
+        ]
+      },
+      "u1": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ LOGIQUE 1",
+        "laBase": [
+          9,
+          5,
+          14,
+          6
+        ],
+        "x": [],
+        "prefs": [
+          8,
+          4,
+          18,
+          11
+        ]
+      },
+      "u3": {
+        "section": "BASE QUINTE+",
+        "label": "BASE QUINTE+ SPECULATIVE",
+        "laBase": [
+          9,
+          5,
+          6
+        ],
+        "x": [],
+        "prefs": [
+          15,
+          8,
+          18,
+          11
+        ]
+      }
+    },
+    "genMode": "u1/ATTELÉ",
+    "genBilan": null,
+    "genPoseLe": "2026-11-30T00:53:38.956Z",
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-11-30T00:53:38.962Z"
+  },
   "2026-11-28": {
     "date": "2026-11-28",
     "found": true,
@@ -45,7 +266,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-11-28_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      7,
+      10,
+      5,
+      12,
+      4
+    ],
     "ticket": [
       10,
       1,
@@ -211,9 +438,9 @@
       }
     },
     "genMode": "u1/ATTELÉ",
-    "genBilan": null,
+    "genBilan": "perdu",
     "genPoseLe": "2026-11-28T10:18:49.760Z",
-    "cloture": null,
+    "cloture": "2026-11-30T00:53:36.277Z",
     "scores": null,
     "collecte": "2026-11-28T12:17:29.015Z",
     "ticketMatin": [
