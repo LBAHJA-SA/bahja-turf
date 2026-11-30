@@ -241,7 +241,7 @@
     ],
     "datePage": "29-11-2026",
     "source": "saisie-utilisateur",
-    "restaureLe": "2026-11-30T01:43:24.972Z",
+    "restaureLe": "2026-11-30T02:06:26.352Z",
     "arrivee": [
       3,
       15,
@@ -269,10 +269,10 @@
     ],
     "nbPartants": 16,
     "discipline": "HAIE",
-    "distance": 3600,
+    "distance": "3600 m",
     "hippodrome": "AUTEUIL",
     "courseId": "pmu-R1C6",
-    "clotureCloud": "2026-11-30T01:43:27.376Z",
+    "clotureCloud": "2026-11-30T02:06:29.143Z",
     "ticket": [
       7,
       1,
@@ -291,7 +291,15 @@
         16
       ],
       "complet": false
-    }
+    },
+    "date": "2026-11-29",
+    "heure": "15:15",
+    "prix": "PRIX FRANCOIS DE GANAY (Quinte+)",
+    "corde": "HANDICAP DIVISE",
+    "allocation": "98000",
+    "reunion": 1,
+    "course": 6,
+    "dateLongue": "dimanche 29 novembre 2026"
   },
   "2026-11-28": {
     "date": "2026-11-28",
