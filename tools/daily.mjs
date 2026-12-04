@@ -692,8 +692,15 @@ async function collecterJour(date) {
     if (!s.synthese.length) throw new Error('vide')
     // ⚠ LE SITE NE MONTRE QUE LA COURSE EN COURS. S'il affiche déjà celle de
     //   demain, sa Synthèse n'a rien à faire sous la date d'aujourd'hui.
-    if (enJJMM(s.datePage) !== enJJMM(date)) {
-      throw new Error(`le site affiche la course du ${s.datePage}, pas du ${date}`)
+    //   Date de page illisible (''/null) : on n'accepte que si la date demandée
+    //   est aujourd'hui (la page d'accueil = la course du jour). Même garde que
+    //   frontend/GENERATEUR/synthese.js::dateCorrespondALaDate.
+    const pageDateLisible = s.datePage && String(s.datePage).trim()
+    const dateOk = pageDateLisible
+      ? enJJMM(s.datePage) === enJJMM(date)
+      : enJJMM(aujourdhui()) === enJJMM(date)
+    if (!dateOk) {
+      throw new Error(`le site affiche la course du ${s.datePage || '(date illisible)'}, pas du ${date}`)
     }
     syn = s.synthese; source = 'pronostics-turf.info'
     log(`  ${date}  site : ${syn.length} numeros - ${syn.join(' ')}`)
@@ -999,6 +1006,16 @@ async function cycle() {
   log(` jour ${aujourdhui()}`)
   await collecterJour(aujourdhui())
   await archiverLesCourses(aujourdhui())
+  /* 04/11/2026 - LE COLLECTEUR DE CARRIÈRE (gain · valeur · poids · corde · victoires).
+   * Snapshot append-only, horodaté, avantCourse/aprèsCourse : la fuite
+   * d'information vers le futur est ainsi rendue impossible sur l'analyse. */
+  try {
+    const code = await new Promise((res) => {
+      const p = spawn(process.execPath, [path.join(ICI, 'collecte-carriere.mjs'), aujourdhui()], { stdio: 'inherit' })
+      p.on('exit', res); p.on('error', () => res(1))
+    })
+    log(` collecte-carriere ${code === 0 ? 'ok' : 'KO (code ' + code + ') — le cycle continue'}`)
+  } catch (e) { log(` collecte-carriere impossible : ${e.message}`) }
   await mesurerTrio()
   await mesurerEmpreinte()
   await publierMaroc()
