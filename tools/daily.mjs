@@ -692,14 +692,8 @@ async function collecterJour(date) {
     if (!s.synthese.length) throw new Error('vide')
     // ⚠ LE SITE NE MONTRE QUE LA COURSE EN COURS. S'il affiche déjà celle de
     //   demain, sa Synthèse n'a rien à faire sous la date d'aujourd'hui.
-    //   Date de page illisible (''/null) : on n'accepte que si la date demandée
-    //   est aujourd'hui (la page d'accueil = la course du jour). Même garde que
-    //   frontend/GENERATEUR/synthese.js::dateCorrespondALaDate.
-    const pageDateLisible = s.datePage && String(s.datePage).trim()
-    const dateOk = pageDateLisible
-      ? enJJMM(s.datePage) === enJJMM(date)
-      : enJJMM(aujourdhui()) === enJJMM(date)
-    if (!dateOk) {
+    //   Date de page illisible : on refuse (le site peut avoir bascule sur le lendemain).
+    if (!s.datePage || !String(s.datePage).trim() || enJJMM(s.datePage) !== enJJMM(date)) {
       throw new Error(`le site affiche la course du ${s.datePage || '(date illisible)'}, pas du ${date}`)
     }
     syn = s.synthese; source = 'pronostics-turf.info'

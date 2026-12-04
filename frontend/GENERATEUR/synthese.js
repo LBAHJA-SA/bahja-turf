@@ -12,7 +12,11 @@ const PT_BASE = '/api/pt'
 /** التاريخ المحلي بصيغة AAAA-MM-JJ (نفس حساب الجهاز). */
 export function aujourdhui() {
   const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const parts = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d)
+  const y = parts.find((p) => p.type === 'year').value
+  const m = parts.find((p) => p.type === 'month').value
+  const j = parts.find((p) => p.type === 'day').value
+  return `${y}-${m}-${j}`
 }
 
 /** « 2026-10-04 » ou « 04-10 » → « 04-10 » (للمقارنة بين تاريخين). */
@@ -25,7 +29,9 @@ function enJJMM(x) {
 
 /** هل التاريخ المعروض على الموقع هو نفسه المطلوب؟ */
 export function dateCorrespondALaDate(datePage, demandee) {
-  if (!datePage || !demandee) return true
+  if (!demandee) return false
+  // Date illisible : on refuse. Le site peut avoir deja bascule sur le lendemain.
+  if (!datePage) return false
   return enJJMM(datePage) === enJJMM(demandee)
 }
 
