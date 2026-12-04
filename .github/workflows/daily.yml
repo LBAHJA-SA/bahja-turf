@@ -2,6 +2,9 @@ name: Daily Quinté archive
 
 on:
   schedule:
+    # 00:00 Europe/Paris (CET/CEST)
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
     # ~08:45 Europe/Paris (covers CET/CEST with two slots)
     - cron: '45 6 * * *'
     - cron: '45 7 * * *'
