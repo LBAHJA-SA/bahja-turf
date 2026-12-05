@@ -209,73 +209,41 @@ export function statsParPosition(db, departs) {
 
 export function exclusionsParStats({ ordre, discipline, db, departs }) {
   const disc = discipline === 'TOUS' ? null : discipline
-  const items = []
-  for (const e of Object.values(db || {})) {
-    if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
-    if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
-    if (disc === 'AUTOSTART') {
-      if (!estCourseAutostart(e, departs)) continue
-    } else if (disc && normDiscipline(e.discipline) !== disc) continue
-    const slots = attributionSlots(e.synthese, e.runners)
-    items.push({ slots, arrivee: e.arrivee })
-  }
-  const base = (disc && items.length < 8) ? Object.values(db || {}).map(e => {
-    if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) return null
-    if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) return null
-    const slots = attributionSlots(e.synthese, e.runners)
-    return { slots, arrivee: e.arrivee }
-  }).filter(Boolean) : items
-
-  const stat = {}
-  for (const it of base) {
-    const seenSlots = new Set(Object.values(it.slots))
-    for (const sl of seenSlots) {
-      if (!stat[sl]) stat[sl] = { seen:0, win:0, top3:0, top5:0 }
-      stat[sl].seen++
+  const collect = (onlyDisc) => {
+    const out = []
+    for (const e of Object.values(db || {})) {
+      if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
+      if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
+      if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
+      else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
+      out.push({ slots: attributionSlots(e.synthese, e.runners), arrivee: e.arrivee })
     }
-    it.arrivee.slice(0,5).forEach((n, i) => {
-      const sl = it.slots[n]; if (!sl) return
-      if (!stat[sl]) stat[sl] = { seen:0, win:0, top3:0, top5:0 }
-      if (i === 0) stat[sl].win++
-      if (i < 3) stat[sl].top3++
-      stat[sl].top5++
-    })
+    return out
+  }
+  const itemsDisc = collect(disc)
+  const base = (disc && itemsDisc.length < 8) ? collect(null) : (itemsDisc.length ? itemsDisc : collect(null))
+
+  const slotStat = {}
+  const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat[sl] }
+  for (const it of base) {
+    for (const sl of new Set(Object.values(it.slots || {}))) ensure(sl).seen++
+    ;(it.arrivee || []).slice(0,5).forEach((n,i)=>{ const sl=(it.slots||{})[n]; if(!sl) return; const o=ensure(sl); if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
   }
 
   const list = (Array.isArray(ordre) ? ordre : []).map((c) => {
-    const st = stat[c.slot] || { seen:0, win:0, top3:0, top5:0 }
+    const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
     const seen = st.seen || 1
-    const top5Rate = st.top5 / seen
-    const top3Rate = st.top3 / seen
-    const winRate = st.win / seen
-    // score plus ?lev? = plus fiable (? garder). Faible = d?laiss?.
-    const keepScore = top5Rate * 2 + top3Rate * 1.5 + winRate * 2
-    return { num: c.num, slot: c.slot, keepScore, win: st.win, top3: st.top3, top5: st.top5, seen: st.seen }
+    return { num: c.num, slot: c.slot, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen, win: st.win, top3: st.top3 }
   })
 
+  // D?laiss?s = les plus faibles par top3 r?el dans la zone demand?e (pas "combo r?p?t?e", pas al?atoire).
   const pick = (min, max, n) => list
     .filter((x) => x.slot >= min && x.slot <= max)
-    .filter((x) => x.win === 0) // ne jamais sugg?rer d'?carter un slot qui a d?j? gagn?
     .slice()
-    .sort((a, b) => a.keepScore - b.keepScore || a.top3 - b.top3 || b.slot - a.slot || a.num - b.num)
+    .sort((a, b) => a.top3R - b.top3R || a.top5R - b.top5R || a.winR - b.winR || b.slot - a.slot || a.num - b.num)
     .slice(0, n)
 
-  // fallback: ?viter slots avec wins/top3 si possible
-  const pickFallback = (min, max, n) => {
-    const p1 = pick(min, max, n)
-    if (p1.length >= n) return p1
-    const used = new Set(p1.map(x=>x.num))
-    const rest = list
-      .filter((x) => x.slot >= min && x.slot <= max && !used.has(x.num))
-      .slice()
-      .sort((a, b) => (a.win - b.win) || (a.top3 - b.top3) || a.keepScore - b.keepScore || b.slot - a.slot || a.num - b.num)
-    return [...p1, ...rest].slice(0, n)
-  }
-
-  return {
-    p1p6: pickFallback(1, 6, 2),
-    p7p14: pickFallback(7, 14, 2),
-  }
+  return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
 export function choisirPredictions({ ordre, discipline, db, departs }) {
