@@ -11979,7 +11979,89 @@
       11,
       6
     ],
-    "note": "synthese retiree: la source avait deja bascule sur le lendemain (date illisible)"
+    "synthese": [
+      5,
+      3,
+      8,
+      16,
+      13,
+      9,
+      4,
+      15,
+      11,
+      14,
+      12,
+      1,
+      2,
+      6,
+      10,
+      7
+    ],
+    "fois": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "source": "manuel",
+    "ticket": [
+      5,
+      1,
+      3,
+      8,
+      9,
+      11,
+      13,
+      15
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          5,
+          8,
+          3
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          13,
+          9
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          15
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          11
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          1
+        ]
+      }
+    ]
   },
   "2026-12-05": {
     "date": "2026-12-05",
