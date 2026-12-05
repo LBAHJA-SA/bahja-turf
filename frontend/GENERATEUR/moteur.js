@@ -128,9 +128,11 @@ export async function genererMoteur({ ordre, discipline, ignored, lignes, db, de
 
   const keys = Object.keys(lignes)
   const out = {}
-  const usedKeys = new Set()   /* لضمان عدم تكرار الخماسي نفسه */
-  let ptr = 0   /* مؤشر مشترك على الأرشيف — لا يرجع أبدا */
-  let fptr = 0  /* مؤشر مشترك على ترتيبة الكارني — يدور (لضمان عدم التماثل بين الصفوف) */
+  const usedKeys = new Set()   /* pas de doublon */
+  let ptr = 0
+  let fptr = 0
+
+  const makeKey = (typedNums, picks) => [...typedNums.slice().sort((a,b)=>a-b), ...picks.slice().sort((a,b)=>a-b)].join('-')
 
   for (const id of keys) {
     const ligne = lignes[id]
@@ -139,7 +141,7 @@ export async function genererMoteur({ ordre, discipline, ignored, lignes, db, de
     const usedLocal = new Set(typedNums)
     const picks = []
 
-    /* المرحلة 1 — من الأرشيف أولًا */
+    // 1) patterns d'archive
     while (ptr < candidates.length && picks.length < need) {
       const cand = candidates[ptr++]
       for (const n of cand.nums) {
@@ -150,14 +152,13 @@ export async function genererMoteur({ ordre, discipline, ignored, lignes, db, de
       }
     }
 
-    /* المرحلة 2 — حتمية : إكمال الناقص بأرقام اليوم بترتيب الكارني (P1..Pn) مع مؤشر مشترك */
+    // 2) fallback: synth?se (ordre P1..Pn)
     if (picks.length < need) {
       let guard = 0
-      const maxGuard = ordre.length * 4
+      const maxGuard = ordre.length * 6
       while (picks.length < need && guard < maxGuard) {
         const c = ordre[fptr % ordre.length]
-        fptr++
-        guard++
+        fptr++; guard++
         const n = c.num
         if (usedLocal.has(n) || absents.has(n)) continue
         usedLocal.add(n)
@@ -165,16 +166,48 @@ export async function genererMoteur({ ordre, discipline, ignored, lignes, db, de
       }
     }
 
-    const full = [...typedNums.sort((a, b) => a - b), ...picks.slice().sort((a, b) => a - b)]
-    const key = full.join('-')
-    if (picks.length >= need && !usedKeys.has(key)) usedKeys.add(key)
+    // 3) anti-doublon: si la combinaison existe d?j?, remplacer le dernier pick par le suivant disponible
+    let key = makeKey(typedNums, picks)
+    let tries = 0
+    while (usedKeys.has(key) && tries < ordre.length * 3) {
+      tries++
+      // retire le dernier pick et cherche une alternative
+      if (picks.length > 0) picks.pop()
+      let guard = 0
+      while (picks.length < need && guard < ordre.length * 2) {
+        const c = ordre[(fptr + guard) % ordre.length]
+        guard++
+        const n = c.num
+        if (usedLocal.has(n) || absents.has(n) || picks.includes(n)) continue
+        // test si ce choix donne une cl? nouvelle
+        const test = [...picks, n]
+        const testKey = makeKey(typedNums, test)
+        if (!usedKeys.has(testKey) || picks.length + 1 < need) {
+          picks.push(n)
+          usedLocal.add(n)
+          fptr += guard
+          break
+        }
+      }
+      // si toujours bloqu?, force un d?calage
+      if (picks.length < need) {
+        for (let i = 0; i < ordre.length && picks.length < need; i++) {
+          const n = ordre[(fptr + i) % ordre.length].num
+          if (usedLocal.has(n) || absents.has(n) || picks.includes(n)) continue
+          picks.push(n); usedLocal.add(n)
+        }
+        fptr++
+      }
+      key = makeKey(typedNums, picks)
+    }
+
+    if (key) usedKeys.add(key)
     out[id] = picks
   }
 
   return out
 }
 
-/** إحصائيات المراكز من الأرشيف — لكل تخصص : كم مرة حل كل مركز في الموضع 1 / 2 / 3. */
 /** Stats par position (slot): 1er/2e/3e + top5 + nombre d'apparitions du slot. */
 export function statsParPosition(db, departs) {
   const res = {}
