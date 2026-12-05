@@ -465,7 +465,7 @@ export default function GenerateurBahjaTurf() {
               fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800,
               letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap',
             }}>BASE TRIO SYSTÈME</span>
-            {[predictions?.trio1, predictions?.trio2].map((trio, i) => (
+            {[predictions?.trio1].map((trio, i) => (
               <div key={i}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, fontSize: 8, fontWeight: 800, letterSpacing: '.08em', color: '#a89468' }}>
                   <div style={{ textAlign: 'center' }}>1ER</div>

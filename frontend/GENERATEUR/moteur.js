@@ -281,168 +281,56 @@ export function exclusionsParStats({ ordre, discipline, db, departs }) {
 export function choisirPredictions({ ordre, discipline, db, departs }) {
   const disc = discipline === 'TOUS' ? null : discipline
   if (!Array.isArray(ordre) || !ordre.length) return null
-
   const numBySlot = {}
   for (const c of ordre) if (c.slot != null) numBySlot[c.slot] = c.num
-  const present = new Set(ordre.map((c) => c.slot))
 
-  // collecter les courses r?elles (trio complet) pour la discipline
   const collect = (onlyDisc) => {
     const out = []
-    for (const [k, e] of Object.entries(db || {})) {
+    for (const e of Object.values(db || {})) {
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') {
         if (!estCourseAutostart(e, departs)) continue
       } else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
       const slots = attributionSlots(e.synthese, e.runners)
-      const trio = e.arrivee.slice(0, 3).map((n) => slots[n]).filter((x) => Number.isFinite(x))
-      if (trio.length !== 3) continue
-      out.push({ date: k, slots, trio, key: trio.slice().sort((a,b)=>a-b).join('-') })
+      out.push({ slots, arrivee: e.arrivee })
     }
     return out
   }
 
   const itemsDisc = collect(disc)
-  const itemsAll = collect(null)
-  // base = discipline si assez, sinon discipline + TOUS (pond?r?)
-  const useDisc = disc && itemsDisc.length >= 6
-  const base = useDisc ? itemsDisc : (disc ? [...itemsDisc, ...itemsAll] : itemsAll)
-  const baseDiscOnly = useDisc ? itemsDisc : itemsAll
+  const base = (disc && itemsDisc.length < 8) ? collect(null) : (itemsDisc.length ? itemsDisc : collect(null))
 
-  // stats par slot (force individuelle) sur la base discipline prioritaire
   const slotStat = {}
-  const bump = (sl, field) => { if(!sl) return; if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; slotStat[sl][field]++ }
-  for (const it of baseDiscOnly) {
-    const seenSlots = new Set(Object.values(it.slots))
-    for (const sl of seenSlots) bump(sl,'seen')
-    it.slots && it.trio && null
-  }
-  // recalcul propre slot stats
-  const slotStat2 = {}
-  const ensure = (sl) => { if(!slotStat2[sl]) slotStat2[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat2[sl] }
-  for (const [k,e] of Object.entries(db||{})) {
-    if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
-    if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
-    if (disc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
-    else if (disc && normDiscipline(e.discipline) !== disc) continue
-    const slots = attributionSlots(e.synthese, e.runners)
-    for (const sl of new Set(Object.values(slots))) ensure(sl).seen++
-    e.arrivee.slice(0,5).forEach((n,i)=>{ const sl=slots[n]; if(!sl) return; const o=ensure(sl); if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
-  }
-  // fallback TOUS si trop petit
-  const slotStatFinal = (disc && Object.keys(slotStat2).length < 6) ? (() => {
-    const out={}
-    const add=(src)=>{ for(const [k,v] of Object.entries(src)){ if(!out[k]) out[k]={seen:0,win:0,top3:0,top5:0}; for(const f of ['seen','win','top3','top5']) out[k][f]+=v[f]||0 } }
-    add(slotStat2)
-    // add TOUS
-    for (const [k,e] of Object.entries(db||{})) {
-      if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
-      if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
-      const slots = attributionSlots(e.synthese, e.runners)
-      for (const sl of new Set(Object.values(slots))) { if(!out[sl]) out[sl]={seen:0,win:0,top3:0,top5:0}; out[sl].seen++ }
-      e.arrivee.slice(0,5).forEach((n,i)=>{ const sl=slots[n]; if(!sl) return; if(!out[sl]) out[sl]={seen:0,win:0,top3:0,top5:0}; if(i===0)out[sl].win++; if(i<3)out[sl].top3++; out[sl].top5++; })
-    }
-    return out
-  })() : slotStat2
-
-  const slotScore = (sl) => {
-    const st = slotStatFinal[sl] || {seen:0,win:0,top3:0,top5:0}
-    const seen = st.seen || 1
-    return (st.win/seen)*3 + (st.top3/seen)*2 + (st.top5/seen)*1
-  }
-  const slotWin = (sl) => {
-    const st = slotStatFinal[sl] || {seen:0,win:0,top3:0,top5:0}
-    const seen = st.seen || 1
-    return (st.win/seen)*2 + (st.top3/seen)*0.5
-  }
-
-  // combos r?els (stats trio compl?tes)
-  const comboFreq = {}
-  const comboWin = {}
+  const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat[sl] }
   for (const it of base) {
-    comboFreq[it.key] = (comboFreq[it.key] || 0) + 1
-    comboWin[it.key] = comboWin[it.key] || {}
-    const w = it.trio[0]
-    comboWin[it.key][w] = (comboWin[it.key][w] || 0) + 1
-  }
-  const combos = Object.entries(comboFreq)
-    .map(([key,count]) => ({ slots: key.split('-').map(Number), count }))
-    .sort((a,b)=>b.count-a.count)
-
-  // choisir meilleur combo jouable: combo r?el + force individuelle des slots
-  let best = null
-  let bestScore = -1
-  for (const c of combos) {
-    if (c.slots.some((sl) => !present.has(sl))) continue
-    const nums = c.slots.map((sl) => numBySlot[sl])
-    if (nums.some((n) => !Number.isFinite(n))) continue
-    if (new Set(nums).size !== 3) continue
-    const indiv = c.slots.reduce((s,sl)=>s+slotScore(sl),0)
-    const score = c.count * 2 + indiv
-    if (score > bestScore) {
-      bestScore = score
-      const ordered = c.slots.slice().sort((a,b)=> slotWin(b)-slotWin(a) || slotScore(b)-slotScore(a) || a-b)
-      best = { slots: ordered, nums: ordered.map((sl)=>numBySlot[sl]), count: c.count, score }
-    }
+    for (const sl of new Set(Object.values(it.slots || {}))) ensure(sl).seen++
+    ;(it.arrivee || []).slice(0,5).forEach((n,i)=>{ const sl=(it.slots||{})[n]; if(!sl) return; const o=ensure(sl); if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
   }
 
-  // fallback: pas de combo jouable -> meilleurs slots par score individuel
-  if (!best) {
-    const by = [...ordre].sort((a,b)=> slotScore(b.slot)-slotScore(a.slot) || slotWin(b.slot)-slotWin(a.slot) || a.slot-b.slot)
-    const pick = by.slice(0,3)
-    best = { slots: pick.map(x=>x.slot), nums: pick.map(x=>x.num), count: 0, score: 0 }
-  }
+  const scored = ordre.map((c) => {
+    const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
+    const seen = st.seen || 1
+    const winR = st.win/seen
+    const top3R = st.top3/seen
+    const top5R = st.top5/seen
+    return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR, top3R, top5R }
+  })
 
-  // deuxi?me combo
-  let best2 = null
-  let bestScore2 = -1
-  const bestKey = best.slots.slice().sort((a,b)=>a-b).join('-')
-  for (const c of combos) {
-    if (c.slots.some((sl) => !present.has(sl))) continue
-    const nums = c.slots.map((sl) => numBySlot[sl])
-    if (nums.some((n) => !Number.isFinite(n))) continue
-    if (new Set(nums).size !== 3) continue
-    const key = c.slots.slice().sort((a,b)=>a-b).join('-')
-    if (key === bestKey) continue
-    const indiv = c.slots.reduce((s,sl)=>s+slotScore(sl),0)
-    const score = c.count * 2 + indiv
-    if (score > bestScore2) {
-      bestScore2 = score
-      const ordered = c.slots.slice().sort((a,b)=> slotWin(b)-slotWin(a) || slotScore(b)-slotScore(a) || a-b)
-      best2 = { slots: ordered, nums: ordered.map((sl)=>numBySlot[sl]), count: c.count, score }
-    }
-  }
-  if (!best2) {
-    const used = new Set(best.nums)
-    const by = [...ordre].filter(x=>!used.has(x.num)).sort((a,b)=> slotScore(b.slot)-slotScore(a.slot) || slotWin(b.slot)-slotWin(a.slot) || a.slot-b.slot)
-    const pick = by.slice(0,3)
-    best2 = { slots: pick.map(x=>x.slot), nums: pick.map(x=>x.num), count: 0, score: 0 }
-  }
+  // Gagnant: 1er = meilleur taux de victoire (r?el). 2e = 2e meilleur taux de victoire (souvent 2e/3e/profondeur).
+  const byWin = [...scored].sort((a,b)=> b.winR-a.winR || b.top3R-a.top3R || b.top5R-a.top5R || a.slot-b.slot)
+  const gagnant1 = byWin[0]?.num
+  const gagnant2 = byWin.find((x)=>x.num!==gagnant1)?.num ?? gagnant1
 
-  // gagnants: 1er = meilleur slot du combo 1; 2e = meilleur du combo 2 (souvent 2e/3e/profondeur)
-  const gagnant1 = best.nums[0]
-  const byWinAll = [...ordre].sort((a,b)=> slotWin(b.slot)-slotWin(a.slot) || slotScore(b.slot)-slotScore(a.slot) || a.slot-b.slot)
-  let gagnant2 = best2.nums.find((n) => n !== gagnant1) ?? best.nums.find((n) => n !== gagnant1) ?? best2.nums[0]
-  const topWinners = [gagnant1, gagnant2].filter((n, i, arr) => Number.isFinite(n) && arr.indexOf(n) === i)
-  if (topWinners.length < 2) {
-    for (const c of byWinAll) { if (!topWinners.includes(c.num)) { topWinners.push(c.num); break } }
-  }
-
-  // Trio2: garde combo r?el mais garantit un candidat profondeur (P5+) si dispo
-  let trio2Final = best2.nums.slice()
-  const hasDeep = trio2Final.some((n) => (ordre.find(c=>c.num===n)?.slot || 0) >= 5)
-  if (!hasDeep) {
-    const deepPick = byWinAll.find((c) => c.slot >= 5 && !trio2Final.includes(c.num))
-    if (deepPick) trio2Final = [trio2Final[0], trio2Final[1], deepPick.num].filter(Number.isFinite)
-  }
+  // Trio: les 3 meilleures positions par pr?sence r?elle au top3 (stats arriv?es), puis ordonn? par win.
+  const byTop3 = [...scored].sort((a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.winR-a.winR || a.slot-b.slot)
+  const trio1 = byTop3.slice(0,3).sort((a,b)=> b.winR-a.winR || b.top3R-a.top3R || a.slot-b.slot).map(x=>x.num)
 
   return {
-    trio1: best.nums,
-    trio2: trio2Final,
-    gagnant1: topWinners[0],
-    gagnant2: topWinners[1] ?? topWinners[0],
-    topWinners,
+    trio1,
+    trio2: trio1,
+    gagnant1,
+    gagnant2,
+    topWinners: [gagnant1, gagnant2].filter((n, i, arr) => Number.isFinite(n) && arr.indexOf(n) === i),
   }
 }
-
