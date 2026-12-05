@@ -12123,6 +12123,52 @@
     "nbPartants": 16,
     "discipline": "ATTELE",
     "found": true,
-    "placeholder": false
+    "placeholder": false,
+    "ticket": [
+      13,
+      1,
+      3,
+      4,
+      9,
+      10,
+      11,
+      15
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          13,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          15,
+          4
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          3
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          1
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          9
+        ]
+      }
+    ]
   }
 }
