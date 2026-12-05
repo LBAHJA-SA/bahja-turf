@@ -687,14 +687,21 @@ async function collecterJour(date) {
   const cars = lire(F_CAR, {})
   const avant = db[date] || {}
   let syn = null, source = '', placeholder = false
+  let datePageLisible = true
   try {
     const s = await syntheseDuSite()
     if (!s.synthese.length) throw new Error('vide')
     // ⚠ LE SITE NE MONTRE QUE LA COURSE EN COURS. S'il affiche déjà celle de
     //   demain, sa Synthèse n'a rien à faire sous la date d'aujourd'hui.
-    //   Date de page illisible : on refuse (le site peut avoir bascule sur le lendemain).
-    if (!s.datePage || !String(s.datePage).trim() || enJJMM(s.datePage) !== enJJMM(date)) {
-      throw new Error(`le site affiche la course du ${s.datePage || '(date illisible)'}, pas du ${date}`)
+    datePageLisible = !!(s.datePage && String(s.datePage).trim())
+    if (datePageLisible) {
+      if (enJJMM(s.datePage) !== enJJMM(date)) {
+        throw new Error(`le site affiche la course du ${s.datePage}, pas du ${date}`)
+      }
+    } else {
+      // Date illisible : on n'accepte qu'après preuve que la synthèse correspond
+      // bien à la course Quinté PMU du jour (match runners). Sinon on refuse.
+      log(`  ${date}  date de page illisible - vérification par la course du jour...`)
     }
     syn = s.synthese; source = 'pronostics-turf.info'
     log(`  ${date}  site : ${syn.length} numeros - ${syn.join(' ')}`)
@@ -710,6 +717,21 @@ async function collecterJour(date) {
 
   let course = null
   try { course = await trouverCourse(date, syn, avant.courseId) } catch (e) { log(`     course introuvable : ${e.message}`) }
+
+  // Si la date de la page était illisible, on n'accepte la synthèse que si elle
+  // correspond bien à la course Quinté PMU du jour (preuve par runners/course).
+  if (!datePageLisible && source === 'pronostics-turf.info') {
+    if (!course || course.date !== date) {
+      log(`  ${date}  REFUS : date de page illisible et course du jour non confirmée - rien ecrit`)
+      // garder l'archive existante si elle existe
+      if (avant.synthese && avant.synthese.length) {
+        log('     -> archive existante conservee')
+        return avant
+      }
+      return null
+    }
+    log(`  ${date}  course du jour confirmée (${course.courseId}) - synthèse acceptée`)
+  }
 
   const dejaPose = Array.isArray(avant.ticket) && avant.ticket.length > 0
   const forcerMoteur = process.argv.includes('--moteur')
