@@ -1,0 +1,66 @@
+name: Daily Quinté archive
+
+on:
+  schedule:
+    # 00:00 Europe/Paris (CET/CEST)
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-quinte
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Run daily collection
+        env:
+          BAHJA_SANS_PUBLICATION: '1'
+          TZ: Europe/Paris
+        run: node tools/daily.mjs
+
+      - name: Commit and push data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- \
+            public/data/synthese.json \
+            public/data/cotes.json \
+            public/data/fiabilite.json \
+            public/data/ecarts.json \
+            public/data/choix.json \
+            public/data/reu \
+            public/data/empreinte.json \
+            public/data/empreinte-v3.json \
+            public/data/empreinte-v4.json \
+            data/synthese.json \
+            data/cotes.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "donnees: collecte quotidienne automatique"
+          git push origin HEAD:main

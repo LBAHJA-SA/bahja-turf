@@ -3,8 +3,9 @@ import Entete from '../../src/Entete.jsx'
 import {
   aujourdhui, fetchRecap, fetchArchive, dateCorrespondALaDate, fetchArchiveDb,
 } from './synthese.js'
-import { genererMoteur, choisirPredictions } from './moteur.js'
+import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
 import { chargerParticipants } from './participants.js'
+import GenDonnees from './GenDonnees.jsx'
 
 /* ══════════════════════════════════════════════════════════════════════════
  *  frontend/GENERATEUR/GenerateurBahjaTurf.jsx — GENERATEUR QUINTE BAHJA TURF
@@ -25,6 +26,7 @@ const BRONZE = {
 }
 
 export default function GenerateurBahjaTurf() {
+  const [onglet, setOnglet] = useState('generateur') // generateur | archive | stats
   const TXT_VIDE = 'Aucune Synthèse publiée pour cette date.'
   const TXT_GENERE = '✅ Génération réussie.'
   const TXT_ECHEC = 'Échec — voir la console.'
@@ -65,9 +67,18 @@ export default function GenerateurBahjaTurf() {
   const [archiveDb, setArchiveDb] = useState(null)
   useEffect(() => { let vivant = true; fetchArchiveDb().then((db) => { if (vivant) setArchiveDb(db) }); return () => { vivant = false } }, [])
   const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, db: archiveDb, departs: courses }) : null), [archiveDb, data, discipline, courses])
+  const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, db: archiveDb, departs: courses }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses])
+  const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
+
+  const arriveeJour = useMemo(() => {
+    const e = archiveDb?.[date]
+    if (!e || !Array.isArray(e.arrivee) || !e.arrivee.length) return null
+    return e.arrivee.filter((n) => Number.isFinite(n) && n > 0)
+  }, [archiveDb, date])
+  const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
   const [nums, setNums] = useState({
     b1: ['', '', '', '', ''],
-    b2: ['', '', '', '', ''],
+
     n1: [], n2: [], n3: [], n4: [], n5: [],
   })
   const [gen, setGen] = useState({})          // résultats du moteur { b1: [5,6,...] }
@@ -127,7 +138,7 @@ export default function GenerateurBahjaTurf() {
   const clickX = (id, j) => () => setNums((s) => ({ ...s, [id]: s[id].map((x, i) => (i === j ? '' : x)) }))
 
   const LIGNES = [
-    { id: 'b1', cible: 8 }, { id: 'b2', cible: 8 },
+    { id: 'b1', cible: 8 },
     { id: 'n1', cible: 5 }, { id: 'n2', cible: 5 }, { id: 'n3', cible: 5 }, { id: 'n4', cible: 5 }, { id: 'n5', cible: 5 },
   ]
 
@@ -193,6 +204,30 @@ export default function GenerateurBahjaTurf() {
         }}
       >
         <div style={{ display: 'grid', gap: 16, width: '100%' }}>
+          {/* Onglets */}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {[
+              { id: 'generateur', lib: 'Générateur' },
+              { id: 'archive', lib: 'Archive' },
+              { id: 'stats', lib: 'Statistiques' },
+            ].map((t) => {
+              const actif = onglet === t.id
+              return (
+                <button key={t.id} type="button" onClick={() => setOnglet(t.id)}
+                  style={{
+                    padding: '8px 18px', borderRadius: 999, cursor: 'pointer',
+                    border: '1px solid ' + (actif ? BRONZE.accent : BRONZE.bord),
+                    background: actif ? 'linear-gradient(150deg, #f9e7a0, #ffd700 55%, #a8791a)' : 'rgba(255,215,0,.04)',
+                    color: actif ? '#241a02' : BRONZE.accent, fontWeight: 800, fontSize: 12, letterSpacing: '.08em',
+                  }}>{t.lib}</button>
+              )
+            })}
+          </div>
+
+          {onglet !== 'generateur' ? (
+            <GenDonnees vue={onglet} />
+          ) : (
+          <>
 
           {/* ── ligne 2 colonnes : la Synthèse + panneau de droite ─────────── */}
           <div className="generateur-row">
@@ -226,7 +261,17 @@ export default function GenerateurBahjaTurf() {
                     </div>
                     {ignores.size > 0 && (
                       <div style={{ marginTop: 2, color: '#fda4af' }}>
-                        Ignorés : {[...ignores].sort((a, b) => a - b).join(' · ')}
+                        Ignorés : {[...ignores].sort((a, b) => a - b).join(' - ')}
+                      </div>
+                    )}
+                    {(data?.ordre?.length > 0) && (
+                      <div style={{ marginTop: 6, padding: '6px 8px', borderRadius: 8, border: '1px solid rgba(251,113,133,.28)', background: 'rgba(127,29,29,.18)' }}>
+                        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.12em', color: '#fda4af', marginBottom: 4 }}>
+                          Délaissés
+                        </div>
+                        <div style={{ marginTop: 2, fontSize: 14, color: '#fecdd3', fontWeight: 800, letterSpacing: '.04em' }}>
+                          {exclusionsNums.join(' - ') || '—'}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -272,6 +317,41 @@ export default function GenerateurBahjaTurf() {
                 )
               })}
             </div>
+
+            {!chargement && metaJour && (
+              <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(34,197,94,.35)', background: 'rgba(20,83,45,.18)' }}>
+                <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.14em', color: '#86efac', marginBottom: 6 }}>
+                  RÉSULTAT OFFICIEL {arriveeJour ? '' : '(non disponible)'}
+                </div>
+                {metaJour.nom ? (
+                  <div style={{ fontSize: 11, color: '#d1fae5', marginBottom: 6 }}>
+                    {[metaJour.hippo, metaJour.race, metaJour.nom].filter(Boolean).join(' · ')}
+                    {metaJour.discipline ? ` · ${metaJour.discipline}` : ''}
+                    {metaJour.distance ? ` · ${metaJour.distance}m` : ''}
+                    {metaJour.partants ? ` · ${metaJour.partants} partants` : ''}
+                  </div>
+                ) : null}
+                {arriveeJour ? (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                    {arriveeJour.map((n, i) => {
+                      const slot = (data?.ordre || []).find((c) => c.num === n)?.slot
+                      return (
+                        <div key={i} style={{ minWidth: 42, padding: '6px 8px', borderRadius: 10, textAlign: 'center', background: i === 0 ? 'rgba(250,204,21,.22)' : i < 3 ? 'rgba(34,197,94,.18)' : 'rgba(255,255,255,.06)', border: '1px solid ' + (i === 0 ? 'rgba(250,204,21,.55)' : i < 3 ? 'rgba(34,197,94,.45)' : 'rgba(255,255,255,.12)') }}>
+                          <div style={{ fontSize: 9, color: '#bbf7d0', fontWeight: 800 }}>{i + 1}{i === 0 ? 'er' : 'e'}</div>
+                          <div style={{ fontSize: 18, fontWeight: 900, color: i === 0 ? '#fde68a' : '#ecfdf5', lineHeight: 1.1 }}>{n}</div>
+                          {slot ? <div style={{ fontSize: 9, color: '#86efac' }}>P{slot}</div> : null}
+                        </div>
+                      )
+                    })}
+                    <div style={{ fontSize: 12, color: '#d1fae5', fontWeight: 700, marginLeft: 4 }}>
+                      {arriveeJour.join(' - ')}
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ fontSize: 12, color: '#bbf7d0' }}>Arrivée non disponible dans l archive.</div>
+                )}
+              </div>
+            )}
 
             {chargement && (
               <div style={{ padding: '18px 4px', color: BRONZE.bronzeTxt, fontSize: 13 }}>{TXT_CHARGEMENT}</div>
@@ -449,7 +529,7 @@ export default function GenerateurBahjaTurf() {
 
             {/* Lignes BASE QUINTE + COMBINISON QUINTE — 5 gauche + R + moteur (8) · ou 5 cases pures (5) */}
             {[
-              { id: 'b1', cible: 8, label: 'BASE 1', base: true }, { id: 'b2', cible: 8, label: 'BASE 2', base: true },
+              { id: 'b1', cible: 8, label: 'BASE 1', base: true },
               { id: 'n1', cible: 5, label: 'COMBINAISON 3', base: false }, { id: 'n2', cible: 5, label: 'COMBINAISON 4', base: false }, { id: 'n3', cible: 5, label: 'COMBINAISON 5', base: false }, { id: 'n4', cible: 5, label: 'COMBINAISON 6', base: false }, { id: 'n5', cible: 5, label: 'COMBINAISON 7', base: false },
             ].map(({ id, cible, label, base }) => {
               const digits = nums[id] || []
@@ -549,6 +629,8 @@ export default function GenerateurBahjaTurf() {
           </section>
           </div>{/* fin de la colonne de gauche */}
 
+          </>
+          )}
         </div>
       </main>
     </>

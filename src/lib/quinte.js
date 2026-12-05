@@ -2173,6 +2173,10 @@ export function computeStats(records) {
   /* ⭐ Quinté : combinaisons de positions P qui forment le top 5.
    *   Même principe, sur les 5 premiers arrivants. */
   const quinteCombos = {}
+  /* ⭐ Vainqueur / Couplé / Quarté : mêmes stats que Trio/Quinté. */
+  const winnerCombos = {}
+  const coupleCombos = {}
+  const quarteCombos = {}
 
   /* §3 — l'empreinte : 4 tests indépendants, chacun ses compteurs + sa période. */
   const emp = {}
@@ -2210,6 +2214,23 @@ export function computeStats(records) {
     diag.coursesRetenues++
     courses.push(pl)
     detailCourses.push({ synthe, pl, date: rec.date || null })
+    /* ⭐ Vainqueur : la position P du 1er. */
+    if (pl.length >= 1) {
+      const w = [pl[0]]
+      const kW = w.join('-')
+      if (!winnerCombos[kW]) winnerCombos[kW] = { combo: w, count: 0, dates: [] }
+      winnerCombos[kW].count++
+      if (rec.date) winnerCombos[kW].dates.push(rec.date)
+    }
+    /* ⭐ Couplé : les 2 premiers, comptés au désordre, affichés dans l'ordre d'arrivée. */
+    if (pl.length >= 2) {
+      const cArr = pl.slice(0, 2)
+      const kC = cArr.slice().sort((a, b) => a - b).join('-')
+      if (!coupleCombos[kC]) coupleCombos[kC] = { combo: cArr.slice().sort((a, b) => a - b), arrivals: [], count: 0, dates: [] }
+      coupleCombos[kC].count++
+      coupleCombos[kC].arrivals.push(cArr.slice())
+      if (rec.date) coupleCombos[kC].dates.push(rec.date)
+    }
     /* ⭐ Trio : enregistrer la combinaison des 3 premiers (positions P). */
     const trio = pl.slice(0, 3).slice().sort((a, b) => a - b)
     if (trio.length === 3) {
@@ -2217,6 +2238,15 @@ export function computeStats(records) {
       if (!trioCombos[key]) trioCombos[key] = { combo: trio, count: 0, dates: [] }
       trioCombos[key].count++
       if (rec.date) trioCombos[key].dates.push(rec.date)
+    }
+    /* ⭐ Quarté : les 4 premiers, comptés au désordre, affichés dans l'ordre d'arrivée. */
+    if (pl.length >= 4) {
+      const qArr = pl.slice(0, 4)
+      const kQ4 = qArr.slice().sort((a, b) => a - b).join('-')
+      if (!quarteCombos[kQ4]) quarteCombos[kQ4] = { combo: qArr.slice().sort((a, b) => a - b), arrivals: [], count: 0, dates: [] }
+      quarteCombos[kQ4].count++
+      quarteCombos[kQ4].arrivals.push(qArr.slice())
+      if (rec.date) quarteCombos[kQ4].dates.push(rec.date)
     }
     /* ⭐ Quinté : la combinaison des 5 premiers (positions P), dans l'ordre
      *   d'arrivée (1er, 2e, 3e, 4e, 5e). La clé est l'ordre d'arrivée : deux
@@ -2457,9 +2487,12 @@ export function computeStats(records) {
     absentsDetail: diag.absentsDetail,
   }
 
-  // ⭐ Trio : trier les combinaisons par fréquence décroissante.
+  // ⭐ Vainqueur / Couplé / Trio / Quarté / Quinté
+  const sortDesc = (a, b) => b.count - a.count || a.combo.join('-').localeCompare(b.combo.join('-'))
+  const winnerList = Object.values(winnerCombos).sort(sortDesc)
+  const coupleList = Object.values(coupleCombos).sort(sortDesc)
   const trioList = Object.values(trioCombos).sort((a, b) => b.count - a.count)
-  // ⭐ Quinté : idem, et à égalité on garde l'ordre des positions.
+  const quarteList = Object.values(quarteCombos).sort(sortDesc)
   const quinteList = Object.values(quinteCombos).sort((a, b) => {
     if (b.count !== a.count) return b.count - a.count
     for (let i = 0; i < a.combo.length; i++) {
@@ -2467,7 +2500,7 @@ export function computeStats(records) {
     }
     return 0
   })
-  return { nb: courses.length, parPlace, parGroupe, vainqueur, BORNES, parPosition, parPlaceBloc, podiumBloc, courses, detailCourses, drought, empreinte, diagnostic, trioList, quinteList }
+  return { nb: courses.length, parPlace, parGroupe, vainqueur, BORNES, parPosition, parPlaceBloc, podiumBloc, courses, detailCourses, drought, empreinte, diagnostic, winnerList, coupleList, trioList, quarteList, quinteList }
 }
 
 /**

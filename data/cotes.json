@@ -2985,5 +2985,171 @@
    }
   ],
   "backfill": "2026-10-16"
+ },
+ "2026-12-03_R1_C1": {
+  "source": "equidia.fr",
+  "favori": 4,
+  "cotes": [
+   {
+    "num": 4,
+    "nom": "ISTORIC MAUZUN",
+    "cote": 2,
+    "ouverture": 2.2,
+    "tendance": "+",
+    "favori": true,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 6,
+    "nom": "I STILL LOVING YOU",
+    "cote": 4.5,
+    "ouverture": 4.9,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "INTREPIDE DES BOIS",
+    "cote": 6.9,
+    "ouverture": 8,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "GREAT DANCER",
+    "cote": 10,
+    "ouverture": 12,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "INHERIT",
+    "cote": 17,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "HAPPY FACE",
+    "cote": 27,
+    "ouverture": 20,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "LAREDO BOKO",
+    "cote": 33,
+    "ouverture": 23,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "GREG DE NIRO",
+    "cote": 56,
+    "ouverture": 36,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "INFINIMENT CITRON",
+    "cote": 59,
+    "ouverture": 39,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "GAVROCHE DE L'ITON",
+    "cote": 67,
+    "ouverture": 41,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 487251.15,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "HORIZON D'EYMY",
+    "cote": 74,
+    "ouverture": 43,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 16,
+    "nom": "IBIS PETTEVINIERE",
+    "cote": 77,
+    "ouverture": 50,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 17,
+    "nom": "IF I TELL YOU",
+    "cote": 92,
+    "ouverture": 54,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 15,
+    "nom": "IDEAL BOY",
+    "cote": 185,
+    "ouverture": 113,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 14,
+    "nom": "HAPPY DANOVER",
+    "cote": 208,
+    "ouverture": 134,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:08:00+01:00"
+   },
+   {
+    "num": 18,
+    "nom": "HERCULE DE LEAU",
+    "cote": 214,
+    "ouverture": 139,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 490480,
+    "heure": "2026-12-04T14:07:00+01:00"
+   }
+  ]
  }
 }

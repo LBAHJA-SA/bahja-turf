@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Article from '../frontend/ARTICLE/Article.jsx'
-import QuinteGrille from '../frontend/QUINTE/QuinteGrille.jsx'
 import GenerateurBahjaTurf from '../frontend/GENERATEUR/GenerateurBahjaTurf.jsx'
 
 import Analyse from '../frontend/ANALYSE/Analyse.jsx'
 import Presse from '../frontend/PRESSE/Presse.jsx'
+import DnaCourse from '../frontend/DNA/DnaCourse.jsx'
 import Lives from '../frontend/LIVES/Lives.jsx'
 import Resultats from '../frontend/RESULTATS/Resultats.jsx'
 import Admin from '../frontend/ADMIN/Admin.jsx'
@@ -52,7 +52,8 @@ export default function App(){
         <Route path="/r/:slug" element={<Portail cle="article"><Article /></Portail>} />
         <Route path="/race/:id" element={<Portail cle="article"><Article /></Portail>} />
 
-        <Route path="/quinte" element={<Portail cle="quinte"><QuinteGrille /></Portail>} />
+        {/* /quinte : masquée (demande utilisateur) — redirigée vers l'accueil. */}
+        <Route path="/quinte" element={<Navigate to="/" replace />} />
 
         <Route path="/generateur-bahja-turf" element={<Portail cle="analyse"><GenerateurBahjaTurf /></Portail>} />
 
@@ -66,6 +67,7 @@ export default function App(){
 
         {/* la presse du jour : déclarations, analyse, revue de presse, articles */}
         <Route path="/presse" element={<Portail cle="presse"><Presse /></Portail>} />
+<Route path="/dna" element={<DnaCourse />} />
 
         {/* ══════════════════════════════════════════════════════════════════════
          *  LES LIVES — les hippodromes régionaux d'Equidia en direct (20/10/2026)
