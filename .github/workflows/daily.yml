@@ -2,8 +2,9 @@ name: Daily Quinté archive
 
 on:
   schedule:
-    # Toutes les 30 min : capture tôt, et garde la synthèse avant que la source bascule au lendemain.
-    - cron: '*/30 * * * *'
+    # 00:00 Europe/Paris (CET/CEST)
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
