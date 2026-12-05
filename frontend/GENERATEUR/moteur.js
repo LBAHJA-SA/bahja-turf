@@ -281,19 +281,15 @@ export function exclusionsParStats({ ordre, discipline, db, departs }) {
 export function choisirPredictions({ ordre, discipline, db, departs }) {
   const disc = discipline === 'TOUS' ? null : discipline
   if (!Array.isArray(ordre) || !ordre.length) return null
-  const numBySlot = {}
-  for (const c of ordre) if (c.slot != null) numBySlot[c.slot] = c.num
 
   const collect = (onlyDisc) => {
     const out = []
     for (const e of Object.values(db || {})) {
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
-      if (onlyDisc === 'AUTOSTART') {
-        if (!estCourseAutostart(e, departs)) continue
-      } else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
-      const slots = attributionSlots(e.synthese, e.runners)
-      out.push({ slots, arrivee: e.arrivee })
+      if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
+      else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
+      out.push({ slots: attributionSlots(e.synthese, e.runners), arrivee: e.arrivee })
     }
     return out
   }
@@ -311,26 +307,29 @@ export function choisirPredictions({ ordre, discipline, db, departs }) {
   const scored = ordre.map((c) => {
     const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
     const seen = st.seen || 1
-    const winR = st.win/seen
-    const top3R = st.top3/seen
-    const top5R = st.top5/seen
-    return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR, top3R, top5R }
+    return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen }
   })
 
-  // Gagnant: 1er = meilleur taux de victoire (r?el). 2e = 2e meilleur taux de victoire (souvent 2e/3e/profondeur).
-  const byWin = [...scored].sort((a,b)=> b.winR-a.winR || b.top3R-a.top3R || b.top5R-a.top5R || a.slot-b.slot)
-  const gagnant1 = byWin[0]?.num
-  const gagnant2 = byWin.find((x)=>x.num!==gagnant1)?.num ?? gagnant1
+  const byW = (a,b)=> b.winR-a.winR || b.top3R-a.top3R || b.top5R-a.top5R || a.slot-b.slot
+  const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.winR-a.winR || a.slot-b.slot
 
-  // Trio: les 3 meilleures positions par pr?sence r?elle au top3 (stats arriv?es), puis ordonn? par win.
-  const byTop3 = [...scored].sort((a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.winR-a.winR || a.slot-b.slot)
-  const trio1 = byTop3.slice(0,3).sort((a,b)=> b.winR-a.winR || b.top3R-a.top3R || a.slot-b.slot).map(x=>x.num)
+  // Podium vient des zones P1-P4 / P5-P8 / P9-P10+ (constat archive). Pas "combo la plus r?p?t?e".
+  const g1 = ([...scored].filter(x=>x.slot<=4).sort(byW)[0] || [...scored].sort(byW)[0])?.num
+  const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byW)[0] || [...scored].filter(x=>x.num!==g1).sort(byW)[0])?.num ?? g1
+
+  const pickZone = (min,max,exclude=[]) => [...scored].filter(x=>x.slot>=min && x.slot<=max && !exclude.includes(x.num)).sort(byT3)[0]
+  const z1 = pickZone(1,4,[])
+  const z2 = pickZone(5,8,[z1?.num].filter(Boolean))
+  const z3 = pickZone(9,16,[z1?.num,z2?.num].filter(Boolean))
+  const trio = [z1,z2,z3].filter(Boolean)
+  for (const c of [...scored].sort(byT3)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
+  const trio1 = trio.slice(0,3).sort(byW).map(x=>x.num)
 
   return {
     trio1,
     trio2: trio1,
-    gagnant1,
-    gagnant2,
-    topWinners: [gagnant1, gagnant2].filter((n, i, arr) => Number.isFinite(n) && arr.indexOf(n) === i),
+    gagnant1: g1,
+    gagnant2: g2,
+    topWinners: [g1,g2].filter((n,i,a)=>Number.isFinite(n)&&a.indexOf(n)===i),
   }
 }
