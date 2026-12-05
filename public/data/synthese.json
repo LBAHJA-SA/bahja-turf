@@ -195,7 +195,53 @@
     "hippodrome": "DEAUVILLE",
     "discipline": "PLAT",
     "distance": 1900,
-    "courseId": "2026-12-02_R1_C1"
+    "courseId": "2026-12-02_R1_C1",
+    "ticket": [
+      2,
+      3,
+      5,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          2,
+          13,
+          14
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          10,
+          5
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          9
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          3
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          12
+        ]
+      }
+    ]
   },
   "2026-12-01": {
     "date": "2026-12-01",
@@ -496,7 +542,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-11-20_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      5,
+      4,
+      6,
+      13,
+      9
+    ],
     "ticket": [
       14,
       1,
@@ -1340,9 +1392,52 @@
       3,
       2
     ],
-    "ticket": [],
-    "ticketMode": null,
-    "groupes": [],
+    "ticket": [
+      15,
+      3,
+      5,
+      7,
+      8,
+      11,
+      13,
+      17
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          15,
+          8,
+          3
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          17,
+          11
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          7
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          5
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          13
+        ]
+      }
+    ],
     "ticketSource": null,
     "surprises": [],
     "ticketPoseLe": null,
@@ -3888,14 +3983,29 @@
       12
     ],
     "savedAt": null,
-    "arrivee": null,
-    "ticket": null,
+    "arrivee": [
+      1,
+      5,
+      3,
+      6,
+      11
+    ],
+    "ticket": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      11,
+      15,
+      16
+    ],
     "discipline": "PLAT",
     "distance": 1600,
     "nbPartants": 16,
     "hippodrome": "FONTAINEBLEAU",
     "prix": "PRIX DE LA SEINE ET MARNE",
-    "courseId": "pmu-R1C3",
+    "courseId": "2026-11-02_R1_C3",
     "cle": "2026-11-02_R1_C3",
     "runners": [
       1,
@@ -3918,7 +4028,7 @@
     "sourceImport": "page",
     "ticketSource": null,
     "ticketPoseLe": null,
-    "ticketMode": null,
+    "ticketMode": "defaut",
     "syntheseChangee": false,
     "scores": [
       {
@@ -4141,6 +4251,41 @@
           true
         ],
         "pris": false
+      }
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          1,
+          6,
+          5
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          11,
+          3
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          16
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          15
+        ]
       }
     ]
   },
@@ -12169,6 +12314,9 @@
           9
         ]
       }
-    ]
+    ],
+    "hippodrome": "VINCENNES",
+    "distance": 2850,
+    "courseId": "2026-12-05_R1_C4"
   }
 }
