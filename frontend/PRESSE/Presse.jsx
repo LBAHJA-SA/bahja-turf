@@ -572,7 +572,7 @@ export default function Presse() {
             />
             <Etat etat={etats.decla} msg={pannes.decla} vide="Aucune déclaration publiée pour cette course." onRetry={relancer} />
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(430px, 1fr))', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(430px, 100%), 1fr))', gap: 12 }}>
               {decla.map((d) => {
                 const t = teinteNote(d.note)
                 return (
@@ -810,7 +810,7 @@ export default function Presse() {
                   return (
                     <div key={rub.nom}>
                       <SousTitre icone={t.icone} texte={rub.nom} n={rub.chevaux.length} teinte={t} />
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 11 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(290px, 100%), 1fr))', gap: 11 }}>
                         {rub.chevaux.map((ch) => (
                           <article key={rub.nom + '-' + ch.num} style={{
                             display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 13px 12px',
@@ -888,7 +888,7 @@ export default function Presse() {
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12 }}>
               {artsVus.map((a) => {
                 const t = teinteJournal(a.journal)
                 return (
@@ -1141,7 +1141,7 @@ function SousTitre({ icone, texte, n, teinte }) {
 /** La grille des vidéos d'un journal. */
 function GrilleVideos({ videos, onVoir }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 18 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 18 }}>
       {videos.map((v) => (
         <article key={v.id} style={{
           display: 'flex', flexDirection: 'column', borderRadius: 14, overflow: 'hidden',

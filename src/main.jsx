@@ -31,6 +31,9 @@ import { Analytics } from '@vercel/analytics/react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 import './index.css'
+/* la mise en page téléphone — après le thème, elle n'a que le dernier mot sur
+ * les largeurs, jamais sur les couleurs (voir src/mobile.css). */
+import './mobile.css'
 
 /* ══════════════════════════════════════════════════════════════════════════
  * LA GARDE D'URGENCE — un plantage ne doit JAMAIS laisser une page blanche

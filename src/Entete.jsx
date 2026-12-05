@@ -60,7 +60,7 @@ export default function Entete({ page }) {
         </nav>
 
         {/* qui est connecté — et de quoi sortir */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginLeft: 6 }}>
+        <div className="entete-droite" style={{ display: 'flex', alignItems: 'center', gap: 9, marginLeft: 6 }}>
           <LangToggle />
           {connecte && (
           <>

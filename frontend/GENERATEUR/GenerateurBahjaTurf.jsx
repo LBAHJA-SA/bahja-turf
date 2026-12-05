@@ -281,6 +281,7 @@ export default function GenerateurBahjaTurf() {
                 <span>Date</span>
                 <input
                   type="date"
+                  className="gen-date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   style={{
@@ -367,7 +368,7 @@ export default function GenerateurBahjaTurf() {
               <>
                 {/* Deux lignes lues en colonnes — identité bronzée */}
                 <div style={{ overflowX: 'auto', padding: '4px 2px 10px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: `repeat(${carnet.length}, 84px)`, gap: 8, width: 'max-content' }}>
+                  <div className="gen-carnet" style={{ display: 'grid', gridTemplateColumns: `repeat(${carnet.length}, 84px)`, gap: 8, width: 'max-content' }}>
                     {carnet.map((col, i) => (
                       <div key={i} style={{ display: 'grid', gap: 8 }}>
                         {[col.haut, col.bas].map((c, k) => (
@@ -375,6 +376,7 @@ export default function GenerateurBahjaTurf() {
                             <button
                               key={k}
                               type="button"
+                              className="gen-carnet-cell"
                               aria-pressed={ignores.has(c.num)}
                               onClick={() => toggleIgnore(c.num)}
                               title={`P${c.slot} · N°${c.num}${ignores.has(c.num) ? ' — ignoré par le moteur' : (c.presse ? '' : ' · non cité par la presse')}${ignores.has(c.num) ? '' : ' — cliquer pour ignorer'}`}
@@ -421,13 +423,13 @@ export default function GenerateurBahjaTurf() {
           </section>
 
           {/* ── PANNEAU DE DROITE — LE GAGNANT + BASE TRIO SYSTÈME ───────── */}
-          <section style={{
+          <section className="gen-panneau" style={{
             padding: 'clamp(12px, 2vw, 16px)',
             borderRadius: 18,
             border: '1px solid ' + BRONZE.bord,
             background: 'linear-gradient(165deg, rgba(28,22,10,.6) 0%, rgba(13,10,4,.85) 100%)',
             boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)',
-            display: 'grid', gap: 10, alignContent: 'start', width: 'max-content',
+            display: 'grid', gap: 10, alignContent: 'start',
           }}>
             {/* LE GAGNANT — en-tête + 2 choix */}
             <span style={{

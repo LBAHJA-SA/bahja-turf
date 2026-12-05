@@ -271,7 +271,7 @@ export default function Analyse() {
         <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
 
           {/* ── colonne gauche : LE PROGRAMME PMU ── */}
-          <div style={{ flex: '0 0 340px', maxWidth: '100%', background: SK.carte, border: '1px solid ' + SK.bord, borderRadius: 14, overflow: 'hidden', maxHeight: '84vh', display: 'flex', flexDirection: 'column', boxShadow: '0 18px 44px rgba(0,0,0,.45), 0 0 30px rgba(34,211,238,.10)' }}>
+          <div className="ana-col-programme" style={{ flex: '0 0 340px', maxWidth: '100%', background: SK.carte, border: '1px solid ' + SK.bord, borderRadius: 14, overflow: 'hidden', maxHeight: '84vh', display: 'flex', flexDirection: 'column', boxShadow: '0 18px 44px rgba(0,0,0,.45), 0 0 30px rgba(34,211,238,.10)' }}>
 
             <div style={{ padding: '9px 12px', background: SK.entete, color: '#fff', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
               <b style={{ fontSize: 12.5, letterSpacing: 0.6 }} title={refPmu ? 'Le programme PMU du jour' : 'Liste de secours'}>{t('programme_titre')}</b>
@@ -366,7 +366,7 @@ export default function Analyse() {
           </div>
 
           {/* ── colonne droite ── */}
-          <div style={{ flex: '1 1 660px', minWidth: 0 }}>
+          <div className="ana-col-detail" style={{ flex: '1 1 660px', minWidth: 0 }}>
 
             {/* ③ L'ÉCRAN CARRIÈRE — il remplace la course, comme dans l'app. */}
             {partant && course && (
