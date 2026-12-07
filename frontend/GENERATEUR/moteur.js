@@ -69,39 +69,59 @@ export function weekOfMonth(dateStr) {
 
 /** أنماط P المؤرشفة : كل خماسي سباق مؤرَشَف = تركيبة خانات جاهزة بترتيب وصولها
  *  (1,2,3,4,5 كما في السباق نفسه). مرتبة حسب تكرار البوديوم نزولًا ثم بالنطاق التاريخي. */
-export function patternsFromArchive(db, discipline, week, courses) {
-  const items = []
-  for (const [k, e] of Object.entries(db || {})) {
-    if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 5) continue
-    if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
-    if (discipline === 'AUTOSTART') {
-      if (!estCourseAutostart(e, courses)) continue
-    } else if (discipline && normDiscipline(e.discipline) !== discipline) continue
-    if (week && weekOfMonth(k) !== week) continue
-    const slots = attributionSlots(e.synthese, e.runners)
-    const comboS = e.arrivee.slice(0, 5).map((n) => slots[n]).filter((s) => s != null)
-    if (comboS.length !== 5) continue
-    const key = comboS.slice().sort((a, b) => a - b).join('-')
-    items.push({ slots: comboS, key, date: k })
-  }
-  const seen = new Set()
-  const dedup = items.filter((p) => (seen.has(p.key) ? false : (seen.add(p.key), true)))
-  /* حساب تكرار البوديوم (دون ترتيب) لكل مجموعة مؤرشفة */
-  const podiumFreq = {}
-  for (const p of dedup) {
-    const k = p.slots.slice(0, 3).slice().sort((a, b) => a - b).join('-')
-    podiumFreq[k] = (podiumFreq[k] || 0) + 1
-  }
-  dedup.sort((a, b) => {
-    const ka = a.slots.slice(0, 3).slice().sort((x, y) => x - y).join('-')
-    const kb = b.slots.slice(0, 3).slice().sort((x, y) => x - y).join('-')
-    const fa = podiumFreq[ka] || 0, fb = podiumFreq[kb] || 0
-    return fb - fa || (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
-  })
-  return dedup
+function normHippo(v) {
+  return String(v || '').trim().toUpperCase().replace(/\s+/g, ' ')
+}
+function memeHippo(a, b) {
+  const A = normHippo(a), B = normHippo(b)
+  return !!A && !!B && A === B
 }
 
-/** تجسيد الأنماط بأرقام اليوم — بدون نسخ أي تركيبة مؤرشفة حرفيًا (نفس الخانة ⇔ بعد instantiation) */
+function memeDistance(a, b, tol = 200) {
+  const A = Number(a), B = Number(b)
+  if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0) return false
+  return Math.abs(A - B) <= tol
+}
+
+/** Patterns P (quinté) depuis l'archive.
+ *  Contexte (fallback): hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout.
+ *  Classement: présence TOP5 (slots les plus présents dans les quintés du contexte). */
+export function patternsFromArchive(db, discipline, week, courses, hippodrome = null, distance = null) {
+  const build = (onlyDisc, onlyHippo, onlyDist) => {
+    const items = []
+    for (const [k, e] of Object.entries(db || {})) {
+      if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 5) continue
+      if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
+      if (onlyDisc === 'AUTOSTART') {
+        if (!estCourseAutostart(e, courses)) continue
+      } else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
+      if (onlyHippo && !memeHippo(e.hippodrome, onlyHippo)) continue
+      if (onlyDist != null && !memeDistance(e.distance, onlyDist)) continue
+      if (week && weekOfMonth(k) !== week) continue
+      const slots = attributionSlots(e.synthese, e.runners)
+      const comboS = e.arrivee.slice(0, 5).map((n) => slots[n]).filter((s) => s != null)
+      if (comboS.length !== 5) continue
+      const key = comboS.slice().sort((a, b) => a - b).join('-')
+      items.push({ slots: comboS, key, date: k })
+    }
+    const seen = new Set()
+    const dedup = items.filter((p) => (seen.has(p.key) ? false : (seen.add(p.key), true)))
+    const top5Freq = {}
+    for (const p of dedup) for (const s of p.slots) top5Freq[s] = (top5Freq[s] || 0) + 1
+    const score = (p) => p.slots.reduce((sum, s) => sum + (top5Freq[s] || 0), 0)
+    dedup.sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)))
+    return dedup
+  }
+
+  const hip = hippodrome || null
+  const dist = distance ?? null
+  if (hip && discipline && dist != null) { const a = build(discipline, hip, dist); if (a.length >= 4) return a }
+  if (hip && discipline) { const a = build(discipline, hip, null); if (a.length >= 6) return a }
+  if (discipline && dist != null) { const a = build(discipline, null, dist); if (a.length >= 6) return a }
+  if (discipline) { const b = build(discipline, null, null); if (b.length) return b }
+  if (hip) { const c = build(null, hip, null); if (c.length) return c }
+  return build(null, null, null)
+}
 function candidatesFromPatterns(patterns, ordre, absents) {
   const numBySlot = {}
   for (const c of ordre || []) if (c.slot != null) numBySlot[c.slot] = c.num
@@ -120,9 +140,9 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *  كل سطر يُملأ من الأرشيف حصريًا؛ إن لم يكفِ نمط واحد يتم استهلاكه من النمط التالي :
  *  المحرك يمدّد لبقية الخانات الميك ما دامت تفتقر إلى تعبئة.
  *  ولا يُكرر خماسيًا كاملًا: عند إتمام التذكرة تُنشئ مفتاح التذكرة وتُرفض النسخة المكررة. */
-export async function genererMoteur({ ordre, discipline, ignored, lignes, db, departs }) {
+export async function genererMoteur({ ordre, discipline, ignored, lignes, db, departs, hippodrome, distance }) {
   const disc = discipline === 'TOUS' ? null : discipline
-  const patterns = patternsFromArchive(db, disc, null, departs)
+  const patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null)
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
 
@@ -240,21 +260,29 @@ export function statsParPosition(db, departs) {
   return res
 }
 
-export function exclusionsParStats({ ordre, discipline, db, departs }) {
+export function exclusionsParStats({ ordre, discipline, db, departs, hippodrome, distance }) {
   const disc = discipline === 'TOUS' ? null : discipline
-  const collect = (onlyDisc) => {
+  const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
     for (const e of Object.values(db || {})) {
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
       else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
+      if (onlyHippo && !memeHippo(e.hippodrome, onlyHippo)) continue
+      if (onlyDist != null && !memeDistance(e.distance, onlyDist)) continue
       out.push({ slots: attributionSlots(e.synthese, e.runners), arrivee: e.arrivee })
     }
     return out
   }
-  const itemsDisc = collect(disc)
-  const base = (disc && itemsDisc.length < 8) ? collect(null) : (itemsDisc.length ? itemsDisc : collect(null))
+  // Contexte: hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout
+  let base = []
+  if (hippodrome && disc && distance != null) { const a = collect(disc, hippodrome, distance); if (a.length >= 4) base = a }
+  if (!base.length && hippodrome && disc) { const a = collect(disc, hippodrome, null); if (a.length >= 6) base = a }
+  if (!base.length && disc && distance != null) { const a = collect(disc, null, distance); if (a.length >= 6) base = a }
+  if (!base.length && disc) base = collect(disc, null, null)
+  if (!base.length && hippodrome) base = collect(null, hippodrome, null)
+  if (!base.length) base = collect(null, null, null)
 
   const slotStat = {}
   const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat[sl] }
@@ -266,37 +294,45 @@ export function exclusionsParStats({ ordre, discipline, db, departs }) {
   const list = (Array.isArray(ordre) ? ordre : []).map((c) => {
     const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
     const seen = st.seen || 1
-    return { num: c.num, slot: c.slot, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen, win: st.win, top3: st.top3 }
+    return { num: c.num, slot: c.slot, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen, win: st.win, top3: st.top3, top5: st.top5 }
   })
 
-  // D?laiss?s = les plus faibles par top3 r?el dans la zone demand?e (pas "combo r?p?t?e", pas al?atoire).
+  // Délaissés = les plus faibles par présence TOP5 dans le contexte (archive + hippodrome), suggestion seulement.
   const pick = (min, max, n) => list
     .filter((x) => x.slot >= min && x.slot <= max)
     .slice()
-    .sort((a, b) => a.top3R - b.top3R || a.top5R - b.top5R || a.winR - b.winR || b.slot - a.slot || a.num - b.num)
+    .sort((a, b) => a.top5R - b.top5R || a.top3R - b.top3R || a.winR - b.winR || b.slot - a.slot || a.num - b.num)
     .slice(0, n)
 
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, db, departs }) {
+export function choisirPredictions({ ordre, discipline, db, departs, hippodrome, distance }) {
   const disc = discipline === 'TOUS' ? null : discipline
   if (!Array.isArray(ordre) || !ordre.length) return null
 
-  const collect = (onlyDisc) => {
+  const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
     for (const e of Object.values(db || {})) {
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
       else if (onlyDisc && normDiscipline(e.discipline) !== onlyDisc) continue
+      if (onlyHippo && !memeHippo(e.hippodrome, onlyHippo)) continue
+      if (onlyDist != null && !memeDistance(e.distance, onlyDist)) continue
       out.push({ slots: attributionSlots(e.synthese, e.runners), arrivee: e.arrivee })
     }
     return out
   }
 
-  const itemsDisc = collect(disc)
-  const base = (disc && itemsDisc.length < 8) ? collect(null) : (itemsDisc.length ? itemsDisc : collect(null))
+  // Contexte: hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout
+  let base = []
+  if (hippodrome && disc && distance != null) { const a = collect(disc, hippodrome, distance); if (a.length >= 4) base = a }
+  if (!base.length && hippodrome && disc) { const a = collect(disc, hippodrome, null); if (a.length >= 6) base = a }
+  if (!base.length && disc && distance != null) { const a = collect(disc, null, distance); if (a.length >= 6) base = a }
+  if (!base.length && disc) base = collect(disc, null, null)
+  if (!base.length && hippodrome) base = collect(null, hippodrome, null)
+  if (!base.length) base = collect(null, null, null)
 
   const slotStat = {}
   const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat[sl] }
@@ -311,20 +347,21 @@ export function choisirPredictions({ ordre, discipline, db, departs }) {
     return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen }
   })
 
-  const byW = (a,b)=> b.winR-a.winR || b.top3R-a.top3R || b.top5R-a.top5R || a.slot-b.slot
-  const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.winR-a.winR || a.slot-b.slot
+  // Critère: PLUS PRÉSENT DANS LE QUINTÉ (top5) selon l'archive du contexte. Pas "le plus haut winR".
+  const byT5 = (a,b)=> b.top5R-a.top5R || b.top5-a.top5 || b.top3R-a.top3R || b.winR-a.winR || a.slot-b.slot
+  const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.top5-a.top5 || b.winR-a.winR || a.slot-b.slot
 
-  // Podium vient des zones P1-P4 / P5-P8 / P9-P10+ (constat archive). Pas "combo la plus r?p?t?e".
-  const g1 = ([...scored].filter(x=>x.slot<=4).sort(byW)[0] || [...scored].sort(byW)[0])?.num
-  const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byW)[0] || [...scored].filter(x=>x.num!==g1).sort(byW)[0])?.num ?? g1
+  // Zones P1-P4 / P5-P8 / P9+ (constat archive), choisies par présence quinté dans le contexte.
+  const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
+  const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0] || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
 
-  const pickZone = (min,max,exclude=[]) => [...scored].filter(x=>x.slot>=min && x.slot<=max && !exclude.includes(x.num)).sort(byT3)[0]
+  const pickZone = (min,max,exclude=[]) => [...scored].filter(x=>x.slot>=min && x.slot<=max && !exclude.includes(x.num)).sort(byT5)[0]
   const z1 = pickZone(1,4,[])
   const z2 = pickZone(5,8,[z1?.num].filter(Boolean))
   const z3 = pickZone(9,16,[z1?.num,z2?.num].filter(Boolean))
   const trio = [z1,z2,z3].filter(Boolean)
-  for (const c of [...scored].sort(byT3)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
-  const trio1 = trio.slice(0,3).sort(byW).map(x=>x.num)
+  for (const c of [...scored].sort(byT5)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
+  const trio1 = trio.slice(0,3).sort(byT3).map(x=>x.num)
 
   return {
     trio1,

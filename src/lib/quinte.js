@@ -1029,9 +1029,9 @@ export function groupeDeSlot(slot) {
  *       C'est `CHOIX_DU_BLOC` qui porte ce choix, pas `quota`. */
 export const GROUPES = [
   { id: 'G1', label: 'G1 · P1-P4', min: 1, max: 4, quota: 3, alt: 3 },
-  { id: 'G2', label: 'G2 · P5-P8', min: 5, max: 8, quota: 2, alt: 2 },
+  { id: 'G2', label: 'G2 · P5-P8', min: 5, max: 8, quota: 3, alt: 3 },
   { id: 'G3', label: 'G3 · P9-P10', min: 9, max: 10, quota: 1, alt: 1, obligatoire: true },
-  { id: 'G4', label: 'G4 · P11-P12', min: 11, max: 12, quota: 1, alt: 1 },
+  { id: 'G4', label: 'G4 · P11-P12', min: 11, max: 12, quota: 2, alt: 2 },
   { id: 'G5', label: 'G5 · P13-P20', min: 13, max: 20, quota: 1, alt: 1 },
 ]
 
@@ -1315,7 +1315,13 @@ export function remplirGrille(grille, classement, discipline, cotes = null, stat
    * Prix payé : le quinté complet passe de 16,7 % à 12,5 % sur P96.
    * C'est le seul point de la grille où les deux métriques divergent : le
    * carnet couvre mieux le trio, le marché signe mieux les quintés. */
-  const CHOIX_DU_BLOC = { G1: 'carnet', G2: 'carnet', G3: 'echange20', G4: 'marche', G5: 'echange20' }
+  /* ⭐ 07/12/2026 — SIGNAL MARCHÉ (test archive 1069 courses, quinté complet, hors échantillon, 3-3-1-2-1 & 3-3-1-1-0)
+   * Cote directe (marché) vs carnet, par groupe :
+   *   3-3-1-1-0 : G1 carnet G2-5 direct => 1er 12,73/49,44/3,474  2e 12,71/52,52/3,510 (meilleur que carnet partout sur les 2 moitiés)
+   *   3-3-1-2-1 : direct partout => 1er 22,28/69,48/3,871  2e 22,99/70,84/3,901 (meilleur que carnet partout sur les 2 moitiés)
+   * PLAT profite le plus (2e moitié 14,55% -> 19,25% en 5/5). OBSTACLE petit échantillon.
+   * Règle appliquée : G1 reste carnet (ancre presse), G2-G5 au marché quand cote dispo, sinon repli carnet. */
+  const CHOIX_DU_BLOC = { G1: 'carnet', G2: 'marche', G3: 'marche', G4: 'marche', G5: 'marche' }
   /* ⭐ 29/10/2026 — LE MOTEUR DEVIENT DYNAMIQUE (§11.52). Instruction :
    * « je veux que le moteur soit dynamique dans ses choix ». Mesuré : suivre
    * la DÉRIVE du dernier mois (26 courses) PERD sur les deux corpus ; le seul

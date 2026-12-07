@@ -1,0 +1,38 @@
+{
+ "protocol": {
+  "from": "2026-08-01",
+  "to": "2026-09-01",
+  "races": 5,
+  "nudge": 0.06,
+  "min_runners": 14,
+  "seed": 3,
+  "entrypoint": "dna_course_tickets (le vrai)"
+ },
+ "metrics": {
+  "top1_win": 0.0,
+  "top1_top3": 60.0,
+  "top1_top5": 80.0,
+  "top1_rank_mean": 2.8,
+  "top5_hits_mean": 1.6,
+  "winner_top5": 20.0,
+  "pair6_exact": 20.0,
+  "pair6_has_winner": 40.0,
+  "trio6_exact": 20.0,
+  "trio6_has_winner": 40.0,
+  "trio_single_exact": 0.0,
+  "trio_single_ordered": 0.0,
+  "trio_single_top5": 20.0,
+  "zoneA_exact": 0.0,
+  "couple5_exact": 20.0,
+  "trio8_exact": 20.0,
+  "outsider_recall": 0.5,
+  "tocard_recall": 0.429,
+  "outsider_targets": 12,
+  "tocard_targets": 7,
+  "market_top1_win": 0.0,
+  "market_top1_top5": 60.0,
+  "market_top5_hits_mean": 1.6,
+  "market_pair6_exact": 20.0,
+  "market_trio6_exact": 0.0
+ }
+}

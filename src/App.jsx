@@ -52,8 +52,6 @@ export default function App(){
         <Route path="/r/:slug" element={<Portail cle="article"><Article /></Portail>} />
         <Route path="/race/:id" element={<Portail cle="article"><Article /></Portail>} />
 
-        {/* /quinte : masquée (demande utilisateur) — redirigée vers l'accueil. */}
-        <Route path="/quinte" element={<Navigate to="/" replace />} />
 
         <Route path="/generateur-bahja-turf" element={<Portail cle="analyse"><GenerateurBahjaTurf /></Portail>} />
 

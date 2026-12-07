@@ -61,3 +61,7 @@ Desktop.ini
 .vercelignore
 .env*
 .recours.json
+
+# -- dumps bruts PMU (labo local, 50 Mo) ----------------
+ARCHIVE-QUINTE/
+*.bak

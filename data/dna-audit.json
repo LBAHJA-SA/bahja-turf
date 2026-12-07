@@ -1,0 +1,916 @@
+{
+ "protocol": {
+  "from": "2026-02-01",
+  "to": "2026-10-01",
+  "races": 2966,
+  "months": [
+   {
+    "month": "2026-02",
+    "test": 357,
+    "done": 357
+   },
+   {
+    "month": "2026-03",
+    "test": 369,
+    "done": 369
+   },
+   {
+    "month": "2026-04",
+    "test": 378,
+    "done": 378
+   },
+   {
+    "month": "2026-05",
+    "test": 358,
+    "done": 358
+   },
+   {
+    "month": "2026-06",
+    "test": 364,
+    "done": 364
+   },
+   {
+    "month": "2026-07",
+    "test": 372,
+    "done": 372
+   },
+   {
+    "month": "2026-08",
+    "test": 386,
+    "done": 386
+   },
+   {
+    "month": "2026-09",
+    "test": 382,
+    "done": 382
+   }
+  ],
+  "seed": 42,
+  "max_per_month": 400,
+  "nudges": [
+   0.06,
+   0.4
+  ],
+  "note": "profils reconstruits avant chaque mois ; aucune course ne sert à ses propres statistiques"
+ },
+ "metrics": {
+  "races": 2966,
+  "market": {
+   "top1_win": 31.9,
+   "top1_top3": 65.1,
+   "top1_top5": 82.3,
+   "top1_top10": 97.6,
+   "top3_exact": 12.5,
+   "top3_hits_mean": 1.634,
+   "top3_ge2": 58.9,
+   "podium_in_top5": 43.5,
+   "top5_hits_mean": 3.451,
+   "top5_ge4": 52.6,
+   "winner_in_top5": 80.1,
+   "winner_in_top8": 93.0,
+   "couple_exact": 16.7,
+   "trio_exact": 12.5,
+   "trio_top5": 43.5,
+   "ticket_couple5": 47.4,
+   "ticket_trio8": 44.4,
+   "spearman": 0.436,
+   "top1_rank_mean": 3.307,
+   "top1_rank_buckets": {
+    "1": 31.9,
+    "2-3": 33.2,
+    "4-5": 17.2,
+    "6-10": 15.3,
+    "11+": 2.4,
+    "absent": 0.0
+   }
+  },
+  "e06": {
+   "nudge": 0.06,
+   "top1_win": 32.2,
+   "top1_top3": 65.4,
+   "top1_top5": 82.4,
+   "top1_top10": 97.7,
+   "top3_exact": 11.7,
+   "top3_hits_mean": 1.622,
+   "top3_ge2": 58.3,
+   "podium_in_top5": 43.0,
+   "top5_hits_mean": 3.44,
+   "top5_ge4": 51.8,
+   "winner_in_top5": 79.8,
+   "winner_in_top8": 93.1,
+   "couple_exact": 15.9,
+   "couple_top5": 60.9,
+   "trio_exact": 11.7,
+   "trio_top5": 43.0,
+   "ticket_couple5": 47.1,
+   "ticket_trio8": 44.4,
+   "spearman": 0.433,
+   "top1_rank_mean": 3.28,
+   "top1_rank_buckets": {
+    "1": 32.2,
+    "2-3": 33.2,
+    "4-5": 17.0,
+    "6-10": 15.3,
+    "11+": 2.3,
+    "absent": 0.0
+   },
+   "vs_market_top1": {
+    "engine_only": 81,
+    "market_only": 71,
+    "chi2": 0.533,
+    "p": 0.4654,
+    "delta_pts": 0.3
+   },
+   "bootstrap_top5_hits": {
+    "n": 2966,
+    "mean": -0.0115,
+    "ci90": [
+     -0.0226,
+     -0.0007
+    ],
+    "share_positive": 0.0587,
+    "share_negative": 0.0695
+   },
+   "bootstrap_top3_hits": {
+    "n": 2966,
+    "mean": -0.0125,
+    "ci90": [
+     -0.0219,
+     -0.0027
+    ],
+    "share_positive": 0.0445,
+    "share_negative": 0.057
+   },
+   "bootstrap_ticket_trio8": {
+    "n": 2966,
+    "mean": -0.0003,
+    "ci90": [
+     -0.0044,
+     0.0037
+    ],
+    "share_positive": 0.0088,
+    "share_negative": 0.0091
+   }
+  },
+  "e40": {
+   "nudge": 0.4,
+   "top1_win": 28.9,
+   "top1_top3": 62.3,
+   "top1_top5": 80.8,
+   "top1_top10": 97.6,
+   "top3_exact": 10.3,
+   "top3_hits_mean": 1.563,
+   "top3_ge2": 55.4,
+   "podium_in_top5": 39.8,
+   "top5_hits_mean": 3.379,
+   "top5_ge4": 49.8,
+   "winner_in_top5": 77.8,
+   "winner_in_top8": 92.0,
+   "couple_exact": 14.1,
+   "couple_top5": 58.2,
+   "trio_exact": 10.3,
+   "trio_top5": 39.8,
+   "ticket_couple5": 47.0,
+   "ticket_trio8": 43.7,
+   "spearman": 0.397,
+   "top1_rank_mean": 3.462,
+   "top1_rank_buckets": {
+    "1": 28.9,
+    "2-3": 33.4,
+    "4-5": 18.4,
+    "6-10": 16.9,
+    "11+": 2.4,
+    "absent": 0.0
+   },
+   "vs_market_top1": {
+    "engine_only": 152,
+    "market_only": 240,
+    "chi2": 19.309,
+    "p": 0.0,
+    "delta_pts": -3.0
+   },
+   "bootstrap_top5_hits": {
+    "n": 2966,
+    "mean": -0.0725,
+    "ci90": [
+     -0.09,
+     -0.055
+    ],
+    "share_positive": 0.1163,
+    "share_negative": 0.179
+   },
+   "bootstrap_top3_hits": {
+    "n": 2966,
+    "mean": -0.0708,
+    "ci90": [
+     -0.0877,
+     -0.0539
+    ],
+    "share_positive": 0.1049,
+    "share_negative": 0.1706
+   },
+   "bootstrap_ticket_trio8": {
+    "n": 2966,
+    "mean": -0.0078,
+    "ci90": [
+     -0.0142,
+     -0.0017
+    ],
+    "share_positive": 0.0172,
+    "share_negative": 0.0249
+   }
+  }
+ },
+ "by_discipline": {
+  "PLAT": {
+   "races": 1421,
+   "market": {
+    "top1_win": 29.7,
+    "top1_top3": 61.9,
+    "top1_top5": 79.7,
+    "top1_top10": 96.6,
+    "top3_exact": 11.2,
+    "top3_hits_mean": 1.607,
+    "top3_ge2": 56.7,
+    "podium_in_top5": 40.0,
+    "top5_hits_mean": 3.401,
+    "top5_ge4": 50.0,
+    "winner_in_top5": 79.2,
+    "winner_in_top8": 93.8,
+    "couple_exact": 14.9,
+    "trio_exact": 11.2,
+    "trio_top5": 40.0,
+    "ticket_couple5": 44.3,
+    "ticket_trio8": 39.3,
+    "spearman": 0.435,
+    "top1_rank_mean": 3.517,
+    "top1_rank_buckets": {
+     "1": 29.7,
+     "2-3": 32.2,
+     "4-5": 17.7,
+     "6-10": 17.0,
+     "11+": 3.4,
+     "absent": 0.0
+    }
+   },
+   "e06": {
+    "nudge": 0.06,
+    "top1_win": 30.3,
+    "top1_top3": 63.5,
+    "top1_top5": 80.1,
+    "top1_top10": 96.8,
+    "top3_exact": 10.6,
+    "top3_hits_mean": 1.586,
+    "top3_ge2": 54.8,
+    "podium_in_top5": 39.1,
+    "top5_hits_mean": 3.381,
+    "top5_ge4": 48.9,
+    "winner_in_top5": 78.7,
+    "winner_in_top8": 94.1,
+    "couple_exact": 14.1,
+    "couple_top5": 59.0,
+    "trio_exact": 10.6,
+    "trio_top5": 39.1,
+    "ticket_couple5": 43.9,
+    "ticket_trio8": 39.3,
+    "spearman": 0.433,
+    "top1_rank_mean": 3.438,
+    "top1_rank_buckets": {
+     "1": 30.3,
+     "2-3": 33.1,
+     "4-5": 16.6,
+     "6-10": 16.7,
+     "11+": 3.2,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 46,
+     "market_only": 37,
+     "chi2": 0.771,
+     "p": 0.3799,
+     "delta_pts": 0.6
+    },
+    "bootstrap_top5_hits": {
+     "n": 1421,
+     "mean": -0.0204,
+     "ci90": [
+      -0.038,
+      -0.0028
+     ],
+     "share_positive": 0.069,
+     "share_negative": 0.0873
+    },
+    "bootstrap_top3_hits": {
+     "n": 1421,
+     "mean": -0.0211,
+     "ci90": [
+      -0.0359,
+      -0.0063
+     ],
+     "share_positive": 0.05,
+     "share_negative": 0.0711
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 1421,
+     "mean": -0.0007,
+     "ci90": [
+      -0.0063,
+      0.0049
+     ],
+     "share_positive": 0.0084,
+     "share_negative": 0.0091
+    }
+   },
+   "e40": {
+    "nudge": 0.4,
+    "top1_win": 26.2,
+    "top1_top3": 59.0,
+    "top1_top5": 77.3,
+    "top1_top10": 96.8,
+    "top3_exact": 9.0,
+    "top3_hits_mean": 1.508,
+    "top3_ge2": 51.4,
+    "podium_in_top5": 35.7,
+    "top5_hits_mean": 3.303,
+    "top5_ge4": 46.0,
+    "winner_in_top5": 75.4,
+    "winner_in_top8": 92.0,
+    "couple_exact": 12.7,
+    "couple_top5": 54.8,
+    "trio_exact": 9.0,
+    "trio_top5": 35.7,
+    "ticket_couple5": 44.0,
+    "ticket_trio8": 38.4,
+    "spearman": 0.393,
+    "top1_rank_mean": 3.685,
+    "top1_rank_buckets": {
+     "1": 26.2,
+     "2-3": 32.7,
+     "4-5": 18.3,
+     "6-10": 19.6,
+     "11+": 3.2,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 79,
+     "market_only": 128,
+     "chi2": 11.13,
+     "p": 0.0008,
+     "delta_pts": -3.5
+    },
+    "bootstrap_top5_hits": {
+     "n": 1421,
+     "mean": -0.0978,
+     "ci90": [
+      -0.1246,
+      -0.0711
+     ],
+     "share_positive": 0.1224,
+     "share_negative": 0.2027
+    },
+    "bootstrap_top3_hits": {
+     "n": 1421,
+     "mean": -0.0985,
+     "ci90": [
+      -0.1239,
+      -0.0725
+     ],
+     "share_positive": 0.1105,
+     "share_negative": 0.202
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 1421,
+     "mean": -0.0099,
+     "ci90": [
+      -0.019,
+      -0.0007
+     ],
+     "share_positive": 0.0176,
+     "share_negative": 0.0274
+    }
+   }
+  },
+  "ATTELE": {
+   "races": 1262,
+   "market": {
+    "top1_win": 35.4,
+    "top1_top3": 68.9,
+    "top1_top5": 85.0,
+    "top1_top10": 98.4,
+    "top3_exact": 13.6,
+    "top3_hits_mean": 1.658,
+    "top3_ge2": 61.2,
+    "podium_in_top5": 46.2,
+    "top5_hits_mean": 3.472,
+    "top5_ge4": 54.1,
+    "winner_in_top5": 80.3,
+    "winner_in_top8": 92.0,
+    "couple_exact": 19.1,
+    "trio_exact": 13.6,
+    "trio_top5": 46.2,
+    "ticket_couple5": 50.9,
+    "ticket_trio8": 49.7,
+    "spearman": 0.451,
+    "top1_rank_mean": 3.067,
+    "top1_rank_buckets": {
+     "1": 35.4,
+     "2-3": 33.5,
+     "4-5": 16.1,
+     "6-10": 13.4,
+     "11+": 1.6,
+     "absent": 0.0
+    }
+   },
+   "e06": {
+    "nudge": 0.06,
+    "top1_win": 34.7,
+    "top1_top3": 67.7,
+    "top1_top5": 84.7,
+    "top1_top10": 98.6,
+    "top3_exact": 12.7,
+    "top3_hits_mean": 1.653,
+    "top3_ge2": 61.6,
+    "podium_in_top5": 46.2,
+    "top5_hits_mean": 3.47,
+    "top5_ge4": 53.2,
+    "winner_in_top5": 80.0,
+    "winner_in_top8": 92.0,
+    "couple_exact": 17.7,
+    "couple_top5": 62.0,
+    "trio_exact": 12.7,
+    "trio_top5": 46.2,
+    "ticket_couple5": 50.6,
+    "ticket_trio8": 49.6,
+    "spearman": 0.444,
+    "top1_rank_mean": 3.117,
+    "top1_rank_buckets": {
+     "1": 34.7,
+     "2-3": 33.0,
+     "4-5": 17.0,
+     "6-10": 13.9,
+     "11+": 1.4,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 22,
+     "market_only": 31,
+     "chi2": 1.208,
+     "p": 0.2718,
+     "delta_pts": -0.7
+    },
+    "bootstrap_top5_hits": {
+     "n": 1262,
+     "mean": -0.0024,
+     "ci90": [
+      -0.0174,
+      0.0127
+     ],
+     "share_positive": 0.0499,
+     "share_negative": 0.0531
+    },
+    "bootstrap_top3_hits": {
+     "n": 1262,
+     "mean": -0.0048,
+     "ci90": [
+      -0.0182,
+      0.0087
+     ],
+     "share_positive": 0.0396,
+     "share_negative": 0.0444
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 1262,
+     "mean": -0.0008,
+     "ci90": [
+      -0.0071,
+      0.0055
+     ],
+     "share_positive": 0.0087,
+     "share_negative": 0.0095
+    }
+   },
+   "e40": {
+    "nudge": 0.4,
+    "top1_win": 32.2,
+    "top1_top3": 66.0,
+    "top1_top5": 84.2,
+    "top1_top10": 98.3,
+    "top3_exact": 11.7,
+    "top3_hits_mean": 1.62,
+    "top3_ge2": 59.5,
+    "podium_in_top5": 42.9,
+    "top5_hits_mean": 3.428,
+    "top5_ge4": 52.1,
+    "winner_in_top5": 79.6,
+    "winner_in_top8": 91.7,
+    "couple_exact": 15.8,
+    "couple_top5": 61.3,
+    "trio_exact": 11.7,
+    "trio_top5": 42.9,
+    "ticket_couple5": 50.3,
+    "ticket_trio8": 49.0,
+    "spearman": 0.411,
+    "top1_rank_mean": 3.242,
+    "top1_rank_buckets": {
+     "1": 32.2,
+     "2-3": 33.8,
+     "4-5": 18.1,
+     "6-10": 14.2,
+     "11+": 1.7,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 55,
+     "market_only": 96,
+     "chi2": 10.596,
+     "p": 0.0011,
+     "delta_pts": -3.2
+    },
+    "bootstrap_top5_hits": {
+     "n": 1262,
+     "mean": -0.0444,
+     "ci90": [
+      -0.0689,
+      -0.0198
+     ],
+     "share_positive": 0.1117,
+     "share_negative": 0.1545
+    },
+    "bootstrap_top3_hits": {
+     "n": 1262,
+     "mean": -0.038,
+     "ci90": [
+      -0.0618,
+      -0.0143
+     ],
+     "share_positive": 0.1038,
+     "share_negative": 0.1387
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 1262,
+     "mean": -0.0071,
+     "ci90": [
+      -0.0158,
+      0.0016
+     ],
+     "share_positive": 0.0158,
+     "share_negative": 0.023
+    }
+   }
+  },
+  "MONTE": {
+   "races": 163,
+   "market": {
+    "top1_win": 32.5,
+    "top1_top3": 65.6,
+    "top1_top5": 84.0,
+    "top1_top10": 98.8,
+    "top3_exact": 12.3,
+    "top3_hits_mean": 1.632,
+    "top3_ge2": 60.1,
+    "podium_in_top5": 52.8,
+    "top5_hits_mean": 3.644,
+    "top5_ge4": 62.0,
+    "winner_in_top5": 84.7,
+    "winner_in_top8": 91.4,
+    "couple_exact": 16.0,
+    "trio_exact": 12.3,
+    "trio_top5": 52.8,
+    "ticket_couple5": 49.7,
+    "ticket_trio8": 49.7,
+    "spearman": 0.372,
+    "top1_rank_mean": 3.178,
+    "top1_rank_buckets": {
+     "1": 32.5,
+     "2-3": 33.1,
+     "4-5": 18.4,
+     "6-10": 14.7,
+     "11+": 1.2,
+     "absent": 0.0
+    }
+   },
+   "e06": {
+    "nudge": 0.06,
+    "top1_win": 34.4,
+    "top1_top3": 65.6,
+    "top1_top5": 83.4,
+    "top1_top10": 98.8,
+    "top3_exact": 11.7,
+    "top3_hits_mean": 1.638,
+    "top3_ge2": 60.7,
+    "podium_in_top5": 52.1,
+    "top5_hits_mean": 3.632,
+    "top5_ge4": 62.6,
+    "winner_in_top5": 85.3,
+    "winner_in_top8": 91.4,
+    "couple_exact": 17.8,
+    "couple_top5": 67.5,
+    "trio_exact": 11.7,
+    "trio_top5": 52.1,
+    "ticket_couple5": 47.9,
+    "ticket_trio8": 50.3,
+    "spearman": 0.377,
+    "top1_rank_mean": 3.16,
+    "top1_rank_buckets": {
+     "1": 34.4,
+     "2-3": 31.3,
+     "4-5": 17.8,
+     "6-10": 15.3,
+     "11+": 1.2,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 6,
+     "market_only": 3,
+     "chi2": 0.444,
+     "p": 0.505,
+     "delta_pts": 1.9
+    },
+    "bootstrap_top5_hits": {
+     "n": 163,
+     "mean": -0.0123,
+     "ci90": [
+      -0.0552,
+      0.0245
+     ],
+     "share_positive": 0.0429,
+     "share_negative": 0.0552
+    },
+    "bootstrap_top3_hits": {
+     "n": 163,
+     "mean": 0.0061,
+     "ci90": [
+      -0.0307,
+      0.0429
+     ],
+     "share_positive": 0.0429,
+     "share_negative": 0.0368
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 163,
+     "mean": 0.0061,
+     "ci90": [
+      -0.0123,
+      0.0245
+     ],
+     "share_positive": 0.0123,
+     "share_negative": 0.0061
+    }
+   },
+   "e40": {
+    "nudge": 0.4,
+    "top1_win": 30.7,
+    "top1_top3": 63.2,
+    "top1_top5": 81.6,
+    "top1_top10": 98.8,
+    "top3_exact": 9.8,
+    "top3_hits_mean": 1.577,
+    "top3_ge2": 56.4,
+    "podium_in_top5": 47.9,
+    "top5_hits_mean": 3.552,
+    "top5_ge4": 58.9,
+    "winner_in_top5": 80.4,
+    "winner_in_top8": 92.6,
+    "couple_exact": 13.5,
+    "couple_top5": 62.6,
+    "trio_exact": 9.8,
+    "trio_top5": 47.9,
+    "ticket_couple5": 49.1,
+    "ticket_trio8": 48.5,
+    "spearman": 0.348,
+    "top1_rank_mean": 3.331,
+    "top1_rank_buckets": {
+     "1": 30.7,
+     "2-3": 32.5,
+     "4-5": 18.4,
+     "6-10": 17.2,
+     "11+": 1.2,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 8,
+     "market_only": 11,
+     "chi2": 0.211,
+     "p": 0.6464,
+     "delta_pts": -1.8
+    },
+    "bootstrap_top5_hits": {
+     "n": 163,
+     "mean": -0.092,
+     "ci90": [
+      -0.1656,
+      -0.0245
+     ],
+     "share_positive": 0.1104,
+     "share_negative": 0.2025
+    },
+    "bootstrap_top3_hits": {
+     "n": 163,
+     "mean": -0.0552,
+     "ci90": [
+      -0.1166,
+      0.0061
+     ],
+     "share_positive": 0.0859,
+     "share_negative": 0.1411
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 163,
+     "mean": -0.0123,
+     "ci90": [
+      -0.0368,
+      0.0123
+     ],
+     "share_positive": 0.0123,
+     "share_negative": 0.0245
+    }
+   }
+  },
+  "HAIE": {
+   "races": 74,
+   "market": {
+    "top1_win": 14.9,
+    "top1_top3": 60.8,
+    "top1_top5": 82.4,
+    "top1_top10": 98.6,
+    "top3_exact": 17.6,
+    "top3_hits_mean": 1.689,
+    "top3_ge2": 59.5,
+    "podium_in_top5": 37.8,
+    "top5_hits_mean": 3.446,
+    "top5_ge4": 52.7,
+    "winner_in_top5": 82.4,
+    "winner_in_top8": 94.6,
+    "couple_exact": 14.9,
+    "trio_exact": 17.6,
+    "trio_top5": 37.8,
+    "ticket_couple5": 40.5,
+    "ticket_trio8": 39.2,
+    "spearman": 0.346,
+    "top1_rank_mean": 3.541,
+    "top1_rank_buckets": {
+     "1": 14.9,
+     "2-3": 45.9,
+     "4-5": 21.6,
+     "6-10": 16.2,
+     "11+": 1.4,
+     "absent": 0.0
+    }
+   },
+   "e06": {
+    "nudge": 0.06,
+    "top1_win": 20.3,
+    "top1_top3": 64.9,
+    "top1_top5": 85.1,
+    "top1_top10": 98.6,
+    "top3_exact": 16.2,
+    "top3_hits_mean": 1.676,
+    "top3_ge2": 60.8,
+    "podium_in_top5": 37.8,
+    "top5_hits_mean": 3.5,
+    "top5_ge4": 55.4,
+    "winner_in_top5": 82.4,
+    "winner_in_top8": 94.6,
+    "couple_exact": 16.2,
+    "couple_top5": 56.8,
+    "trio_exact": 16.2,
+    "trio_top5": 37.8,
+    "ticket_couple5": 43.2,
+    "ticket_trio8": 40.5,
+    "spearman": 0.361,
+    "top1_rank_mean": 3.297,
+    "top1_rank_buckets": {
+     "1": 20.3,
+     "2-3": 44.6,
+     "4-5": 20.3,
+     "6-10": 13.5,
+     "11+": 1.4,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 4,
+     "market_only": 0,
+     "chi2": 2.25,
+     "p": 0.1336,
+     "delta_pts": 5.4
+    },
+    "bootstrap_top5_hits": {
+     "n": 74,
+     "mean": 0.0541,
+     "ci90": [
+      0.0135,
+      0.0946
+     ],
+     "share_positive": 0.0541,
+     "share_negative": 0.0
+    },
+    "bootstrap_top3_hits": {
+     "n": 74,
+     "mean": -0.0135,
+     "ci90": [
+      -0.0676,
+      0.0405
+     ],
+     "share_positive": 0.027,
+     "share_negative": 0.0405
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 74,
+     "mean": 0.0135,
+     "ci90": [
+      0.0,
+      0.0405
+     ],
+     "share_positive": 0.0135,
+     "share_negative": 0.0
+    }
+   },
+   "e40": {
+    "nudge": 0.4,
+    "top1_win": 21.6,
+    "top1_top3": 60.8,
+    "top1_top5": 86.5,
+    "top1_top10": 98.6,
+    "top3_exact": 12.2,
+    "top3_hits_mean": 1.595,
+    "top3_ge2": 58.1,
+    "podium_in_top5": 41.9,
+    "top5_hits_mean": 3.473,
+    "top5_ge4": 55.4,
+    "winner_in_top5": 82.4,
+    "winner_in_top8": 94.6,
+    "couple_exact": 17.6,
+    "couple_top5": 55.4,
+    "trio_exact": 12.2,
+    "trio_top5": 41.9,
+    "ticket_couple5": 40.5,
+    "ticket_trio8": 41.9,
+    "spearman": 0.338,
+    "top1_rank_mean": 3.27,
+    "top1_rank_buckets": {
+     "1": 21.6,
+     "2-3": 39.2,
+     "4-5": 25.7,
+     "6-10": 12.2,
+     "11+": 1.4,
+     "absent": 0.0
+    },
+    "vs_market_top1": {
+     "engine_only": 7,
+     "market_only": 2,
+     "chi2": 1.778,
+     "p": 0.1824,
+     "delta_pts": 6.7
+    },
+    "bootstrap_top5_hits": {
+     "n": 74,
+     "mean": 0.027,
+     "ci90": [
+      -0.0676,
+      0.1216
+     ],
+     "share_positive": 0.1081,
+     "share_negative": 0.0676
+    },
+    "bootstrap_top3_hits": {
+     "n": 74,
+     "mean": -0.0946,
+     "ci90": [
+      -0.1892,
+      0.0
+     ],
+     "share_positive": 0.0676,
+     "share_negative": 0.1486
+    },
+    "bootstrap_ticket_trio8": {
+     "n": 74,
+     "mean": 0.027,
+     "ci90": [
+      0.0,
+      0.0541
+     ],
+     "share_positive": 0.027,
+     "share_negative": 0.0
+    }
+   }
+  }
+ },
+ "verdict": {
+  "market_top1_win": 31.9,
+  "engine_top1_win": {
+   "e06": 32.2,
+   "e40": 28.9
+  },
+  "market_top5_hits": 3.451,
+  "engine_top5_hits": {
+   "e06": 3.44,
+   "e40": 3.379
+  },
+  "market_spearman": 0.436,
+  "engine_spearman": {
+   "e06": 0.433,
+   "e40": 0.397
+  },
+  "best_engine_nudge": "e06"
+ }
+}

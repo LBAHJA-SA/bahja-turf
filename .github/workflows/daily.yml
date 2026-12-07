@@ -2,9 +2,12 @@ name: Daily Quinté archive
 
 on:
   schedule:
-    # 00:00 Europe/Paris (CET/CEST)
-    - cron: '0 22 * * *'
-    - cron: '0 23 * * *'
+    # 17:00 Europe/Paris (CET/CEST) — tous les jours sauf vendredi
+    - cron: '0 15 * * 0-4,6'
+    - cron: '0 16 * * 0-4,6'
+    # 20:00 Europe/Paris (CET/CEST) — vendredi
+    - cron: '0 18 * * 5'
+    - cron: '0 19 * * 5'
   workflow_dispatch:
 
 permissions:

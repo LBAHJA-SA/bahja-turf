@@ -1,0 +1,33 @@
+{
+ "protocol": {
+  "from": "2026-05-01",
+  "to": "2026-10-01",
+  "races": 120,
+  "nudge": 0.0,
+  "min_runners": 14,
+  "seed": 7,
+  "entrypoint": "dna_course_tickets (le vrai)"
+ },
+ "metrics": {
+  "top1_win": 22.5,
+  "top1_top3": 59.2,
+  "top1_top5": 72.5,
+  "top1_rank_mean": 3.81,
+  "top5_hits_mean": 2.692,
+  "winner_top5": 64.2,
+  "pair6_exact": 24.2,
+  "pair6_has_winner": 65.8,
+  "trio6_exact": 14.2,
+  "trio6_has_winner": 71.7,
+  "trio_single_exact": 3.3,
+  "trio_single_ordered": 1.7,
+  "trio_single_top5": 15.8,
+  "zoneA_exact": 3.3,
+  "couple5_exact": 25.8,
+  "trio8_exact": 20.8,
+  "outsider_recall": 0.562,
+  "tocard_recall": 0.581,
+  "outsider_targets": 217,
+  "tocard_targets": 117
+ }
+}

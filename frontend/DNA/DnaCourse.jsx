@@ -613,17 +613,16 @@ export default function DnaCoursePage() {
           </Card>
 
           <Card title="Couplés & trios" icon={<Layers size={15} />} accent="#ec4899"
-            subtitle="Classement ancré sur le marché, enrichi par la synergie de co-courses lorsque l’historique existe.">
+            subtitle="Probabilité Harville du marché seul (1/cote). Mesuré sur 300 courses : 29,7 % de couple exact et 16,7 % de trio exact, contre 21,3 % et 12,3 % pour l’ancien score de synergie.">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(258px, 1fr))', gap: 8 }}>
               {pairs.slice(0, 6).map((p, i) => (
                 <div key={`p${i}`} style={{ padding: '9px 10px', borderRadius: 10, background: 'rgba(236,72,153,0.06)', border: '1px solid rgba(236,72,153,0.25)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                     <b style={{ color: '#ec4899' }}>{numList(p.nums)}</b>
-                    <b style={{ color: '#4ade80', fontSize: '0.82rem' }}>{Number(p.score || 0).toFixed(1)}</b>
+                    <b style={{ color: '#4ade80', fontSize: '0.82rem' }}>{Number(p.score || 0).toFixed(1)}%</b>
                   </div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                    {p.band_pattern} · base {Number(p.market_base || 0).toFixed(0)} ·{' '}
-                    {p.synergy_known ? `synergie ${p.synergy_score} (${p.historical_support} courses)` : 'pas d’historique commun'}
+                    {p.band_pattern} · marché seul · base {Number(p.market_base || 0).toFixed(0)}
                   </div>
                 </div>
               ))}
@@ -631,10 +630,10 @@ export default function DnaCoursePage() {
                 <div key={`t${i}`} style={{ padding: '9px 10px', borderRadius: 10, background: 'rgba(234,179,8,0.06)', border: '1px solid rgba(234,179,8,0.25)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                     <b style={{ color: '#eab308' }}>{numList(t.ordered_nums || t.nums)}</b>
-                    <b style={{ color: '#4ade80', fontSize: '0.82rem' }}>{Number(t.ordered_score || 0).toFixed(1)}</b>
+                    <b style={{ color: '#4ade80', fontSize: '0.82rem' }}>{Number(t.score || 0).toFixed(1)}%</b>
                   </div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                    {t.band_pattern} · zone {t.zone} · {t.synergy_known ? `${t.historical_support} courses communes` : 'pas d’historique commun'}
+                    {t.band_pattern} · zone {t.zone} · ordre {Number(t.ordered_score || 0).toFixed(1)}%
                   </div>
                 </div>
               ))}

@@ -1,7 +1,7 @@
 {
  "mesure": {
   "outil": "tools/trio.mjs",
-  "le": "2026-12-04",
+  "le": "2026-12-07",
   "sources": [
    "data/corpus/fusion.json — 347 Quintés (ordre de marché + arrivée)",
    "data/quintes.json — l'ordre de PRESSE réel (96 courses) + les rapports",

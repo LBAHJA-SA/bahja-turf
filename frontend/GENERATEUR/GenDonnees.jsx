@@ -95,7 +95,7 @@ export default function GenDonnees({ vue = 'archive' }) {
     const clos = recs.filter((a) => Array.isArray(a.ticket) && a.ticket.length)
     const withArr = recs.filter((a) => Array.isArray(a.arrivee) && a.arrivee.length)
     return (
-      <div>
+      <div className="gen-donnees" style={{ minWidth: 0, maxWidth: '100%' }}>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 12 }}>
           <span style={{ fontSize: 12, color: OR.bronzeTxt }}>
             <b style={{ color: OR.accent }}>{nb}</b> courses · <b style={{ color: OR.accent }}>{clos.length}</b> avec ticket · <b style={{ color: OR.accent }}>{withArr.length}</b> avec arrivée
@@ -104,8 +104,8 @@ export default function GenDonnees({ vue = 'archive' }) {
             Les tickets existants sont affichés tels quels — ils ne sont jamais modifiés ici.
           </span>
         </div>
-        <div style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
-          <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 12 }}>
+        <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
+          <table className="gen-archive-table" style={{ borderCollapse: 'collapse', width: '100%', minWidth: 640, fontSize: 12 }}>
             <thead>
               <tr style={{ color: OR.accent, textAlign: 'left', borderBottom: '1px solid ' + OR.bord }}>
                 {['Date', 'Hippodrome', 'Ticket', 'Arrivée', 'Bilan', 'Type de gain'].map((h) => (
@@ -230,8 +230,8 @@ export default function GenDonnees({ vue = 'archive' }) {
           {liste.length > 0 && <span> · {liste.length} combinaison(s) distincte(s) sur {nbCourses} courses.</span>}
         </div>
         {liste.length > 0 ? (
-          <div style={{ overflowX: 'auto', maxHeight: 460, overflowY: 'auto' }}>
-            <table style={{ borderCollapse: 'separate', borderSpacing: 0, fontSize: 12, border: '1px solid ' + OR.bord, borderRadius: 8 }}>
+          <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', maxHeight: 460, overflowY: 'auto' }}>
+            <table className="gen-stats-table" style={{ borderCollapse: 'separate', borderSpacing: 0, fontSize: 12, minWidth: 560, width: '100%', border: '1px solid ' + OR.bord, borderRadius: 8 }}>
               <thead>
                 <tr style={{ background: 'linear-gradient(180deg,#3d2c06,#1d1608)', color: OR.accent }}>
                   <th style={{ padding: '5px 8px', fontSize: 12 }}>#</th>
@@ -280,7 +280,7 @@ export default function GenDonnees({ vue = 'archive' }) {
   ]
 
   return (
-    <div>
+    <div className="gen-donnees" style={{ minWidth: 0, maxWidth: '100%' }}>
       {filtres}
       <div style={{ fontSize: 13, color: OR.bronzeTxt, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <span><b style={{ color: OR.accent }}>{nb}</b> Quinté(s) valide(s) retenu(s) — qui gagne, qui place.</span>

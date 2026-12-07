@@ -66,9 +66,6 @@ export default function GenerateurBahjaTurf() {
   const [maquetteNote, setMaquetteNote] = useState('')
   const [archiveDb, setArchiveDb] = useState(null)
   useEffect(() => { let vivant = true; fetchArchiveDb().then((db) => { if (vivant) setArchiveDb(db) }); return () => { vivant = false } }, [])
-  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, db: archiveDb, departs: courses }) : null), [archiveDb, data, discipline, courses])
-  const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, db: archiveDb, departs: courses }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses])
-  const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
 
   const arriveeJour = useMemo(() => {
     const e = archiveDb?.[date]
@@ -76,6 +73,11 @@ export default function GenerateurBahjaTurf() {
     return e.arrivee.filter((n) => Number.isFinite(n) && n > 0)
   }, [archiveDb, date])
   const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
+  const hippodrome = metaJour?.hippodrome || null
+  const distanceCourse = metaJour?.distance ?? null
+  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
+  const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
+  const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
   const [nums, setNums] = useState({
     b1: ['', '', '', '', ''],
 
@@ -154,7 +156,9 @@ export default function GenerateurBahjaTurf() {
       const lignesCfg = Object.fromEntries(LIGNES.map(({ id, cible }) => [id, { typed: nums[id] || [], cible }]))
       let coursesActuelles = courses
       if (besoinDeparts && !coursesActuelles) coursesActuelles = await chargerDeparts()
-      const out = await genererMoteur({ ordre: data.ordre, discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles })
+      const hip = (archiveDb?.[date]?.hippodrome) || metaJour?.hippodrome || null
+      const dist = (archiveDb?.[date]?.distance) ?? metaJour?.distance ?? null
+      const out = await genererMoteur({ ordre: data.ordre, discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist })
       setGen(out)
       setMaquetteNote(TXT_GENERE)
     } catch (e) {
@@ -225,7 +229,9 @@ export default function GenerateurBahjaTurf() {
           </div>
 
           {onglet !== 'generateur' ? (
-            <GenDonnees vue={onglet} />
+            <div className="gen-donnees-wrap" style={{ minWidth: 0, maxWidth: '100%' }}>
+              <GenDonnees vue={onglet} />
+            </div>
           ) : (
           <>
 
@@ -344,9 +350,6 @@ export default function GenerateurBahjaTurf() {
                         </div>
                       )
                     })}
-                    <div style={{ fontSize: 12, color: '#d1fae5', fontWeight: 700, marginLeft: 4 }}>
-                      {arriveeJour.join(' - ')}
-                    </div>
                   </div>
                 ) : (
                   <div style={{ fontSize: 12, color: '#bbf7d0' }}>Arrivée non disponible dans l archive.</div>
