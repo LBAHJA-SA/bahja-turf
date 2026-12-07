@@ -145,8 +145,8 @@
    "age": 7,
    "couleur": "",
    "proprietaire": "EC.BONARDEL/JC.RAVIER/T.RAVIER",
-   "cote": null,
-   "coteRef": null,
+   "cote": 1.1,
+   "coteRef": 1.1,
    "depart": "10",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261207-r4c2p6-png",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-07T03:12:10.924Z"
+ "collecteLe": "2026-12-07T03:54:30.862Z"
 }

@@ -191,8 +191,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "MME M.RISI",
-   "cote": null,
-   "coteRef": null,
+   "cote": 1.1,
+   "coteRef": 1.1,
    "depart": "7",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261207-r4c7p8-png",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-07T03:12:21.318Z"
+ "collecteLe": "2026-12-07T03:54:41.990Z"
 }

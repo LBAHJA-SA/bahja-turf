@@ -145,8 +145,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "JPJ .DUBOIS",
-   "cote": null,
-   "coteRef": null,
+   "cote": 1.1,
+   "coteRef": 1.1,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261207-r3c4p6-png",
@@ -364,5 +364,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-07T03:11:23.899Z"
+ "collecteLe": "2026-12-07T03:53:43.328Z"
 }
