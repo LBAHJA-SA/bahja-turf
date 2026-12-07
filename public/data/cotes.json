@@ -3464,5 +3464,338 @@
         "heure": "2026-12-05T05:30:00+01:00"
       }
     ]
+  },
+  "2026-12-07_R1_C1": {
+    "source": "equidia.fr",
+    "favori": 16,
+    "snapshots": {
+      "ouverture": {
+        "heure": "2026-12-07T17:32:40.529Z",
+        "cotes": [
+          {
+            "num": 16,
+            "nom": "LORD TURGOT",
+            "cote": 1.9,
+            "ouverture": 2.6,
+            "tendance": "-",
+            "favori": true,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "LE BILLET VERT",
+            "cote": 6.1,
+            "ouverture": 6.1,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "LUSANIO DE WARNOC",
+            "cote": 10,
+            "ouverture": 9.1,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 3,
+            "nom": "LUCKY MESLOIS",
+            "cote": 16,
+            "ouverture": 12,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "LEGACY JIEL",
+            "cote": 17,
+            "ouverture": 15,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "LERIKA DU CHENE",
+            "cote": 19,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "LADY BIRD JENILAT",
+            "cote": 19,
+            "ouverture": 16,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "LOCO FLIGNY",
+            "cote": 21,
+            "ouverture": 18,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 405753,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "LAGNU MAG",
+            "cote": 21,
+            "ouverture": 17,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "LINNA DE VANDEL",
+            "cote": 32,
+            "ouverture": 23,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "LORD DE LOIRON",
+            "cote": 46,
+            "ouverture": 35,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "LAMONT DU DOUET",
+            "cote": 89,
+            "ouverture": 55,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 398457.48,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "L'AMOUR",
+            "cote": 116,
+            "ouverture": 72,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "LEADER DE JOUDES",
+            "cote": 122,
+            "ouverture": 74,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 422545,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "L'ENVIE D'HERFRAIE",
+            "cote": 202,
+            "ouverture": 129,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 410038.13,
+            "heure": "2026-12-07T14:00:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "LIVANTO KALOUMA",
+            "cote": 219,
+            "ouverture": 135,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 405753,
+            "heure": "2026-12-07T14:00:00+01:00"
+          }
+        ]
+      }
+    },
+    "cotes": [
+      {
+        "num": 16,
+        "nom": "LORD TURGOT",
+        "cote": 1.9,
+        "ouverture": 2.6,
+        "tendance": "-",
+        "favori": true,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 12,
+        "nom": "LE BILLET VERT",
+        "cote": 6.1,
+        "ouverture": 6.1,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 9,
+        "nom": "LUSANIO DE WARNOC",
+        "cote": 10,
+        "ouverture": 9.1,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 3,
+        "nom": "LUCKY MESLOIS",
+        "cote": 16,
+        "ouverture": 12,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 6,
+        "nom": "LEGACY JIEL",
+        "cote": 17,
+        "ouverture": 15,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 7,
+        "nom": "LERIKA DU CHENE",
+        "cote": 19,
+        "ouverture": 14,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 13,
+        "nom": "LADY BIRD JENILAT",
+        "cote": 19,
+        "ouverture": 16,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 4,
+        "nom": "LOCO FLIGNY",
+        "cote": 21,
+        "ouverture": 18,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 405753,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 8,
+        "nom": "LAGNU MAG",
+        "cote": 21,
+        "ouverture": 17,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 10,
+        "nom": "LINNA DE VANDEL",
+        "cote": 32,
+        "ouverture": 23,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 11,
+        "nom": "LORD DE LOIRON",
+        "cote": 46,
+        "ouverture": 35,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 14,
+        "nom": "LAMONT DU DOUET",
+        "cote": 89,
+        "ouverture": 55,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 398457.48,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 1,
+        "nom": "L'AMOUR",
+        "cote": 116,
+        "ouverture": 72,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 15,
+        "nom": "LEADER DE JOUDES",
+        "cote": 122,
+        "ouverture": 74,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 422545,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 2,
+        "nom": "L'ENVIE D'HERFRAIE",
+        "cote": 202,
+        "ouverture": 129,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 410038.13,
+        "heure": "2026-12-07T14:00:00+01:00"
+      },
+      {
+        "num": 5,
+        "nom": "LIVANTO KALOUMA",
+        "cote": 219,
+        "ouverture": 135,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 405753,
+        "heure": "2026-12-07T14:00:00+01:00"
+      }
+    ]
   }
 }

@@ -1,4 +1,115 @@
 {
+  "2026-12-07": {
+    "date": "2026-12-07",
+    "synthese": [
+      16,
+      12,
+      9,
+      13,
+      10,
+      8,
+      3,
+      11,
+      6,
+      7,
+      4,
+      14,
+      15,
+      1,
+      2,
+      5
+    ],
+    "fois": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "source": "pronostics-turf.info",
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "ATTELE",
+    "found": true,
+    "placeholder": false,
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2026-12-07_R1_C1",
+    "ticket": [
+      16,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          16,
+          9,
+          12
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          10,
+          8
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          4
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          14
+        ]
+      }
+    ]
+  },
   "2026-12-06": {
     "date": "2026-12-06",
     "synthese": [
@@ -104,12 +215,18 @@
         ]
       }
     ],
-    "arrivee": null,
+    "arrivee": [
+      4,
+      6,
+      2,
+      1,
+      7
+    ],
     "ticketSource": null,
     "surprises": [],
     "ticketPoseLe": null,
     "ticketMoteur": null,
-    "cloture": null,
+    "cloture": "2026-12-07T17:32:42.657Z",
     "scores": null,
     "collecte": "2026-12-06T09:25:22.213Z"
   },
@@ -223,7 +340,21 @@
     "hippodrome": "PARIS-VINCENNES",
     "distance": 2850,
     "courseId": "2026-12-05_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      11,
+      15,
+      13,
+      1,
+      6,
+      12,
+      2,
+      14,
+      7,
+      10,
+      3,
+      8,
+      9
+    ],
     "ticketSource": null,
     "surprises": [],
     "ticketPoseLe": null,
