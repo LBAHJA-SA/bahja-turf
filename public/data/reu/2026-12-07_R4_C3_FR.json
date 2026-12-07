@@ -75,7 +75,7 @@
    "sexe": "H",
    "age": 4,
    "couleur": "",
-   "proprietaire": "Y.Y.BONNEFOY (S)",
+   "proprietaire": "Y.BONNEFOY(S)/EC. B. MILLIERE",
    "cote": 9.4,
    "coteRef": 9.4,
    "depart": "12",
@@ -332,6 +332,6 @@
   11,
   13
  ],
- "collecteLe": "2026-12-07T17:33:27.224Z",
+ "collecteLe": "2026-12-07T21:05:01.141Z",
  "collecteApresCourse": true
 }

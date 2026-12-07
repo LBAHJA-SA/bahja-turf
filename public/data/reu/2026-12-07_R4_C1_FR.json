@@ -75,7 +75,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "EC.B.MILLIERE/MME H.PACINI",
+   "proprietaire": "ECURIE BERTRAND MILLIERE",
    "cote": 54,
    "coteRef": 54,
    "depart": "10",
@@ -332,6 +332,6 @@
   8,
   10
  ],
- "collecteLe": "2026-12-07T17:33:21.812Z",
+ "collecteLe": "2026-12-07T21:04:55.962Z",
  "collecteApresCourse": true
 }

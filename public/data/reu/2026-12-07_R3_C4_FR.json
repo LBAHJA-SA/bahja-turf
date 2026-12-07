@@ -351,7 +351,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "DETRE RACING/EC.TEAM SPIRIT",
+   "proprietaire": "DETRE RACING",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -378,6 +378,6 @@
   8,
   5
  ],
- "collecteLe": "2026-12-07T17:38:40.174Z",
+ "collecteLe": "2026-12-07T21:06:44.737Z",
  "collecteApresCourse": true
 }

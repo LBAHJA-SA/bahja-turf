@@ -52,7 +52,7 @@
    "sexe": "H",
    "age": 6,
    "couleur": "",
-   "proprietaire": "J.FINCH",
+   "proprietaire": "J.FINCH/T.JONES/D.MAUGHAN/N.GOFF",
    "cote": 2.7,
    "coteRef": 2.7,
    "depart": null,
@@ -212,6 +212,6 @@
   8,
   4
  ],
- "collecteLe": "2026-12-07T17:38:46.604Z",
+ "collecteLe": "2026-12-07T21:06:46.849Z",
  "collecteApresCourse": true
 }

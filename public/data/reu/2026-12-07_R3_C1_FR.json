@@ -52,7 +52,7 @@
    "sexe": "H",
    "age": 6,
    "couleur": "",
-   "proprietaire": "A.JATHIERE",
+   "proprietaire": "A. JATHIERE / BOURGEAUVILLE",
    "cote": 2.1,
    "coteRef": 2.1,
    "depart": null,
@@ -163,6 +163,6 @@
   2,
   3
  ],
- "collecteLe": "2026-12-07T17:36:51.321Z",
+ "collecteLe": "2026-12-07T21:06:37.871Z",
  "collecteApresCourse": true
 }
