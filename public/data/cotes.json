@@ -3797,5 +3797,298 @@
         "heure": "2026-12-07T14:00:00+01:00"
       }
     ]
+  },
+  "2026-12-08_R1_C1": {
+    "source": "equidia.fr",
+    "favori": 2,
+    "snapshots": {
+      "ouverture": {
+        "heure": "2026-12-08T11:47:24.818Z",
+        "cotes": [
+          {
+            "num": 2,
+            "nom": "HORACE D'ARTHENAY",
+            "cote": 4.8,
+            "ouverture": 4.8,
+            "tendance": "+",
+            "favori": true,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "HEAVEN D'ECAJEUL",
+            "cote": 4.8,
+            "ouverture": 4.8,
+            "tendance": "-",
+            "favori": true,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "GENERAL DE CONNEE",
+            "cote": 6.7,
+            "ouverture": 6.6,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "GISARO",
+            "cote": 9.7,
+            "ouverture": 10,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "GITANO JACK",
+            "cote": 11,
+            "ouverture": 11,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "HERDUNO",
+            "cote": 11,
+            "ouverture": 11,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "HAPPY ATOUT",
+            "cote": 14,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "HELALI DE MONTCEAU",
+            "cote": 14,
+            "ouverture": 14,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "GUILI GUILI",
+            "cote": 19,
+            "ouverture": 19,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "GRANTCHESTER",
+            "cote": 19,
+            "ouverture": 19,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "HIRIUS DE GUEZ",
+            "cote": 22,
+            "ouverture": 21,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "HURLEVENT",
+            "cote": 58,
+            "ouverture": 57,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "HAPPY DE TOUCHYVON",
+            "cote": 80,
+            "ouverture": 79,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "GALOPIN DE CONDE",
+            "cote": 93,
+            "ouverture": 91,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 97968,
+            "heure": "2026-12-08T12:45:00+01:00"
+          }
+        ]
+      }
+    },
+    "cotes": [
+      {
+        "num": 2,
+        "nom": "HORACE D'ARTHENAY",
+        "cote": 4.8,
+        "ouverture": 4.8,
+        "tendance": "+",
+        "favori": true,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 14,
+        "nom": "HEAVEN D'ECAJEUL",
+        "cote": 4.8,
+        "ouverture": 4.8,
+        "tendance": "-",
+        "favori": true,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 4,
+        "nom": "GENERAL DE CONNEE",
+        "cote": 6.7,
+        "ouverture": 6.6,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 1,
+        "nom": "GISARO",
+        "cote": 9.7,
+        "ouverture": 10,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 7,
+        "nom": "GITANO JACK",
+        "cote": 11,
+        "ouverture": 11,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 8,
+        "nom": "HERDUNO",
+        "cote": 11,
+        "ouverture": 11,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 13,
+        "nom": "HAPPY ATOUT",
+        "cote": 14,
+        "ouverture": 14,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 15,
+        "nom": "HELALI DE MONTCEAU",
+        "cote": 14,
+        "ouverture": 14,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 9,
+        "nom": "GUILI GUILI",
+        "cote": 19,
+        "ouverture": 19,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 10,
+        "nom": "GRANTCHESTER",
+        "cote": 19,
+        "ouverture": 19,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 5,
+        "nom": "HIRIUS DE GUEZ",
+        "cote": 22,
+        "ouverture": 21,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 6,
+        "nom": "HURLEVENT",
+        "cote": 58,
+        "ouverture": 57,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 12,
+        "nom": "HAPPY DE TOUCHYVON",
+        "cote": 80,
+        "ouverture": 79,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      },
+      {
+        "num": 11,
+        "nom": "GALOPIN DE CONDE",
+        "cote": 93,
+        "ouverture": 91,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 97968,
+        "heure": "2026-12-08T12:45:00+01:00"
+      }
+    ]
   }
 }
