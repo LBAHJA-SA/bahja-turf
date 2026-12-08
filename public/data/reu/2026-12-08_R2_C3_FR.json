@@ -268,7 +268,7 @@
    "dernierPassage": "TsAs4s3sAh",
    "gains": 4890,
    "musique": "TsAs4s3sAh",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 6,
@@ -291,7 +291,7 @@
    "dernierPassage": "6sAs4s4h2h6h9h8h",
    "gains": 10370,
    "musique": "6sAs4s4h2h6h9h8h",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -302,8 +302,10 @@
   1,
   12,
   9,
-  10
+  10,
+  3,
+  6
  ],
- "collecteLe": "2026-12-08T11:47:50.792Z",
+ "collecteLe": "2026-12-08T20:30:39.418Z",
  "collecteApresCourse": true
 }

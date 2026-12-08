@@ -245,7 +245,7 @@
    "dernierPassage": "0p5p9p4p0p",
    "gains": 2774,
    "musique": "0p5p9p4p0p",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -257,8 +257,9 @@
   7,
   6,
   9,
-  5
+  5,
+  10
  ],
- "collecteLe": "2026-12-08T11:47:32.243Z",
+ "collecteLe": "2026-12-08T20:30:13.777Z",
  "collecteApresCourse": true
 }

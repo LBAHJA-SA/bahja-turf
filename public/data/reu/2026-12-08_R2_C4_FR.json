@@ -133,6 +133,52 @@
    "place": "05"
   },
   {
+   "num": 10,
+   "cheval": "FAKIR DE MIX",
+   "nom": "FAKIR DE MIX",
+   "poids": 65,
+   "driver": "K.NABET",
+   "jockey": "K.NABET",
+   "entraineur": "L.GIREL",
+   "valeur": 51,
+   "sexe": "H",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "L.GIREL",
+   "cote": 11,
+   "coteRef": 11,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261208-r2c4p10-png-1",
+   "dernierPassage": "1s4s5sTs4c7h4h6hTsAs",
+   "gains": 20155,
+   "musique": "1s4s5sTs4c7h4h6hTsAs",
+   "place": "06"
+  },
+  {
+   "num": 9,
+   "cheval": "CHASING GREAT",
+   "nom": "CHASING GREAT",
+   "poids": 65,
+   "driver": "E.BONNET",
+   "jockey": "E.BONNET",
+   "entraineur": "S.DEHEZ (S)",
+   "valeur": 51,
+   "sexe": "H",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "B.COMPIGNIE",
+   "cote": 27,
+   "coteRef": 27,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261208-r2c4p9-png-1",
+   "dernierPassage": "8h3h0s8s7s0s4s3sTs2s",
+   "gains": 28930,
+   "musique": "8h3h0s8s7s0s4s3sTs2s",
+   "place": "07"
+  },
+  {
    "num": 3,
    "cheval": "BELLE VENDANGE",
    "nom": "BELLE VENDANGE",
@@ -153,7 +199,7 @@
    "dernierPassage": "Ts7h1h0h8h2h5h4p",
    "gains": 32105,
    "musique": "Ts7h1h0h8h2h5h4p",
-   "place": null
+   "place": "08"
   },
   {
    "num": 6,
@@ -176,7 +222,7 @@
    "dernierPassage": "5h6h1s6s8s4s4s9s6s4s",
    "gains": 47870,
    "musique": "5h6h1s6s8s4s4s9s6s4s",
-   "place": null
+   "place": "09"
   },
   {
    "num": 8,
@@ -202,52 +248,6 @@
    "place": null
   },
   {
-   "num": 9,
-   "cheval": "CHASING GREAT",
-   "nom": "CHASING GREAT",
-   "poids": 65,
-   "driver": "E.BONNET",
-   "jockey": "E.BONNET",
-   "entraineur": "S.DEHEZ (S)",
-   "valeur": 51,
-   "sexe": "H",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "B.COMPIGNIE",
-   "cote": 27,
-   "coteRef": 27,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261208-r2c4p9-png-1",
-   "dernierPassage": "8h3h0s8s7s0s4s3sTs2s",
-   "gains": 28930,
-   "musique": "8h3h0s8s7s0s4s3sTs2s",
-   "place": null
-  },
-  {
-   "num": 10,
-   "cheval": "FAKIR DE MIX",
-   "nom": "FAKIR DE MIX",
-   "poids": 65,
-   "driver": "K.NABET",
-   "jockey": "K.NABET",
-   "entraineur": "L.GIREL",
-   "valeur": 51,
-   "sexe": "H",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "L.GIREL",
-   "cote": 11,
-   "coteRef": 11,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261208-r2c4p10-png-1",
-   "dernierPassage": "1s4s5sTs4c7h4h6hTsAs",
-   "gains": 20155,
-   "musique": "1s4s5sTs4c7h4h6hTsAs",
-   "place": null
-  },
-  {
    "num": 7,
    "cheval": "FIERTE",
    "nom": "FIERTE",
@@ -268,7 +268,7 @@
    "dernierPassage": "2h3hTh",
    "gains": 7300,
    "musique": "2h3hTh",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -276,8 +276,13 @@
   4,
   5,
   2,
-  11
+  11,
+  10,
+  9,
+  3,
+  6,
+  7
  ],
- "collecteLe": "2026-12-08T11:47:52.518Z",
+ "collecteLe": "2026-12-08T20:30:42.266Z",
  "collecteApresCourse": true
 }
