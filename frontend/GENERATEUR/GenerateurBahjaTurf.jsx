@@ -75,8 +75,8 @@ export default function GenerateurBahjaTurf() {
   const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
   const hippodrome = metaJour?.hippodrome || null
   const distanceCourse = metaJour?.distance ?? null
-  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
-  const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
+  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
+  const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
   const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
   const [nums, setNums] = useState({
     b1: ['', '', '', '', ''],
@@ -158,7 +158,7 @@ export default function GenerateurBahjaTurf() {
       if (besoinDeparts && !coursesActuelles) coursesActuelles = await chargerDeparts()
       const hip = (archiveDb?.[date]?.hippodrome) || metaJour?.hippodrome || null
       const dist = (archiveDb?.[date]?.distance) ?? metaJour?.distance ?? null
-      const out = await genererMoteur({ ordre: data.ordre, discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist })
+      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist })
       setGen(out)
       setMaquetteNote(TXT_GENERE)
     } catch (e) {

@@ -111,15 +111,42 @@ export function normDiscipline(d) {
   if (s.startsWith('HAI')) return 'HAIE'
   if (s.startsWith('STEEP')) return 'STEEPLE'
   if (s.startsWith('MON') || s === 'MONTE') return 'MONTÉ'
+  /* ⚠ 08/12/2026 — L'ARCHIVE ÉCRIT `TROT` ET `OBSTACLE` (libellés grossiers).
+   * Sans ces deux lignes, 616 courses sur 1072 tombaient dans « AUTRE » : le
+   * filtre de discipline ne les voyait pas, dont 503 des 529 trot-attelé.
+   * `TROT` = 503 attelé + 4 monté → on le range avec l'attelé (99 %).
+   * La discipline exacte reste lue dans data/disciplines.json (voir plus bas). */
+  if (s.startsWith('TROT')) return 'ATTELÉ'
+  if (s.startsWith('OBST')) return 'OBSTACLE'
   return 'AUTRE'
 }
 
 /** تقرأ أرشيف السانس المشترك — تُعيد null عند تعذر قراءته. */
+/* ⭐ 08/12/2026 — LA DISCIPLINE EXACTE (data/disciplines.json).
+ * L'archive du site garde des libellés grossiers (`TROT`, `OBSTACLE`) : on les
+ * remplace à la lecture par la discipline réelle du JSON PMU (ATTELE · MONTE ·
+ * PLAT · HAIE · STEEPLECHASE), sans jamais réécrire l'archive.
+ * Une date absente de la carte garde son libellé d'origine — on n'invente rien. */
+let CACHE_DISCIPLINES = null
+async function chargerDisciplines() {
+  if (CACHE_DISCIPLINES) return CACHE_DISCIPLINES
+  try {
+    const r = await fetch('/data/disciplines.json', { headers: { Accept: 'application/json' } })
+    CACHE_DISCIPLINES = r.ok ? await r.json() : {}
+  } catch { CACHE_DISCIPLINES = {} }
+  return CACHE_DISCIPLINES
+}
+
 export async function fetchArchiveDb() {
   try {
     const r = await fetch('/data/synthese.json', { headers: { Accept: 'application/json' } })
     if (!r.ok) return null
-    return r.json()
+    const db = await r.json()
+    const map = await chargerDisciplines()
+    if (!map || !Object.keys(map).length) return db
+    const out = {}
+    for (const [k, e] of Object.entries(db || {})) out[k] = map[k] ? { ...e, discipline: map[k] } : e
+    return out
   } catch {
     return null
   }

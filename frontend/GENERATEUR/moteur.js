@@ -118,7 +118,7 @@ export function patternsFromArchive(db, discipline, week, courses, hippodrome = 
   if (hip && discipline && dist != null) { const a = build(discipline, hip, dist); if (a.length >= 4) return a }
   if (hip && discipline) { const a = build(discipline, hip, null); if (a.length >= 6) return a }
   if (discipline && dist != null) { const a = build(discipline, null, dist); if (a.length >= 6) return a }
-  if (discipline) { const b = build(discipline, null, null); if (b.length) return b }
+  if (discipline) { const b = build(discipline, null, null); if (b.length >= 6) return b }
   if (hip) { const c = build(null, hip, null); if (c.length) return c }
   return build(null, null, null)
 }
@@ -140,32 +140,52 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *  كل سطر يُملأ من الأرشيف حصريًا؛ إن لم يكفِ نمط واحد يتم استهلاكه من النمط التالي :
  *  المحرك يمدّد لبقية الخانات الميك ما دامت تفتقر إلى تعبئة.
  *  ولا يُكرر خماسيًا كاملًا: عند إتمام التذكرة تُنشئ مفتاح التذكرة وتُرفض النسخة المكررة. */
-/* ⭐ 08/12/2026 — LE POOL DE PATTERNS PASSE AU GLOBAL (mesuré, hors échantillon).
+/* ⚠ 08/12/2026 — RETOUR EN ARRIÈRE (correction d'une erreur de mesure).
  *
- * Avant : le pool était le contexte étroit — hippodrome seul quand la discipline
- * est TOUS, sinon hippodrome+discipline(+distance). Mesure sur 1070 courses de
- * l'archive (quinté COMPLET, base = dates strictement antérieures) :
+ * J'avais remplacé le pool par « tout l'archive » en croyant que la discipline
+ * ne servait à rien. C'était FAUX : l'archive du site écrit `TROT` et `OBSTACLE`,
+ * et `normDiscipline` les renvoyait dans « AUTRE ». 616 courses sur 1072
+ * (57 %) étaient donc invisibles au filtre de discipline — dont les 503
+ * trot-attelé. Le test comparait un « pool discipline » de 27 courses à un
+ * pool global de 1070 : il ne mesurait pas la discipline, il mesurait sa
+ * propre erreur de libellé.
  *
- *   contexte étroit  baseFirst  1,4 % 5/5 · 22,8 % 4+ · 76,8 % 3+ · x/5 3,00 · base 11,7 / 44,8
- *   pool GLOBAL      baseFirst  1,5 % 5/5 · 31,8 % 4+ · 78,6 % 3+ · x/5 3,09 · base 13,8 / 53,4
- *
- * et sur 99 courses à PRESSE RÉELLE (data/quintes.json) :
- *
- *   actuel(tous)  2,0 % · 21,2 % · 79,8 % · 3,03 · base 8,1 / 42,4
- *   global        2,0 % · 32,3 % · 84,8 % · 3,19 · base 7,1 / 49,5   ← retenu
- *
- * Le gain tient dans CHAQUE discipline (4+ : AUTRE 27,8→36,7 · PLAT 15,2→24,2 ·
- * TROT/ATELÉ 34,6→42,3) et sur les DEUX moitiés chronologiques (moitié 1
- * 28,4 vs 22,8 · moitié 2 35,1 vs 22,8). Le contexte étroit ne garde aucun
- * avantage : il ne faisait que réduire le nombre de quintés observés (donc le
- * nombre de patterns) sans jamais gagner.
- *
- * ⚠ La discipline ne décide plus du POOL : elle reste le filtre des panneaux
- * statistiques (LE GAGNANT, BASE TRIO, Délaissés via statsParPosition /
- * exclusionsParStats). « L'archive seule » (MOTEUR.md) est respectée : c'est
- * le même archive, pris en entier. */
-export async function genererMoteur({ ordre, discipline, ignored, lignes, db, departs, hippodrome, distance }) {
-  const patterns = patternsFromArchive(db, null, null, departs, null, null)
+ * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
+ * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline' }) {
+  /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
+   *
+   * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
+   * hippodrome+discipline+distance. Mesure sur 1070 courses (quinté complet,
+   * base = dates strictement antérieures, disciplines EXACTES lues dans le
+   * JSON PMU) :
+   *
+   *   pool           5/5     4+      3+     x/5    base 4+
+   *   hippodrome    0,6 %  24,8 %  77,6 %  3,01    46,2 %
+   *   discipline    1,6 %  29,8 %  76,8 %  3,06    50,2 %   ← retenu
+   *   disc+distance 0,8 %  25,4 %  76,5 %  3,01    46,9 %
+   *   disc+hippo    1,4 %  22,6 %  77,3 %  3,00    44,1 %
+   *   tout          1,5 %  31,8 %  78,6 %  3,09    53,4 %   (rejeté : voir §18.7)
+   *
+   * Et sur 99 courses à presse réelle : 4+ 21,2 % → 28,3 % · 3+ 79,8 % → 80,8 %
+   * · x/5 3,03 → 3,10. Sur l'ATTELÉ, la discipline BAT le pool global
+   * (40,5 % contre 31,0 %).
+   *
+   * Ajouter l'hippodrome ou la distance RÉTRÉCIT le pool sans jamais aider :
+   * la discipline seule est le bon grain. La discipline de la course est
+   * utilisée quand le sélecteur est sur TOUS — donc le sélecteur change
+   * toujours les combinaisons. */
+  const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
+  const disc = choisie && choisie !== 'AUTRE' ? choisie : null
+  /* `pool` sert à la MESURE (tools/exp-*.mjs) : la page ne le passe jamais et
+   * prend donc la discipline. Les autres valeurs reproduisent les variantes
+   * comparées, pour que les outils restent rejouables. */
+  let patterns
+  if (pool === 'global') patterns = patternsFromArchive(db, null, null, departs, null, null)
+  else if (pool === 'hippodrome') patterns = patternsFromArchive(db, null, null, departs, hippodrome || null, null)
+  else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null)
+  else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, null, departs, null, distance ?? null)
+  else patterns = patternsFromArchive(db, disc, null, departs, null, null)
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
 
@@ -283,8 +303,9 @@ export function statsParPosition(db, departs) {
   return res
 }
 
-export function exclusionsParStats({ ordre, discipline, db, departs, hippodrome, distance }) {
-  const disc = discipline === 'TOUS' ? null : discipline
+export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance }) {
+  const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
+  const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
     for (const e of Object.values(db || {})) {
@@ -298,13 +319,12 @@ export function exclusionsParStats({ ordre, discipline, db, departs, hippodrome,
     }
     return out
   }
-  // Contexte: hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout
+  /* ⭐ 08/12/2026 — MÊME GRAIN QUE LE POOL DES COMBINAISONS : LA DISCIPLINE.
+   * L'ancienne chaîne partait de l'hippodrome ; mesuré, il ne fait que
+   * rétrécir l'échantillon sans jamais améliorer (voir genererMoteur).
+   * Sans discipline connue → tout l'archive (jamais de pool vide). */
   let base = []
-  if (hippodrome && disc && distance != null) { const a = collect(disc, hippodrome, distance); if (a.length >= 4) base = a }
-  if (!base.length && hippodrome && disc) { const a = collect(disc, hippodrome, null); if (a.length >= 6) base = a }
-  if (!base.length && disc && distance != null) { const a = collect(disc, null, distance); if (a.length >= 6) base = a }
-  if (!base.length && disc) base = collect(disc, null, null)
-  if (!base.length && hippodrome) base = collect(null, hippodrome, null)
+  if (disc) { const a = collect(disc, null, null); if (a.length >= 6) base = a }
   if (!base.length) base = collect(null, null, null)
 
   const slotStat = {}
@@ -330,8 +350,9 @@ export function exclusionsParStats({ ordre, discipline, db, departs, hippodrome,
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, db, departs, hippodrome, distance }) {
-  const disc = discipline === 'TOUS' ? null : discipline
+export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance }) {
+  const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
+  const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   if (!Array.isArray(ordre) || !ordre.length) return null
 
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
@@ -348,13 +369,12 @@ export function choisirPredictions({ ordre, discipline, db, departs, hippodrome,
     return out
   }
 
-  // Contexte: hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout
+  /* ⭐ 08/12/2026 — MÊME GRAIN QUE LE POOL DES COMBINAISONS : LA DISCIPLINE.
+   * L'ancienne chaîne partait de l'hippodrome ; mesuré, il ne fait que
+   * rétrécir l'échantillon sans jamais améliorer (voir genererMoteur).
+   * Sans discipline connue → tout l'archive (jamais de pool vide). */
   let base = []
-  if (hippodrome && disc && distance != null) { const a = collect(disc, hippodrome, distance); if (a.length >= 4) base = a }
-  if (!base.length && hippodrome && disc) { const a = collect(disc, hippodrome, null); if (a.length >= 6) base = a }
-  if (!base.length && disc && distance != null) { const a = collect(disc, null, distance); if (a.length >= 6) base = a }
-  if (!base.length && disc) base = collect(disc, null, null)
-  if (!base.length && hippodrome) base = collect(null, hippodrome, null)
+  if (disc) { const a = collect(disc, null, null); if (a.length >= 6) base = a }
   if (!base.length) base = collect(null, null, null)
 
   const slotStat = {}
