@@ -60,10 +60,25 @@ const log = (...a) => {
 const lire = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { return def } }
 const ecrire = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 2), 'utf8') }
 
-function aujourdhui(d = new Date()) {
+/* ⭐ 09/12/2026 — `--date=AAAA-MM-JJ` : rejouer un jour précis au lieu de
+ * l'horloge. Nécessaire parce que le site bascule sur la Synthèse du
+ * LENDEMAIN le soir même (§16.2) : sans ce levier, le run de 17 h collecte le
+ * jour courant, et la Synthèse du lendemain n'entre dans l'archive qu'à 17 h
+ * le lendemain — donc jamais avant le départ. */
+const DATE_FORCEE = (() => {
+  const a = process.argv.slice(2).find((x) => x.startsWith('--date='))
+  return a ? a.slice('--date='.length) : null
+})()
+
+function aujourdhui(d) {
+  if (d === undefined) d = DATE_FORCEE ? new Date(DATE_FORCEE + 'T12:00:00') : new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
-function hier(d = new Date()) { const x = new Date(d); x.setDate(x.getDate() - 1); return aujourdhui(x) }
+function hier(d) {
+  const x = d === undefined ? (DATE_FORCEE ? new Date(DATE_FORCEE + 'T12:00:00') : new Date()) : new Date(d)
+  x.setDate(x.getDate() - 1)
+  return aujourdhui(x)
+}
 function decale(base, n) { const d = new Date(base); d.setDate(d.getDate() + n); return aujourdhui(d) }
 const pause = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -235,6 +250,7 @@ async function trouverCourseEquidia(date) {
   const heure = reelle ? reelle[1] : (course.heure_depart_course || null)
   log(`     equidia : ${hippo} C${c} · ${partants.length} partants · ${course.distance}m · départ ${heure} (Paris)`)
   return {
+    date,
     courseId,
     heure,
     heureZone: 'paris',
@@ -271,6 +287,7 @@ export async function trouverCourse(date, synthese, courseIdForce) {
   const hCC = det.raw?.time_hm || det.raw?.time || det.heure || null
   if (hCC) log(`     heure casacourses ${hCC} (heure du Maroc, UTC+1) -> depart ${hh(departEnGMT(hCC, 'maroc'))} GMT`)
   return {
+    date,
     courseId: fid,
     heure: hCC,
     heureZone: 'maroc',

@@ -1,15 +1,16 @@
-name: Daily Quinté archive
+﻿name: Daily Quinté archive
 
 on:
   schedule:
-    # 17:00 Europe/Paris (CET/CEST) — tous les jours sauf le vendredi
+    # 17:00 Europe/Paris (CET/CEST) — tous les jours
     #   été  (CEST, UTC+2) : 15:00 UTC   ·   hiver (CET, UTC+1) : 16:00 UTC
-    - cron: '0 15 * * 0-4,6'
-    - cron: '0 16 * * 0-4,6'
-    # 20:00 Europe/Paris — le vendredi seulement
+    - cron: '0 15 * * *'
+    - cron: '0 16 * * *'
+    # 20:00 Europe/Paris — tous les jours : le site publie la Synthèse du
+    # LENDEMAIN le soir même (§16.2). Ce run la saisit la veille au soir.
     #   été  (CEST, UTC+2) : 18:00 UTC   ·   hiver (CET, UTC+1) : 19:00 UTC
-    - cron: '0 18 * * 5'
-    - cron: '0 19 * * 5'
+    - cron: '0 18 * * *'
+    - cron: '0 19 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,8 +43,21 @@ jobs:
       - name: Run daily collection
         env:
           BAHJA_SANS_PUBLICATION: '1'
+          BAHJA_SANS_DEPLOY: '1'
           TZ: Europe/Paris
         run: node tools/daily.mjs
+
+      # Le site bascule sur la Synthèse de DEMAIN le soir même. Si elle est
+      # déjà publiée, on la saisit maintenant : la page n'affiche plus
+      # « Aucune Synthèse publiée pour cette date » le lendemain matin.
+      # Si le site est encore sur le jour courant, `collecterJour` refuse
+      # (date de page ≠ date demandée) et n'écrit rien — c'est sans danger.
+      - name: Synthèse du lendemain (si publiée)
+        env:
+          BAHJA_SANS_PUBLICATION: '1'
+          BAHJA_SANS_DEPLOY: '1'
+          TZ: Europe/Paris
+        run: node tools/daily.mjs --date=$(TZ=Europe/Paris date -d 'tomorrow' +%Y-%m-%d)
 
       - name: Commit and push data
         shell: bash
