@@ -140,9 +140,32 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *  كل سطر يُملأ من الأرشيف حصريًا؛ إن لم يكفِ نمط واحد يتم استهلاكه من النمط التالي :
  *  المحرك يمدّد لبقية الخانات الميك ما دامت تفتقر إلى تعبئة.
  *  ولا يُكرر خماسيًا كاملًا: عند إتمام التذكرة تُنشئ مفتاح التذكرة وتُرفض النسخة المكررة. */
+/* ⭐ 08/12/2026 — LE POOL DE PATTERNS PASSE AU GLOBAL (mesuré, hors échantillon).
+ *
+ * Avant : le pool était le contexte étroit — hippodrome seul quand la discipline
+ * est TOUS, sinon hippodrome+discipline(+distance). Mesure sur 1070 courses de
+ * l'archive (quinté COMPLET, base = dates strictement antérieures) :
+ *
+ *   contexte étroit  baseFirst  1,4 % 5/5 · 22,8 % 4+ · 76,8 % 3+ · x/5 3,00 · base 11,7 / 44,8
+ *   pool GLOBAL      baseFirst  1,5 % 5/5 · 31,8 % 4+ · 78,6 % 3+ · x/5 3,09 · base 13,8 / 53,4
+ *
+ * et sur 99 courses à PRESSE RÉELLE (data/quintes.json) :
+ *
+ *   actuel(tous)  2,0 % · 21,2 % · 79,8 % · 3,03 · base 8,1 / 42,4
+ *   global        2,0 % · 32,3 % · 84,8 % · 3,19 · base 7,1 / 49,5   ← retenu
+ *
+ * Le gain tient dans CHAQUE discipline (4+ : AUTRE 27,8→36,7 · PLAT 15,2→24,2 ·
+ * TROT/ATELÉ 34,6→42,3) et sur les DEUX moitiés chronologiques (moitié 1
+ * 28,4 vs 22,8 · moitié 2 35,1 vs 22,8). Le contexte étroit ne garde aucun
+ * avantage : il ne faisait que réduire le nombre de quintés observés (donc le
+ * nombre de patterns) sans jamais gagner.
+ *
+ * ⚠ La discipline ne décide plus du POOL : elle reste le filtre des panneaux
+ * statistiques (LE GAGNANT, BASE TRIO, Délaissés via statsParPosition /
+ * exclusionsParStats). « L'archive seule » (MOTEUR.md) est respectée : c'est
+ * le même archive, pris en entier. */
 export async function genererMoteur({ ordre, discipline, ignored, lignes, db, departs, hippodrome, distance }) {
-  const disc = discipline === 'TOUS' ? null : discipline
-  const patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null)
+  const patterns = patternsFromArchive(db, null, null, departs, null, null)
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
 
