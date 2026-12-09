@@ -206,8 +206,8 @@
    "cheval": "MISS ISADORA",
    "nom": "MISS ISADORA",
    "poids": 56,
-   "driver": "ENRIQUE JOSE MIGUEZ",
-   "jockey": "ENRIQUE JOSE MIGUEZ",
+   "driver": "FRANCISCO LEANDRO FERNANDES GONC",
+   "jockey": "FRANCISCO LEANDRO FERNANDES GONC",
    "entraineur": "JOAQUIN ALEJANDRO PAOLUCCI",
    "valeur": null,
    "sexe": "F",
@@ -226,5 +226,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-09T19:29:50.096Z"
+ "collecteLe": "2026-12-09T20:26:06.645Z"
 }

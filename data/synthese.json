@@ -1,4 +1,120 @@
 {
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      9,
+      3,
+      12,
+      10,
+      7,
+      4,
+      6,
+      8,
+      1,
+      13,
+      15,
+      2,
+      16,
+      5,
+      14,
+      11
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "Attelé",
+    "hippodrome": "PARIS-VINCENNES",
+    "distance": 2100,
+    "courseId": "2026-12-10_R1_C1",
+    "arrivee": null,
+    "ticket": [
+      9,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      12,
+      15,
+      16
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          9,
+          12,
+          3
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          7,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          15,
+          2
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": [
+          16
+        ]
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-12-09T20:29:30.115Z",
+    "ticketMoteur": [
+      9,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      12,
+      15,
+      16
+    ],
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-12-09T20:29:30.115Z"
+  },
   "2026-12-09": {
     "date": "2026-12-09",
     "found": true,
@@ -37,8 +153,8 @@
       14
     ],
     "nbPartants": 14,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-09_R1_C1",
     "arrivee": [
@@ -113,7 +229,7 @@
       13,
       14
     ],
-    "cloture": "2026-12-09T19:36:46.355Z",
+    "cloture": "2026-12-09T20:29:25.963Z",
     "scores": null,
     "collecte": "2026-12-09T19:24:29.315Z",
     "fois": [
@@ -187,10 +303,10 @@
       15
     ],
     "nbPartants": 15,
-    "discipline": "Attelé",
+    "discipline": "ATTELE",
     "found": true,
     "placeholder": false,
-    "hippodrome": "PARIS-VINCENNES",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-08_R1_C1",
     "ticket": [
@@ -250,7 +366,7 @@
       5,
       2
     ],
-    "cloture": "2026-12-09T19:24:05.734Z",
+    "cloture": "2026-12-09T20:25:13.955Z",
     "ticketSource": null,
     "surprises": [],
     "ticketPoseLe": null,
