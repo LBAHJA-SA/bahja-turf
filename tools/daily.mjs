@@ -393,6 +393,43 @@ export async function construireTicket(synthese, course, carriere, courseId, opt
 
 
 /** Clôture d'une date passée : on récupère le RÉSULTAT, jamais la Synthèse. */
+/* ⭐ 09/12/2026 — LE REPLI PMU, LE SEUL ORDRE OFFICIEL QUI RESTE.
+ *
+ * Ce jour-là, casacourses ET equidia ont rendu une course SANS arrivée
+ * (`has_results=false` / JSON sans `ordre_arrivee`) alors que la course était
+ * courue depuis 13:55. Le programme PMU, lui, publiait
+ * `statut = ARRIVEE_DEFINITIVE_COMPLETE` avec l'ordre complet.
+ *
+ * Le programme PMU est la source OFFICIELLE de `ordreArrivee` : il passe en
+ * DERNIER recours (après casacourses puis turf-france), jamais en premier.
+ * On ne devine rien : sans statut d'arrivée, on retourne null.
+ */
+export async function arriveePMU(date, courseId) {
+  const m = String(courseId || '').match(/_R(\d+)_C(\d+)$/)
+  if (!m) return null
+  const d = date.split('-').reverse().join('') // AAAA-MM-JJ -> DDMMYYYY
+  try {
+    const rep = await fetch(
+      `https://online.turfinfo.api.pmu.fr/rest/client/1/programme/${d}`,
+      { headers: { 'User-Agent': UA, Accept: 'application/json' } },
+    )
+    if (!rep.ok) return null
+    const j = await rep.json()
+    for (const re of j?.programme?.reunions || []) {
+      if (Number(re.numOfficiel) !== Number(m[1])) continue
+      for (const co of re.courses || []) {
+        if (Number(co.numOrdre) !== Number(m[2])) continue
+        if (!/ARRIVEE/i.test(String(co.statut || ''))) return null
+        const arr = (co.ordreArrivee || [])
+          .map((x) => Number(Array.isArray(x) ? x[0] : x))
+          .filter((n) => Number.isFinite(n))
+        return arr.length ? arr.slice(0, 5) : null
+      }
+    }
+  } catch (e) { log(`  ${date}  PMU KO : ${e.message}`) }
+  return null
+}
+
 async function cloturer(date) {
   const db = lire(F_SYN, {})
   const avant = db[date]
@@ -415,6 +452,15 @@ async function cloturer(date) {
           log(`  ${date}  arrivée turf-france : ${det.arrivee.join('-')}`)
         }
       } catch (e) { log(`  ${date}  turf-france KO : ${e.message}`) }
+    }
+  }
+  /* Dernier recours : le programme PMU (§9). turf-france ne couvre que la
+   * France et casacourses laisse parfois `arrivee: null` après la course. */
+  if (!course.arrivee) {
+    const arr = await arriveePMU(date, course.courseId || avant.courseId)
+    if (arr) {
+      course.arrivee = arr
+      log(`  ${date}  arrivée PMU : ${arr.join('-')}`)
     }
   }
   if (!course.arrivee) { log(`  ${date}  pas encore disputée — on repassera`); return null }
@@ -1006,6 +1052,14 @@ function publierResultatsSorec() {
 function mesurerEmpreinte() {
   return new Promise((res) => {
     log(' empreintes podium · quinté (tools/empreinte.mjs)')
+    /* 09/12/2026 — l'outil a été retiré du dépôt le 17/11 (« oubli et gel du
+     * moteur précédent »). L'appeler quand même faisait échouer le cycle à
+     * chaque run (code 1, `MODULE_NOT_FOUND`) et masquait les vraies pannes.
+     * Tant qu'il n'est pas restauré, on le dit et on continue. */
+    if (!existsSync(path.join(ICI, 'empreinte.mjs'))) {
+      log('     empreintes : outil absent du dépôt — étape sautée')
+      return res()
+    }
     const p = spawn(process.execPath, [path.join(ICI, 'empreinte.mjs')], {
       cwd: RACINE, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
     })
