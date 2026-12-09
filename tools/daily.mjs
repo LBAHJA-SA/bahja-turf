@@ -796,6 +796,34 @@ async function collecterJour(date) {
     log(`  ${date}  course du jour confirmée (${course.courseId}) - synthèse acceptée`)
   }
 
+  /* ⭐ 09/12/2026 — LA PREUVE PAR LES PARTANTS, PAS SEULEMENT PAR LA DATE.
+   *
+   * Le 09/12 à 19 h 24, la date de page était illisible et la course du jour
+   * existait bien (`course.date === date`) : le garde a donc accepté une
+   * Synthèse de 16 numéros pour une course de 14 partants. C'était celle du
+   * LENDEMAIN, déjà publiée par le site. La ligne du 09/12 s'est retrouvée
+   * avec l'ordre d'une autre course.
+   *
+   * Une Synthèse ne peut pas citer plus de chevaux qu'il n'y a de partants :
+   * c'est un invariant, pas une préférence. Au-delà, c'est une AUTRE course.
+   * (`hors` n'est que journalisé : un non-partant cité par la presse ne doit
+   * pas faire perdre la Synthèse du jour.)
+   */
+  if (course && source === 'pronostics-turf.info' && Number(course.nbPartants) > 0) {
+    const peloton = new Set((course.participants || []).map((p) => Number(p.num)))
+    const hors = syn.filter((n) => peloton.size && !peloton.has(Number(n)))
+    if (syn.length > Number(course.nbPartants)) {
+      log(`  ${date}  REFUS : synthèse de ${syn.length} numéros pour ${course.nbPartants} partants` +
+        (hors.length ? ` (hors peloton : ${hors.join(', ')})` : '') + ' - c est une autre course')
+      if (avant.synthese && avant.synthese.length) {
+        log('     -> archive existante conservee')
+        return avant
+      }
+      return null
+    }
+    if (hors.length) log(`     note : ${hors.length} numero(s) hors peloton (${hors.join(', ')}) - conserves tels quels`)
+  }
+
   const dejaPose = Array.isArray(avant.ticket) && avant.ticket.length > 0
   const forcerMoteur = process.argv.includes('--moteur')
 

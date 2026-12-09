@@ -49,7 +49,7 @@ const CODES = {
   ESPAGNE: 'es', ES: 'es', ESP: 'es',
   ITALIE: 'it', IT: 'it', ITA: 'it',
   PORTUGAL: 'pt', PT: 'pt',
-  SUEDE: 'se', SE: 'se', SU: 'se', SUEDE: 'se',
+  SUEDE: 'se', SE: 'se', SU: 'se',
   NORVEGE: 'no', NO: 'no', NOR: 'no',
   DANEMARK: 'dk', DK: 'dk', DAN: 'dk',
   FINLANDE: 'fi', FI: 'fi',

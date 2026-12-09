@@ -139,7 +139,11 @@ async function chargerDisciplines() {
 
 export async function fetchArchiveDb() {
   try {
-    const r = await fetch('/data/synthese.json', { headers: { Accept: 'application/json' } })
+    /* `no-store` (09/12/2026) : la page garde l'archive en mémoire au montage.
+     * Servie depuis le cache du navigateur, elle peut être ANTÉRIEURE à
+     * l'arrivée du jour — c'est ce qui a affiché « RÉSULTAT OFFICIEL (non
+     * disponible) » alors que le fichier déployé contenait l'arrivée. */
+    const r = await fetch('/data/synthese.json', { headers: { Accept: 'application/json' }, cache: 'no-store' })
     if (!r.ok) return null
     const db = await r.json()
     const map = await chargerDisciplines()
