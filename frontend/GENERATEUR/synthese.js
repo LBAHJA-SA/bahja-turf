@@ -96,7 +96,10 @@ export function parseRecap(html) {
 
 /** تقرأ السانس من موقع الصحافة — رمي للخطأ عند أي تعذّر (لا شيء مختلَق). */
 export async function fetchRecap() {
-  const r = await fetch(`${PT_BASE}/`, { headers: { Accept: 'text/html' } })
+  /* 09/12/2026 — BORNE DE TEMPS : sans elle, une source lente laissait la page
+   * sur « Chargement de la Synthèse… » à l'infini et l'archive n'était jamais
+   * lue. 8 s suffisent : au-delà, l'archive est la bonne réponse. */
+  const r = await fetch(`${PT_BASE}/`, { headers: { Accept: 'text/html' }, signal: AbortSignal.timeout(8000) })
   if (!r.ok) throw new Error(`الموقع HTTP ${r.status}`)
   const p = parseRecap(await r.text())
   if (!p) throw new Error('السانس غير موجودة في الصفحة')
