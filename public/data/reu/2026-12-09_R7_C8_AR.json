@@ -34,7 +34,7 @@
    "coteRef": null,
    "depart": "1",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p1-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p1-png-1",
    "dernierPassage": "0p4p5p4p",
    "gains": 88280,
    "musique": "0p4p5p4p",
@@ -57,7 +57,7 @@
    "coteRef": null,
    "depart": "2",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p2-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p2-png-1",
    "dernierPassage": "2p3p2p2p",
    "gains": 8947,
    "musique": "2p3p2p2p",
@@ -80,7 +80,7 @@
    "coteRef": null,
    "depart": "3",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p3-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p3-png-1",
    "dernierPassage": "5p2p0p5p",
    "gains": 23322,
    "musique": "5p2p0p5p",
@@ -103,7 +103,7 @@
    "coteRef": null,
    "depart": "4",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p4-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p4-png-1",
    "dernierPassage": "1p1p2p5p",
    "gains": 68824,
    "musique": "1p1p2p5p",
@@ -126,7 +126,7 @@
    "coteRef": null,
    "depart": "5",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p5-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261209-r7c8p5-png-1",
    "dernierPassage": "5p1p4p3p",
    "gains": 16854,
    "musique": "5p1p4p3p",
@@ -134,5 +134,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-08T19:36:50.495Z"
+ "collecteLe": "2026-12-09T19:29:45.825Z"
 }
