@@ -43,7 +43,13 @@
     "hippodrome": "PARIS-VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-09_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      9,
+      3,
+      10,
+      8,
+      14
+    ],
     "ticket": [
       9,
       1,
@@ -109,7 +115,7 @@
       13,
       14
     ],
-    "cloture": null,
+    "cloture": "2026-12-09T19:36:46.548Z",
     "scores": null,
     "collecte": "2026-12-09T19:24:29.315Z"
   },
