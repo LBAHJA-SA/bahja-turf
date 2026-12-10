@@ -40,9 +40,18 @@ for (const v of ['C6both', 'C7trioPlus', 'C3milieuTrio']) {
   boot(J.comboRows.C0prod, J.comboRows[v], (r) => r.trioBest, (r) => r.trioBest, '  trioBest (pts, ×100)')
   boot(J.comboRows.C0prod, J.comboRows[v], (r) => (r.trio2Any ? 1 : 0), (r) => (r.trio2Any ? 1 : 0), '  trio préfixe ≥2')
 }
-for (const v of ['V2quinté18', 'V3trio18']) {
+for (const v of ['V2quinté18', 'V3trio18', 'V6trioGag']) {
   console.log(`  panneau ${v} vs V0prod`)
   boot(J.panneauRows.V0prod, J.panneauRows[v], (r) => (r.trio2 ? 1 : 0), (r) => (r.trio2 ? 1 : 0), '  trio ≥2')
   boot(J.panneauRows.V0prod, J.panneauRows[v], (r) => r.trioHit, (r) => r.trioHit, '  trio x/3 (pts, ×100)')
   boot(J.panneauRows.V0prod, J.panneauRows[v], (r) => r.gag1win, (r) => r.gag1win, '  gag1 = 1er')
+}
+if (J.delRows) {
+  for (const v of ['D1del4', 'D3del2']) {
+    console.log(`  ${v} vs D0prod (Délaissés exclus)`)
+    boot(J.delRows.D0prod, J.delRows[v], (r) => (r.best >= 4 ? 1 : 0), (r) => (r.best >= 4 ? 1 : 0), '  combos 4+')
+    boot(J.delRows.D0prod, J.delRows[v], (r) => (r.uniHit === 5 ? 1 : 0), (r) => (r.uniHit === 5 ? 1 : 0), '  union 5/5')
+    boot(J.delRows.D0prod, J.delRows[v], (r) => (r.baseHit >= 4 ? 1 : 0), (r) => (r.baseHit >= 4 ? 1 : 0), '  base 4+')
+    boot(J.delRows.D0prod, J.delRows[v], (r) => r.best, (r) => r.best, '  best combo x/5 (pts, ×100)')
+  }
 }

@@ -481,19 +481,25 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   const byT5 = (a,b)=> b.top5R-a.top5R || b.top5-a.top5 || b.top3R-a.top3R || b.winR-a.winR || a.slot-b.slot
   const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.top5-a.top5 || b.winR-a.winR || a.slot-b.slot
 
-  // Zones P1-P4 / P5-P8 / P9-P18 (constat archive), choisies par présence quinté dans le contexte.
-  // ⭐ 10/12/2026 — z3 étendue à P18 (était P9-P16 : les slots 17-18 étaient
-  // exclus du BASE TRIO alors que podium/quinté y arrivent). Mesuré hors
-  // échantillon (tools/exp-trio-disc.mjs V2 vs V0, 1073 courses) : trio ≥2
-  // 17,4 → 17,5 %, gag1 inchangé — extension neutre, pas un gain de ranking.
+  // ⭐ 10/12/2026 — LE TRIO CONTIENT LES DEUX GAGNANTS + LE MEILLEUR P9-P18.
+  // Avant : zones P1-P4 / P5-P8 / P9-P18 — le 2e gagnant (slot ≥3, souvent le
+  // slot 3) n'avait aucune place dans le trio, et la jambe P5-P8 y était la
+  // plus faible. Après : trio1 = [gagnant1, gagnant2, meilleur slot 9-18],
+  // trié par top3R (inchangé). Les zones P1-P16→P18 du §⑩ restent acquises.
+  // Mesuré hors échantillon (tools/exp-trio-disc.mjs V6 vs V0, 1073 courses) :
+  //   trio ≥2 17,4 → 20,2 % (+30 courses) · trio x/3 0,88 → 0,94 · exact 0,6 → 0,7 %
+  //   moitiés : 15,3/19,6 → 19,2/21,2 · par discipline : ATTELÉ 21,5 → 25,4 ·
+  //   PLAT 14,7 → 16,4 · HAIE 5,7 → 10,3 (STEEPLE n=30 : 13,3 → 6,7, 2 courses).
+  //   Bootstrap apparié : meilleur dans 99,7 % des tirages (trio ≥2).
+  //   gag1/gag2 inchangés par construction. Pour revenir aux zones :
+  //   trio = [pickZone(1,4), pickZone(5,8), pickZone(9,18)] (voir §⑩).
   const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
   const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0] || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
 
-  const pickZone = (min,max,exclude=[]) => [...scored].filter(x=>x.slot>=min && x.slot<=max && !exclude.includes(x.num)).sort(byT5)[0]
-  const z1 = pickZone(1,4,[])
-  const z2 = pickZone(5,8,[z1?.num].filter(Boolean))
-  const z3 = pickZone(9,18,[z1?.num,z2?.num].filter(Boolean))
-  const trio = [z1,z2,z3].filter(Boolean)
+  const g1o = scored.find(x=>x.num===g1) || [...scored].sort(byT5)[0]
+  const g2o = scored.find(x=>x.num===g2) || [...scored].filter(x=>x.num!==g1o?.num).sort(byT5)[0]
+  const z3 = [...scored].filter(x=>x.slot>=9 && x.slot<=18 && x.num!==g1 && x.num!==g2).sort(byT5)[0]
+  const trio = [g1o,g2o,z3].filter(Boolean)
   for (const c of [...scored].sort(byT5)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
   const trio1 = trio.slice(0,3).sort(byT3).map(x=>x.num)
 

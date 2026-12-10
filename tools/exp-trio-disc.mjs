@@ -139,6 +139,13 @@ const PANNEAU = {
   V4prodGLOBAL: (sc) => ({ trio: panneau(sc, byT5, 16), gag: gagnant(sc, byT5), pool: 'global' }),
   V5trio18GLOBAL: (sc) => ({ trio: panneau(sc, byT3, 18), gag: gagnant(sc, byT3), pool: 'global' }),
   G1winR: (sc) => ({ trio: panneau(sc, byT5, 16), gag: gagnant(sc, byWin), pool: 'disc' }),
+  V6trioGag: (sc) => {
+    const gag = gagnant(sc, byT5)
+    const byNum = (n) => sc.find((x) => x.num === n)
+    const z3 = [...sc].filter((x) => x.slot >= 9 && x.slot <= 18 && x.num !== gag[0] && x.num !== gag[1]).sort(byT5)[0]
+    const trio = [byNum(gag[0]), byNum(gag[1]), z3].filter(Boolean).sort(byT3).map((x) => x.num)
+    return { trio, gag, pool: 'disc' }
+  },
 }
 const PAN_NOMS = Object.keys(PANNEAU)
 const panAcc = Object.fromEntries(PAN_NOMS.map((n) => [n, []]))
@@ -228,14 +235,14 @@ const panDisc = Object.fromEntries(PAN_NOMS.map((n) => [n, {}]))
   }
   const half = Math.floor(panAcc.V0prod.length / 2)
   console.log('     moitiés (V0 vs V1 vs V2 vs V3 — trio ≥2)')
-  for (const nom of ['V0prod', 'V1trio16', 'V2quinté18', 'V3trio18']) {
+  for (const nom of ['V0prod', 'V1trio16', 'V2quinté18', 'V3trio18', 'V6trioGag']) {
     const a = panAcc[nom].slice(0, half), b = panAcc[nom].slice(half)
     const s = (l) => pct(l.filter((r) => r.trio2).length, l.length)
     console.log(`     ${nom.padEnd(13)} 1ère ${s(a)} · 2ème ${s(b)}`)
   }
-  console.log('     moitiés PAR DISCIPLINE (trio ≥2) — V0 vs V1 vs V3')
+  console.log('     moitiés PAR DISCIPLINE (trio ≥2) — V0 vs V1 vs V3 vs V6')
   for (const disc of DISCORDRE) {
-    const cells = ['V0prod', 'V1trio16', 'V3trio18'].map((nom) => {
+    const cells = ['V0prod', 'V1trio16', 'V3trio18', 'V6trioGag'].map((nom) => {
       const l = panDisc[nom][disc] || []
       const h = Math.floor(l.length / 2)
       const s = (x) => pct(x.filter((r) => r.trio2).length, x.length)
@@ -249,13 +256,21 @@ const panDisc = Object.fromEntries(PAN_NOMS.map((n) => [n, {}]))
 /* ══ C) COMBINAISONS — flux de patterns par discipline ════════════════════ */
 function poolOf(prevDates) {
   const items = []
+  const slotStat = {}
   for (const d of prevDates) {
     const e = db[d]
     if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 5) continue
     if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
     const sl = slotsOf(d)
+    for (const s of new Set(Object.values(sl))) (slotStat[s] ||= { seen: 0, win: 0, top3: 0, top5: 0 }).seen++
     const comboS = e.arrivee.slice(0, 5).map((n) => sl[n])
     if (comboS.some((s) => s == null) || new Set(comboS).size !== 5) continue
+    comboS.forEach((s, i) => {
+      const o = slotStat[s]
+      if (i === 0) o.win++
+      if (i < 3) o.top3++
+      o.top5++
+    })
     items.push({ slots: comboS, key: comboS.slice().sort((a, b) => a - b).join('-'), date: d })
   }
   const seen = new Set()
@@ -265,7 +280,7 @@ function poolOf(prevDates) {
     for (const s of p.slots) marg5[s] = (marg5[s] || 0) + 1
     for (const s of p.slots.slice(0, 3)) marg3[s] = (marg3[s] || 0) + 1
   }
-  return { dedup, marg5, marg3 }
+  return { dedup, marg5, marg3, slotStat }
 }
 function rang(dedup, marg5, marg3, wTrio) {
   const sc = (p) => p.slots.reduce((x, s) => x + (marg5[s] || 0), 0)
@@ -299,6 +314,42 @@ function milieuFlux(ranked, marg5, k, mode) {
   }
   return [...garde, ...choisis, ...restants.filter((p) => !choisis.includes(p))].slice(0, 7)
 }
+/* flux COMPLET (comme le moteur) pour le test Délaissés : les patterns
+ * invalidés (slot absent aujourd'hui / cheval ignoré) sont sautés et le
+ * moteur tire les suivants — milieuFlux ci-dessus les plafonne à 7. */
+function milieuFull(ranked, marg5) {
+  const k = 1
+  if (ranked.length < 7) return ranked.slice()
+  const debut = 6
+  const garde = ranked.slice(0, debut)
+  const couverts = new Set(garde.flatMap((p) => p.slots))
+  const restants = ranked.slice(debut)
+  let best = null, bs = -Infinity
+  for (const p of restants) {
+    let sc = 0, midAll = 0, midTrio = 0
+    for (const s of p.slots) sc += (marg5[s] || 0) * (couverts.has(s) ? 1 : 2.2)
+    for (const s of p.slots) if (s >= 9 && !couverts.has(s)) midAll++
+    for (const s of p.slots.slice(0, 3)) if (s >= 9 && !couverts.has(s)) midTrio++
+    sc += 10 * midAll + 10 * midTrio
+    if (sc > bs) { bs = sc; best = p }
+  }
+  return [...garde, best, ...restants.filter((p) => p !== best)]
+}
+/* Délaissés = exclusionsParStats du moteur : 2 plus faibles top5R en P1-P6
+ * + 2 en P7-P14, sur les stats du pool (discipline, repli global). */
+function delaisssesNums(P, ordre) {
+  const list = ordre.map((c) => {
+    const st = P.slotStat[c.slot] || { seen: 0, win: 0, top3: 0, top5: 0 }
+    const seen = st.seen || 1
+    return { num: c.num, slot: c.slot, winR: st.win / seen, top3R: st.top3 / seen, top5R: st.top5 / seen, top3: st.top3, top5: st.top5, win: st.win }
+  })
+  const pick = (min, max, n) => list
+    .filter((x) => x.slot >= min && x.slot <= max)
+    .slice()
+    .sort((a, b) => a.top5R - b.top5R || a.top3R - b.top3R || a.winR - b.winR || b.slot - a.slot || a.num - b.num)
+    .slice(0, n).map((x) => x.num)
+  return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
+}
 
 const COMBOS = {
   C0prod: (P) => milieuFlux(rang(P.dedup, P.marg5, P.marg3, 0), P.marg5, 1, 'prod'),
@@ -317,6 +368,10 @@ const bandOf = (s) => (s == null ? null : s <= 4 ? 1 : s <= 8 ? 2 : s <= 10 ? 3 
 const comBands = Object.fromEntries(COM_NOMS.map((n) => [n, { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0], 5: [0, 0] }]))
 const trioBands = Object.fromEntries(COM_NOMS.map((n) => [n, { 3: [0, 0], 4: [0, 0], 5: [0, 0] }]))
 const trioBandsDisc = Object.fromEntries(COM_NOMS.map((n) => [n, {}]))
+/* section D — Délaissés réellement exclus de la génération ? */
+const DEL_NOMS = ['D0prod', 'D1del4', 'D3del2']
+const delAcc = Object.fromEntries(DEL_NOMS.map((n) => [n, []]))
+const delDisc = Object.fromEntries(DEL_NOMS.map((n) => [n, {}]))
 
 {
   let done = 0
@@ -376,6 +431,43 @@ const trioBandsDisc = Object.fromEntries(COM_NOMS.map((n) => [n, {}]))
           cell[1]++
           const inTrioPref = combos.some((c) => c.slice(0, 3).includes(n))
           if (inTrioPref) { trioBands[nom][b][0]++; cell[0]++ }
+        }
+      }
+      /* ── D) Délaissés exclus ou non — flux complet, consommation moteur ── */
+      {
+        const fluxFull = milieuFull(rang(P.dedup, P.marg5, P.marg3, 0), P.marg5)
+        const del = delaisssesNums(P, ordre)
+        const ECHECS = {
+          D0prod: new Set(),
+          D1del4: new Set([...del.p1p6, ...del.p7p14]),
+          D3del2: new Set(del.p1p6),
+        }
+        for (const nom of DEL_NOMS) {
+          const ign = ECHECS[nom]
+          const cands = fluxFull
+            .map((p) => p.slots.map((s) => slotToNum[s]))
+            .filter((c) => c.length === 5 && c.every(Number.isFinite) && new Set(c).size === 5 && !c.some((n) => ign.has(n)))
+          const base = []
+          for (const c of cands.slice(0, 2)) for (const n of c) { if (base.length >= 8) break; if (!base.includes(n)) base.push(n) }
+          const combos = cands.slice(2, 7)
+          const hit = (c) => c.filter((n) => setArr.has(n)).length
+          const best = combos.reduce((m, c) => Math.max(m, hit(c)), 0)
+          const uni = new Set(combos.flat())
+          const uniHit = [...uni].filter((n) => setArr.has(n)).length
+          const baseHit = base.filter((n) => setArr.has(n)).length
+          let tExact = 0, t2 = 0, tBest = 0
+          for (const c of combos) {
+            const h = c.slice(0, 3).filter((n) => setPod.has(n)).length
+            tBest = Math.max(tBest, h)
+            if (h === 3) tExact++
+            if (h >= 2) t2++
+          }
+          const row = {
+            date, disc, best, uniHit, baseHit, uniSize: uni.size, nCands: cands.length,
+            trioExactAny: tExact > 0 ? 1 : 0, trio2Any: t2 > 0 ? 1 : 0, trioBest: tBest,
+          }
+          delAcc[nom].push(row)
+          ;(delDisc[nom][disc] ||= []).push(row)
         }
       }
       done++
@@ -439,6 +531,35 @@ const trioBandsDisc = Object.fromEntries(COM_NOMS.map((n) => [n, {}]))
     const a = comAcc[nom].slice(0, half), b = comAcc[nom].slice(half)
     console.log(`     ${nom.padEnd(13)} 1ère ${s(a, (r) => r.best >= 4)} · ${s(a, (r) => r.uniHit === 5)} · ${s(a, (r) => r.trio2Any)}   |   2ème ${s(b, (r) => r.best >= 4)} · ${s(b, (r) => r.uniHit === 5)} · ${s(b, (r) => r.trio2Any)}`)
   }
+  console.log('')
+  console.log('  D) DÉLAISSÉS EXCLUS DE LA GÉNÉRATION ? — flux complet (méthode moteur), hors échantillon')
+  console.log('     variante       n    5/5    4+     3+    x/5   union5/5 uni4+  trioExact trio≥2  base5/5 base4+')
+  for (const nom of DEL_NOMS) {
+    const l = delAcc[nom]; const n = l.length
+    const s = (f) => l.filter(f).length
+    const x = n ? l.reduce((a, r) => a + r.best, 0) / n : 0
+    console.log(`     ${nom.padEnd(13)} ${String(n).padStart(4)} ${pct(s((r) => r.best === 5), n).padStart(6)} ${pct(s((r) => r.best >= 4), n).padStart(6)} ${pct(s((r) => r.best >= 3), n).padStart(6)} ${x.toFixed(2)}  ${pct(s((r) => r.uniHit === 5), n).padStart(8)} ${pct(s((r) => r.uniHit >= 4), n).padStart(6)}  ${pct(s((r) => r.trioExactAny), n).padStart(8)} ${pct(s((r) => r.trio2Any), n).padStart(7)} ${pct(s((r) => r.baseHit === 5), n).padStart(8)} ${pct(s((r) => r.baseHit >= 4), n).padStart(7)}`)
+  }
+  console.log('     par discipline (combos 4+ · union 5/5 · base 4+)')
+  for (const disc of DISCORDRE) {
+    const cells = DEL_NOMS.map((nom) => {
+      const l = delDisc[nom][disc] || []
+      if (!l.length) return `${nom} —`
+      const s = (f) => l.filter(f).length
+      return `${nom} ${pct(s((r) => r.best >= 4), l.length)}/${pct(s((r) => r.uniHit === 5), l.length)}/${pct(s((r) => r.baseHit >= 4), l.length)}`
+    })
+    const n = (delAcc.D0prod || []).filter((r) => r.disc === disc).length
+    if (n) console.log(`     ${disc.padEnd(10)} n=${String(n).padStart(3)}  ${cells.join('  ')}`)
+  }
+  {
+    const halfD = Math.floor(delAcc.D0prod.length / 2)
+    console.log('     moitiés (combos 4+ · union 5/5 · base 4+)')
+    for (const nom of DEL_NOMS) {
+      const s = (l, f) => pct(l.filter(f).length, l.length)
+      const a = delAcc[nom].slice(0, halfD), b = delAcc[nom].slice(halfD)
+      console.log(`     ${nom.padEnd(13)} 1ère ${s(a, (r) => r.best >= 4)} · ${s(a, (r) => r.uniHit === 5)} · ${s(a, (r) => r.baseHit >= 4)}   |   2ème ${s(b, (r) => r.best >= 4)} · ${s(b, (r) => r.uniHit === 5)} · ${s(b, (r) => r.baseHit >= 4)}`)
+    }
+  }
 }
 
 fs.writeFileSync(path.join(RACINE, 'data', 'exp-trio-disc.json'), JSON.stringify({
@@ -450,6 +571,7 @@ fs.writeFileSync(path.join(RACINE, 'data', 'exp-trio-disc.json'), JSON.stringify
   })),
   panneauRows: Object.fromEntries(PAN_NOMS.map((n) => [n, panAcc[n]])),
   comboRows: Object.fromEntries(COM_NOMS.map((n) => [n, comAcc[n]])),
+  delRows: Object.fromEntries(DEL_NOMS.map((n) => [n, delAcc[n]])),
 }, null, 1))
 console.log('')
 console.log('  -> data/exp-trio-disc.json')
