@@ -174,13 +174,91 @@ function basePanel(cands, ordre, slotStat, slotByNum, nLow = 5, nHigh = 3) {
   }
   return { picks: picks.slice(0, 8), nextIdx: std.nextIdx, lowEnd }
 }
+/* Bandes hautes dynamiques sur les slots réellement présents aujourd'hui :
+ * [9..max] découpé en 3 groupes contigus — jamais de bande impossible. */
+function bandesHautes(maxSlot) {
+  const highs = []
+  for (let s = 9; s <= maxSlot; s++) highs.push(s)
+  if (highs.length <= 3) return highs.map((s) => [s])
+  const bands = [[], [], []]
+  highs.forEach((s, i) => bands[Math.min(2, Math.floor(i * 3 / highs.length))].push(s))
+  return bands.filter((b) => b.length)
+}
+function baseScanSpread(cands, maxSlot, limite = 80) {
+  const bands = bandesHautes(maxSlot)
+  const bandeDe = {}
+  bands.forEach((b, bi) => b.forEach((s) => { bandeDe[s] = bi }))
+  const picks = []
+  const used = new Set()
+  const skippedHigh = [], skippedLow = []
+  let low = 0
+  const comptes = bands.map(() => 0)
+  let i = 0
+  outer:
+  for (; i < cands.length && i < limite; i++) {
+    const c = cands[i]
+    for (let k = 0; k < 5; k++) {
+      const n = c.nums[k], s = c.slots[k]
+      if (used.has(n)) continue
+      if (s <= 8) {
+        if (low < 5) { used.add(n); picks.push(n); low++ } else skippedLow.push(n)
+      } else {
+        const bi = bandeDe[s]
+        if (bi == null || comptes[bi] >= 1) skippedHigh.push(n)
+        else { used.add(n); picks.push(n); comptes[bi]++ }
+      }
+      if (picks.length >= 8) break outer
+    }
+  }
+  const nextIdx = Math.min(i + 1, cands.length)
+  const nbHauts = () => picks.length - low
+  for (const n of skippedHigh) {
+    if (picks.length >= 8 || nbHauts() >= 3) break
+    if (!used.has(n)) { used.add(n); picks.push(n) }
+  }
+  for (const n of skippedLow) {
+    if (picks.length >= 8) break
+    if (!used.has(n)) { used.add(n); picks.push(n); low++ }
+  }
+  return { picks, nextIdx }
+}
+function basePanelSpread(cands, ordre, slotStat, slotByNum) {
+  const bands = bandesHautes(Math.max(...ordre.map((c) => c.slot)))
+  const std = baseStandard(cands, slotByNum)
+  const top5R = (slot) => {
+    const st = slotStat[slot] || { seen: 0, top5: 0 }
+    return st.top5 / (st.seen || 1)
+  }
+  const have = new Set()
+  const picks = []
+  for (const n of std.picks.filter((x) => slotByNum[x] <= 8).slice(0, 5)) { picks.push(n); have.add(n) }
+  for (const n of ordre.filter((c) => c.slot >= 1 && c.slot <= 8).slice().sort((a, b) => top5R(b.slot) - top5R(a.slot)).map((c) => c.num)) {
+    if (picks.length >= 5) break
+    if (!have.has(n)) { picks.push(n); have.add(n) }
+  }
+  for (const bande of bands) {
+    const cand = ordre.filter((c) => bande.includes(c.slot) && !have.has(c.num))
+      .sort((a, b) => top5R(b.slot) - top5R(a.slot) || a.slot - b.slot)[0]
+    if (cand) { picks.push(cand.num); have.add(cand.num) }
+  }
+  for (const c of ordre.filter((x) => x.slot >= 9).slice().sort((a, b) => top5R(b.slot) - top5R(a.slot))) {
+    if (picks.filter((x) => slotByNum[x] >= 9).length >= 3 || picks.length >= 8) break
+    if (!have.has(c.num)) { picks.push(c.num); have.add(c.num) }
+  }
+  while (picks.length < 8) {
+    const n = ordre.find((c) => !have.has(c.num))?.num
+    if (n == null) break
+    picks.push(n); have.add(n)
+  }
+  return { picks: picks.slice(0, 8), nextIdx: std.nextIdx }
+}
 function selectCombos(cands, startIdx, rule) {
   if (rule === 'std') return cands.slice(startIdx, startIdx + 5)
   const sel = []
   const skipped = []
   for (let i = startIdx; i < cands.length && sel.length < 5; i++) {
     const n9 = nP9(cands[i])
-    const ok = rule === '1-2' ? (n9 >= 1 && n9 <= 2) : n9 >= 1
+    const ok = rule === '1-2' ? (n9 >= 1 && n9 <= 2) : rule === '1-3' ? (n9 >= 1 && n9 <= 3) : n9 >= 1
     if (ok) sel.push(cands[i]); else skipped.push(cands[i])
   }
   if (sel.length < 5) for (const c of skipped) { if (sel.length >= 5) break; if (nP9(c) >= 1) sel.push(c) }
@@ -201,11 +279,15 @@ const VARIANTES = {
   Q6specPanel: () => ({ base: 'panel', combo: '1-2' }),
   Q7base62: () => ({ base: 'panel62', combo: 'std' }),
   Q8base71: () => ({ base: 'panel71', combo: 'std' }),
+  Q10shipScan: () => ({ base: 'scan', combo: '1-3' }),
+  Q9spreadScan: () => ({ base: 'spreads', combo: '1-3' }),
+  Q11spreadPanel: () => ({ base: 'spreadpanel', combo: '1-3' }),
 }
 const NOMS = Object.keys(VARIANTES)
 const acc = Object.fromEntries(NOMS.map((n) => [n, []]))
 const parDisc = Object.fromEntries(NOMS.map((n) => [n, {}]))
 const conform = Object.fromEntries(NOMS.map((n) => [n, { base53: 0, combo12: 0, combos: 0, n: 0 }]))
+const distHauts = Object.fromEntries(NOMS.map((n) => [n, {}]))
 
 {
   let done = 0
@@ -236,6 +318,8 @@ const conform = Object.fromEntries(NOMS.map((n) => [n, { base53: 0, combo12: 0, 
         else if (spec.base === 'panel') b = basePanel(cands, ordre, P.slotStat, slotByNum, 5, 3)
         else if (spec.base === 'panel62') b = basePanel(cands, ordre, P.slotStat, slotByNum, 6, 2)
         else if (spec.base === 'panel71') b = basePanel(cands, ordre, P.slotStat, slotByNum, 7, 1)
+        else if (spec.base === 'spreads') b = baseScanSpread(cands, Math.max(...ordre.map((c) => c.slot)))
+        else if (spec.base === 'spreadpanel') b = basePanelSpread(cands, ordre, P.slotStat, slotByNum)
         else b = baseStandard(cands, slotByNum)
         const comboCands = selectCombos(cands, b.nextIdx, spec.combo)
         const combos = comboCands.map((c) => c.nums)
@@ -260,6 +344,10 @@ const conform = Object.fromEntries(NOMS.map((n) => [n, { base53: 0, combo12: 0, 
         ;(parDisc[nom][disc] ||= []).push(row)
         const cf = conform[nom]
         cf.n++
+        for (const n of b.picks) {
+          const s = slotByNum[n]
+          if (s >= 9) distHauts[nom][s] = (distHauts[nom][s] || 0) + 1
+        }
         if (row.baseLow === 5 && row.baseHigh === 3) cf.base53++
         for (const c of comboCands) {
           cf.combos++
@@ -291,6 +379,14 @@ const conform = Object.fromEntries(NOMS.map((n) => [n, { base53: 0, combo12: 0, 
   for (const nom of NOMS) {
     const cf = conform[nom]
     console.log(`     ${nom.padEnd(13)} BASE 5+3 : ${pct(cf.base53, cf.n).padStart(6)}   combos 1-2 P9+ : ${pct(cf.combo12, cf.combos).padStart(6)}`)
+  }
+  console.log('     distribution des slots HAUTS choisis pour la BASE (P9+)')
+  for (const nom of ['Q0prod', 'Q10shipScan', 'Q9spreadScan', 'Q11spreadPanel']) {
+    const D = distHauts[nom]
+    const tot = Object.values(D).reduce((a, b) => a + b, 0)
+    const cells = []
+    for (let s = 9; s <= 20; s++) if (D[s]) cells.push(`P${s}:${pct(D[s], tot)}`)
+    console.log(`     ${nom.padEnd(13)} ${cells.join(' ')}`)
   }
   console.log('')
   console.log('     par discipline (combos 4+ · union 5/5 · base 4+)')
@@ -342,7 +438,7 @@ const conform = Object.fromEntries(NOMS.map((n) => [n, { base53: 0, combo12: 0, 
   }
   console.log('')
   console.log('  BOOTSTRAP APPARIÉ vs Q0prod — 10 000 tirages')
-  for (const v of ['Q1specScan', 'Q2comboOnly', 'Q3baseScan', 'Q5basePanel', 'Q6specPanel', 'Q7base62', 'Q8base71']) {
+  for (const v of ['Q1specScan', 'Q2comboOnly', 'Q3baseScan', 'Q5basePanel', 'Q6specPanel', 'Q7base62', 'Q8base71', 'Q10shipScan', 'Q9spreadScan', 'Q11spreadPanel']) {
     console.log(`  ${v} vs Q0prod`)
     boot(acc[v], (r) => (r.best >= 4 ? 1 : 0), '  combos 4+')
     boot(acc[v], (r) => (r.uniHit === 5 ? 1 : 0), '  union 5/5')

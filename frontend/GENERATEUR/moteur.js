@@ -122,6 +122,17 @@ export function patternsFromArchive(db, discipline, week, courses, hippodrome = 
   if (hip) { const c = build(null, hip, null); if (c.length) return c }
   return build(null, null, null)
 }
+/* Bandes hautes dynamiques : les slots ≥9 réellement présents aujourd'hui
+ * découpés en 3 groupes contigus (jamais de bande impossible, quel que
+ * soit le nombre de partants). Sert au quota P9 étalé de la BASE 1. */
+function bandesHautes(maxSlot) {
+  const highs = []
+  for (let s = 9; s <= maxSlot; s++) highs.push(s)
+  if (highs.length <= 3) return highs.map((s) => [s])
+  const bands = [[], [], []]
+  highs.forEach((s, i) => bands[Math.min(2, Math.floor(i * 3 / highs.length))].push(s))
+  return bands.filter((b) => b.length)
+}
 function candidatesFromPatterns(patterns, ordre, absents) {
   const numBySlot = {}
   for (const c of ordre || []) if (c.slot != null) numBySlot[c.slot] = c.num
@@ -279,9 +290,11 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   const slotByNum = {}
   for (const c of ordre || []) if (c.slot != null) slotByNum[c.num] = c.slot
   /* ⭐ 10/12/2026 — QUOTA P9 DU PROPRIÉTAIRE (quotaP9 = 1 par défaut).
-   * Spec : BASE 1 (8) = 5 chevaux P1-P8 + 3 chevaux P9-P18 ; chaque
-   * combinaison quinté = 1, 2 ou 3 chevaux P9+ (« parfois un, parfois
-   * deux, parfois trois » hors de P8), comme dans les quintés réels
+   * Spec : BASE 1 (8) = 5 chevaux P1-P8 + 3 chevaux P9-P18 ÉTALÉS sur
+   * toute la bande (un par sous-bande des slots présents, jamais figés
+   * sur P9-P11) ; chaque combinaison quinté = 1, 2 ou 3 chevaux P9+
+   * (« parfois un, parfois deux, parfois trois » hors de P8), comme
+   * dans les quintés réels
    * (moyenne 1,44 P9+/quinté ; décembre 2026 : 2,10, aucun sans P9+).
    * Appliquée sur instruction explicite du propriétaire, CONTRE la
    * mesure d'archive (tools/exp-quota-p9.mjs : Q1/Q6 perdent 4+ et
@@ -305,23 +318,60 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
 
     // 1) patterns d'archive
     if (quotaP9On && id === 'b1' && ligne.cible === 8) {
-      /* BASE 1 : plafonds 5 bas (P1-P8) / 3 hauts (P9+) pendant le balayage ;
-       * les typed comptent dans les plafonds quand leur slot est connu. */
+      /* BASE 1 : 5 bas (P1-P8) + 3 hauts ÉTALÉS entre P9 et le dernier slot.
+       * Correction 10/12/2026 (remarque du propriétaire : « tu as fixé
+       * P9, P10, P11 et négligé le reste ») : les 3 hauts ne sont plus les
+       * premiers rencontrés — un par sous-bande des slots ≥9 présents
+       * aujourd'hui (bandesHautes), balayage limité à 80 patterns, repli
+       * sur les hauts différés puis les bas différés, jamais de trou.
+       * Mesuré (exp-quota-p9 Q9spreadScan) : hauts P9 22,7 % · P10 15,8 % ·
+       * P12 15,4 % · P14 18,1 % · P15 9,4 % · P16 4,9 % (contre P9-P11 =
+       * 80,8 % avant) ; union 5/5 40,2 % (meilleure), combos 4+ 18,5 %. */
       let low = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8).length
       let high = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
-      while (ptr < candidates.length && picks.length < need) {
+      const maxSlot = Math.max(
+        0,
+        ...Object.values(slotByNum).filter((s) => s != null),
+        ...candidates.flatMap((c) => c.slots),
+      )
+      const bands = bandesHautes(maxSlot)
+      const bandeDe = {}
+      bands.forEach((b, bi) => b.forEach((s) => { bandeDe[s] = bi }))
+      const comptes = bands.map(() => 0)
+      for (const n of typedNums) {
+        const s = slotByNum[n]
+        if (s != null && s >= 9 && bandeDe[s] != null) comptes[bandeDe[s]]++
+      }
+      const skippedHigh = []
+      const skippedLow = []
+      let scanned = 0
+      while (ptr < candidates.length && picks.length < need && scanned < 80) {
         const cand = candidates[ptr++]
+        scanned++
         for (let kk = 0; kk < cand.nums.length; kk++) {
           if (picks.length >= need) break
           const n = cand.nums[kk]
           const s = cand.slots[kk]
           if (usedLocal.has(n)) continue
-          if (s <= 8 && low >= 5) continue
-          if (s >= 9 && high >= 3) continue
-          usedLocal.add(n)
-          picks.push(n)
-          if (s <= 8) low++; else high++
+          if (s <= 8) {
+            if (low < 5) { usedLocal.add(n); picks.push(n); low++ }
+            else skippedLow.push(n)
+          } else {
+            const bi = bandeDe[s]
+            if (bi == null || comptes[bi] >= 1) skippedHigh.push(n)
+            else { usedLocal.add(n); picks.push(n); comptes[bi]++; high++ }
+          }
         }
+      }
+      for (const n of skippedHigh) {
+        if (picks.length >= need || high >= 3) break
+        if (usedLocal.has(n)) continue
+        usedLocal.add(n); picks.push(n); high++
+      }
+      for (const n of skippedLow) {
+        if (picks.length >= need) break
+        if (usedLocal.has(n)) continue
+        usedLocal.add(n); picks.push(n); low++
       }
       if (picks.length < need) {
         while (ptr < candidates.length && picks.length < need) {
