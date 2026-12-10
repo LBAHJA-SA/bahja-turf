@@ -17,7 +17,6 @@ const db = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'synthese.json')
 const band = (s) => (s == null ? null : s <= 4 ? 1 : s <= 8 ? 2 : s <= 10 ? 3 : s <= 12 ? 4 : 5)
 const bands = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0], 5: [0, 0] }
 let u5 = 0, u4 = 0, uni = 0, n = 0
-const halves = [[], []]
 
 for (const r of bt.rows || []) {
   const e = db[r.date]
@@ -27,8 +26,7 @@ for (const r of bt.rows || []) {
   const union = new Set(combos.flat())
   const arr = e.arrivee.slice(0, 5)
   const hit = arr.filter((z) => union.has(z)).length
-  if (hit === 5) { u5++; halves[0].push(1); halves[1].push(0) }
-  else { halves[0].push(0); halves[1].push(0) }
+  if (hit === 5) u5++
   if (hit >= 4) u4++
   n++
   uni += union.size
@@ -42,7 +40,16 @@ for (const r of bt.rows || []) {
 
 const p = (a, b) => (b ? (100 * a / b).toFixed(1) + '%' : '—')
 const T = bt.total
-const xm = (bt.rows || []).reduce((a, r) => a + (r.bestCombo || 0), 0) / Math.max(1, (bt.rows || []).length)
+const xm = (bt.rows || []).reduce((a, r) => {
+  const arr = (r.arrivee || [])
+  let best = 0
+  for (const c of r.combos || []) {
+    if (c.length !== 5) continue
+    const s = new Set(c)
+    best = Math.max(best, arr.filter((z) => s.has(z)).length)
+  }
+  return a + best
+}, 0) / Math.max(1, (bt.rows || []).length)
 console.log(`  ${path.basename(F)}  ·  ${n} courses`)
 console.log(`  combos   5/5 ${p(T['5/5'], T.n)}   4+ ${p(T['4+'], T.n)}   3+ ${p(T['3+'], T.n)}   x/5 ${xm.toFixed(2)}`)
 console.log(`  base 8   5/5 ${p(T.base5, T.n)}   4+ ${p(T['base4+'], T.n)}`)
