@@ -259,7 +259,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "MME KF.MINTON/R.STRAUS",
+   "proprietaire": "MME KF.MINTON",
    "cote": null,
    "coteRef": null,
    "depart": "15",
@@ -387,5 +387,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-10T17:48:48.918Z"
+ "collecteLe": "2026-12-10T18:11:36.986Z"
 }

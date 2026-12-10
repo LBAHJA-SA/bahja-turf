@@ -236,7 +236,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "MME MACLENNAN/HARAS DE ST-VOIR",
+   "proprietaire": "MME L.MACLENNAN",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -282,7 +282,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "THIERRY LOHEST RACING&BRE",
+   "proprietaire": "T.LOHEST RACING/T. STORME",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -295,5 +295,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-10T17:43:35.047Z"
+ "collecteLe": "2026-12-10T18:08:23.374Z"
 }

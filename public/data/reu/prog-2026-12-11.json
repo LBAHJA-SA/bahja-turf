@@ -295,11 +295,11 @@
      "nom": "JAFZA LOGISTICS PARK",
      "heure": "15:40",
      "distance": 1200,
-     "type": "PLAT",
-     "dist": 1200,
-     "partants": 11,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
      "hippodrome": "MEYDAN (E.A.U)",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -718,11 +718,11 @@
      "nom": "CLAIMING (3 YO & UP - TURF)",
      "heure": "21:50",
      "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
+     "type": "PLAT",
+     "dist": 1600,
+     "partants": 6,
      "hippodrome": "GULFSTREAM PARK",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -904,8 +904,12 @@
      "nom": "AMIGUITA GINA",
      "heure": "23:30",
      "distance": null,
-     "type": "",
-     "partants": null
+     "type": "Plat",
+     "partants": 7,
+     "dist": null,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -1036,5 +1040,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-10T17:49:14.327Z"
+ "collecteLe": "2026-12-10T18:11:57.299Z"
 }
