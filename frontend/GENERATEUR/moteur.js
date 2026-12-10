@@ -131,7 +131,7 @@ function candidatesFromPatterns(patterns, ordre, absents) {
     if (nums.some((n) => !Number.isFinite(n))) continue
     if (new Set(nums).size !== 5) continue
     if (nums.some((n) => absents.has(n))) continue
-    out.push({ nums, key: p.key, date: p.date })
+    out.push({ nums, key: p.key, date: p.date, slots: p.slots })
   }
   return out
 }
@@ -152,7 +152,7 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *
  * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
  * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -276,6 +276,18 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
 
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
+  const slotByNum = {}
+  for (const c of ordre || []) if (c.slot != null) slotByNum[c.num] = c.slot
+  /* ⭐ 10/12/2026 — QUOTA P9 DU PROPRIÉTAIRE (quotaP9 = 1 par défaut).
+   * Spec : BASE 1 (8) = 5 chevaux P1-P8 + 3 chevaux P9-P18 ; chaque
+   * combinaison quinté = 1, 2 ou 3 chevaux P9+ (« parfois un, parfois
+   * deux, parfois trois » hors de P8), comme dans les quintés réels
+   * (moyenne 1,44 P9+/quinté ; décembre 2026 : 2,10, aucun sans P9+).
+   * Appliquée sur instruction explicite du propriétaire, CONTRE la
+   * mesure d'archive (tools/exp-quota-p9.mjs : Q1/Q6 perdent 4+ et
+   * union) — voir MOTEUR.md §⑩. quotaP9 = 0 rétablit la consommation
+   * §18.8/§⑨ à l'identique. */
+  const quotaP9On = Number(quotaP9) || 0
   const keys = Object.keys(lignes)
   const out = {}
   const usedKeys = new Set()   /* pas de doublon */
@@ -292,13 +304,73 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const picks = []
 
     // 1) patterns d'archive
-    while (ptr < candidates.length && picks.length < need) {
-      const cand = candidates[ptr++]
-      for (const n of cand.nums) {
+    if (quotaP9On && id === 'b1' && ligne.cible === 8) {
+      /* BASE 1 : plafonds 5 bas (P1-P8) / 3 hauts (P9+) pendant le balayage ;
+       * les typed comptent dans les plafonds quand leur slot est connu. */
+      let low = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8).length
+      let high = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+      while (ptr < candidates.length && picks.length < need) {
+        const cand = candidates[ptr++]
+        for (let kk = 0; kk < cand.nums.length; kk++) {
+          if (picks.length >= need) break
+          const n = cand.nums[kk]
+          const s = cand.slots[kk]
+          if (usedLocal.has(n)) continue
+          if (s <= 8 && low >= 5) continue
+          if (s >= 9 && high >= 3) continue
+          usedLocal.add(n)
+          picks.push(n)
+          if (s <= 8) low++; else high++
+        }
+      }
+      if (picks.length < need) {
+        while (ptr < candidates.length && picks.length < need) {
+          const cand = candidates[ptr++]
+          for (const n of cand.nums) {
+            if (picks.length >= need) break
+            if (usedLocal.has(n)) continue
+            usedLocal.add(n)
+            picks.push(n)
+          }
+        }
+      }
+    } else if (quotaP9On) {
+      /* Combinaisons : pattern accepté seulement avec 1 à 3 slots P9+
+       * (typed P9+ déduits de la cible quand leur slot est connu) ;
+       * repli sur les patterns différés puis sur l'ordre, jamais de trou. */
+      const typedP9 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+      const minP9 = Math.max(0, 1 - typedP9)
+      const maxP9 = Math.max(minP9, 3 - typedP9)
+      const deferred = []
+      while (ptr < candidates.length && picks.length < need) {
+        const cand = candidates[ptr++]
+        const n9 = cand.slots.filter((s) => s >= 9).length
+        if (n9 < minP9 || n9 > maxP9) { deferred.push(cand); continue }
+        for (const n of cand.nums) {
+          if (picks.length >= need) break
+          if (usedLocal.has(n)) continue
+          usedLocal.add(n)
+          picks.push(n)
+        }
+      }
+      for (const cand of deferred) {
         if (picks.length >= need) break
-        if (usedLocal.has(n)) continue
-        usedLocal.add(n)
-        picks.push(n)
+        for (const n of cand.nums) {
+          if (picks.length >= need) break
+          if (usedLocal.has(n)) continue
+          usedLocal.add(n)
+          picks.push(n)
+        }
+      }
+    } else {
+      while (ptr < candidates.length && picks.length < need) {
+        const cand = candidates[ptr++]
+        for (const n of cand.nums) {
+          if (picks.length >= need) break
+          if (usedLocal.has(n)) continue
+          usedLocal.add(n)
+          picks.push(n)
+        }
       }
     }
 

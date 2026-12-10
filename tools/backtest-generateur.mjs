@@ -39,6 +39,7 @@ const FROM = opt('--from', null)
 const USE_DISC = args.includes('--disc')
 const MILIEU = Number((args.find((a) => a.startsWith('--milieu=')) || '').split('=')[1] ?? 1)
 const MILIEU_TRIO = Number((args.find((a) => a.startsWith('--milieu-trio=')) || '').split('=')[1] ?? 1)
+const QUOTA_P9 = Number((args.find((a) => a.startsWith('--quota-p9=')) || '').split('=')[1] ?? 1)
 const QUIET = args.includes('--quiet')
 
 const discOf = (e) => normDiscipline(e.discipline)
@@ -105,7 +106,7 @@ for (let ci = 0; ci < cibles.length; ci++) {
 
   let out
   try {
-    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance, milieu: MILIEU, milieuTrio: MILIEU_TRIO })
+    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance, milieu: MILIEU, milieuTrio: MILIEU_TRIO, quotaP9: QUOTA_P9 })
   } catch (err) {
     if (!QUIET) console.log(`  KO ${date} ${err.message}`)
     continue
