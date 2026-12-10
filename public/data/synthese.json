@@ -41,8 +41,8 @@
       16
     ],
     "nbPartants": 16,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-10_R1_C1",
     "arrivee": null,
@@ -113,7 +113,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-09T20:29:30.115Z"
+    "collecte": "2026-12-10T05:23:41.028Z"
   },
   "2026-12-09": {
     "date": "2026-12-09",
@@ -229,7 +229,7 @@
       13,
       14
     ],
-    "cloture": "2026-12-09T20:29:25.963Z",
+    "cloture": "2026-12-10T05:23:39.320Z",
     "scores": null,
     "collecte": "2026-12-09T19:24:29.315Z",
     "fois": [

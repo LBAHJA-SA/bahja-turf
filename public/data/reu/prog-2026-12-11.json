@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-11",
+ "reunions": [
+  {
+   "hippodrome": "Casablanca",
+   "pays": "MA",
+   "courses": [
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C1",
+     "pays": "MA",
+     "nom": "- 4436 FATALE D'OC (D) AA25% - 4 Ans et plus Distance : 1900m",
+     "heure": "00:00",
+     "distance": 1900,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C2",
+     "pays": "MA",
+     "nom": "- 4435 CROUCRACQ (D) AA25% - 3 Ans Distance : 1750m",
+     "heure": "00:00",
+     "distance": 1750,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C3",
+     "pays": "MA",
+     "nom": "- 3281 DONA IRENE (C) AA50% - 3 Ans et plus Distance : 2100m",
+     "heure": "00:00",
+     "distance": 2100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C4",
+     "pays": "MA",
+     "nom": "- 9163 CHARISSA (E) PA - 4 Ans Distance : 1300m",
+     "heure": "00:00",
+     "distance": 1300,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C5",
+     "pays": "MA",
+     "nom": "- 2206 VIRIDIEN (D) PS - 3 Ans Distance : 1900m",
+     "heure": "00:00",
+     "distance": 1900,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C6",
+     "pays": "MA",
+     "nom": "- 1449 FOR FUN (D) PS - 4 Ans et plus Distance : 1300m",
+     "heure": "00:00",
+     "distance": 1300,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C7",
+     "pays": "MA",
+     "nom": "- 1448 OPERA (A) PS - 2 Ans Distance : 1750m",
+     "heure": "00:00",
+     "distance": 1750,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-11",
+     "reunion": "R1",
+     "code": "C8",
+     "pays": "MA",
+     "nom": "- 10760 MUNJIZ (D) PA - 3 Ans Distance : 1750m",
+     "heure": "00:00",
+     "distance": 1750,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  }
+ ],
+ "collecteLe": "2026-12-10T05:29:18.955Z"
+}

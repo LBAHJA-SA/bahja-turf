@@ -13,11 +13,11 @@
      "nom": "PRIX PASCALINE DE LAGENESTE",
      "heure": "10:54",
      "distance": 3500,
-     "type": "Haies",
-     "dist": null,
+     "type": "HAIE",
+     "dist": 3500,
      "partants": 10,
      "hippodrome": "MOULINS",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -773,5 +773,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-09T20:31:25.341Z"
+ "collecteLe": "2026-12-10T05:27:39.337Z"
 }
