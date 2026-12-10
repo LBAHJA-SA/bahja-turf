@@ -152,7 +152,7 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *
  * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
  * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -212,8 +212,33 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
    * ⚠ La 5ᵉ combinaison ne couvre PLUS le 5/5 exact : 2,1 % → 1,8 %
    *   (22 → 19 courses sur 1053, écart non significatif), en échange de quoi
    *   l'union des 5 combinaisons passe de 24 % à 41 % du quinté complet.
-   *   Pour revenir à l'ancienne règle : milieu = 0. */
+   *   Pour revenir à l'ancienne règle : milieu = 0.
+   *
+   * ⭐ 10/12/2026 — LE TRIO EST UNE PARTIE DU QUINTÉ (milieuTrio).
+   * Le propriétaire : « le trio fait partie intégrante du quinté, et ni le
+   * trio ni le quinté ne sont exempts des places P9–P18 — chaque discipline
+   * séparément ». Le pool est déjà la discipline (§18.7) ; il manquait que
+   * la couverture regarde le TRIO du pattern (ses 3 premiers slots, dans
+   * l'ordre d'arrivée archivé), pas seulement ses 5 slots :
+   * le bonus milieu passe de +10 par rang P9+ neuf du pattern à
+   * +10 (pattern) + 10 (trio du pattern) quand milieuTrio = 1.
+   *
+   * Mesure hors échantillon, disciplines exactes, 1053 courses
+   * (tools/exp-trio-disc.mjs, C6both vs C0prod) :
+   *   combos 5/5 1,8 → 1,7 % · 4+ 31,2 → 30,9 % (−3 courses) · 3+ 77,8 → 77,6 %
+   *   union 5/5 43,1 → 43,7 % · union P11-12 51,9 → 60,9 % · P13+ 26,5 → 28,9 %
+   *   TRIO des combinaisons (podium P9+ dans un préfixe-3) :
+   *     P9-10 25,9 → 35,9 % · P11-12 30,1 → 45,2 % · P13+ 13,0 → 16,7 %
+   *   Par discipline (préfixe-3 P9+, C0 → C6) : ATTELÉ 9,6 → 24,4 % ·
+   *     PLAT 28,0 → 34,4 % · HAIE 33,3 → 41,3 % · STEEPLE 51,6 → 58,1 %.
+   * Fait d'archive (§⑩ de MOTEUR.md) : le podium contient un P9+ dans
+   * 45,0 % (ATTELÉ) à 86,7 % (STEEPLE) des courses — 57,0 % au total.
+   * Prix franc : −0,3 pt de 4+ (bootstrap apparié : pire dans 95,5 % des
+   * tirages, écart −0,38 pt) — même arbitrage qu'au §18.8 : la couverture
+   * du milieu du carnet, trio compris, contre ~3 courses de 4+ sur 1053.
+   * Pour revenir à la règle §18.8 pure : milieuTrio = 0. */
   const k = Number(milieu) || 0
+  const bonusTrio = Number(milieuTrio) || 0
   if (k > 0 && patterns.length >= 7) {
     const freq = {}
     for (const p of patterns) for (const s of p.slots) freq[s] = (freq[s] || 0) + 1
@@ -230,11 +255,15 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         if (choisis.includes(p)) continue
         let sc = 0
         let milieu = 0
+        let milieuTrioN = 0
         for (const s of p.slots) {
           sc += (freq[s] || 0) * (couverts.has(s) ? 1 : 2.2)
           if (s >= 9 && !couverts.has(s)) milieu++
         }
-        sc += 10 * milieu
+        for (const s of p.slots.slice(0, 3)) {
+          if (s >= 9 && !couverts.has(s)) milieuTrioN++
+        }
+        sc += 10 * milieu + bonusTrio * 10 * milieuTrioN
         if (sc > bs) { bs = sc; best = p }
       }
       if (!best) break
@@ -452,14 +481,18 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   const byT5 = (a,b)=> b.top5R-a.top5R || b.top5-a.top5 || b.top3R-a.top3R || b.winR-a.winR || a.slot-b.slot
   const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.top5-a.top5 || b.winR-a.winR || a.slot-b.slot
 
-  // Zones P1-P4 / P5-P8 / P9+ (constat archive), choisies par présence quinté dans le contexte.
+  // Zones P1-P4 / P5-P8 / P9-P18 (constat archive), choisies par présence quinté dans le contexte.
+  // ⭐ 10/12/2026 — z3 étendue à P18 (était P9-P16 : les slots 17-18 étaient
+  // exclus du BASE TRIO alors que podium/quinté y arrivent). Mesuré hors
+  // échantillon (tools/exp-trio-disc.mjs V2 vs V0, 1073 courses) : trio ≥2
+  // 17,4 → 17,5 %, gag1 inchangé — extension neutre, pas un gain de ranking.
   const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
   const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0] || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
 
   const pickZone = (min,max,exclude=[]) => [...scored].filter(x=>x.slot>=min && x.slot<=max && !exclude.includes(x.num)).sort(byT5)[0]
   const z1 = pickZone(1,4,[])
   const z2 = pickZone(5,8,[z1?.num].filter(Boolean))
-  const z3 = pickZone(9,16,[z1?.num,z2?.num].filter(Boolean))
+  const z3 = pickZone(9,18,[z1?.num,z2?.num].filter(Boolean))
   const trio = [z1,z2,z3].filter(Boolean)
   for (const c of [...scored].sort(byT5)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
   const trio1 = trio.slice(0,3).sort(byT3).map(x=>x.num)

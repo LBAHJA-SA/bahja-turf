@@ -23,6 +23,11 @@ import { normDiscipline } from '../frontend/GENERATEUR/synthese.js'
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const db = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'synthese.json'), 'utf8'))
+/* Discipline EXACTE superposée comme dans la page (fetchArchiveDb) :
+ * sans elle, TROT/OBSTACLE grossiers faussent le pool par discipline. */
+const CARTE_DISC = fs.existsSync(path.join(RACINE, 'data', 'disciplines.json'))
+  ? JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'disciplines.json'), 'utf8')) : {}
+for (const d of Object.keys(db)) { if (CARTE_DISC[d] && db[d]) db[d] = { ...db[d], discipline: CARTE_DISC[d] } }
 
 const args = process.argv.slice(2)
 const opt = (name, def = null) => {
@@ -33,6 +38,7 @@ const LIMIT = Number(opt('--limit', 0)) || 0
 const FROM = opt('--from', null)
 const USE_DISC = args.includes('--disc')
 const MILIEU = Number((args.find((a) => a.startsWith('--milieu=')) || '').split('=')[1] ?? 1)
+const MILIEU_TRIO = Number((args.find((a) => a.startsWith('--milieu-trio=')) || '').split('=')[1] ?? 1)
 const QUIET = args.includes('--quiet')
 
 const discOf = (e) => normDiscipline(e.discipline)
@@ -99,7 +105,7 @@ for (let ci = 0; ci < cibles.length; ci++) {
 
   let out
   try {
-    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance, milieu: MILIEU })
+    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance, milieu: MILIEU, milieuTrio: MILIEU_TRIO })
   } catch (err) {
     if (!QUIET) console.log(`  KO ${date} ${err.message}`)
     continue
