@@ -102,8 +102,18 @@ function pousser() {
     const d = String((e && (e.stderr || e.stdout)) || e.message || e)
     if (!/fetch first|non-fast-forward|same ref|behind|failed to push/i.test(d)) throw e
     dire('main a bougé pendant le cycle → on récupère le distant puis on republie')
+    /* 1. on récupère le distant (sans quoi le rebase ne voit rien), */
     g('fetch', 'origin', 'main')
-    g('pull', '--rebase', '--autostash', 'origin', 'main')
+    /* 2. on rejoue nos commits de DONNÉES par-dessus ; en cas de conflit sur un
+     *    fichier de données, c'est la collecte de CE run qui gagne (`-X theirs`),
+     *    et `autoStash` protège le travail en cours sur le disque. */
+    try {
+      g('-c', 'rebase.autoStash=true', 'rebase', '-X', 'theirs', 'origin/main')
+    } catch (e2) {
+      /* rebase impossible : on ne laisse jamais le dépôt en cours de rebase */
+      try { g('rebase', '--abort') } catch { /* rien à abandonner */ }
+      g('pull', '--rebase', '--autostash', 'origin', 'main')
+    }
     return g('push', 'origin', 'main')
   }
 }
