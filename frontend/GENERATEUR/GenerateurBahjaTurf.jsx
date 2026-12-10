@@ -462,7 +462,7 @@ export default function GenerateurBahjaTurf() {
               </div>
             ))}
 
-            {/* BASE TRIO SYSTÈME — en-tête + 2 trios */}
+            {/* BASE TRIO SYSTÈME — en-tête + 1 seul trio (3 places) */}
             <span style={{
               display: 'block', padding: '6px 10px', textAlign: 'center', marginTop: 6,
               border: '1.5px solid #d8b86a', borderRadius: 6,
