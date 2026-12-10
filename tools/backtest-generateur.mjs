@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------
+﻿/* ---------------------------------------------------------------
  * tools/backtest-generateur.mjs
  *
  *   node tools/backtest-generateur.mjs [--limit N] [--from DATE] [--disc] [--quiet]
@@ -32,17 +32,18 @@ const opt = (name, def = null) => {
 const LIMIT = Number(opt('--limit', 0)) || 0
 const FROM = opt('--from', null)
 const USE_DISC = args.includes('--disc')
+const MILIEU = Number((args.find((a) => a.startsWith('--milieu=')) || '').split('=')[1] ?? 1)
 const QUIET = args.includes('--quiet')
 
 const discOf = (e) => normDiscipline(e.discipline)
 const grandGroupe = (d) => {
-  if (d === 'ATTELÉ') return 'TROT/ATTELE'
+  if (d === 'ATTELÃ‰') return 'TROT/ATTELE'
   if (d === 'PLAT') return 'PLAT'
   if (d === 'HAIE' || d === 'STEEPLE') return 'OBSTACLE'
   return 'AUTRE'
 }
 
-/** ordre du jour = synthese puis runners non cités, avec slot du carnet. */
+/** ordre du jour = synthese puis runners non citÃ©s, avec slot du carnet. */
 function ordreDuJour(e) {
   const partants = new Set((e.runners || []).filter((n) => Number.isFinite(n) && n > 0))
   const synthe = (e.synthese || []).filter((n) => Number.isFinite(n) && n > 0 && (partants.size === 0 || partants.has(n)))
@@ -86,7 +87,7 @@ let processed = 0
 for (let ci = 0; ci < cibles.length; ci++) {
   const date = cibles[ci]
   const e = db[date]
-  // base HORS ECHANTILLON : dates strictement antérieures
+  // base HORS ECHANTILLON : dates strictement antÃ©rieures
   const dbPrev = {}
   for (const d of dates) { if (d >= date) break; dbPrev[d] = db[d] }
 
@@ -98,7 +99,7 @@ for (let ci = 0; ci < cibles.length; ci++) {
 
   let out
   try {
-    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance })
+    out = await genererMoteur({ ordre, discipline: disc, ignored: [], lignes, db: dbPrev, departs, hippodrome, distance, milieu: MILIEU })
   } catch (err) {
     if (!QUIET) console.log(`  KO ${date} ${err.message}`)
     continue
@@ -155,7 +156,7 @@ const fmt = (x) => (100 * x).toFixed(1).padStart(5) + '%'
 
 const all = resume(rows)
 console.log('')
-console.log(`  BACKTEST GENERATEUR  ·  ${processed} courses  ·  discipline=${USE_DISC ? 'reelle' : 'TOUS'}`)
+console.log(`  BACKTEST GENERATEUR  Â·  ${processed} courses  Â·  discipline=${USE_DISC ? 'reelle' : 'TOUS'}`)
 console.log('')
 console.log('  ensemble          n     5/5     4+      3+    base5   base4+')
 const line = (name, r) => console.log(
@@ -191,3 +192,4 @@ const outPath = path.join(RACINE, 'data', 'backtest-generateur.json')
 fs.writeFileSync(outPath, JSON.stringify({ generatedAt: new Date().toISOString(), discipline: USE_DISC ? 'reelle' : 'TOUS', total: all, byGroupe: Object.fromEntries(Object.entries(byG).map(([g, l]) => [g, resume(l)])), rows: rows.map((r) => ({ date: r.date, disc: r.disc, combos: r.combos, base: r.base, arrivee: r.arrivee })) }, null, 1))
 console.log('')
 console.log('  -> ' + outPath)
+

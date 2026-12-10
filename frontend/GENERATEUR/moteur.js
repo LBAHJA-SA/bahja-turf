@@ -152,7 +152,7 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *
  * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
  * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline' }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -186,9 +186,67 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null)
   else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, null, departs, null, distance ?? null)
   else patterns = patternsFromArchive(db, disc, null, departs, null, null)
+
+  /* ⭐ 10/12/2026 — LA 5ᵉ COMBINAISON SERT À COUVRIR LE MILIEU DU CARNET.
+   *
+   * Le propriétaire : « les résultats montrent des chevaux dans certaines places
+   * P et le générateur les ignore ». C'était exact, et mesuré : les 5
+   * combinaisons de production ne faisaient que 8,3 chevaux distincts, toutes
+   * dans P1-P5 / P7-P9. Un arrivant de P9-P10 n'y entrait que 41,7 % du temps,
+   * P11-P12 13,3 %, P13+ 10,1 % (1053 courses, hors échantillon).
+   *
+   * Mesure (tools/exp-combos2.mjs, 1053 courses, base = dates antérieures,
+   * BASE 1 inchangée) :
+   *
+   *   règle                       combos 5/5   combos 4+   combos 3+   union 5/5
+   *   5 patterns (avant)              2,1 %       31,2 %       76,9 %      24,2 %
+   *   4 patterns + 1 couverture       1,8 %       31,4 %       78,0 %      41,4 %
+   *   5 de couverture (rejeté)        0,9 %       26,2 %       78,3 %      47,3 %
+   *
+   * Pour k = 1 : on garde les 6 premiers patterns (les 2 de BASE 1 + les
+   * 4 premières combinaisons) et on remplace la 5ᵉ combinaison (le 7ᵉ pattern)
+   * par celle qui rapporte le plus de rangs P **pas encore couverts**
+   * (bonus ×2,2), en privilégiant le milieu (P9+) quand deux candidates se valent.
+   * BASE 1 ne bouge pas : elle consomme les 2 premiers patterns.
+   *
+   * ⚠ La 5ᵉ combinaison ne couvre PLUS le 5/5 exact : 2,1 % → 1,8 %
+   *   (22 → 19 courses sur 1053, écart non significatif), en échange de quoi
+   *   l'union des 5 combinaisons passe de 24 % à 41 % du quinté complet.
+   *   Pour revenir à l'ancienne règle : milieu = 0. */
+  const k = Number(milieu) || 0
+  if (k > 0 && patterns.length >= 7) {
+    const freq = {}
+    for (const p of patterns) for (const s of p.slots) freq[s] = (freq[s] || 0) + 1
+    const debut = Math.max(2, 7 - k)
+    const garde = patterns.slice(0, debut)
+    const couverts = new Set()
+    for (const p of garde) for (const s of p.slots) couverts.add(s)
+    const restants = patterns.slice(debut)
+    const choisis = []
+    for (let j = 0; j < k; j++) {
+      let best = null
+      let bs = -Infinity
+      for (const p of restants) {
+        if (choisis.includes(p)) continue
+        let sc = 0
+        let milieu = 0
+        for (const s of p.slots) {
+          sc += (freq[s] || 0) * (couverts.has(s) ? 1 : 2.2)
+          if (s >= 9 && !couverts.has(s)) milieu++
+        }
+        sc += 10 * milieu
+        if (sc > bs) { bs = sc; best = p }
+      }
+      if (!best) break
+      choisis.push(best)
+      for (const s of best.slots) couverts.add(s)
+    }
+    const suite = restants.filter((p) => !choisis.includes(p))
+    patterns = [...garde, ...choisis, ...suite]
+  }
+
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
-
   const keys = Object.keys(lignes)
   const out = {}
   const usedKeys = new Set()   /* pas de doublon */
