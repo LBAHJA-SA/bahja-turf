@@ -86,8 +86,48 @@ export default function GenDonnees({ vue = 'archive' }) {
 
   const stats = useMemo(() => (recs.length ? computeStats(recs) : null), [recs])
 
+  /* ⭐ 10/12/2026 — « TYPE DE COURSE » (demande du propriétaire).
+   *  Une colonne lisible dans l'archive + le filtre déjà utilisé par les
+   *  statistiques. L'Autostart n'est PAS une discipline : c'est un départ
+   *  (attelé + `depart === 'autostart'` dans data/departs.json). On l'affiche
+   *  comme un type à part, parce que c'est ainsi qu'on le joue. */
+  const TYPE_COUL = { autostart: '#34d399', plat: '#60a5fa', 'attelé': OR.accent, 'monté': '#22d3ee', haies: '#a78bfa', steeple: '#fb923c' }
+  const typeCourse = (a) => {
+    const d = normDisc(a.discipline)
+    if (d === 'attelé' && typeTrot(a)?.depart === 'autostart') return { label: 'Autostart', col: TYPE_COUL.autostart }
+    const L = { plat: 'Plat', 'attelé': 'Attelé', 'monté': 'Monté', haies: 'Haies', steeple: 'Steeple' }
+    return { label: L[d] || (a.discipline ? String(a.discipline) : '—'), col: TYPE_COUL[d] || OR.muted }
+  }
+
+  /* Bandeau de filtres — le même dans les deux onglets (archive et stats). */
+  const filtres = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+      <span style={{ fontSize: 12, color: OR.muted, fontWeight: 700 }}>Type de course :</span>
+      {DISCIPLINES.map((d) => {
+        const actif = discipline === d
+        const n = d === 'all' ? recsBrut.length
+          : d === 'autostart' ? recsBrut.filter((a) => normDisc(a.discipline) === 'attelé' && typeTrot(a)?.depart === 'autostart').length
+          : recsBrut.filter((a) => normDisc(a.discipline) === d).length
+        return (
+          <button key={d} type="button" onClick={() => setDiscipline(d)}
+            title={`${n} course(s)`}
+            style={{ padding: '3px 10px', borderRadius: 999, border: '1px solid ' + OR.bord, background: actif ? OR.accent : 'transparent', color: actif ? '#241a02' : OR.accent, cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>
+            {DISC_LABEL[d]} <span style={{ opacity: .65, fontWeight: 400 }}>{n}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+
   if (chargement) return <div style={{ color: OR.muted, fontSize: 13, padding: 16 }}>Chargement de l’archive…</div>
-  if (!recs.length) return <div style={{ color: OR.muted, fontSize: 13, padding: 16 }}>Archive vide.</div>
+  if (!recs.length) return (
+    <div className="gen-donnees" style={{ minWidth: 0, maxWidth: '100%' }}>
+      {filtres}
+      <div style={{ color: OR.muted, fontSize: 13, padding: 16 }}>
+        {recsBrut.length ? 'Aucune course pour ce type de course.' : 'Archive vide.'}
+      </div>
+    </div>
+  )
 
   /* ─────────────────────────────── ARCHIVE ─────────────────────────────── */
   if (vue === 'archive') {
@@ -96,6 +136,7 @@ export default function GenDonnees({ vue = 'archive' }) {
     const withArr = recs.filter((a) => Array.isArray(a.arrivee) && a.arrivee.length)
     return (
       <div className="gen-donnees" style={{ minWidth: 0, maxWidth: '100%' }}>
+        {filtres}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 12 }}>
           <span style={{ fontSize: 12, color: OR.bronzeTxt }}>
             <b style={{ color: OR.accent }}>{nb}</b> courses · <b style={{ color: OR.accent }}>{clos.length}</b> avec ticket · <b style={{ color: OR.accent }}>{withArr.length}</b> avec arrivée
@@ -105,10 +146,10 @@ export default function GenDonnees({ vue = 'archive' }) {
           </span>
         </div>
         <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
-          <table className="gen-archive-table" style={{ borderCollapse: 'collapse', width: '100%', minWidth: 640, fontSize: 12 }}>
+          <table className="gen-archive-table" style={{ borderCollapse: 'collapse', width: '100%', minWidth: 720, fontSize: 12 }}>
             <thead>
               <tr style={{ color: OR.accent, textAlign: 'left', borderBottom: '1px solid ' + OR.bord }}>
-                {['Date', 'Hippodrome', 'Ticket', 'Arrivée', 'Bilan', 'Type de gain'].map((h) => (
+                {['Date', 'Hippodrome', 'Type de course', 'Ticket', 'Arrivée', 'Bilan', 'Type de gain'].map((h) => (
                   <th key={h} style={{ padding: '7px 9px', whiteSpace: 'nowrap' }}>{h}</th>
                 ))}
               </tr>
@@ -170,6 +211,7 @@ export default function GenDonnees({ vue = 'archive' }) {
                   <tr key={a.date} style={{ borderBottom: '1px solid rgba(218,165,32,.1)' }}>
                     <td style={{ padding: '6px 9px', fontFamily: 'monospace', color: OR.muted }}>{a.date}</td>
                     <td style={{ padding: '6px 9px', color: OR.texte, textTransform: 'capitalize' }}>{String(a.hippodrome || a.race?.hippodrome || '—').toLowerCase()}</td>
+                    <td style={{ padding: '6px 9px', whiteSpace: 'nowrap', fontWeight: 700, color: typeCourse(a).col }}>{typeCourse(a).label}</td>
                     <td style={{ padding: '6px 9px', fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 12, fontWeight: 700, color: isGen ? OR.good : OR.bronzeTxt, whiteSpace: 'nowrap' }}>
                       <span style={{ fontSize: 9, marginRight: 6, opacity: .8 }}>{isGen ? 'G' : 'ex'}</span>
                       {ticket.join(' · ') || '—'}
@@ -191,24 +233,6 @@ export default function GenDonnees({ vue = 'archive' }) {
 
   /* ───────────────────────────── STATISTIQUES ─────────────────────────── */
   const nb = stats?.nb || recs.length
-
-  /* Bandeau de filtres — identique à celui de la page Quinté. */
-  const filtres = (
-    <>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-        <span style={{ fontSize: 12, color: OR.muted, fontWeight: 700 }}>Discipline :</span>
-        {DISCIPLINES.map((d) => {
-          const actif = discipline === d
-          return (
-            <button key={d} type="button" onClick={() => setDiscipline(d)}
-              style={{ padding: '3px 10px', borderRadius: 999, border: '1px solid ' + OR.bord, background: actif ? OR.accent : 'transparent', color: actif ? '#241a02' : OR.accent, cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>
-              {DISC_LABEL[d]}
-            </button>
-          )
-        })}
-      </div>
-    </>
-  )
 
   /* Bandeau récapitulatif Top3 / 1er manqué — comme dans Quinté. */
   const closes = recs.filter((a) => (a.arrivee || []).length > 0 && ticketValide(a).length > 0)
