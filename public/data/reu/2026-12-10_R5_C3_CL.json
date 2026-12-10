@@ -191,8 +191,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "TREMO PEUMA",
-   "cote": null,
-   "coteRef": null,
+   "cote": 0,
+   "coteRef": 0,
    "depart": "8",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r5c3p8-png-1",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-10T05:26:40.478Z"
+ "collecteLe": "2026-12-10T06:12:45.458Z"
 }

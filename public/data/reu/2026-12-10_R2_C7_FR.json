@@ -30,8 +30,8 @@
    "age": 5,
    "couleur": "",
    "proprietaire": "JAMONIERES ELEVAGE DU CEL",
-   "cote": null,
-   "coteRef": null,
+   "cote": 12,
+   "coteRef": 12,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r2c7p1-png-1",
@@ -76,8 +76,8 @@
    "age": 12,
    "couleur": "",
    "proprietaire": "D.CLAYEUX",
-   "cote": null,
-   "coteRef": null,
+   "cote": 6.4,
+   "coteRef": 6.4,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r2c7p3-png-1",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-10T05:24:25.528Z"
+ "collecteLe": "2026-12-10T06:11:44.812Z"
 }
