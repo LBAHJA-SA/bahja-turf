@@ -4090,5 +4090,338 @@
         "heure": "2026-12-08T12:45:00+01:00"
       }
     ]
+  },
+  "2026-12-10_R1_C1": {
+    "source": "equidia.fr",
+    "favori": 3,
+    "snapshots": {
+      "ouverture": {
+        "heure": "2026-12-10T17:27:52.465Z",
+        "cotes": [
+          {
+            "num": 3,
+            "nom": "JILORD VIVA",
+            "cote": 3.9,
+            "ouverture": 4.3,
+            "tendance": "+",
+            "favori": true,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 12,
+            "nom": "PHANTOM EXPRESS",
+            "cote": 4.3,
+            "ouverture": 4.8,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 9,
+            "nom": "KUIPER",
+            "cote": 5.6,
+            "ouverture": 5.7,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 7,
+            "nom": "INDY ROCK",
+            "cote": 11,
+            "ouverture": 13,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 10,
+            "nom": "CHITCHAT",
+            "cote": 12,
+            "ouverture": 9.8,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 1,
+            "nom": "INDUS VAL",
+            "cote": 15,
+            "ouverture": 27,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 4,
+            "nom": "IBIZA BELLA",
+            "cote": 16,
+            "ouverture": 14,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 15,
+            "nom": "RIKITA JP",
+            "cote": 19,
+            "ouverture": 25,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:05:00+01:00"
+          },
+          {
+            "num": 8,
+            "nom": "HURRICANE CARTER",
+            "cote": 26,
+            "ouverture": 19,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 13,
+            "nom": "KARAMBAR",
+            "cote": 27,
+            "ouverture": 23,
+            "tendance": "-",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 6,
+            "nom": "JANGO VICI",
+            "cote": 36,
+            "ouverture": 24,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 2,
+            "nom": "INVICTUS MADIBA",
+            "cote": 51,
+            "ouverture": 32,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 11,
+            "nom": "JE REVE DU BOIS",
+            "cote": 76,
+            "ouverture": 49,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 16,
+            "nom": "JONGLEUSE DE LUNE",
+            "cote": 92,
+            "ouverture": 56,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 5,
+            "nom": "HORATIUS D'ELA",
+            "cote": 127,
+            "ouverture": 72,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:06:00+01:00"
+          },
+          {
+            "num": 14,
+            "nom": "IRON DU GERS",
+            "cote": 129,
+            "ouverture": 80,
+            "tendance": "+",
+            "favori": false,
+            "enjeu": 480280,
+            "heure": "2026-12-10T14:05:00+01:00"
+          }
+        ]
+      }
+    },
+    "cotes": [
+      {
+        "num": 3,
+        "nom": "JILORD VIVA",
+        "cote": 3.9,
+        "ouverture": 4.3,
+        "tendance": "+",
+        "favori": true,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 12,
+        "nom": "PHANTOM EXPRESS",
+        "cote": 4.3,
+        "ouverture": 4.8,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 9,
+        "nom": "KUIPER",
+        "cote": 5.6,
+        "ouverture": 5.7,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 7,
+        "nom": "INDY ROCK",
+        "cote": 11,
+        "ouverture": 13,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 10,
+        "nom": "CHITCHAT",
+        "cote": 12,
+        "ouverture": 9.8,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 1,
+        "nom": "INDUS VAL",
+        "cote": 15,
+        "ouverture": 27,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 4,
+        "nom": "IBIZA BELLA",
+        "cote": 16,
+        "ouverture": 14,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 15,
+        "nom": "RIKITA JP",
+        "cote": 19,
+        "ouverture": 25,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:05:00+01:00"
+      },
+      {
+        "num": 8,
+        "nom": "HURRICANE CARTER",
+        "cote": 26,
+        "ouverture": 19,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 13,
+        "nom": "KARAMBAR",
+        "cote": 27,
+        "ouverture": 23,
+        "tendance": "-",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 6,
+        "nom": "JANGO VICI",
+        "cote": 36,
+        "ouverture": 24,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 2,
+        "nom": "INVICTUS MADIBA",
+        "cote": 51,
+        "ouverture": 32,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 11,
+        "nom": "JE REVE DU BOIS",
+        "cote": 76,
+        "ouverture": 49,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 16,
+        "nom": "JONGLEUSE DE LUNE",
+        "cote": 92,
+        "ouverture": 56,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 5,
+        "nom": "HORATIUS D'ELA",
+        "cote": 127,
+        "ouverture": 72,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:06:00+01:00"
+      },
+      {
+        "num": 14,
+        "nom": "IRON DU GERS",
+        "cote": 129,
+        "ouverture": 80,
+        "tendance": "+",
+        "favori": false,
+        "enjeu": 480280,
+        "heure": "2026-12-10T14:05:00+01:00"
+      }
+    ]
   }
 }
