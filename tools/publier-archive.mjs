@@ -95,9 +95,16 @@ const g = (...a) => {
  *  arrivé le 10/12 à 17:29 UTC (arrivée 9-8-7-10-12 écrite puis `ECHEC (code 2)`).
  *  On récupère donc le distant et on rejoue une fois. Le travail en cours est
  *  mis de côté par `--autostash` : rien du disque n'est perdu. */
+/** ⚠ 10/12/2026 — ON POUSSE `HEAD:main`, PAS `main`.
+ *  Sur ce dépôt local, la branche de travail s'appelle `experiment` et la
+ *  branche locale `main` est restée vieille (750ca7d6). `git push origin main`
+ *  poussait donc CETTE branche-là : rejet systématique (« the tip of your
+ *  current branch is behind its remote counterpart »), et l'arrivée du jour
+ *  restait sur le disque. Dans GitHub Actions, la branche de travail EST `main`
+ *  → `HEAD:main` y fait exactement la même chose qu'avant. */
 function pousser() {
   try {
-    return g('push', 'origin', 'main')
+    return g('push', 'origin', 'HEAD:main')
   } catch (e) {
     const d = String((e && (e.stderr || e.stdout)) || e.message || e)
     if (!/fetch first|non-fast-forward|same ref|behind|failed to push/i.test(d)) throw e
@@ -114,7 +121,7 @@ function pousser() {
       try { g('rebase', '--abort') } catch { /* rien à abandonner */ }
       g('pull', '--rebase', '--autostash', 'origin', 'main')
     }
-    return g('push', 'origin', 'main')
+    return g('push', 'origin', 'HEAD:main')
   }
 }
 const log = (...a) => { if (!AUTO) console.log('  ' + a.join(' ')) }
@@ -171,6 +178,24 @@ if (!AUTO) {
 }
 
 if (!change.length) {
+  /* ⭐ 10/12/2026 — « rien à publier » ne veut pas dire « rien à POUSSER ».
+   *  Si un cycle a commité puis n'a pas pu pousser (réseau, main qui bouge),
+   *  les données sont DANS un commit local : sans cette reprise, le cycle
+   *  suivant affichait « deja a jour » et l'arrivée restait sur le disque. */
+  let enAvance = 0
+  try {
+    g('fetch', 'origin', 'main')
+    enAvance = Number(g('rev-list', '--count', 'origin/main..HEAD')) || 0
+  } catch { enAvance = 0 }
+  if (enAvance > 0) {
+    dire(`donnees : ${enAvance} commit(s) local(aux) non publie(s) — on pousse`)
+    try { pousser() } catch (e) {
+      const detail = String((e && (e.stderr || e.stdout)) || e.message || e).trim().split('\n').slice(-3).join(' / ')
+      console.error('\n  ✗ publication impossible : ' + detail + '\n')
+      process.exit(2)
+    }
+    process.exit(0)
+  }
   dire(AUTO ? 'donnees : deja a jour' : 'Rien à faire — le site est déjà à jour.')
   console.log('')
   process.exit(0)

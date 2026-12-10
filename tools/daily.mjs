@@ -151,6 +151,20 @@ export function enJJMM(x) {
  *  Rien n'est écrit tant qu'on n'a pas une vraie Récapitulative.
  */
 async function syntheseDuSite() {
+  /* ⭐ 10/12/2026 — SAISIE UTILISATEUR.
+   *  Le site sert désormais une page anti-robot ; quand l'utilisateur fournit
+   *  lui-même la Synthèse (il est la source de vérité, §9), on la prend telle
+   *  quelle et on ignore le site. Les gardes ne sont PAS contournés : la
+   *  Synthèse doit correspondre à la course du jour et ne peut pas citer plus
+   *  de numéros qu'il n'y a de partants (invariant du 09/12). */
+  const FORCEE = process.env.BAHJA_SYNTHESE_FORCEE
+  if (FORCEE && String(FORCEE).trim()) {
+    const num = String(FORCEE).split(/[^0-9]+/).map(Number).filter((n) => Number.isFinite(n) && n > 0)
+    if (num.length >= 2) {
+      log(`     synthese fournie par l utilisateur (${num.length} numeros) - site ignore`)
+      return { synthese: num, fois: num.map(() => null), datePage: '' }
+    }
+  }
   const PATIENCES = [0, 20000, 60000]
   let dernier = null
   for (const [i, ms] of PATIENCES.entries()) {
@@ -181,7 +195,58 @@ async function syntheseDuSite() {
     } catch (e) { log(`     repli KO : ${e.message}`) }
   }
 
+  /* le site rend une page anti-robot aux requêtes simples : dernier recours,
+   * un relais qui EXÉCUTE la page et nous rend son texte (voir RELAIS_RENDU). */
+  try {
+    log('     repli : relais de rendu (r.jina.ai)')
+    /* le relais répond 403 quand il voit un UA navigateur : on réessaie nu */
+    let txt = ''
+    for (const entetes of [{ 'User-Agent': UA, Accept: 'text/plain' }, { Accept: 'text/plain' }]) {
+      const r = await fetch(RELAIS_RENDU + 'https://www.pronostics-turf.info/', {
+        headers: entetes, signal: AbortSignal.timeout(45000),
+      })
+      if (r.ok) { txt = await r.text(); break }
+      log(`     relais HTTP ${r.status} - nouvel essai`)
+    }
+    if (!txt) throw new Error('relais muet')
+    const s = lireSyntheseMarkdown(txt)
+    log(`     relais OK : ${s.synthese.length} numeros (date ${s.datePage || 'illisible'})`)
+    return s
+  } catch (e) { log(`     relais KO : ${e.message}`) }
+
   throw dernier || new Error('site inaccessible')
+}/** ⭐ 10/12/2026 — LE SITE SERT UN CONTRÔLE ANTI-ROBOT.
+ *
+ *  Depuis le 10/12 (après 07:59 UTC), `www.pronostics-turf.info` renvoie une
+ *  page « Vérification de sécurité » (6 158 o, 0 Récapitulative) à TOUTE requête
+ *  simple — y compris depuis une autre IP (api.allorigins.win la reçoit aussi).
+ *  Seul un client qui exécute le JavaScript passe. Le job ne peut donc plus lire
+ *  la Synthèse par `fetch`, et la nuit du 10/12 aucune donnée n'aurait été
+ *  archivée.
+ *
+ *  Repli : un relais qui REND la page (`r.jina.ai`) et dont on relit le texte.
+ *  Son markdown garde le tableau de la Récapitulative sous la forme
+ *  `pronostic-K.gif)<cheval> <fois cité>` : on reconstruit la même liste.
+ *
+ *  ⚠ On ne prend JAMAIS un nombre inventé : si le relais ne donne pas au moins
+ *  deux chevaux, on lève une erreur, comme avant. */
+const RELAIS_RENDU = 'https://r.jina.ai/'
+
+function lireSyntheseMarkdown(txt) {
+  const i = String(txt).toUpperCase().indexOf('RECAPITULATIVE')
+  if (i < 0) throw new Error('Récapitulative absente du rendu')
+  const seg = String(txt).slice(i, i + 8000)
+  const rows = []
+  for (const m of seg.matchAll(/pronostic-(\d+)\.gif\)\s*(\d+)\s*(\d+)/gi)) {
+    rows.push({ col: Number(m[1]), num: Number(m[2]), fois: Number(m[3]) })
+  }
+  rows.sort((a, b) => a.col - b.col)
+  if (rows.length < 2) throw new Error('tableau vide dans le rendu')
+  return {
+    synthese: rows.map((r) => r.num),
+    fois: rows.map((r) => r.fois),
+    datePage: dateDansPage(String(txt)),
+  }
 }
 
 /** Extrait la Récapitulative d'une page déjà téléchargée. */
