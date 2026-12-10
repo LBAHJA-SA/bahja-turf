@@ -83,8 +83,29 @@ const NOMS = CHEMINS.map(([p]) => p)
  *  الآن: 60 ث كافي لكل git; 200 ث للـ push الكبير. */
 const g = (...a) => {
   const cmd = a[0]
-  const limit = cmd === 'push' ? 180_000 : 60_000
+  /* fetch / pull peuvent être lents sur une mauvaise ligne : 180 s comme push */
+  const limit = (cmd === 'push' || cmd === 'fetch' || cmd === 'pull') ? 180_000 : 60_000
   return execFileSync('git', a, { cwd: RACINE, encoding: 'utf8', timeout: limit }).trim()
+}
+
+/** ⭐ 10/12/2026 — PUSH AVEC UNE REPRISE.
+ *  `main` peut bouger PENDANT le cycle (le job GitHub Actions pousse sa propre
+ *  collecte). Le push est alors refusé (`fetch first` / non-fast-forward) et
+ *  l'arrivée du jour restait sur le disque local : c'est exactement ce qui est
+ *  arrivé le 10/12 à 17:29 UTC (arrivée 9-8-7-10-12 écrite puis `ECHEC (code 2)`).
+ *  On récupère donc le distant et on rejoue une fois. Le travail en cours est
+ *  mis de côté par `--autostash` : rien du disque n'est perdu. */
+function pousser() {
+  try {
+    return g('push', 'origin', 'main')
+  } catch (e) {
+    const d = String((e && (e.stderr || e.stdout)) || e.message || e)
+    if (!/fetch first|non-fast-forward|same ref|behind|failed to push/i.test(d)) throw e
+    dire('main a bougé pendant le cycle → on récupère le distant puis on republie')
+    g('fetch', 'origin', 'main')
+    g('pull', '--rebase', '--autostash', 'origin', 'main')
+    return g('push', 'origin', 'main')
+  }
 }
 const log = (...a) => { if (!AUTO) console.log('  ' + a.join(' ')) }
 const dire = (...a) => console.log('  ' + a.join(' '))
@@ -194,7 +215,7 @@ const msg = `donnees : archive ${dates.length} dates (${dates[0]} → ${dates[da
 try {
   g('add', '-f', '-A', '--', ...NOMS)
   g('commit', '-m', msg, '--', ...NOMS)
-  g('push', 'origin', 'main')
+  pousser()
 } catch (e) {
   const detail = String((e && (e.stderr || e.stdout)) || e.message || e).trim().split('\n').slice(-3).join(' / ')
   console.error('\n  ✗ publication impossible : ' + detail + '\n')
