@@ -6,7 +6,8 @@
  * Pour chaque course de l'archive, on rebatit la ticket avec le moteur
  * d'aujourd'hui et on verifie les invariants de la methode :
  *
- *   ① 8 chevaux (quota 3-2-1-1-1)
+ *   ① 10 chevaux (quota 3-3-1-2-1, §11.31 — ou moins si un bloc a
+ *      moins de cases que son quota, ex. G5 sans P13+)
  *   ② chaque bloc respecte SON quota exactement
  *   ③ aucun cheval hors des blocs (donc aucun doublon)
  *
@@ -25,14 +26,14 @@ import { trouverCourse, construireTicket } from './daily.mjs'
 import { buildGrid } from '../src/lib/quinte.js'
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const QUOTAS = [3, 2, 1, 1, 1]
+const QUOTAS = [3, 3, 1, 2, 1]
 
 const db = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'synthese.json'), 'utf8'))
 const dates = process.argv.slice(2).filter((a) => !a.startsWith('-'))
 const cibles = dates.length ? dates : Object.keys(db).sort().reverse()
 
 console.log('')
-console.log('  GUARDE-FOU DU MOTEUR — quotas 3-2-1-1-1 sur tout l archive')
+console.log('  GUARDE-FOU DU MOTEUR — quotas 3-3-1-2-1 sur tout l archive')
 console.log('')
 
 let ko = 0
@@ -57,13 +58,14 @@ for (const date of cibles) {
 
   const erreurs = []
   const noms = grille.groupes.map((g) => `${g.id}=${g.quota}`).join(' ')
-  if (noms !== 'G1=3 G2=2 G3=1 G4=1 G5=1') erreurs.push(`quotas du carnet = ${noms}`)
+  if (noms !== 'G1=3 G2=3 G3=1 G4=2 G5=1') erreurs.push(`quotas du carnet = ${noms}`)
 
-  if (t.ticket.length !== QUOTAS.reduce((a, b) => a + b, 0)) erreurs.push(`${t.ticket.length} chevaux au lieu de 8`)
+  const attenduTotal = grille.groupes.reduce((s, g, i) => s + Math.min(QUOTAS[i], g.cases.length), 0)
+  if (t.ticket.length !== attenduTotal) erreurs.push(`${t.ticket.length} chevaux au lieu de ${attenduTotal}`)
 
   grille.groupes.forEach((g, i) => {
     const pris = t.ticket.filter((n) => g.cases.some((c) => c.num === n))
-    const q = QUOTAS[i]
+    const q = Math.min(QUOTAS[i], g.cases.length)
     if (pris.length !== q) erreurs.push(`${g.id} : ${pris.length} pris au lieu de ${q}  (${pris.join(' ') || '-'})`)
   })
 
