@@ -38,30 +38,7 @@
    "dernierPassage": "3p4p8p(25)3p",
    "gains": null,
    "musique": "3p4p8p(25)3p",
-   "place": null
-  },
-  {
-   "num": 2,
-   "cheval": "CRYPTIC THUNDER",
-   "nom": "CRYPTIC THUNDER",
-   "poids": 55.5,
-   "driver": "J E MORELOS",
-   "jockey": "J E MORELOS",
-   "entraineur": "M YATES",
-   "valeur": 22.5,
-   "sexe": "F",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "ALAN AMATO",
-   "cote": null,
-   "coteRef": null,
-   "depart": "2",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c4p2-png-1",
-   "dernierPassage": "2p3p",
-   "gains": null,
-   "musique": "2p3p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 3,
@@ -84,30 +61,7 @@
    "dernierPassage": "5p9p",
    "gains": null,
    "musique": "5p9p",
-   "place": null
-  },
-  {
-   "num": 4,
-   "cheval": "SOLITARY PASSION",
-   "nom": "SOLITARY PASSION",
-   "poids": 52,
-   "driver": "J SANTOS",
-   "jockey": "J SANTOS",
-   "entraineur": "J E MORZAN",
-   "valeur": 12.5,
-   "sexe": "F",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "CHUNCHO BRAVO STABLE & FARM LLC",
-   "cote": null,
-   "coteRef": null,
-   "depart": "4",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c4p4-png-1",
-   "dernierPassage": "7p4p7p7p5p",
-   "gains": null,
-   "musique": "7p4p7p7p5p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 5,
@@ -130,7 +84,53 @@
    "dernierPassage": "7p4p5p7p8p",
    "gains": null,
    "musique": "7p4p5p7p8p",
-   "place": null
+   "place": "03"
+  },
+  {
+   "num": 2,
+   "cheval": "CRYPTIC THUNDER",
+   "nom": "CRYPTIC THUNDER",
+   "poids": 55.5,
+   "driver": "J E MORELOS",
+   "jockey": "J E MORELOS",
+   "entraineur": "M YATES",
+   "valeur": 22.5,
+   "sexe": "F",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "ALAN AMATO",
+   "cote": null,
+   "coteRef": null,
+   "depart": "2",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c4p2-png-1",
+   "dernierPassage": "2p3p",
+   "gains": null,
+   "musique": "2p3p",
+   "place": "04"
+  },
+  {
+   "num": 4,
+   "cheval": "SOLITARY PASSION",
+   "nom": "SOLITARY PASSION",
+   "poids": 52,
+   "driver": "J SANTOS",
+   "jockey": "J SANTOS",
+   "entraineur": "J E MORZAN",
+   "valeur": 12.5,
+   "sexe": "F",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "CHUNCHO BRAVO STABLE & FARM LLC",
+   "cote": null,
+   "coteRef": null,
+   "depart": "4",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c4p4-png-1",
+   "dernierPassage": "7p4p7p7p5p",
+   "gains": null,
+   "musique": "7p4p7p7p5p",
+   "place": "05"
   },
   {
    "num": 6,
@@ -153,9 +153,17 @@
    "dernierPassage": "8p4p5p5p5p",
    "gains": 832,
    "musique": "8p4p5p5p5p",
-   "place": null
+   "place": "Non partant"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-10T17:31:35.796Z"
+ "arrivee": [
+  1,
+  3,
+  5,
+  2,
+  4,
+  6
+ ],
+ "collecteLe": "2026-12-10T20:30:54.560Z",
+ "collecteApresCourse": true
 }

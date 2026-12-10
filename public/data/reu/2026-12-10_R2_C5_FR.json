@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 5,
    "couleur": "",
-   "proprietaire": "THIERRY LOHEST RACING&BRE",
+   "proprietaire": "T.LOHEST RACING/T. STORME",
    "cote": 17,
    "coteRef": 17,
    "depart": null,
@@ -353,6 +353,6 @@
   6,
   13
  ],
- "collecteLe": "2026-12-10T17:35:55.528Z",
+ "collecteLe": "2026-12-10T20:32:29.540Z",
  "collecteApresCourse": true
 }

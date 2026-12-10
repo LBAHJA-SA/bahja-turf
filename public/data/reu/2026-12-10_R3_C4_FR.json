@@ -259,7 +259,7 @@
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "RACING FRANCE LTD/S.SANGSTER",
+   "proprietaire": "RACING FRANCE/G.AUGUSTIN-NORMAND",
    "cote": 29,
    "coteRef": 29,
    "depart": "7",
@@ -308,6 +308,6 @@
   10,
   8
  ],
- "collecteLe": "2026-12-10T17:36:43.533Z",
+ "collecteLe": "2026-12-10T20:32:50.012Z",
  "collecteApresCourse": true
 }

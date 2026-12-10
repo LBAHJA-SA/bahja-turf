@@ -153,30 +153,7 @@
    "dernierPassage": "6p",
    "gains": null,
    "musique": "6p",
-   "place": null
-  },
-  {
-   "num": 2,
-   "cheval": "LAKE WIMICO",
-   "nom": "LAKE WIMICO",
-   "poids": 54.5,
-   "driver": "P LOPEZ",
-   "jockey": "P LOPEZ",
-   "entraineur": "J D BRADDY",
-   "valeur": null,
-   "sexe": "F",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "RICHARD P. ARNOLD",
-   "cote": null,
-   "coteRef": null,
-   "depart": "2",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c1p2-png-1",
-   "dernierPassage": null,
-   "gains": null,
-   "musique": "",
-   "place": null
+   "place": "06"
   },
   {
    "num": 8,
@@ -199,7 +176,30 @@
    "dernierPassage": "6p",
    "gains": null,
    "musique": "6p",
-   "place": null
+   "place": "07"
+  },
+  {
+   "num": 2,
+   "cheval": "LAKE WIMICO",
+   "nom": "LAKE WIMICO",
+   "poids": 54.5,
+   "driver": "P LOPEZ",
+   "jockey": "P LOPEZ",
+   "entraineur": "J D BRADDY",
+   "valeur": null,
+   "sexe": "F",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "RICHARD P. ARNOLD",
+   "cote": null,
+   "coteRef": null,
+   "depart": "2",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261210-r6c1p2-png-1",
+   "dernierPassage": null,
+   "gains": null,
+   "musique": "",
+   "place": "08"
   },
   {
    "num": 4,
@@ -222,7 +222,7 @@
    "dernierPassage": "5p7p",
    "gains": null,
    "musique": "5p7p",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 10,
@@ -245,7 +245,7 @@
    "dernierPassage": "7p6p5p2p",
    "gains": null,
    "musique": "7p6p5p2p",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 11,
@@ -268,7 +268,7 @@
    "dernierPassage": "3p5p",
    "gains": null,
    "musique": "3p5p",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -276,8 +276,14 @@
   7,
   3,
   9,
-  5
+  5,
+  1,
+  8,
+  2,
+  4,
+  10,
+  11
  ],
- "collecteLe": "2026-12-10T17:31:13.113Z",
+ "collecteLe": "2026-12-10T20:30:46.587Z",
  "collecteApresCourse": true
 }

@@ -144,7 +144,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "MME MACLENNAN/HARAS DE ST-VOIR",
+   "proprietaire": "MME L.MACLENNAN",
    "cote": 12,
    "coteRef": 12,
    "depart": null,
@@ -258,6 +258,6 @@
   7,
   6
  ],
- "collecteLe": "2026-12-10T17:35:14.874Z",
+ "collecteLe": "2026-12-10T20:32:18.488Z",
  "collecteApresCourse": true
 }
