@@ -22,7 +22,7 @@ for (const r of bt.rows || []) {
   const e = db[r.date]
   if (!e || !Array.isArray(e.arrivee)) continue
   const sl = attributionSlots(e.synthese, e.runners)
-  const combos = (r.combos || []).filter((c) => c.length === 5)
+  const combos = (r.combos || []).filter((c) => c.length === 5 || c.length === 8)
   const union = new Set(combos.flat())
   const arr = e.arrivee.slice(0, 5)
   const hit = arr.filter((z) => union.has(z)).length
@@ -44,7 +44,7 @@ const xm = (bt.rows || []).reduce((a, r) => {
   const arr = (r.arrivee || [])
   let best = 0
   for (const c of r.combos || []) {
-    if (c.length !== 5) continue
+    if (c.length !== 5 && c.length !== 8) continue
     const s = new Set(c)
     best = Math.max(best, arr.filter((z) => s.has(z)).length)
   }

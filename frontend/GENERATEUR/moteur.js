@@ -290,16 +290,15 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   const slotByNum = {}
   for (const c of ordre || []) if (c.slot != null) slotByNum[c.num] = c.slot
   /* ⭐ 10/12/2026 — QUOTA P9 DU PROPRIÉTAIRE (quotaP9 = 1 par défaut).
-   * Spec : BASE 1 (8) = 5 chevaux P1-P8 + 3 chevaux P9-P18 ÉTALÉS sur
-   * toute la bande (un par sous-bande des slots présents, jamais figés
-   * sur P9-P11) ; chaque combinaison quinté = 1, 2 ou 3 chevaux P9+
-   * (« parfois un, parfois deux, parfois trois » hors de P8), comme
-   * dans les quintés réels
+   * Spec : TOUS les tickets font 8 numéros uniquement (« اجعل التذاكر من
+   * تمانية ارقام فقط »), chacun = 5 chevaux P1-P8 + 3 chevaux P9-P18
+   * ÉTALÉS sur toute la bande (un par sous-bande des slots présents,
+   * jamais figés sur P9-P11) ; les lignes de 5 (autres appelants)
+   * gardent la règle 1-3 P9+ par pattern. Fondement : les quintés réels
    * (moyenne 1,44 P9+/quinté ; décembre 2026 : 2,10, aucun sans P9+).
    * Appliquée sur instruction explicite du propriétaire, CONTRE la
-   * mesure d'archive (tools/exp-quota-p9.mjs : Q1/Q6 perdent 4+ et
-   * union) — voir MOTEUR.md §⑩. quotaP9 = 0 rétablit la consommation
-   * §18.8/§⑨ à l'identique. */
+   * mesure d'archive (tools/exp-quota-p9.mjs) — voir MOTEUR.md §⑩.
+   * quotaP9 = 0 rétablit la consommation §18.8/§⑨ à l'identique. */
   const quotaP9On = Number(quotaP9) || 0
   const keys = Object.keys(lignes)
   const out = {}
@@ -317,8 +316,9 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const picks = []
 
     // 1) patterns d'archive
-    if (quotaP9On && id === 'b1' && ligne.cible === 8) {
-      /* BASE 1 : 5 bas (P1-P8) + 3 hauts ÉTALÉS entre P9 et le dernier slot.
+    if (quotaP9On && ligne.cible === 8) {
+      /* Ticket de 8 (BASE 1 et, depuis le 11/12/2026, TOUTES les lignes) :
+       * 5 bas (P1-P8) + 3 hauts ÉTALÉS entre P9 et le dernier slot.
        * Correction 10/12/2026 (remarque du propriétaire : « tu as fixé
        * P9, P10, P11 et négligé le reste ») : les 3 hauts ne sont plus les
        * premiers rencontrés — un par sous-bande des slots ≥9 présents
@@ -360,6 +360,23 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
             const bi = bandeDe[s]
             if (bi == null || comptes[bi] >= 1) skippedHigh.push(n)
             else { usedLocal.add(n); picks.push(n); comptes[bi]++; high++ }
+          }
+        }
+      }
+      /* Bandes jamais rencontrées pendant le balayage : on les complète
+       * par le meilleur slot de la bande (fréquence dans les patterns
+       * candidats) — jamais par un second cheval de la même bande. */
+      if (high < 3 && picks.length < need) {
+        const freqSlot = {}
+        for (const c of candidates) for (const s of c.slots) freqSlot[s] = (freqSlot[s] || 0) + 1
+        const numBySlot = {}
+        for (const c of ordre || []) if (c.slot != null) numBySlot[c.slot] = c.num
+        for (let bi = 0; bi < bands.length && picks.length < need && high < 3; bi++) {
+          if (comptes[bi] >= 1) continue
+          const bestSlot = bands[bi].slice().sort((a, b) => (freqSlot[b] || 0) - (freqSlot[a] || 0))[0]
+          const n = numBySlot[bestSlot]
+          if (n != null && !usedLocal.has(n) && !absents.has(n)) {
+            usedLocal.add(n); picks.push(n); comptes[bi]++; high++
           }
         }
       }

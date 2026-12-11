@@ -74,11 +74,11 @@ const cibles = dates.filter((d) => !FROM || d >= FROM).slice(0, LIMIT || undefin
 
 const lignes = {
   b1: { typed: [], cible: 8 },
-  n1: { typed: [], cible: 5 },
-  n2: { typed: [], cible: 5 },
-  n3: { typed: [], cible: 5 },
-  n4: { typed: [], cible: 5 },
-  n5: { typed: [], cible: 5 },
+  n1: { typed: [], cible: 8 },
+  n2: { typed: [], cible: 8 },
+  n3: { typed: [], cible: 8 },
+  n4: { typed: [], cible: 8 },
+  n5: { typed: [], cible: 8 },
 }
 
 const row = (name, n, hit5, hit4, hit3) => ({
@@ -114,7 +114,7 @@ for (let ci = 0; ci < cibles.length; ci++) {
 
   const arrivee = e.arrivee.slice(0, 5)
   const setArr = new Set(arrivee)
-  const combos = ['n1', 'n2', 'n3', 'n4', 'n5'].map((id) => out[id] || []).filter((c) => c.length === 5)
+  const combos = ['n1', 'n2', 'n3', 'n4', 'n5'].map((id) => out[id] || []).filter((c) => c.length === 8)
   const base = (out.b1 || []).slice(0, 8)
 
   const bestCombo = combos.reduce((m, c) => Math.max(m, c.filter((n) => setArr.has(n)).length), 0)
