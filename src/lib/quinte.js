@@ -1026,13 +1026,17 @@ export function groupeDeSlot(slot) {
  *       3-2-1-1-1 est retiré du produit. Le seul travail autorisé est le
  *       CHOIX À L'INTÉRIEUR du bloc : QUI des 4 cases de G1, QUI des 4 de G2,
  *       QUI des 2 de G3, QUI des 2 de G4, QUI dans G5.
- *       C'est `CHOIX_DU_BLOC` qui porte ce choix, pas `quota`. */
+ *       C'est `CHOIX_DU_BLOC` qui porte ce choix, pas `quota`.
+ * ⭐ 11/12/2026 — RESTAURÉ À 8 CHEVAUX SUR ORDRE DU PROPRIÉTAIRE :
+ *     le ticket d'archive (§11.31 : 3-3-1-2-1, 10-11 numéros) « échoue même
+ *     avec onze numéros » (11/12 DEAUVILLE : 3/5 PERDU) → retour à la
+ *     répartition 8 du §11.26 : G1=3 · G2=3 · G3=1 · G4=1 · G5=0. */
 export const GROUPES = [
   { id: 'G1', label: 'G1 · P1-P4', min: 1, max: 4, quota: 3, alt: 3 },
   { id: 'G2', label: 'G2 · P5-P8', min: 5, max: 8, quota: 3, alt: 3 },
   { id: 'G3', label: 'G3 · P9-P10', min: 9, max: 10, quota: 1, alt: 1, obligatoire: true },
-  { id: 'G4', label: 'G4 · P11-P12', min: 11, max: 12, quota: 2, alt: 2 },
-  { id: 'G5', label: 'G5 · P13-P20', min: 13, max: 20, quota: 1, alt: 1 },
+  { id: 'G4', label: 'G4 · P11-P12', min: 11, max: 12, quota: 1, alt: 1 },
+  { id: 'G5', label: 'G5 · P13-P20', min: 13, max: 20, quota: 0, alt: 0 },
 ]
 
 /** Le « ticket fixé » : le moteur remplit les quotas, on ne modifie pas à la main. */

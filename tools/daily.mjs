@@ -429,14 +429,16 @@ export async function construireTicket(synthese, course, carriere, courseId, opt
   const stats = computeStats(Object.values(archiveLue).filter((x) => x.arrivee?.length))
 
   const r = remplirGrille(grid, classement, courseJour.discipline, cotes, stats)
-  /* ⭐ LE SIÈGE PLAT — après le moteur, jamais dedans. Le ticket de 8 reste
-   *   intouché ; en Plat on ajoute le 4ᵉ cité (le cheval que G1 coupe). */
-  const siege = siegePlat(grid, courseJour.discipline)
-  const ticket = avecSiegePlat(r.ticket, grid, courseJour.discipline)
+  /* ⭐ 11/12/2026 — LE TICKET D'ARCHIVE REVIENT À 8 NUMÉROS EXACTS (ordre du
+   *   propriétaire : « elle échoue même avec onze numéros »). Les quotas
+   *   restaurés 3-3-1-1-0 font le ticket ; le siège Plat n'est plus ajouté
+   *   au ticket archivé (il reste dans le module pour mesure/page).
+   *   Avant : ticket de 8 intouché + le 4ᵉ cité en Plat comme 9ᵉ. */
+  const ticket = (r.ticket || []).slice()
   const prisSet = new Set(ticket)
   const surprises = []
   return {
-    ticket, mode: mode + (siege ? '+siege-plat' : ''), surprises,
+    ticket, mode, surprises,
     groupes: r.detail.map((g) => ({ id: g.id, pris: g.cases.filter((c) => c.pris).map((c) => c.num) })),
     scores: detailScores.map((d) => ({ ...d, pris: prisSet.has(d.num) })),
     /* ⭐ LES ENTREES, pour pouvoir REJOUER la ticket plus tard (§13.3.4).
