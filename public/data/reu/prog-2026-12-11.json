@@ -889,11 +889,11 @@
      "nom": "ELENIKA",
      "heure": "23:00",
      "distance": 1000,
-     "type": "PLAT",
-     "dist": 1000,
+     "type": "Plat",
+     "dist": null,
      "partants": 11,
      "hippodrome": "PALERMO",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -1040,5 +1040,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-11T07:27:08.603Z"
+ "collecteLe": "2026-12-11T08:02:04.255Z"
 }
