@@ -1,12 +1,12 @@
 {
- "date": "2026-12-07",
- "captureAt": "2026-12-07T21:07:37.183Z",
- "courses": 58,
- "partants": 707,
- "pmu": 58,
- "equidia": 58,
+ "date": "2026-12-10",
+ "captureAt": "2026-12-10T20:33:39.916Z",
+ "courses": 50,
+ "partants": 569,
+ "pmu": 50,
+ "equidia": 50,
  "equidiaAbsent": 0,
- "avantCourse": 25,
- "apresCourse": 682,
+ "avantCourse": 49,
+ "apresCourse": 520,
  "erreurs": []
 }

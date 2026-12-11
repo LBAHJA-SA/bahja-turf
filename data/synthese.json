@@ -45,7 +45,13 @@
     "hippodrome": "DEAUVILLE",
     "distance": 3400,
     "courseId": "2026-12-11_R1_C8",
-    "arrivee": null,
+    "arrivee": [
+      1,
+      9,
+      14,
+      16,
+      6
+    ],
     "ticket": [
       7,
       1,
