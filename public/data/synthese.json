@@ -45,7 +45,53 @@
     "distance": 2700,
     "courseId": "2026-12-12_R1_C4",
     "arrivee": null,
-    "ticket": []
+    "ticket": [
+      15,
+      4,
+      5,
+      7,
+      9,
+      11,
+      13,
+      14
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          15,
+          14,
+          11
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          5,
+          4,
+          13
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          9
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          7
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "scores": [],
+    "surprises": [],
+    "ticketMode": "defaut"
   },
   "2026-12-11": {
     "date": "2026-12-11",
@@ -107,13 +153,10 @@
       5,
       6,
       10,
-      12,
       13,
-      14,
-      15,
-      2
+      15
     ],
-    "ticketMode": "defaut+marche+siege-plat",
+    "ticketMode": "defaut",
     "groupes": [
       {
         "id": "G1",
@@ -140,15 +183,12 @@
       {
         "id": "G4",
         "pris": [
-          3,
-          14
+          3
         ]
       },
       {
         "id": "G5",
-        "pris": [
-          12
-        ]
+        "pris": []
       }
     ],
     "ticketSource": "auto",
@@ -168,7 +208,7 @@
       2
     ],
     "cloture": null,
-    "scores": null,
+    "scores": [],
     "collecte": "2026-12-11T20:33:30.332Z"
   },
   "2026-12-10": {
