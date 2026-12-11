@@ -38,7 +38,7 @@
    "dernierPassage": "7p6p4p",
    "gains": null,
    "musique": "7p6p4p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 2,
@@ -61,53 +61,7 @@
    "dernierPassage": "2p8p",
    "gains": null,
    "musique": "2p8p",
-   "place": null
-  },
-  {
-   "num": 3,
-   "cheval": "ALL LIGHT LONG",
-   "nom": "ALL LIGHT LONG",
-   "poids": 53,
-   "driver": "J M RIOS",
-   "jockey": "J M RIOS",
-   "entraineur": "A SANO",
-   "valeur": 7.5,
-   "sexe": "F",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "TAMI BOBO",
-   "cote": null,
-   "coteRef": null,
-   "depart": "3",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r6c3p3-png-1",
-   "dernierPassage": "7p",
-   "gains": null,
-   "musique": "7p",
-   "place": null
-  },
-  {
-   "num": 4,
-   "cheval": "BRETHREN LOVE",
-   "nom": "BRETHREN LOVE",
-   "poids": 54.5,
-   "driver": "H FIGUEROA",
-   "jockey": "H FIGUEROA",
-   "entraineur": "F DE LA CRUZ",
-   "valeur": null,
-   "sexe": "M",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "JUVENTUD STABLES",
-   "cote": null,
-   "coteRef": null,
-   "depart": "4",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r6c3p4-png-1",
-   "dernierPassage": null,
-   "gains": null,
-   "musique": "",
-   "place": null
+   "place": "02"
   },
   {
    "num": 5,
@@ -130,7 +84,7 @@
    "dernierPassage": "3p6p",
    "gains": null,
    "musique": "3p6p",
-   "place": null
+   "place": "03"
   },
   {
    "num": 6,
@@ -153,7 +107,53 @@
    "dernierPassage": "6p7p",
    "gains": null,
    "musique": "6p7p",
-   "place": null
+   "place": "04"
+  },
+  {
+   "num": 4,
+   "cheval": "BRETHREN LOVE",
+   "nom": "BRETHREN LOVE",
+   "poids": 54.5,
+   "driver": "H FIGUEROA",
+   "jockey": "H FIGUEROA",
+   "entraineur": "F DE LA CRUZ",
+   "valeur": null,
+   "sexe": "M",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "JUVENTUD STABLES",
+   "cote": null,
+   "coteRef": null,
+   "depart": "4",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r6c3p4-png-1",
+   "dernierPassage": null,
+   "gains": null,
+   "musique": "",
+   "place": "05"
+  },
+  {
+   "num": 3,
+   "cheval": "ALL LIGHT LONG",
+   "nom": "ALL LIGHT LONG",
+   "poids": 53,
+   "driver": "J M RIOS",
+   "jockey": "J M RIOS",
+   "entraineur": "A SANO",
+   "valeur": 7.5,
+   "sexe": "F",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "TAMI BOBO",
+   "cote": null,
+   "coteRef": null,
+   "depart": "3",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r6c3p3-png-1",
+   "dernierPassage": "7p",
+   "gains": null,
+   "musique": "7p",
+   "place": "Non partant"
   },
   {
    "num": 7,
@@ -176,9 +176,18 @@
    "dernierPassage": null,
    "gains": null,
    "musique": "",
-   "place": null
+   "place": "Non partant"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-11T09:33:43.389Z"
+ "arrivee": [
+  1,
+  2,
+  5,
+  6,
+  4,
+  3,
+  7
+ ],
+ "collecteLe": "2026-12-11T19:43:51.377Z",
+ "collecteApresCourse": true
 }

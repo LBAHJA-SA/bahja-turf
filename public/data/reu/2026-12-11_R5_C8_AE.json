@@ -18,29 +18,6 @@
  },
  "participants": [
   {
-   "num": 1,
-   "cheval": "NARRJOO",
-   "nom": "NARRJOO",
-   "poids": 59,
-   "driver": "OISIN MURPHY",
-   "jockey": "OISIN MURPHY",
-   "entraineur": "ED CRISFORD",
-   "valeur": 40.5,
-   "sexe": "M",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "ARM RACING",
-   "cote": null,
-   "coteRef": null,
-   "depart": "10",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p1-png-1",
-   "dernierPassage": "5p1p1p2p",
-   "gains": null,
-   "musique": "5p1p1p2p",
-   "place": null
-  },
-  {
    "num": 2,
    "cheval": "APULIA BAY",
    "nom": "APULIA BAY",
@@ -61,30 +38,7 @@
    "dernierPassage": "3p3p1p2p3p",
    "gains": null,
    "musique": "3p3p1p2p3p",
-   "place": null
-  },
-  {
-   "num": 3,
-   "cheval": "DISCOBOLUS",
-   "nom": "DISCOBOLUS",
-   "poids": 58,
-   "driver": "BILLY LOUGHNANE",
-   "jockey": "BILLY LOUGHNANE",
-   "entraineur": "MIROSLAV NIESLANIK",
-   "valeur": 36,
-   "sexe": "M",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "EVA NIESLANIKOVA",
-   "cote": null,
-   "coteRef": null,
-   "depart": "3",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p3-png-1",
-   "dernierPassage": "1p2p5p",
-   "gains": null,
-   "musique": "1p2p5p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 4,
@@ -107,7 +61,7 @@
    "dernierPassage": "2p1p",
    "gains": null,
    "musique": "2p1p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 5,
@@ -130,30 +84,30 @@
    "dernierPassage": "0p6p5p4p4p",
    "gains": null,
    "musique": "0p6p5p4p4p",
-   "place": null
+   "place": "03"
   },
   {
-   "num": 6,
-   "cheval": "CORNICHE CROWN",
-   "nom": "CORNICHE CROWN",
-   "poids": 57,
-   "driver": "JULES MOBIAN",
-   "jockey": "JULES MOBIAN",
-   "entraineur": "AHMAD BIN HARMASH",
-   "valeur": null,
+   "num": 1,
+   "cheval": "NARRJOO",
+   "nom": "NARRJOO",
+   "poids": 59,
+   "driver": "OISIN MURPHY",
+   "jockey": "OISIN MURPHY",
+   "entraineur": "ED CRISFORD",
+   "valeur": 40.5,
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "SH JUMA BIN DALMOOK AL MAKTOUM",
+   "proprietaire": "ARM RACING",
    "cote": null,
    "coteRef": null,
-   "depart": "8",
+   "depart": "10",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p6-png-1",
-   "dernierPassage": "5p7p",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p1-png-1",
+   "dernierPassage": "5p1p1p2p",
    "gains": null,
-   "musique": "5p7p",
-   "place": null
+   "musique": "5p1p1p2p",
+   "place": "04"
   },
   {
    "num": 7,
@@ -176,7 +130,7 @@
    "dernierPassage": "3p5p",
    "gains": null,
    "musique": "3p5p",
-   "place": null
+   "place": "05"
   },
   {
    "num": 8,
@@ -199,7 +153,7 @@
    "dernierPassage": "9p6p",
    "gains": null,
    "musique": "9p6p",
-   "place": null
+   "place": "06"
   },
   {
    "num": 9,
@@ -222,30 +176,30 @@
    "dernierPassage": "2p3p",
    "gains": null,
    "musique": "2p3p",
-   "place": null
+   "place": "07"
   },
   {
-   "num": 10,
-   "cheval": "OLYMPIAD TEXAS",
-   "nom": "OLYMPIAD TEXAS",
+   "num": 6,
+   "cheval": "CORNICHE CROWN",
+   "nom": "CORNICHE CROWN",
    "poids": 57,
-   "driver": "SAIF AL BALUSHI",
-   "jockey": "SAIF AL BALUSHI",
+   "driver": "JULES MOBIAN",
+   "jockey": "JULES MOBIAN",
    "entraineur": "AHMAD BIN HARMASH",
    "valeur": null,
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "ABDULLA AL MANSOORI",
+   "proprietaire": "SH JUMA BIN DALMOOK AL MAKTOUM",
    "cote": null,
    "coteRef": null,
-   "depart": "7",
+   "depart": "8",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p10-png-1",
-   "dernierPassage": "6p",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p6-png-1",
+   "dernierPassage": "5p7p",
    "gains": null,
-   "musique": "6p",
-   "place": null
+   "musique": "5p7p",
+   "place": "08"
   },
   {
    "num": 11,
@@ -268,9 +222,68 @@
    "dernierPassage": "6p4p8p",
    "gains": null,
    "musique": "6p4p8p",
-   "place": null
+   "place": "09"
+  },
+  {
+   "num": 10,
+   "cheval": "OLYMPIAD TEXAS",
+   "nom": "OLYMPIAD TEXAS",
+   "poids": 57,
+   "driver": "SAIF AL BALUSHI",
+   "jockey": "SAIF AL BALUSHI",
+   "entraineur": "AHMAD BIN HARMASH",
+   "valeur": null,
+   "sexe": "M",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "ABDULLA AL MANSOORI",
+   "cote": null,
+   "coteRef": null,
+   "depart": "7",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p10-png-1",
+   "dernierPassage": "6p",
+   "gains": null,
+   "musique": "6p",
+   "place": "10"
+  },
+  {
+   "num": 3,
+   "cheval": "DISCOBOLUS",
+   "nom": "DISCOBOLUS",
+   "poids": 58,
+   "driver": "SILVESTRE DE SOUSA",
+   "jockey": "SILVESTRE DE SOUSA",
+   "entraineur": "MIROSLAV NIESLANIK",
+   "valeur": 36,
+   "sexe": "M",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "EVA NIESLANIKOVA",
+   "cote": null,
+   "coteRef": null,
+   "depart": "3",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261211-r5c8p3-png-1",
+   "dernierPassage": "1p2p5p",
+   "gains": null,
+   "musique": "1p2p5p",
+   "place": "11"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-11T09:32:54.569Z"
+ "arrivee": [
+  2,
+  4,
+  5,
+  1,
+  7,
+  8,
+  9,
+  6,
+  11,
+  10,
+  3
+ ],
+ "collecteLe": "2026-12-11T19:41:45.107Z",
+ "collecteApresCourse": true
 }

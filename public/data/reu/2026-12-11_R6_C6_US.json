@@ -137,8 +137,8 @@
    "cheval": "STRATEGIC RESERVE",
    "nom": "STRATEGIC RESERVE",
    "poids": 55.5,
-   "driver": "E GONZALEZ",
-   "jockey": "E GONZALEZ",
+   "driver": "T GAFFALIONE",
+   "jockey": "T GAFFALIONE",
    "entraineur": "S A JOSEPH, JR.",
    "valeur": 35.5,
    "sexe": "M",
@@ -180,5 +180,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-11T09:33:50.612Z"
+ "collecteLe": "2026-12-11T19:44:03.629Z"
 }
