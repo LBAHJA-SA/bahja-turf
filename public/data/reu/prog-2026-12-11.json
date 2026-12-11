@@ -718,11 +718,11 @@
      "nom": "CLAIMING (3 YO & UP - TURF)",
      "heure": "21:50",
      "distance": 1600,
-     "type": "PLAT",
-     "dist": 1600,
-     "partants": 6,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
      "hippodrome": "GULFSTREAM PARK",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -889,11 +889,11 @@
      "nom": "ELENIKA",
      "heure": "23:00",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
+     "type": "PLAT",
+     "dist": 1000,
      "partants": 11,
      "hippodrome": "PALERMO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -903,10 +903,10 @@
      "pays": "AR",
      "nom": "AMIGUITA GINA",
      "heure": "23:30",
-     "distance": null,
+     "distance": 1000,
      "type": "Plat",
-     "partants": 7,
      "dist": null,
+     "partants": 7,
      "hippodrome": "PALERMO",
      "source": "Equidia",
      "arrivee": null
@@ -1040,5 +1040,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-10T18:11:57.299Z"
+ "collecteLe": "2026-12-11T07:27:08.603Z"
 }

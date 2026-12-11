@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-12",
+ "reunions": [
+  {
+   "hippodrome": "Casablanca",
+   "pays": "MA",
+   "courses": [
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C1",
+     "pays": "MA",
+     "nom": "- 10762 KEENAN (D) PA - 4 Ans et plus Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Monté",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C2",
+     "pays": "MA",
+     "nom": "- 4438 BALSAMO (A) AA25% - 3 Ans et plus Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C3",
+     "pays": "MA",
+     "nom": "- 3282 QUEEN YOURS (D) AA50% - 4 Ans et plus Distance : 1900m",
+     "heure": "00:00",
+     "distance": 1900,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C4",
+     "pays": "MA",
+     "nom": "- 1451 FRATERNITY (D) PS - 3 Ans Distance : 1900m",
+     "heure": "00:00",
+     "distance": 1900,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C5",
+     "pays": "MA",
+     "nom": "- 1450 LA MARELLE (B) PS - 2 Ans Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C6",
+     "pays": "MA",
+     "nom": "- 2207 JEFFERSON (B) PS - 3 Ans et plus Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C7",
+     "pays": "MA",
+     "nom": "- 10761 LUTH FLIGHT (C) PA - 3 Ans Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 17,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R1",
+     "code": "C8",
+     "pays": "MA",
+     "nom": "- 4437 STRATEGE (C) AA25% - 3 Ans Distance : 1400m",
+     "heure": "00:00",
+     "distance": 1400,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "Casablanca",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  }
+ ],
+ "collecteLe": "2026-12-11T07:28:43.777Z"
+}
