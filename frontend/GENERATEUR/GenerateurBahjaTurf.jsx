@@ -141,7 +141,7 @@ export default function GenerateurBahjaTurf() {
 
   const LIGNES = [
     { id: 'b1', cible: 8 },
-    { id: 'n1', cible: 8 }, { id: 'n2', cible: 8 }, { id: 'n3', cible: 8 }, { id: 'n4', cible: 8 }, { id: 'n5', cible: 8 },
+    { id: 'n1', cible: 5 }, { id: 'n2', cible: 5 }, { id: 'n3', cible: 5 }, { id: 'n4', cible: 5 }, { id: 'n5', cible: 5 },
   ]
 
   const lancerGeneration = async () => {
@@ -535,7 +535,7 @@ export default function GenerateurBahjaTurf() {
             {/* Lignes BASE QUINTE + COMBINISON QUINTE — 5 gauche + R + moteur (8) · ou 5 cases pures (5) */}
             {[
               { id: 'b1', cible: 8, label: 'BASE 1', base: true },
-              { id: 'n1', cible: 8, label: 'COMBINAISON 3', base: false }, { id: 'n2', cible: 8, label: 'COMBINAISON 4', base: false }, { id: 'n3', cible: 8, label: 'COMBINAISON 5', base: false }, { id: 'n4', cible: 8, label: 'COMBINAISON 6', base: false }, { id: 'n5', cible: 8, label: 'COMBINAISON 7', base: false },
+              { id: 'n1', cible: 5, label: 'COMBINAISON 3', base: false }, { id: 'n2', cible: 5, label: 'COMBINAISON 4', base: false }, { id: 'n3', cible: 5, label: 'COMBINAISON 5', base: false }, { id: 'n4', cible: 5, label: 'COMBINAISON 6', base: false }, { id: 'n5', cible: 5, label: 'COMBINAISON 7', base: false },
             ].map(({ id, cible, label, base }) => {
               const digits = nums[id] || []
               const digitsTyped = digits.filter((v) => String(v).trim() !== '')
