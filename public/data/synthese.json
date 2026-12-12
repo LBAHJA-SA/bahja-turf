@@ -96,7 +96,7 @@
     "ticketPoseLe": null,
     "ticketMoteur": null,
     "cloture": null,
-    "collecte": "2026-12-12T07:21:04.550Z"
+    "collecte": "2026-12-12T08:07:46.441Z"
   },
   "2026-12-11": {
     "date": "2026-12-11",
@@ -212,7 +212,7 @@
       15,
       2
     ],
-    "cloture": "2026-12-12T07:21:02.527Z",
+    "cloture": "2026-12-12T08:07:44.230Z",
     "scores": [],
     "collecte": "2026-12-11T20:33:30.332Z"
   },
