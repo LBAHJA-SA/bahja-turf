@@ -91,7 +91,12 @@
     ],
     "scores": [],
     "surprises": [],
-    "ticketMode": "defaut"
+    "ticketMode": "defaut",
+    "ticketSource": null,
+    "ticketPoseLe": null,
+    "ticketMoteur": null,
+    "cloture": null,
+    "collecte": "2026-12-12T07:21:04.550Z"
   },
   "2026-12-11": {
     "date": "2026-12-11",
@@ -207,7 +212,7 @@
       15,
       2
     ],
-    "cloture": null,
+    "cloture": "2026-12-12T07:21:02.527Z",
     "scores": [],
     "collecte": "2026-12-11T20:33:30.332Z"
   },
