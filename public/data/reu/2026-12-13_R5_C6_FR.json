@@ -29,7 +29,7 @@
    "sexe": "F",
    "age": 2,
    "couleur": "",
-   "proprietaire": "R.CAPOZZI",
+   "proprietaire": "R.CAPOZZI/MME M.BLANC",
    "cote": null,
    "coteRef": null,
    "depart": "7",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T09:04:47.871Z"
+ "collecteLe": "2026-12-12T10:05:49.034Z"
 }

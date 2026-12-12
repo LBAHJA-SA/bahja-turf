@@ -18,7 +18,7 @@
      "partants": 8,
      "hippodrome": "WOLVEGA",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-7-4-8-1-5-3"
     },
     {
      "date": "2026-12-12",
@@ -391,11 +391,11 @@
      "nom": "PRIX DE CASTILLONNES",
      "heure": "13:23",
      "distance": 2175,
-     "type": "Monté",
-     "dist": null,
+     "type": "MONTE",
+     "dist": 2175,
      "partants": 11,
      "hippodrome": "VINCENNES",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -773,6 +773,177 @@
    ]
   },
   {
+   "hippodrome": "GULFSTREAM PARK",
+   "pays": "US",
+   "courses": [
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C1",
+     "pays": "US",
+     "nom": "CLAIMING 1100",
+     "heure": "18:23",
+     "distance": 1100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C2",
+     "pays": "US",
+     "nom": "STARTER OPTIONAL CLAIMING 1000",
+     "heure": "18:52",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 6,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C3",
+     "pays": "US",
+     "nom": "MAIDEN CLAIMING 1700",
+     "heure": "19:21",
+     "distance": 1700,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C4",
+     "pays": "US",
+     "nom": "CLAIMING  1600",
+     "heure": "19:51",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C5",
+     "pays": "US",
+     "nom": "ALLOWANCE OPTIONAL CLAIMING 1000",
+     "heure": "20:22",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C6",
+     "pays": "US",
+     "nom": "MAIDEN OPTIONAL CLAIMING 1300",
+     "heure": "20:51",
+     "distance": 1300,
+     "type": "Plat",
+     "dist": null,
+     "partants": 6,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C7",
+     "pays": "US",
+     "nom": "TROPICAL PARK DERBY",
+     "heure": "21:21",
+     "distance": 1700,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C8",
+     "pays": "US",
+     "nom": "CLAIMING 1400",
+     "heure": "21:50",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C9",
+     "pays": "US",
+     "nom": "TROPICAL PARK OAKS",
+     "heure": "22:20",
+     "distance": 1700,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C10",
+     "pays": "US",
+     "nom": "AOC 1200",
+     "heure": "22:50",
+     "distance": 1200,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-12",
+     "reunion": "R7",
+     "code": "C11",
+     "pays": "US",
+     "nom": "MAIDEN SPECIAL WEIGHT 1700M",
+     "heure": "23:20",
+     "distance": 1700,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "SAN ISIDRO",
    "pays": "AR",
    "courses": [
@@ -1010,5 +1181,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-12T09:00:58.699Z"
+ "collecteLe": "2026-12-12T10:02:02.146Z"
 }

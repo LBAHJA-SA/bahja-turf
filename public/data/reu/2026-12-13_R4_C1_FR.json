@@ -75,7 +75,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "SC ECURIE COUDERC",
+   "proprietaire": "EC COUDERC/EC P.JOUBERT",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T09:02:46.407Z"
+ "collecteLe": "2026-12-12T10:03:49.529Z"
 }

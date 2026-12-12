@@ -167,7 +167,7 @@
    "sexe": "F",
    "age": 5,
    "couleur": "",
-   "proprietaire": "BERNIER / SCEA EC. DELAUNAY",
+   "proprietaire": "MME AS.BERNIER/ECURIE DELAUNAY",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T09:02:48.438Z"
+ "collecteLe": "2026-12-12T10:03:52.488Z"
 }

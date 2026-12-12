@@ -75,7 +75,7 @@
    "sexe": "H",
    "age": 8,
    "couleur": "",
-   "proprietaire": "EC.PATRICK JOUBERT/EC.DELAUNAY",
+   "proprietaire": "ECURIE PATRICK JOUBERT",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -144,7 +144,7 @@
    "sexe": "M",
    "age": 7,
    "couleur": "",
-   "proprietaire": "SANGWIN BLOODSTOCK LTD",
+   "proprietaire": "SANGWIN BLOODSTOCK/HARAS ST VOIR",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T09:02:53.814Z"
+ "collecteLe": "2026-12-12T10:03:58.170Z"
 }

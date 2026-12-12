@@ -75,7 +75,7 @@
    "sexe": "H",
    "age": 4,
    "couleur": "",
-   "proprietaire": "AC.ANDRE/C.DE BARMON/N.PROST",
+   "proprietaire": "MME AC.ANDRE/M.SEROR(S)",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T09:02:52.118Z"
+ "collecteLe": "2026-12-12T10:03:56.153Z"
 }
