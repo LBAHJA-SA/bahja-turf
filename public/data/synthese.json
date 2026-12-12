@@ -1,114 +1,4 @@
 {
-  "2026-12-13": {
-    "date": "2026-12-13",
-    "found": true,
-    "placeholder": false,
-    "source": "pronostics-turf.info",
-    "synthese": [
-      16,
-      15,
-      14,
-      11,
-      5,
-      13,
-      10,
-      9,
-      4,
-      8,
-      7,
-      6,
-      1,
-      12,
-      3
-    ],
-    "runners": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18
-    ],
-    "nbPartants": 18,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
-    "distance": 2850,
-    "courseId": "2026-12-13_R1_C4",
-    "arrivee": null,
-    "ticket": [
-      16,
-      5,
-      7,
-      9,
-      10,
-      13,
-      14,
-      15
-    ],
-    "ticketMode": "defaut",
-    "groupes": [
-      {
-        "id": "G1",
-        "pris": [
-          16,
-          15,
-          14
-        ]
-      },
-      {
-        "id": "G2",
-        "pris": [
-          10,
-          5,
-          13
-        ]
-      },
-      {
-        "id": "G3",
-        "pris": [
-          9
-        ]
-      },
-      {
-        "id": "G4",
-        "pris": [
-          7
-        ]
-      },
-      {
-        "id": "G5",
-        "pris": []
-      }
-    ],
-    "ticketSource": "auto",
-    "surprises": [],
-    "ticketPoseLe": "2026-12-12T09:02:23.787Z",
-    "ticketMoteur": [
-      16,
-      5,
-      7,
-      9,
-      10,
-      13,
-      14,
-      15
-    ],
-    "cloture": null,
-    "scores": null,
-    "collecte": "2026-12-12T10:03:25.629Z"
-  },
   "2026-12-12": {
     "date": "2026-12-12",
     "found": true,
@@ -154,7 +44,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-12-12_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      14,
+      11,
+      15,
+      16,
+      8
+    ],
     "ticket": [
       15,
       4,
@@ -205,8 +101,8 @@
     "ticketSource": null,
     "ticketPoseLe": null,
     "ticketMoteur": null,
-    "cloture": null,
-    "collecte": "2026-12-12T09:59:18.383Z"
+    "cloture": "2026-12-12T17:37:54.623Z",
+    "collecte": "2026-12-12T17:37:54.623Z"
   },
   "2026-12-11": {
     "date": "2026-12-11",
@@ -322,7 +218,7 @@
       15,
       2
     ],
-    "cloture": "2026-12-12T09:59:16.226Z",
+    "cloture": "2026-12-12T17:37:16.632Z",
     "scores": [],
     "collecte": "2026-12-11T20:33:30.332Z"
   },
