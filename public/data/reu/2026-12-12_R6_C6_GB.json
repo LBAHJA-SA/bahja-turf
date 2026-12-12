@@ -18,29 +18,6 @@
  },
  "participants": [
   {
-   "num": 1,
-   "cheval": "LOCK STOCK",
-   "nom": "LOCK STOCK",
-   "poids": 72,
-   "driver": "SEAN BOWEN",
-   "jockey": "SEAN BOWEN",
-   "entraineur": "STUART EDMUNDS",
-   "valeur": 62,
-   "sexe": "H",
-   "age": 6,
-   "couleur": "",
-   "proprietaire": "MR BOB MOORE",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261212-r6c6p1-png-1",
-   "dernierPassage": "1h3h1h1h",
-   "gains": null,
-   "musique": "1h3h1h1h",
-   "place": null
-  },
-  {
    "num": 2,
    "cheval": "WOODSTOCK OCTO",
    "nom": "WOODSTOCK OCTO",
@@ -61,7 +38,7 @@
    "dernierPassage": "5h1h",
    "gains": null,
    "musique": "5h1h",
-   "place": null
+   "place": "01"
   },
   {
    "num": 3,
@@ -84,7 +61,30 @@
    "dernierPassage": "2h1h5p2p",
    "gains": null,
    "musique": "2h1h5p2p",
-   "place": null
+   "place": "02"
+  },
+  {
+   "num": 6,
+   "cheval": "LORD BYRON",
+   "nom": "LORD BYRON",
+   "poids": 69.5,
+   "driver": "HARRY COBDEN",
+   "jockey": "HARRY COBDEN",
+   "entraineur": "FAYE BRAMLEY",
+   "valeur": null,
+   "sexe": "H",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "MR JUSTIN CARTHY",
+   "cote": null,
+   "coteRef": null,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261212-r6c6p6-png-1",
+   "dernierPassage": "5h6h6p2h4h",
+   "gains": 2850,
+   "musique": "5h6h6p2h4h",
+   "place": "03"
   },
   {
    "num": 4,
@@ -107,7 +107,30 @@
    "dernierPassage": "1h1h",
    "gains": null,
    "musique": "1h1h",
-   "place": null
+   "place": "04"
+  },
+  {
+   "num": 1,
+   "cheval": "LOCK STOCK",
+   "nom": "LOCK STOCK",
+   "poids": 72,
+   "driver": "SEAN BOWEN",
+   "jockey": "SEAN BOWEN",
+   "entraineur": "STUART EDMUNDS",
+   "valeur": 62,
+   "sexe": "H",
+   "age": 6,
+   "couleur": "",
+   "proprietaire": "MR BOB MOORE",
+   "cote": null,
+   "coteRef": null,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261212-r6c6p1-png-1",
+   "dernierPassage": "1h3h1h1h",
+   "gains": null,
+   "musique": "1h3h1h1h",
+   "place": "05"
   },
   {
    "num": 5,
@@ -133,29 +156,6 @@
    "place": null
   },
   {
-   "num": 6,
-   "cheval": "LORD BYRON",
-   "nom": "LORD BYRON",
-   "poids": 69.5,
-   "driver": "HARRY COBDEN",
-   "jockey": "HARRY COBDEN",
-   "entraineur": "FAYE BRAMLEY",
-   "valeur": null,
-   "sexe": "H",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "MR JUSTIN CARTHY",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261212-r6c6p6-png-1",
-   "dernierPassage": "5h6h6p2h4h",
-   "gains": 2850,
-   "musique": "5h6h6p2h4h",
-   "place": null
-  },
-  {
    "num": 7,
    "cheval": "THEYBOUNCEWELL",
    "nom": "THEYBOUNCEWELL",
@@ -176,9 +176,17 @@
    "dernierPassage": "1h2h",
    "gains": null,
    "musique": "1h2h",
-   "place": null
+   "place": "Non partant"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-12T10:00:04.333Z"
+ "arrivee": [
+  2,
+  3,
+  6,
+  4,
+  1,
+  7
+ ],
+ "collecteLe": "2026-12-12T17:46:03.701Z",
+ "collecteApresCourse": true
 }

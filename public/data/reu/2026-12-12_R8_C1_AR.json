@@ -22,8 +22,8 @@
    "cheval": "A BAILAR",
    "nom": "A BAILAR",
    "poids": 56,
-   "driver": "JUAN PABLO PAOLONI",
-   "jockey": "JUAN PABLO PAOLONI",
+   "driver": "JORGE MARCELINO ORTIZ",
+   "jockey": "JORGE MARCELINO ORTIZ",
    "entraineur": "BISMAR ADITARDO MOLINA",
    "valeur": null,
    "sexe": "F",
@@ -45,8 +45,8 @@
    "cheval": "ME VAS A EXTRANAR",
    "nom": "ME VAS A EXTRANAR",
    "poids": 56,
-   "driver": "NON COMMUNIQUE",
-   "jockey": "NON COMMUNIQUE",
+   "driver": "LUCAS FERNANDO MARTINEZ",
+   "jockey": "LUCAS FERNANDO MARTINEZ",
    "entraineur": "ELVIO RAMON BORTULE",
    "valeur": null,
    "sexe": "F",
@@ -275,8 +275,8 @@
    "cheval": "SANGRIA",
    "nom": "SANGRIA",
    "poids": 56,
-   "driver": "NON COMMUNIQUE.",
-   "jockey": "NON COMMUNIQUE.",
+   "driver": "LUIS CORDOBA",
+   "jockey": "LUIS CORDOBA",
    "entraineur": "JUAN IGNACIO MINGONI",
    "valeur": null,
    "sexe": "F",
@@ -410,5 +410,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T10:01:34.161Z"
+ "collecteLe": "2026-12-12T17:42:42.068Z"
 }

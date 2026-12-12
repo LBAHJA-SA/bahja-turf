@@ -137,8 +137,8 @@
    "cheval": "TURF STAR",
    "nom": "TURF STAR",
    "poids": 56,
-   "driver": "C GIL",
-   "jockey": "C GIL",
+   "driver": "P LOPEZ",
+   "jockey": "P LOPEZ",
    "entraineur": "H G MOTION",
    "valeur": 39.5,
    "sexe": "M",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T10:01:24.648Z"
+ "collecteLe": "2026-12-12T17:40:10.183Z"
 }

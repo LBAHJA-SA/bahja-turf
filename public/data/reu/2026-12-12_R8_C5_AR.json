@@ -22,8 +22,8 @@
    "cheval": "IGUAL NO SOY",
    "nom": "IGUAL NO SOY",
    "poids": 60,
-   "driver": "JUAN PABLO PAOLONI",
-   "jockey": "JUAN PABLO PAOLONI",
+   "driver": "PABLO DAMIAN CARRIZO",
+   "jockey": "PABLO DAMIAN CARRIZO",
    "entraineur": "PABLO EZEQUIEL SAHAGIAN",
    "valeur": null,
    "sexe": "F",
@@ -571,5 +571,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T10:01:42.108Z"
+ "collecteLe": "2026-12-12T17:43:11.457Z"
 }

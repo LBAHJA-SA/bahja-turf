@@ -459,8 +459,8 @@
    "cheval": "SEGERMAN",
    "nom": "SEGERMAN",
    "poids": 60,
-   "driver": "JUAN PABLO PAOLONI",
-   "jockey": "JUAN PABLO PAOLONI",
+   "driver": "ADRIAN MAXIMILIANO GIANNETTI",
+   "jockey": "ADRIAN MAXIMILIANO GIANNETTI",
    "entraineur": "JUAN FRANCO SALDIVIA",
    "valeur": null,
    "sexe": "M",
@@ -548,5 +548,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T10:01:36.512Z"
+ "collecteLe": "2026-12-12T17:42:49.382Z"
 }

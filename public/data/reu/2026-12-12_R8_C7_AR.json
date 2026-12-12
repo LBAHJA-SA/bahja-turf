@@ -298,8 +298,8 @@
    "cheval": "AKI",
    "nom": "AKI",
    "poids": 53.5,
-   "driver": "JUAN PABLO PAOLONI",
-   "jockey": "JUAN PABLO PAOLONI",
+   "driver": "FRANCISCO JESUS LAVIGNA",
+   "jockey": "FRANCISCO JESUS LAVIGNA",
    "entraineur": "PABLO EZEQUIEL SAHAGIAN",
    "valeur": null,
    "sexe": "M",
@@ -502,5 +502,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-12T10:01:45.740Z"
+ "collecteLe": "2026-12-12T17:43:49.217Z"
 }
