@@ -122,8 +122,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "ECURIE DU HARAS D'ERABLE",
-   "cote": 2.1,
-   "coteRef": 2.1,
+   "cote": 1.9,
+   "coteRef": 1.9,
    "depart": null,
    "def": "3",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r1c8p5-png-1",
@@ -168,8 +168,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "ECURIE LÉO ABRIVARD",
-   "cote": null,
-   "coteRef": null,
+   "cote": 3.8,
+   "coteRef": 3.8,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r1c8p7-png-1",
@@ -260,8 +260,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "ECURIE CH. BRIDAULT",
-   "cote": 1.4,
-   "coteRef": 1.4,
+   "cote": 2.5,
+   "coteRef": 2.5,
    "depart": null,
    "def": "3",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r1c8p11-png-1",
@@ -341,5 +341,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-13T05:49:57.981Z"
+ "collecteLe": "2026-12-13T06:22:13.798Z"
 }

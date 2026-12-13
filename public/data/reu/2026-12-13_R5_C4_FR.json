@@ -53,8 +53,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "MME K.BENTLEY",
-   "cote": null,
-   "coteRef": null,
+   "cote": 7.3,
+   "coteRef": 7.3,
    "depart": "11",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c4p2-png-1",
@@ -237,8 +237,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "MME C.ZINDLER",
-   "cote": 4.7,
-   "coteRef": 4.7,
+   "cote": 2.4,
+   "coteRef": 2.4,
    "depart": "2",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c4p10-png-1",
@@ -260,8 +260,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "A.LACOUR",
-   "cote": 1.1,
-   "coteRef": 1.1,
+   "cote": 1.6,
+   "coteRef": 1.6,
    "depart": "8",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c4p11-png-1",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-13T05:50:08.301Z"
+ "collecteLe": "2026-12-13T06:22:23.323Z"
 }

@@ -13,11 +13,11 @@
      "nom": "PRIX DU MARAIS DE LA TROUBLERIE",
      "heure": "11:25",
      "distance": 1900,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
+     "type": "PLAT",
+     "dist": 1900,
+     "partants": 11,
      "hippodrome": "CHANTILLY",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -824,5 +824,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-13T05:54:12.563Z"
+ "collecteLe": "2026-12-13T06:27:03.036Z"
 }

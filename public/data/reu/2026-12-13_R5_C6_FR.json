@@ -168,8 +168,8 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "F&O HINDERZE RACING",
-   "cote": 1.1,
-   "coteRef": 1.1,
+   "cote": 1.2,
+   "coteRef": 1.2,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c6p7-png-1",
@@ -191,8 +191,8 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "MME C.HEAD",
-   "cote": null,
-   "coteRef": null,
+   "cote": 2.5,
+   "coteRef": 2.5,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c6p8-png-1",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-13T05:50:12.353Z"
+ "collecteLe": "2026-12-13T06:22:27.653Z"
 }

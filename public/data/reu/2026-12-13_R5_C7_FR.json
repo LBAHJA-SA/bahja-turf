@@ -76,8 +76,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "ECURIE DU GAVE/MME A.CHOPARD",
-   "cote": 1.1,
-   "coteRef": 1.1,
+   "cote": 1.7,
+   "coteRef": 1.7,
    "depart": "3",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c7p3-png-1",
@@ -99,8 +99,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "CHEVOTEL RACING",
-   "cote": null,
-   "coteRef": null,
+   "cote": 1.7,
+   "coteRef": 1.7,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r5c7p4-png-1",
@@ -157,5 +157,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-13T05:50:14.498Z"
+ "collecteLe": "2026-12-13T06:22:29.358Z"
 }
