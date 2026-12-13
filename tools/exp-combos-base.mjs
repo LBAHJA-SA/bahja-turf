@@ -80,9 +80,10 @@ const lignes = {
 const IDS = ['n1', 'n2', 'n3', 'n4', 'n5']
 
 const VARIANTES = [
-  { cle: 'avant', txt: 'avant (combos libres)', combosDepuisBase: 0, baseExtraP13: 1 },
-  { cle: 'apres', txt: 'NEW pool BASE+1 P13+', combosDepuisBase: 1, baseExtraP13: 1 },
-  { cle: 'strict', txt: 'pool BASE seul (8)', combosDepuisBase: 1, baseExtraP13: 0 },
+  { cle: 'avant', txt: 'avant (combos libres)', minBase: 0, force: 0, baseExtraP13: 1 },
+  { cle: 'min3', txt: 'NEW ≥3 du pool', minBase: 3, force: 1, baseExtraP13: 1 },
+  { cle: 'min4', txt: '≥4 du pool', minBase: 4, force: 1, baseExtraP13: 1 },
+  { cle: 'strict', txt: 'pool BASE seul (8)', minBase: 5, force: 1, baseExtraP13: 0 },
 ].filter((v) => !ONLY.length || ONLY.includes(v.cle))
 
 async function jouer(date, e, v) {
@@ -96,7 +97,7 @@ async function jouer(date, e, v) {
     ignored: [], lignes, db: dbPrev, hippodrome: e.hippodrome || null, distance: e.distance ?? null,
     milieu: 1, milieuTrio: 1, quotaP9: 1, cotes: cotesDe(date),
     gagnants: [pred?.gagnant1, pred?.gagnant2],
-    combosDepuisBase: v.combosDepuisBase, baseExtraP13: v.baseExtraP13,
+    combosMinBase: v.minBase, gagnantsDansBase: v.force, baseExtraP13: v.baseExtraP13,
   })
   const sl = {}
   for (const c of ordre) sl[c.num] = c.slot
@@ -109,6 +110,7 @@ async function jouer(date, e, v) {
   const uHits = arr.filter((n) => union.has(n)).length
   const best = Math.max(0, ...combos.map((c) => arr.filter((n) => c.includes(n)).length))
   const extraDansCombos = combos.filter((c) => c.some((n) => !setB.has(n))).length
+  const nbBaseParCombo = combos.map((c) => c.filter((n) => setB.has(n)).length)
   const g1 = pred?.gagnant1
   const g2 = pred?.gagnant2
   return {
@@ -116,11 +118,11 @@ async function jouer(date, e, v) {
     baseContientG1: g1 != null && setB.has(g1) ? 1 : 0,
     baseContientG2: g2 != null && setB.has(g2) ? 1 : 0,
     combosTousG1: g1 != null && combos.every((c) => c.includes(g1)) ? 1 : 0,
-    extraDansCombos, combosN: combos.length,
+    extraDansCombos, combosN: combos.length, nbBaseParCombo,
   }
 }
 
-const vide = () => ({ n: 0, h5: 0, h4: 0, h3: 0, hx: 0, u5: 0, u4: 0, c5: 0, c4: 0, bg1: 0, bg2: 0, tousG1: 0, extra: 0, combosN: 0 })
+const vide = () => ({ n: 0, h5: 0, h4: 0, h3: 0, hx: 0, u5: 0, u4: 0, c5: 0, c4: 0, bg1: 0, bg2: 0, tousG1: 0, extra: 0, combosN: 0, nbBase: [0, 0, 0, 0, 0, 0] })
 const res = {}
 const resH = { 1: {}, 2: {} }
 for (const v of VARIANTES) { res[v.cle] = vide(); resH[1][v.cle] = vide(); resH[2][v.cle] = vide() }
@@ -145,6 +147,7 @@ for (const date of cibles) {
     o.c4 += r.best >= 4 ? 1 : 0
     o.bg1 += r.baseContientG1; o.bg2 += r.baseContientG2; o.tousG1 += r.combosTousG1
     o.extra += r.extraDansCombos; o.combosN += r.combosN
+    for (const k of r.nbBaseParCombo) o.nbBase[Math.min(5, k)]++
     const oh = resH[h][v.cle]
     oh.n++; oh.u5 += r.uHits === 5 ? 1 : 0; oh.h4 += r.hits >= 4 ? 1 : 0
   }
@@ -164,6 +167,12 @@ console.log(`\n${'règle'.padEnd(24)} ${t('g1∈BASE')} ${t('g2∈BASE')} ${t('g
 for (const v of VARIANTES) {
   const o = res[v.cle]
   console.log(`${v.txt.padEnd(24)} ${pct(o.bg1, o.n).padStart(9)} ${pct(o.bg2, o.n).padStart(9)} ${pct(o.tousG1, o.n).padStart(9)} ${pct(o.extra, o.combosN).padStart(9)}`)
+}
+console.log('\nnombres de la BASE (8) par combinaison — distribution 0..5 :')
+for (const v of VARIANTES) {
+  const o = res[v.cle]
+  const tot = o.nbBase.reduce((a, b) => a + b, 0) || 1
+  console.log(`  ${v.txt.padEnd(24)} ${o.nbBase.map((x, k) => `${k}:${pct(x, tot)}`).join(' ')}`)
 }
 console.log('\nunion 5/5 par moitié :')
 for (const v of VARIANTES) {

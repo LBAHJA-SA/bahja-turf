@@ -203,7 +203,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosDepuisBase = 1, baseExtraP13 = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -363,23 +363,31 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   let fptr = 0
   let nCombo = 0   /* rang de la combinaison de 5 (les gagnants s'y répartissent) */
 
-  /* ⭐ 13/12/2026 — LES COMBINAISONS SE CONSTRUISENT DEPUIS LA BASE 1.
+  /* ⭐ 13/12/2026 — LES COMBINAISONS S'APPUIENT SUR LA BASE 1 (3 minimum).
    *
    * Ordre du propriétaire : « الأرقام التي اختيرت في BASE 1 هي من يجب
    * الاعتماد عليها في التركيبات الخماسية لا غير، ممكن إضافة رقم اليها من
-   * P13+ » — les combinaisons de 5 ne se construisent QUE depuis les
-   * numéros de la BASE 1, avec l'ajout possible d'UN numéro P13+.
-   * Précisé ensuite : le pool devient 5 numéros P1-P8 + 4 numéros P9+
-   * (les 3 hauts de la BASE + 1 P13+ ajouté), et « هذه الأرقام هي من ستكون
-   * التركيبات » — ce sont ces numéros qui feront les combinaisons.
-   * Le ticket BASE 1 lui-même reste 8 numéros (5+3, ordre « 8 cases »
-   * répété) : le 9e numéro n'existe que comme source des combinaisons.
+   * P13+ », précisé : pool = 5 numéros P1-P8 + 4 numéros P9+ (les 3 hauts
+   * de la BASE + 1 P13+ ajouté). Le ticket BASE 1 lui-même reste 8
+   * numéros (5+3, ordre « 8 cases » répété) : le 9e numéro n'existe que
+   * dans le pool des combinaisons.
    *
-   * `combosDepuisBase = 0` rétablit les combinaisons libres (avant).
+   * ⭐ CORRECTION le même jour (retour du propriétaire) : la version
+   * stricte (5 numéros sur 5 depuis le pool) a fait chuter l'union 5/5 de
+   * 60,9 % à 8,0 % — « هذا غير مقبول بالمرة لأن التغيير يجب ان يكون لرقم
+   * أو رقمين فقط وليس تغيير كل الأرقام الخمس » (inacceptable : le
+   * changement doit porter sur un ou deux numéros, pas sur les cinq).
+   * La règle corrigée (`combosMinBase`, défaut 3) : chaque combinaison
+   * contient AU MOINS `combosMinBase` numéros du pool (BASE + l'ajout
+   * P13+) et au plus (5 − combosMinBase) numéros libres — le changement
+   * par rapport aux combinaisons libres porte donc sur 1-2 numéros.
+   * `combosMinBase = 5` = version stricte rejetée ; `= 0` = libre (avant).
    * `baseExtraP13 = 0` = pool limité aux 8 de la BASE, sans ajout P13+.
    * Le numéro P13+ ajouté est choisi par fusion rang(cote)+rang(pool)
    * (le pool disciplinaire), jamais un numéro tapé ni ignoré. */
-  const combosBaseOn = Number(combosDepuisBase) || 0
+  const minBaseNum = Number(combosMinBase)
+  const combosMinBaseEff = Number.isFinite(minBaseNum) ? Math.max(0, Math.min(5, Math.floor(minBaseNum))) : 3
+  const gagnantsBaseOn = Number(gagnantsDansBase) || 0
   const extraP13Count = Math.max(0, Math.floor(Number(baseExtraP13)) || 0)
   let poolCombos = null
   const calculerPoolCombos = () => {
@@ -431,13 +439,20 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const picks = []
     const indexCombo = ligne.cible === 5 ? nCombo++ : -1
 
-    /* Restriction « combinaisons depuis la BASE » (voir plus haut) : un
-     * numéro hors du pool (BASE 1 + l'ajout P13+) est refusé partout —
-     * balayage, différés, repli carnet — sauf numéro tapé à la main. */
-    const restrictionBase = combosBaseOn && ligne.cible === 5 && indexCombo >= 0
+    /* Quota « appui sur la BASE » (voir plus haut) : au plus
+     * (cible − combosMinBase) numéros hors du pool (BASE 1 + l'ajout P13+)
+     * par combinaison — balayage, différés, repli carnet — sauf numéro
+     * tapé à la main, toujours autorisé. Compte dynamique sur les picks
+     * courants (robuste aux retraits de l'anti-doublon). */
+    const restrictionBase = combosMinBaseEff > 0 && ligne.cible === 5 && indexCombo >= 0
     if (restrictionBase && !poolCombos) poolCombos = calculerPoolCombos()
     const poolSet = restrictionBase ? poolCombos : null
-    const autoriseCombo = (n) => !poolSet || poolSet.has(n) || typedNums.includes(n)
+    const horsPool = (n) => poolSet != null && !poolSet.has(n)
+    const autoriseCombo = (n) => {
+      if (!poolSet || poolSet.has(n) || typedNums.includes(n)) return true
+      const dehors = typedNums.filter(horsPool).length + picks.filter(horsPool).length
+      return dehors < Math.max(0, ligne.cible - combosMinBaseEff)
+    }
 
     /* ⭐ 13/12/2026 — PLAFONDS DE COMPOSITION P1-P4 ET P5-P8.
      *
@@ -734,8 +749,8 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
        * échange sa place avec le dernier cheval de SA zone (même
        * sous-zone P1-P4/P5-P8 de préférence, même bande haute sinon),
        * jamais un numéro tapé. La structure 5+3 et les plafonds restent
-       * tenus. `combosDepuisBase = 0` désactive aussi ce forçage. */
-      if (combosBaseOn && Array.isArray(gagnants) && picks.length === need) {
+       * tenus. `gagnantsDansBase = 0` désactive ce forçage. */
+      if (gagnantsBaseOn && Array.isArray(gagnants) && picks.length === need) {
         const gagnantsNums = gagnants.map((v) => Number(v)).filter((n) => Number.isFinite(n))
         for (const n of gagnantsNums) {
           if (n <= 0 || picks.includes(n) || typedNums.includes(n) || absents.has(n)) continue
