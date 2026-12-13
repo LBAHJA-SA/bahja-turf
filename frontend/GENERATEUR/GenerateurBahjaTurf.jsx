@@ -194,9 +194,19 @@ export default function GenerateurBahjaTurf() {
         setCotes(cotesJour || null)
         setCotesDate(date)
       }
-      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour })
+      /* ⭐ 13/12/2026 — LE GAGNANT PILOTE LES COMBINAISONS.
+       * Le propriétaire : « LE GAGNANT a choisi 18 et 10 ; le générateur doit
+       * respecter 18 dans les cinq combinaisons et 10 dans deux ou trois ».
+       * Les deux choix sont recalculés sur l'archive fraîche (db), pas sur
+       * l'état de la page : la même source que le panneau LE GAGNANT. */
+      const pred = (data?.ordre?.length && db)
+        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist })
+        : null
+      const gagnants = [pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n))
+      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants })
       setGen(out)
-      setMaquetteNote(cotesJour ? `${TXT_GENERE} · base : marché (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE)
+      const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
+      setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)
     } catch (e) {
       console.error(e)
       setMaquetteNote(TXT_ECHEC)

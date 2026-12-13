@@ -163,7 +163,47 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *
  * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
  * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'tout' }) {
+/** Ordonne une combinaison selon la matrice CASE × PLACE du pool.
+ *
+ *  `placeFreq[case][j]` = nombre de fois où cette case est arrivée à la place
+ *  j+1 dans l'archive. On teste les permutations (5! = 120) et on garde celle
+ *  qui maximise le produit des probabilités — c'est le seul ordre qui suive
+ *  les statistiques de place, au lieu de l'ordre du pattern.
+ *
+ *  Mesuré le 13/12/2026 sur 1076 courses : la part de P10+ monte avec la
+ *  place (1er 14,3 % · 2e 19,0 % · 3e 24,2 % · 4e 27,6 % · 5e 31,0 %).
+ *  L'ordre naturel du moteur ne le savait pas. */
+function ordonnerParPlaces(nums, slotByNum, placeFreq) {
+  const n = nums.length
+  if (n < 2 || n > 6) return nums
+  const proba = nums.map((num) => {
+    const s = slotByNum[num]
+    const c = (s != null && placeFreq[s]) || [0, 0, 0, 0, 0]
+    const tot = c.slice(0, n).reduce((a, v) => a + v, 0)
+    return c.slice(0, n).map((v) => (v + 0.5) / (tot + 0.5 * n))
+  })
+  let best = null
+  let bs = -Infinity
+  const permuter = (arr, debut) => {
+    if (debut === arr.length) {
+      let sc = 0
+      for (let i = 0; i < arr.length; i++) sc += Math.log(proba[arr[i]][i])
+      if (sc > bs) { bs = sc; best = arr.slice() }
+      return
+    }
+    for (let i = debut; i < arr.length; i++) {
+      const a = arr[debut]
+      arr[debut] = arr[i]; arr[i] = a
+      permuter(arr, debut + 1)
+      const b = arr[debut]
+      arr[debut] = arr[i]; arr[i] = b
+    }
+  }
+  permuter(nums.map((_, i) => i), 0)
+  return best ? best.map((i) => nums[i]) : nums
+}
+
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'tout', gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -285,6 +325,22 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     patterns = [...garde, ...choisis, ...suite]
   }
 
+  /* ⭐ 13/12/2026 — MATRICE CASE × PLACE DU POOL (une seule fois).
+   * `patterns[i].slots` est déjà dans l'ordre d'arrivée : slots[0] = 1er,
+   * slots[4] = 5e. C'est donc la table exacte p(place | case) du contexte,
+   * sans requête supplémentaire. Elle sert à ordonner chaque combinaison
+   * (voir ordonnerParPlaces) — la part de P10+ monte avec la place :
+   * 1er 14,3 % · 2e 19,0 % · 3e 24,2 % · 4e 27,6 % · 5e 31,0 %. */
+  const placeFreq = {}
+  for (const p of patterns) {
+    for (let j = 0; j < 5 && j < p.slots.length; j++) {
+      const s = p.slots[j]
+      if (s == null) continue
+      const t = placeFreq[s] || (placeFreq[s] = [0, 0, 0, 0, 0])
+      t[j]++
+    }
+  }
+  const ordrePlacesOn = Number(ordrePlaces) || 0
   const absents = new Set(ignored || [])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
   const slotByNum = {}
@@ -305,6 +361,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   const usedKeys = new Set()   /* pas de doublon */
   let ptr = 0
   let fptr = 0
+  let nCombo = 0   /* rang de la combinaison de 5 (les gagnants s'y répartissent) */
 
   const makeKey = (typedNums, picks) => [...typedNums.slice().sort((a,b)=>a-b), ...picks.slice().sort((a,b)=>a-b)].join('-')
 
@@ -314,6 +371,60 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const need = Math.max(0, ligne.cible - typedNums.length)
     const usedLocal = new Set(typedNums)
     const picks = []
+    const indexCombo = ligne.cible === 5 ? nCombo++ : -1
+
+    /* ⭐ 13/12/2026 — PLAFONDS DE COMPOSITION P1-P4 ET P5-P8.
+     *
+     * Mesure 1076 courses (tools/exp-places.mjs) : un quinté prend 1 ou 2
+     * chevaux de P1-P4 dans 63,9 % des cas, 3 dans 28,0 %, 4 dans 4,0 %,
+     * jamais 5 — et de P5-P8 : 0 dans 10,2 %, 1 dans 41,2 %, 2 dans 38,1 %,
+     * 3+ dans 10,5 %. Une combinaison qui empile 3 P5-P8 est donc un ticket
+     * qui ne peut pas être le bon.
+     *
+     * Ce qui est appliqué : P1-P4 ≤ 3 et P5-P8 ≤ 2 (5 bas P1-P8 + 3 hauts).
+     * Ce qui a été REJETÉ par la mesure (tools/exp-gagnants.mjs, 400 c.) :
+     *   P1-P4 ≤ 2 (donc 3 P5-P8) → union 5/5 50,3 % (−7,7 pts) ;
+     *   4 bas / 4 hauts avec 2+2          → union 45,3 % (−12,7 pts) ;
+     *   P5-P8 ≤ 1                        → union 55,0 % (−3,0 pts).
+     * La répartition retenue : union 59,5 % (production 58,0 %), 1 combo à
+     * 4 arrivants 19,5 → 23,0 %, 1er choix juste 15,8 → 25,9 %.
+     * `plafondP1P4 = null` / `plafondP5P8 = null` = pas de plafond ; les
+     * numéros tapés à la main passent toujours (le plafond ne descend jamais
+     * sous leur nombre). */
+    const plafondBrut = Array.isArray(plafondP1P4)
+      ? plafondP1P4[indexCombo < 0 ? 0 : Math.min(indexCombo, plafondP1P4.length - 1)]
+      : plafondP1P4
+    const plafond = Number.isFinite(plafondBrut)
+      ? Math.max(Number(plafondBrut), typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 4).length)
+      : null
+    const plafond58Brut = Array.isArray(plafondP5P8)
+      ? plafondP5P8[indexCombo < 0 ? 0 : Math.min(indexCombo, plafondP5P8.length - 1)]
+      : plafondP5P8
+    const plafond58 = Number.isFinite(plafond58Brut)
+      ? Math.max(Number(plafond58Brut), typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 5 && slotByNum[n] <= 8).length)
+      : null
+    let nbP1P4 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 4).length
+    let nbP5P8 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 5 && slotByNum[n] <= 8).length
+    const dansLePlafond = (n) => {
+      const s = slotByNum[n]
+      if (s == null) return true
+      if (s <= 4) return plafond == null ? true : nbP1P4 < plafond
+      if (s <= 8) return plafond58 == null ? true : nbP5P8 < plafond58
+      return true
+    }
+    const ajouter = (n) => {
+      usedLocal.add(n); picks.push(n)
+      const s = slotByNum[n]
+      if (s != null && s <= 4) nbP1P4++
+      else if (s != null && s <= 8) nbP5P8++
+    }
+    /* Nombre de bas (P1-P8) voulu dans la ligne : 5 par défaut (spec du
+     * propriétaire §18.12), 4 quand les plafonds P1-P4 + P5-P8 ne laissent
+     * place qu'à 4 bas (voir §18.17). Compteurs ABSOLUS (numéros tapés
+     * compris), comme `low` / `high` ci-dessous. */
+    const partBasNum = Number(partBas)
+    const basAbs = Math.max(0, Math.min(ligne.cible, Number.isFinite(partBasNum) && partBasNum >= 0 ? partBasNum : 5))
+    const hautAbs = Math.max(0, ligne.cible - basAbs)
 
     // 1) patterns d'archive
     if (quotaP9On && ligne.cible === 8) {
@@ -381,41 +492,41 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           const s = cand.slots[kk]
           if (usedLocal.has(n)) continue
           if (s <= 8) {
-            if (low < 5) { usedLocal.add(n); picks.push(n); low++ }
+            if (low < basAbs && dansLePlafond(n)) { ajouter(n); low++ }
             else skippedLow.push(n)
           } else {
             const bi = bandeDe[s]
-            if (bi == null || comptes[bi] >= 1) skippedHigh.push(n)
-            else { usedLocal.add(n); picks.push(n); comptes[bi]++; high++ }
+            if (bi == null || comptes[bi] >= 1 || high >= hautAbs) skippedHigh.push(n)
+            else { ajouter(n); comptes[bi]++; high++ }
           }
         }
       }
       /* Bandes jamais rencontrées pendant le balayage : on les complète
        * par le meilleur slot de la bande (fréquence dans les patterns
        * candidats) — jamais par un second cheval de la même bande. */
-      if (high < 3 && picks.length < need) {
+      if (high < hautAbs && picks.length < need) {
         const freqSlot = {}
         for (const c of candidates) for (const s of c.slots) freqSlot[s] = (freqSlot[s] || 0) + 1
         const numBySlot = {}
         for (const c of ordre || []) if (c.slot != null) numBySlot[c.slot] = c.num
-        for (let bi = 0; bi < bands.length && picks.length < need && high < 3; bi++) {
+        for (let bi = 0; bi < bands.length && picks.length < need && high < hautAbs; bi++) {
           if (comptes[bi] >= 1) continue
           const bestSlot = bands[bi].slice().sort((a, b) => (freqSlot[b] || 0) - (freqSlot[a] || 0))[0]
           const n = numBySlot[bestSlot]
           if (n != null && !usedLocal.has(n) && !absents.has(n)) {
-            usedLocal.add(n); picks.push(n); comptes[bi]++; high++
+            ajouter(n); comptes[bi]++; high++
           }
         }
       }
       for (const n of skippedHigh) {
-        if (picks.length >= need || high >= 3) break
+        if (picks.length >= need || high >= hautAbs) break
         if (usedLocal.has(n)) continue
-        usedLocal.add(n); picks.push(n); high++
+        ajouter(n); high++
       }
       for (const n of skippedLow) {
-        if (picks.length >= need) break
-        if (usedLocal.has(n)) continue
-        usedLocal.add(n); picks.push(n); low++
+        if (picks.length >= need || low >= basAbs) break
+        if (usedLocal.has(n) || !dansLePlafond(n)) continue
+        ajouter(n); low++
       }
       /* ⭐ 13/12/2026 — LE MARCHÉ CHOISIT DANS LES ZONES, LA STRUCTURE NE BOUGE PAS.
        *
@@ -443,26 +554,38 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           .map((n) => ({ n, c: coteDeNum(n) }))
           .filter((o) => o.c != null)
           .sort((a, b) => a.c - b.c)
-        const objetifBas = Math.max(0, 5 - typedLow)
-        const objetifHauts = Math.max(0, 3 - typedHigh)
+        const objetifBas = Math.max(0, basAbs - typedLow)
+        const objetifHauts = Math.max(0, hautAbs - typedHigh)
         const anciensBas = picks.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8)
         const nouveauxBas = []
+        /* Les plafonds P1-P4 / P5-P8 s'appliquent AUSSI au choix par la cote :
+         * sinon le post-pass redonnait 3 P5-P8 (le cas qui n'arrive que dans
+         * 10,5 % des quintés). Compteurs absolus, numéros tapés compris. */
+        let nb14 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 4).length
+        let nb58 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 5 && slotByNum[n] <= 8).length
+        const pousserBas = (n) => {
+          if (nouveauxBas.includes(n)) return
+          const s = slotByNum[n]
+          if (s == null || s > 8) return
+          if (s <= 4) { if (plafond != null && nb14 >= plafond) return; nb14++ }
+          else { if (plafond58 != null && nb58 >= plafond58) return; nb58++ }
+          nouveauxBas.push(n)
+        }
         if (marcheBase === 'tout') {
           for (const o of parCote([1, 2, 3, 4, 5, 6, 7, 8])) {
             if (nouveauxBas.length >= objetifBas) break
-            nouveauxBas.push(o.n)
+            pousserBas(o.n)
           }
         } else if (marcheBase === 'hauts+mid') {
-          for (const n of anciensBas) if (slotByNum[n] <= 4 && nouveauxBas.length < objetifBas) nouveauxBas.push(n)
+          for (const n of anciensBas) if (slotByNum[n] <= 4 && nouveauxBas.length < objetifBas) pousserBas(n)
           for (const o of parCote([5, 6, 7, 8])) {
             if (nouveauxBas.length >= objetifBas) break
-            if (nouveauxBas.filter((n) => slotByNum[n] >= 5).length >= 3) break
-            if (!nouveauxBas.includes(o.n)) nouveauxBas.push(o.n)
+            pousserBas(o.n)
           }
         }
         for (const n of anciensBas) {
           if (nouveauxBas.length >= objetifBas) break
-          if (!nouveauxBas.includes(n)) nouveauxBas.push(n)
+          pousserBas(n)
         }
         const nouveauxHauts = []
         for (let bi = 0; bi < bands.length && nouveauxHauts.length < objetifHauts; bi++) {
@@ -495,10 +618,34 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         }
       }
     } else if (quotaP9On) {
+      /* ⭐ 13/12/2026 — LES DEUX CHOIX DE « LE GAGNANT » ENTRENT DANS LES COMBINAISONS.
+       *
+       * Le propriétaire : « LE GAGNANT a choisi 18 et 10 ; le générateur doit
+       * respecter 18 et le mettre dans les cinq combinaisons, et 10 dans deux
+       * ou trois, pour donner du crédit à LE GAGNANT ».
+       *
+       * `gagnants = [g1, g2]` · `gagnant1Combos` (défaut 5) ·
+       * `gagnant2Combos` (défaut 3). Les numéros tapés restent intouchés et
+       * `gagnants = null` rétablit la production à l'identique.
+       * Les seeds comptent dans la règle 1-3 P9+ comme n'importe quel pick. */
+      const seeds = []
+      if (Array.isArray(gagnants) && indexCombo >= 0) {
+        const limites = [gagnant1Combos, gagnant2Combos]
+        for (let si = 0; si < 2; si++) {
+          const n = Number(gagnants[si])
+          if (!Number.isFinite(n) || n <= 0) continue
+          if (indexCombo >= limites[si]) continue
+          if (typedNums.includes(n) || usedLocal.has(n) || absents.has(n)) continue
+          seeds.push(n)
+        }
+      }
+      for (const n of seeds) ajouter(n)
+
       /* Combinaisons : pattern accepté seulement avec 1 à 3 slots P9+
        * (typed P9+ déduits de la cible quand leur slot est connu) ;
        * repli sur les patterns différés puis sur l'ordre, jamais de trou. */
-      const typedP9 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+      const compteP9 = (ns) => ns.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+      const typedP9 = compteP9(typedNums) + compteP9(seeds)
       const minP9 = Math.max(0, 1 - typedP9)
       const maxP9 = Math.max(minP9, 3 - typedP9)
       const deferred = []
@@ -508,18 +655,16 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         if (n9 < minP9 || n9 > maxP9) { deferred.push(cand); continue }
         for (const n of cand.nums) {
           if (picks.length >= need) break
-          if (usedLocal.has(n)) continue
-          usedLocal.add(n)
-          picks.push(n)
+          if (usedLocal.has(n) || !dansLePlafond(n)) continue
+          ajouter(n)
         }
       }
       for (const cand of deferred) {
         if (picks.length >= need) break
         for (const n of cand.nums) {
           if (picks.length >= need) break
-          if (usedLocal.has(n)) continue
-          usedLocal.add(n)
-          picks.push(n)
+          if (usedLocal.has(n) || !dansLePlafond(n)) continue
+          ajouter(n)
         }
       }
     } else {
@@ -542,6 +687,17 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         const c = ordre[fptr % ordre.length]
         fptr++; guard++
         const n = c.num
+        if (usedLocal.has(n) || absents.has(n) || !dansLePlafond(n)) continue
+        ajouter(n)
+      }
+    }
+
+    /* Sécurité : un plafond ne doit JAMAIS laisser un ticket incomplet
+     * (ex. plafond P1-P4 = 2 + P5-P8 = 2 avec 5 bas voulus est impossible).
+     * Dans ce cas on complète au carnet, plafonds ignorés. */
+    if (picks.length < need) {
+      for (let i = 0; i < ordre.length && picks.length < need; i++) {
+        const n = ordre[(fptr + i) % ordre.length].num
         if (usedLocal.has(n) || absents.has(n)) continue
         usedLocal.add(n)
         picks.push(n)
@@ -584,7 +740,29 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     }
 
     if (key) usedKeys.add(key)
-    out[id] = picks
+    /* ⭐ 13/12/2026 — L'ORDRE DE LA COMBINAISON EST CELUI DES PLACES.
+     * Le propriétaire : « l'ordre des P dans chaque combinaison est très
+     * important : le 3e, parfois le 2e, parfois tous viennent de P10+ ».
+     * On ne force rien : on applique la matrice case × place du pool, ce qui
+     * reproduit ces faits (P10+ : 1er 14,3 % · 2e 19,0 % · 3e 24,2 % ·
+     * 4e 27,6 % · 5e 31,0 %). `ordrePlaces = 0` rend l'ordre du pattern. */
+    let final = picks
+    if (ordrePlacesOn && ligne.cible === 5 && picks.length === need && need >= 3) {
+      final = ordonnerParPlaces(picks.slice(), slotByNum, placeFreq)
+    }
+    /* ⭐ 13/12/2026 — « parfois le 3e vient de P10+ » (propriétaire).
+     * La matrice seule met presque toujours le P10+ en 4e/5e (c'est son
+     * optimum) ; `p10Place3 = n` force un P10+ en 3e position sur les n
+     * premières combinaisons, pour que le ticket porte cette lecture aussi.
+     * Le coût est mesuré : tools/exp-gagnants.mjs. */
+    const forcer10 = Number(p10Place3) || 0
+    if (forcer10 > 0 && ligne.cible === 5 && indexCombo < forcer10 && final.length >= 3) {
+      const copie = final.slice()
+      const i10 = copie.findIndex((n) => slotByNum[n] != null && slotByNum[n] >= 10)
+      if (i10 >= 0 && i10 !== 2) { const a = copie[2]; copie[2] = copie[i10]; copie[i10] = a }
+      final = copie
+    }
+    out[id] = final
   }
 
   return out
