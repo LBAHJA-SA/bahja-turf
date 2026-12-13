@@ -108,21 +108,26 @@ function variantes(scored, stGlob) {
   const v2g1 = pick(scored, byT5)
   const v3g1 = pick(scored, byW)
   const v4g1 = pick(scored.filter((x) => x.slot <= 8), byR) ?? pick(scored, byR)
+  /* V5 (13/12/2026, ordre du propriétaire) : g2 vient de P8+ */
+  const su8 = (g1) => scored.filter((x) => x.slot >= 8 && x.num !== g1)
+  const v5g2 = pick(su8(v0g1), byT5) ?? pick(su3(v0g1), byT5) ?? pick(scored.filter((x) => x.num !== v0g1), byT5)
   return {
     V0: [v0g1, pick(su3(v0g1), byT5) ?? pick(scored.filter((x) => x.num !== v0g1), byT5)],
     V1: [v1g1, pick(su3(v1g1), byW) ?? pick(scored.filter((x) => x.num !== v1g1), byW)],
     V2: [v2g1, pick(su3(v2g1), byT5) ?? pick(scored.filter((x) => x.num !== v2g1), byT5)],
     V3: [v3g1, pick(su3(v3g1), byW) ?? pick(scored.filter((x) => x.num !== v3g1), byW)],
     V4: [v4g1, pick(su3(v4g1), byR) ?? pick(scored.filter((x) => x.num !== v4g1), byR)],
+    V5: [v0g1, v5g2],
   }
 }
-const CLEFS = ['V0', 'V1', 'V2', 'V3', 'V4']
+const CLEFS = ['V0', 'V1', 'V2', 'V3', 'V4', 'V5']
 const TXT = {
-  V0: 'V0 actuel (top5R · g1≤P4, g2≥P3)',
+  V0: 'V0 avant (top5R · g1≤P4, g2≥P3)',
   V1: 'V1 winR · mêmes zones',
   V2: 'V2 top5R · g1 tous slots',
   V3: 'V3 winR · g1 tous slots',
   V4: 'V4 spécialiste · ratio disc/global',
+  V5: 'V5 NOUVEAU (g1≤P4, g2≥P8+)',
 }
 
 const dates = Object.keys(db).sort().filter((d) => {
@@ -132,7 +137,7 @@ const dates = Object.keys(db).sort().filter((d) => {
 })
 const cibles = dates.slice(-LIMIT)
 
-const vide = () => ({ n: 0, g1t5: 0, g1win: 0, g1pod: 0, g2t5: 0, either: 0, g1same: 0, pairSame: 0 })
+const vide = () => ({ n: 0, g1t5: 0, g1win: 0, g1pod: 0, g2t5: 0, either: 0, g1same: 0, pairSame: 0, t2: 0, tex: 0 })
 const res = Object.fromEntries(CLEFS.map((k) => [k, vide()]))
 
 console.log(`\n② VARIANTES · ${cibles.length} courses (hors échantillon)`)
@@ -154,7 +159,8 @@ for (const date of cibles) {
     const o = st[c.slot] || { seen: 0, win: 0, top3: 0, top5: 0, winR: 0, top3R: 0, top5R: 0 }
     return { ...c, ...o }
   })
-  const varRace = variantes(scoredDe(poolDe(disc === 'AUTRE' ? null : disc)), stGlob)
+  const scoredRace = scoredDe(poolDe(disc === 'AUTRE' ? null : disc))
+  const varRace = variantes(scoredRace, stGlob)
   const varAlt = variantes(scoredDe(poolDe(alt)), stGlob)
   const arr = e.arrivee.slice(0, 5)
   for (const k of CLEFS) {
@@ -168,6 +174,12 @@ for (const date of cibles) {
     o.either += (g1 != null && arr.includes(g1)) || (g2 != null && arr.includes(g2)) ? 1 : 0
     o.g1same += varAlt[k][0] === g1 ? 1 : 0
     o.pairSame += varAlt[k][0] === g1 && varAlt[k][1] === g2 ? 1 : 0
+    /* trio du panneau : [g1, g2, meilleur P9-P18 par top5R] — ensemble */
+    const z3 = pick(scoredRace.filter((x) => x.slot >= 9 && x.slot <= 18 && x.num !== g1 && x.num !== g2), byT5)
+    const trio = new Set([g1, g2, z3].filter((n) => n != null))
+    const tHits = arr.slice(0, 3).filter((n) => trio.has(n)).length
+    o.t2 += tHits >= 2 ? 1 : 0
+    o.tex += tHits === 3 ? 1 : 0
   }
   i++
   if (i % 100 === 0) process.stdout.write(`  ... ${i}/${cibles.length}\r`)
@@ -176,9 +188,9 @@ process.stdout.write(' '.repeat(40) + '\r')
 
 const pct = (x, n) => (n ? ((100 * x) / n).toFixed(1) + ' %' : '—')
 const t = (h) => h.padStart(8)
-console.log(`${'variante'.padEnd(34)} ${t('g1 top5')} ${t('g1 vainq.')} ${t('g1 podium')} ${t('g2 top5')} ${t('l’un des 2')} ${t('g1 ident.')} ${t('paire id.')}`)
+console.log(`${'variante'.padEnd(34)} ${t('g1 top5')} ${t('g1 vainq.')} ${t('g1 podium')} ${t('g2 top5')} ${t('l’un des 2')} ${t('trio ≥2')} ${t('trio =')} ${t('g1 ident.')} ${t('paire id.')}`)
 for (const k of CLEFS) {
   const o = res[k]
-  console.log(`${TXT[k].padEnd(34)} ${pct(o.g1t5, o.n).padStart(8)} ${pct(o.g1win, o.n).padStart(8)} ${pct(o.g1pod, o.n).padStart(8)} ${pct(o.g2t5, o.n).padStart(8)} ${pct(o.either, o.n).padStart(8)} ${pct(o.g1same, o.n).padStart(8)} ${pct(o.pairSame, o.n).padStart(8)}`)
+  console.log(`${TXT[k].padEnd(34)} ${pct(o.g1t5, o.n).padStart(8)} ${pct(o.g1win, o.n).padStart(8)} ${pct(o.g1pod, o.n).padStart(8)} ${pct(o.g2t5, o.n).padStart(8)} ${pct(o.either, o.n).padStart(8)} ${pct(o.t2, o.n).padStart(8)} ${pct(o.tex, o.n).padStart(8)} ${pct(o.g1same, o.n).padStart(8)} ${pct(o.pairSame, o.n).padStart(8)}`)
 }
 console.log('\n(g1 ident. / paire id. = même choix avec l’AUTRE discipline : 100 % = insensible au sélecteur)')

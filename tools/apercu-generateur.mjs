@@ -62,7 +62,7 @@ if (COTES_MODE === 'cache' && fs.existsSync(path.join(RACINE, 'data', 'cotes.jso
   }
 }
 const lignes = {
-  b1: { typed: [], cible: 8 },
+  b1: { typed: [], cible: 9 },
   n1: { typed: [], cible: 5 }, n2: { typed: [], cible: 5 }, n3: { typed: [], cible: 5 },
   n4: { typed: [], cible: 5 }, n5: { typed: [], cible: 5 },
 }

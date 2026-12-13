@@ -390,11 +390,22 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   const gagnantsBaseOn = Number(gagnantsDansBase) || 0
   const extraP13Count = Math.max(0, Math.floor(Number(baseExtraP13)) || 0)
   let poolCombos = null
+  /* ⭐ 13/12/2026 — ROTATION DU POOL (ordre du propriétaire : « التركيبات
+   * لم تعتمد تدوير كل الأرقام الموجودة بالباز1 » — les combinaisons
+   * n'ont pas fait tourner TOUS les numéros de la BASE). Compteur
+   * d'apparitions de chaque numéro du pool dans les combinaisons déjà
+   * générées : les graines de rotation (plus bas) prennent toujours les
+   * numéros les moins utilisés, donc chaque numéro du pool finit par
+   * apparaître dans au moins une combinaison. */
+  const poolUsage = {}
   const calculerPoolCombos = () => {
     const base = (out.b1 || []).filter((n) => Number.isFinite(n))
     if (!base.length) return null
     const pool = new Set(base)
-    if (extraP13Count > 0) {
+    /* BASE à 9 numéros : le P13+ ajouté est DÉJÀ dans la BASE (4e haut) —
+     * le pool est la BASE elle-même, aucun ajout. L'ajout ne sert qu'aux
+     * anciennes BASE à 8 (outils de mesure historiques). */
+    if (extraP13Count > 0 && base.length < 9) {
       const freqS = {}
       const bestS = {}
       candidates.forEach((c, ci) => {
@@ -509,7 +520,11 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const hautAbs = Math.max(0, ligne.cible - basAbs)
 
     // 1) patterns d'archive
-    if (quotaP9On && ligne.cible === 8) {
+    /* ⭐ 13/12/2026 — BASE 1 à 9 numéros (ordre du propriétaire) : 5 bas
+     * (P1-P8) + 4 hauts P9+, le 4e haut venant de P13+. `basAbs`/`hautAbs`
+     * ci-dessous dérivent déjà de `cible` (5 + (cible−5)) ; la branche
+     * s'applique donc à cible 8 (anciens appelants, 5+3) comme à 9 (5+4). */
+    if (quotaP9On && ligne.cible >= 8) {
       /* Ticket de 8 (BASE 1 et, depuis le 11/12/2026, TOUTES les lignes) :
        * 5 bas (P1-P8) + 3 hauts ÉTALÉS entre P9 et le dernier slot.
        * Correction 10/12/2026 (remarque du propriétaire : « tu as fixé
@@ -600,11 +615,17 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           }
         }
       }
-      for (const n of skippedHigh) {
-        if (picks.length >= need || high >= hautAbs) break
-        if (usedLocal.has(n)) continue
-        ajouter(n); high++
+      /* ⭐ BASE à 9 (hautAbs = 4) : le haut ajouté au-delà des 3 bandes
+       * vient de P13+ en priorité (ordre du propriétaire). */
+      const remplirHautsOublies = (pred) => {
+        for (const n of skippedHigh) {
+          if (picks.length >= need || high >= hautAbs) break
+          if (usedLocal.has(n) || !pred(n)) continue
+          ajouter(n); high++
+        }
       }
+      if (hautAbs >= 4) remplirHautsOublies((n) => slotByNum[n] != null && slotByNum[n] >= 13)
+      remplirHautsOublies(() => true)
       for (const n of skippedLow) {
         if (picks.length >= need || low >= basAbs) break
         if (usedLocal.has(n) || !dansLePlafond(n)) continue
@@ -718,6 +739,15 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
             !nouveauxBas.includes(n) && !nouveauxHauts.includes(n))
           if (garde != null) nouveauxHauts.push(garde)
         }
+        /* ⭐ BASE à 9 : le haut au-delà des 3 bandes vient de P13+ en
+         * priorité (fusion cote+pool parmi les slots ≥13 non choisis) ;
+         * repli sur n'importe quel haut des picks si aucun P13+ n'existe. */
+        if (nouveauxHauts.length < objetifHauts && objetifHauts >= 4) {
+          const slots13 = []
+          for (let s = 13; s <= Math.max(13, maxSlot); s++) slots13.push(s)
+          const choix13 = parCote(slots13).filter((o) => !nouveauxBas.includes(o.n) && !nouveauxHauts.includes(o.n))
+          if (choix13.length) nouveauxHauts.push(choix13[0].n)
+        }
         for (const n of picks) {
           if (nouveauxHauts.length >= objetifHauts) break
           const s = slotByNum[n]
@@ -803,6 +833,24 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
            * pas (ils sont forcés dans la BASE plus haut, donc dans le pool) */
           if (!autoriseCombo(n)) continue
           seeds.push(n)
+        }
+      }
+      /* ⭐ ROTATION DU POOL : compléter les graines par les numéros du
+       * pool pas encore utilisés dans les combinaisons précédentes,
+       * jusqu'à `combosMinBase` numéros du pool dans celle-ci — chaque
+       * numéro de la BASE finit ainsi par tourner dans les combinaisons.
+       * Une fois tout le pool couvert, plus de graines de rotation : la
+       * contrainte ≥3 reste assurée par le quota dynamique, et les
+       * combinaisons redeviennent pilotées par les patterns. */
+      if (poolSet && [...poolSet].some((n) => !absents.has(n) && !typedNums.includes(n) && (poolUsage[n] || 0) === 0)) {
+        let poolNow = typedNums.filter((n) => poolSet.has(n)).length + seeds.filter((n) => poolSet.has(n)).length
+        while (poolNow < combosMinBaseEff) {
+          const candRot = [...poolSet]
+            .filter((n) => !absents.has(n) && !typedNums.includes(n) && !seeds.includes(n))
+            .sort((a, b) => ((poolUsage[a] || 0) - (poolUsage[b] || 0)) || ((slotByNum[a] ?? 99) - (slotByNum[b] ?? 99)) || (a - b))[0]
+          if (candRot == null) break
+          seeds.push(candRot)
+          poolNow++
         }
       }
       for (const n of seeds) ajouter(n)
@@ -947,6 +995,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
       if (i10 >= 0 && i10 !== 2) { const a = copie[2]; copie[2] = copie[i10]; copie[i10] = a }
       final = copie
     }
+    if (poolSet) for (const n of [...typedNums, ...final]) if (poolSet.has(n)) poolUsage[n] = (poolUsage[n] || 0) + 1
     out[id] = final
   }
 
@@ -1089,7 +1138,15 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   //   gag1/gag2 inchangés par construction. Pour revenir aux zones :
   //   trio = [pickZone(1,4), pickZone(5,8), pickZone(9,18)] (voir §⑩).
   const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
-  const g2 = ([...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0] || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
+  /* ⭐ 13/12/2026 — LE 2e CHOIX VIENT DE P8+ (ordre du propriétaire :
+   * « GAGNANT 2ÈME CHOIX يجب أن يكون من P8+ »). Avant : slot ≥3 (souvent
+   * P3) — le 2e gagnant doublait le haut du carnet au lieu de couvrir le
+   * milieu/bas. Maintenant : meilleur top5R parmi les slots ≥8, avec
+   * replis ≥3 puis tous slots si le champ n'a pas de slot ≥8 (petits
+   * pelotons). Mesure du coût : tools/exp-gagnant-disc.mjs (variante V5). */
+  const g2 = ([...scored].filter(x=>x.slot>=8 && x.num!==g1).sort(byT5)[0]
+    || [...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0]
+    || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
 
   const g1o = scored.find(x=>x.num===g1) || [...scored].sort(byT5)[0]
   const g2o = scored.find(x=>x.num===g2) || [...scored].filter(x=>x.num!==g1o?.num).sort(byT5)[0]

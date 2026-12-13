@@ -73,7 +73,7 @@ const dates = Object.keys(db).sort().filter((d) => {
 const cibles = dates.filter((d) => cotesDe(d) !== null).slice(-LIMIT)
 
 const lignes = {
-  b1: { typed: [], cible: 8 },
+  b1: { typed: [], cible: 9 },
   n1: { typed: [], cible: 5 }, n2: { typed: [], cible: 5 }, n3: { typed: [], cible: 5 },
   n4: { typed: [], cible: 5 }, n5: { typed: [], cible: 5 },
 }
@@ -82,6 +82,7 @@ const IDS = ['n1', 'n2', 'n3', 'n4', 'n5']
 const VARIANTES = [
   { cle: 'avant', txt: 'avant (combos libres)', minBase: 0, force: 0, baseExtraP13: 1 },
   { cle: 'min3', txt: 'NEW ≥3 du pool', minBase: 3, force: 1, baseExtraP13: 1 },
+  { cle: 'min3nf', txt: '≥3 sans forçage gagnants', minBase: 3, force: 0, baseExtraP13: 1 },
   { cle: 'min4', txt: '≥4 du pool', minBase: 4, force: 1, baseExtraP13: 1 },
   { cle: 'strict', txt: 'pool BASE seul (8)', minBase: 5, force: 1, baseExtraP13: 0 },
 ].filter((v) => !ONLY.length || ONLY.includes(v.cle))
