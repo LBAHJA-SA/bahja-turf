@@ -4256,5 +4256,524 @@
     "heure": "2026-12-11T08:15:00+01:00"
    }
   ]
+ },
+ "2026-12-12_R1_C4": {
+  "source": "equidia.fr",
+  "favori": 15,
+  "snapshots": {
+   "ouverture": {
+    "heure": "2026-12-12T17:37:11.211Z",
+    "cotes": [
+     {
+      "num": 15,
+      "nom": "GUGLIELMO JET",
+      "cote": 3.7,
+      "ouverture": 3.7,
+      "tendance": "+",
+      "favori": true,
+      "enjeu": 519119,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 14,
+      "nom": "MAITRE JACQUES",
+      "cote": 5.2,
+      "ouverture": 5.7,
+      "tendance": "-",
+      "favori": false,
+      "enjeu": 519119,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 16,
+      "nom": "MACK DE BLARY",
+      "cote": 6.2,
+      "ouverture": 7.6,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 519119,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 11,
+      "nom": "MENTOR DE PLAY",
+      "cote": 8,
+      "ouverture": 7.2,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 5,
+      "nom": "GOLDEN GIO",
+      "cote": 10,
+      "ouverture": 12,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 471972.01,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 4,
+      "nom": "MANHATTAN EMGE",
+      "cote": 14,
+      "ouverture": 18,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 519771,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 13,
+      "nom": "WISE GUY",
+      "cote": 19,
+      "ouverture": 17,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 10,
+      "nom": "RECYCLE CASH",
+      "cote": 21,
+      "ouverture": 16,
+      "tendance": "-",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 7,
+      "nom": "GAP KRONOS",
+      "cote": 27,
+      "ouverture": 21,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 8,
+      "nom": "GIOTTO EK",
+      "cote": 30,
+      "ouverture": 25,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 9,
+      "nom": "PERFECT CHEST",
+      "cote": 33,
+      "ouverture": 27,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 6,
+      "nom": "GOLDEN BOY (ITY)",
+      "cote": 56,
+      "ouverture": 56,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 471972.01,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 3,
+      "nom": "MAGICO DE LOU",
+      "cote": 61,
+      "ouverture": 44,
+      "tendance": "-",
+      "favori": false,
+      "enjeu": 471972.01,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 12,
+      "nom": "MAESTRO VRIE",
+      "cote": 90,
+      "ouverture": 57,
+      "tendance": "+",
+      "favori": false,
+      "enjeu": 461067.75,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 1,
+      "nom": "BARKLEY",
+      "cote": 141,
+      "ouverture": 106,
+      "tendance": "-",
+      "favori": false,
+      "enjeu": 471972.01,
+      "heure": "2026-12-12T15:15:00+01:00"
+     },
+     {
+      "num": 2,
+      "nom": "GANGSTER VENDIL",
+      "cote": 180,
+      "ouverture": 111,
+      "tendance": "-",
+      "favori": false,
+      "enjeu": 471972.01,
+      "heure": "2026-12-12T15:15:00+01:00"
+     }
+    ]
+   }
+  },
+  "cotes": [
+   {
+    "num": 15,
+    "nom": "GUGLIELMO JET",
+    "cote": 3.7,
+    "ouverture": 3.7,
+    "tendance": "+",
+    "favori": true,
+    "enjeu": 519119,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 14,
+    "nom": "MAITRE JACQUES",
+    "cote": 5.2,
+    "ouverture": 5.7,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 519119,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 16,
+    "nom": "MACK DE BLARY",
+    "cote": 6.2,
+    "ouverture": 7.6,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 519119,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "MENTOR DE PLAY",
+    "cote": 8,
+    "ouverture": 7.2,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "GOLDEN GIO",
+    "cote": 10,
+    "ouverture": 12,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 471972.01,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 4,
+    "nom": "MANHATTAN EMGE",
+    "cote": 14,
+    "ouverture": 18,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 519771,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "WISE GUY",
+    "cote": 19,
+    "ouverture": 17,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "RECYCLE CASH",
+    "cote": 21,
+    "ouverture": 16,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 7,
+    "nom": "GAP KRONOS",
+    "cote": 27,
+    "ouverture": 21,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "GIOTTO EK",
+    "cote": 30,
+    "ouverture": 25,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 9,
+    "nom": "PERFECT CHEST",
+    "cote": 33,
+    "ouverture": 27,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 6,
+    "nom": "GOLDEN BOY (ITY)",
+    "cote": 56,
+    "ouverture": 56,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 471972.01,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "MAGICO DE LOU",
+    "cote": 61,
+    "ouverture": 44,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 471972.01,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "MAESTRO VRIE",
+    "cote": 90,
+    "ouverture": 57,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 461067.75,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "BARKLEY",
+    "cote": 141,
+    "ouverture": 106,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 471972.01,
+    "heure": "2026-12-12T15:15:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "GANGSTER VENDIL",
+    "cote": 180,
+    "ouverture": 111,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 471972.01,
+    "heure": "2026-12-12T15:15:00+01:00"
+   }
+  ]
+ },
+ "2026-12-13_R1_C4": {
+  "source": "equidia.fr",
+  "favori": 18,
+  "cotes": [
+   {
+    "num": 18,
+    "nom": "IDAO DE TILLARD",
+    "cote": 4.3,
+    "ouverture": 4.6,
+    "tendance": "-",
+    "favori": true,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 14,
+    "nom": "JUSHUA TREE",
+    "cote": 6.6,
+    "ouverture": 6.8,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "LOMBOK JIEL",
+    "cote": 7.6,
+    "ouverture": 7.4,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "READY STAR",
+    "cote": 12,
+    "ouverture": 12,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 15,
+    "nom": "KOCTEL DU DAIN",
+    "cote": 12,
+    "ouverture": 12,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "KANTO AVIS",
+    "cote": 13,
+    "ouverture": 12,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "KEEP GOING",
+    "cote": 13,
+    "ouverture": 13,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 9,
+    "nom": "IDEAL LIGNERIES",
+    "cote": 13,
+    "ouverture": 13,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "JOSH POWER",
+    "cote": 21,
+    "ouverture": 20,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 17,
+    "nom": "HOOKER BERRY",
+    "cote": 23,
+    "ouverture": 24,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 7,
+    "nom": "HARLEY GEMA",
+    "cote": 25,
+    "ouverture": 24,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "IGUSKI SAUTONNE",
+    "cote": 31,
+    "ouverture": 31,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 16,
+    "nom": "HOKKAIDO JIEL",
+    "cote": 37,
+    "ouverture": 35,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "KRACK TIME ATOUT",
+    "cote": 45,
+    "ouverture": 43,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 6,
+    "nom": "HARMONY DU RABUTIN",
+    "cote": 49,
+    "ouverture": 48,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "JEANNETTE PRIORY",
+    "cote": 52,
+    "ouverture": 50,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "JET EXPRESS",
+    "cote": 70,
+    "ouverture": 69,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   },
+   {
+    "num": 4,
+    "nom": "KING OPERA",
+    "cote": 71,
+    "ouverture": 70,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 215717,
+    "heure": "2026-12-13T14:15:00+01:00"
+   }
+  ]
  }
 }
