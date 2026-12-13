@@ -21,7 +21,8 @@
       6,
       3,
       2,
-      4
+      4,
+      11
     ],
     "runners": [
       1,
@@ -48,7 +49,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2850,
     "courseId": "2026-12-13_R1_C4",
-    "arrivee": null,
+    "arrivee": [
+      18,
+      10,
+      3,
+      7,
+      2
+    ],
     "ticket": [
       18,
       1,
@@ -96,7 +103,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": null,
+    "cloture": "2026-12-13T14:34:01.448Z",
     "collecte": "2026-12-13T13:31:21.005Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-13T13:31:21.002Z",
@@ -223,7 +230,7 @@
     "ticketSource": null,
     "ticketPoseLe": null,
     "ticketMoteur": null,
-    "cloture": "2026-12-13T07:49:06.588Z",
+    "cloture": "2026-12-12T17:37:54.623Z",
     "collecte": "2026-12-12T17:37:54.623Z"
   },
   "2026-12-11": {
