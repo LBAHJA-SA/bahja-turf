@@ -38,76 +38,7 @@
    "dernierPassage": "1p4p4p0p4p",
    "gains": 36450,
    "musique": "1p4p4p0p4p",
-   "place": null
-  },
-  {
-   "num": 2,
-   "cheval": "STURM",
-   "nom": "STURM",
-   "poids": 52.5,
-   "driver": "MARIAN BETL",
-   "jockey": "MARIAN BETL",
-   "entraineur": "BOHUMIL NEDOROSTEK",
-   "valeur": 30.5,
-   "sexe": "H",
-   "age": 6,
-   "couleur": "",
-   "proprietaire": "KAI TIETJEN",
-   "cote": null,
-   "coteRef": null,
-   "depart": "1",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p2-png-1",
-   "dernierPassage": "2p3p5p9p5p",
-   "gains": 32065,
-   "musique": "2p3p5p9p5p",
-   "place": null
-  },
-  {
-   "num": 3,
-   "cheval": "GARVEY",
-   "nom": "GARVEY",
-   "poids": 55.5,
-   "driver": "MARTIN SEIDL",
-   "jockey": "MARTIN SEIDL",
-   "entraineur": "ERIKA MAEDER",
-   "valeur": 28.5,
-   "sexe": "M",
-   "age": 5,
-   "couleur": "",
-   "proprietaire": "STALL SCHLOSS GARTROP",
-   "cote": null,
-   "coteRef": null,
-   "depart": "4",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p3-png-1",
-   "dernierPassage": "0p2p4p3p3p",
-   "gains": 51724,
-   "musique": "0p2p4p3p3p",
-   "place": null
-  },
-  {
-   "num": 4,
-   "cheval": "VIGNETTA",
-   "nom": "VIGNETTA",
-   "poids": 54.5,
-   "driver": "PETRA ZEDKOVA",
-   "jockey": "PETRA ZEDKOVA",
-   "entraineur": "IVANA PEJSKOVA",
-   "valeur": 27.5,
-   "sexe": "F",
-   "age": 7,
-   "couleur": "",
-   "proprietaire": "STALL CARDBOARD/TSCHECHIEN",
-   "cote": null,
-   "coteRef": null,
-   "depart": "3",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p4-png-1",
-   "dernierPassage": "1p3p5p2p0p",
-   "gains": 53744,
-   "musique": "1p3p5p2p0p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 5,
@@ -130,7 +61,30 @@
    "dernierPassage": "5p2p9p8p4p",
    "gains": 34675,
    "musique": "5p2p9p8p4p",
-   "place": null
+   "place": "02"
+  },
+  {
+   "num": 3,
+   "cheval": "GARVEY",
+   "nom": "GARVEY",
+   "poids": 55.5,
+   "driver": "MARTIN SEIDL",
+   "jockey": "MARTIN SEIDL",
+   "entraineur": "ERIKA MAEDER",
+   "valeur": 28.5,
+   "sexe": "M",
+   "age": 5,
+   "couleur": "",
+   "proprietaire": "STALL SCHLOSS GARTROP",
+   "cote": null,
+   "coteRef": null,
+   "depart": "4",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p3-png-1",
+   "dernierPassage": "0p2p4p3p3p",
+   "gains": 51724,
+   "musique": "0p2p4p3p3p",
+   "place": "03"
   },
   {
    "num": 6,
@@ -153,7 +107,7 @@
    "dernierPassage": "(08)p7p7p1p",
    "gains": 23166,
    "musique": "(08)p7p7p1p",
-   "place": null
+   "place": "04"
   },
   {
    "num": 7,
@@ -176,7 +130,53 @@
    "dernierPassage": "6p3p7p0p9p",
    "gains": 65150,
    "musique": "6p3p7p0p9p",
-   "place": null
+   "place": "05"
+  },
+  {
+   "num": 4,
+   "cheval": "VIGNETTA",
+   "nom": "VIGNETTA",
+   "poids": 54.5,
+   "driver": "PETRA ZEDKOVA",
+   "jockey": "PETRA ZEDKOVA",
+   "entraineur": "IVANA PEJSKOVA",
+   "valeur": 27.5,
+   "sexe": "F",
+   "age": 7,
+   "couleur": "",
+   "proprietaire": "STALL CARDBOARD/TSCHECHIEN",
+   "cote": null,
+   "coteRef": null,
+   "depart": "3",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p4-png-1",
+   "dernierPassage": "1p3p5p2p0p",
+   "gains": 53744,
+   "musique": "1p3p5p2p0p",
+   "place": "06"
+  },
+  {
+   "num": 2,
+   "cheval": "STURM",
+   "nom": "STURM",
+   "poids": 52.5,
+   "driver": "MARIAN BETL",
+   "jockey": "MARIAN BETL",
+   "entraineur": "BOHUMIL NEDOROSTEK",
+   "valeur": 30.5,
+   "sexe": "H",
+   "age": 6,
+   "couleur": "",
+   "proprietaire": "KAI TIETJEN",
+   "cote": null,
+   "coteRef": null,
+   "depart": "1",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r3c6p2-png-1",
+   "dernierPassage": "2p3p5p9p5p",
+   "gains": 32065,
+   "musique": "2p3p5p9p5p",
+   "place": "07"
   },
   {
    "num": 8,
@@ -199,7 +199,7 @@
    "dernierPassage": "5p5p6p6p9p",
    "gains": 50456,
    "musique": "5p5p6p6p9p",
-   "place": null
+   "place": "08"
   },
   {
    "num": 9,
@@ -222,9 +222,20 @@
    "dernierPassage": "7p4p4p5p7p",
    "gains": 11730,
    "musique": "7p4p4p5p7p",
-   "place": null
+   "place": "09"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-13T07:49:28.578Z"
+ "arrivee": [
+  1,
+  5,
+  3,
+  6,
+  7,
+  4,
+  2,
+  8,
+  9
+ ],
+ "collecteLe": "2026-12-13T20:40:42.129Z",
+ "collecteApresCourse": true
 }
