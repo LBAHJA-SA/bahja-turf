@@ -21,8 +21,7 @@
       6,
       3,
       2,
-      4,
-      11
+      4
     ],
     "runners": [
       1,
@@ -98,7 +97,10 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-12T18:10:55.282Z"
+    "collecte": "2026-12-13T05:47:43.758Z",
+    "ticketSource": null,
+    "ticketPoseLe": null,
+    "ticketMoteur": null
   },
   "2026-12-12": {
     "date": "2026-12-12",
@@ -202,7 +204,7 @@
     "ticketSource": null,
     "ticketPoseLe": null,
     "ticketMoteur": null,
-    "cloture": "2026-12-12T17:37:54.623Z",
+    "cloture": "2026-12-13T05:47:41.994Z",
     "collecte": "2026-12-12T17:37:54.623Z"
   },
   "2026-12-11": {
