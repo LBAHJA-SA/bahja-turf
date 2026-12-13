@@ -95,12 +95,31 @@
     ],
     "scores": [],
     "surprises": [],
-    "ticketMode": "defaut",
+    "ticketMode": "defaut+marche",
     "cloture": null,
-    "collecte": "2026-12-13T07:49:08.904Z",
-    "ticketSource": null,
-    "ticketPoseLe": null,
-    "ticketMoteur": null
+    "collecte": "2026-12-13T13:31:21.005Z",
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-12-13T13:31:21.002Z",
+    "ticketMatin": [
+      18,
+      1,
+      5,
+      8,
+      9,
+      10,
+      13,
+      14
+    ],
+    "ticketMoteur": [
+      18,
+      1,
+      5,
+      8,
+      9,
+      10,
+      13,
+      14
+    ]
   },
   "2026-12-12": {
     "date": "2026-12-12",
