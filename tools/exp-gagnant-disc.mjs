@@ -111,6 +111,13 @@ function variantes(scored, stGlob) {
   /* V5 (13/12/2026, ordre du propriétaire) : g2 vient de P8+ */
   const su8 = (g1) => scored.filter((x) => x.slot >= 8 && x.num !== g1)
   const v5g2 = pick(su8(v0g1), byT5) ?? pick(su3(v0g1), byT5) ?? pick(scored.filter((x) => x.num !== v0g1), byT5)
+  /* V6/V7 (correction du propriétaire) : « P8+ » = slots ≥9 (P9, P10, P11,
+   * P13…) choisis selon les statistiques du type de course — V6 par winR
+   * du pool disciplinaire, V7 par top5R du pool. */
+  const su9 = (g1) => scored.filter((x) => x.slot >= 9 && x.num !== g1)
+  const replis = (g1) => pick(su3(g1), byT5) ?? pick(scored.filter((x) => x.num !== g1), byT5)
+  const v6g2 = pick(su9(v0g1), byW) ?? replis(v0g1)
+  const v7g2 = pick(su9(v0g1), byT5) ?? replis(v0g1)
   return {
     V0: [v0g1, pick(su3(v0g1), byT5) ?? pick(scored.filter((x) => x.num !== v0g1), byT5)],
     V1: [v1g1, pick(su3(v1g1), byW) ?? pick(scored.filter((x) => x.num !== v1g1), byW)],
@@ -118,16 +125,20 @@ function variantes(scored, stGlob) {
     V3: [v3g1, pick(su3(v3g1), byW) ?? pick(scored.filter((x) => x.num !== v3g1), byW)],
     V4: [v4g1, pick(su3(v4g1), byR) ?? pick(scored.filter((x) => x.num !== v4g1), byR)],
     V5: [v0g1, v5g2],
+    V6: [v0g1, v6g2],
+    V7: [v0g1, v7g2],
   }
 }
-const CLEFS = ['V0', 'V1', 'V2', 'V3', 'V4', 'V5']
+const CLEFS = ['V0', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7']
 const TXT = {
   V0: 'V0 avant (top5R · g1≤P4, g2≥P3)',
   V1: 'V1 winR · mêmes zones',
   V2: 'V2 top5R · g1 tous slots',
   V3: 'V3 winR · g1 tous slots',
   V4: 'V4 spécialiste · ratio disc/global',
-  V5: 'V5 NOUVEAU (g1≤P4, g2≥P8+)',
+  V5: 'V5 (g1≤P4, g2≥P8 top5R)',
+  V6: 'V6 g2≥P9 par winR disciplinaire',
+  V7: 'V7 g2≥P9 par top5R disciplinaire',
 }
 
 const dates = Object.keys(db).sort().filter((d) => {

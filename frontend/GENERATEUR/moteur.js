@@ -1139,12 +1139,16 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   //   trio = [pickZone(1,4), pickZone(5,8), pickZone(9,18)] (voir §⑩).
   const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
   /* ⭐ 13/12/2026 — LE 2e CHOIX VIENT DE P8+ (ordre du propriétaire :
-   * « GAGNANT 2ÈME CHOIX يجب أن يكون من P8+ »). Avant : slot ≥3 (souvent
-   * P3) — le 2e gagnant doublait le haut du carnet au lieu de couvrir le
-   * milieu/bas. Maintenant : meilleur top5R parmi les slots ≥8, avec
-   * replis ≥3 puis tous slots si le champ n'a pas de slot ≥8 (petits
-   * pelotons). Mesure du coût : tools/exp-gagnant-disc.mjs (variante V5). */
-  const g2 = ([...scored].filter(x=>x.slot>=8 && x.num!==g1).sort(byT5)[0]
+   * « GAGNANT 2ÈME CHOIX يجب أن يكون من P8+ »), précisé le même jour :
+   * « يعني من P9 P10 P11 P13 P14 P15 P16 حسب احصائيات نوع السباق وليس
+   * تحديدا P8 » — P8+ signifie slots ≥9, choisis selon les statistiques
+   * DU TYPE DE COURSE, pas un slot fixe. Avant : slot ≥3 (souvent P3).
+   * Maintenant : meilleur top5R du pool disciplinaire parmi les slots
+   * ≥9 — le slot varie selon la discipline (mesuré : la paire change
+   * dans 93,7 % des courses quand le sélecteur change, V7).
+   * Replis ≥3 puis tous slots si le champ n'a pas de slot ≥9.
+   * Mesure du coût : tools/exp-gagnant-disc.mjs (V5 ≥8, V6/V7 ≥9). */
+  const g2 = ([...scored].filter(x=>x.slot>=9 && x.num!==g1).sort(byT5)[0]
     || [...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0]
     || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
 
