@@ -53,8 +53,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "EL FACU",
-   "cote": null,
-   "coteRef": null,
+   "cote": 1.7,
+   "coteRef": 1.7,
    "depart": "2",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r8c6p2-png-1",
@@ -99,8 +99,8 @@
    "age": 5,
    "couleur": "",
    "proprietaire": "BILO Y COCHILE",
-   "cote": null,
-   "coteRef": null,
+   "cote": 3.4,
+   "coteRef": 3.4,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r8c6p4-png-1",
@@ -122,8 +122,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "SAN DIEGO STONE CROSS",
-   "cote": null,
-   "coteRef": null,
+   "cote": 3.4,
+   "coteRef": 3.4,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261213-r8c6p5-png-1",
@@ -157,5 +157,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-13T06:22:37.149Z"
+ "collecteLe": "2026-12-13T07:10:22.755Z"
 }
