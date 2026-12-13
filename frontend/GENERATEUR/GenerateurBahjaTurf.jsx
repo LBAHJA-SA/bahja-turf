@@ -206,7 +206,7 @@ export default function GenerateurBahjaTurf() {
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants })
       setGen(out)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
-      setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)
+      setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché × discipline (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)
     } catch (e) {
       console.error(e)
       setMaquetteNote(TXT_ECHEC)

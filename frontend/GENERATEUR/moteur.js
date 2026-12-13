@@ -203,7 +203,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'tout', gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -544,16 +544,57 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
        * les 3 hauts = la cote la plus courte de chaque sous-bande.
        * `'hauts'` : seuls les 3 hauts passent au marché.
        * `'hauts+mid'` : hauts au marché + P5-P8 aux cotes (P1-P4 au carnet).
-       * Cote manquante dans une zone → on garde le choix de production. */
+       * `'fusion'` : chaque zone est triée par rang(cote) + `marcheAlpha` ×
+       * rang(pool) — le pool étant filtré par la DISCIPLINE choisie, changer
+       * de discipline change alors la BASE 1 (voir ci-dessous).
+       * Cote manquante dans une zone → on garde le choix de production.
+       *
+       * ⭐ 13/12/2026 — BUG CORRIGÉ : avec `'tout'`, la BASE 1 ne changeait
+       * JAMAIS quand l'utilisateur changeait le sélecteur DISCIPLINE.
+       * Vérifié sur le 13/12 : BASE identique en ATTELÉ et en PLAT
+       * (`18·14·10·15·1·5·7·11`) alors que les combinaisons changeaient.
+       * Cause : le post-pass remplaçait les picks du balayage (qui, lui,
+       * dépend du pool disciplinaire) par un tri purement par cote. La
+       * constitution §18.7 exige que la discipline pilote le choix — le
+       * mode `'fusion'` y remet le pool, pondéré par `marcheAlpha`. */
       if (marcheActif && picks.length === need) {
         const typedLow = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8).length
         const typedHigh = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
-        const parCote = (slots) => slots
-          .map((s) => numBySlotM[s])
-          .filter((n) => n != null && !typedNums.includes(n) && !absents.has(n))
-          .map((n) => ({ n, c: coteDeNum(n) }))
-          .filter((o) => o.c != null)
-          .sort((a, b) => a.c - b.c)
+        const fusionActif = marcheBase === 'fusion'
+        const alphaM = Number.isFinite(Number(marcheAlpha)) ? Math.max(0, Number(marcheAlpha)) : 1
+        /* Priorité du pool par SLOT : premier pattern (déjà trié par
+         * fréquence top5 du contexte disciplinaire) où le slot apparaît,
+         * puis sa fréquence dans les patterns candidats. C'est exactement
+         * l'ordre que le balayage de production suit — mais exprimé en rang
+         * pour pouvoir le fusionner avec le rang de cote. */
+        const poolBest = {}
+        const poolFreq = {}
+        if (fusionActif) {
+          for (let ci = 0; ci < candidates.length; ci++) {
+            for (const s of candidates[ci].slots) {
+              if (poolBest[s] == null) poolBest[s] = ci
+              poolFreq[s] = (poolFreq[s] || 0) + 1
+            }
+          }
+        }
+        const parCote = (slots) => {
+          const items = slots
+            .map((s) => ({ s, n: numBySlotM[s] }))
+            .filter((o) => o.n != null && !typedNums.includes(o.n) && !absents.has(o.n))
+            .map((o) => ({ ...o, c: coteDeNum(o.n) }))
+            .filter((o) => o.c != null)
+          if (!items.length) return []
+          items.slice().sort((a, b) => a.c - b.c || a.s - b.s).forEach((o, i) => { o.cr = i })
+          if (fusionActif) {
+            items.slice()
+              .sort((a, b) => ((poolBest[a.s] ?? Infinity) - (poolBest[b.s] ?? Infinity)) || ((poolFreq[b.s] || 0) - (poolFreq[a.s] || 0)) || (a.s - b.s))
+              .forEach((o, i) => { o.pr = i })
+            items.sort((a, b) => ((a.cr + alphaM * a.pr) - (b.cr + alphaM * b.pr)) || (a.c - b.c) || (a.pr - b.pr) || (a.s - b.s))
+          } else {
+            items.sort((a, b) => a.c - b.c || a.s - b.s)
+          }
+          return items.map((o) => ({ n: o.n, c: o.c }))
+        }
         const objetifBas = Math.max(0, basAbs - typedLow)
         const objetifHauts = Math.max(0, hautAbs - typedHigh)
         const anciensBas = picks.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8)
@@ -571,7 +612,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           else { if (plafond58 != null && nb58 >= plafond58) return; nb58++ }
           nouveauxBas.push(n)
         }
-        if (marcheBase === 'tout') {
+        if (marcheBase === 'tout' || marcheBase === 'fusion') {
           for (const o of parCote([1, 2, 3, 4, 5, 6, 7, 8])) {
             if (nouveauxBas.length >= objetifBas) break
             pousserBas(o.n)
