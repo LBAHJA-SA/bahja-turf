@@ -163,7 +163,7 @@ function candidatesFromPatterns(patterns, ordre, absents) {
  *
  * La discipline est le filtre du MOTEUR (MOTEUR.md §②) et elle le reste.
  * La correction est ailleurs : les libellés. Voir `disciplineDe()` plus bas. */
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'tout' }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -345,6 +345,33 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
       const skippedHigh = []
       const skippedLow = []
       let scanned = 0
+      /* ⭐ 13/12/2026 — LE MARCHÉ ENTRE DANS LA BASE 1 (option `cotes`).
+       *
+       * Diagnostic mesuré sur 60 courses (tools/diag-gen-tmp.mjs) : 0 % de
+       * pertes par LARGEUR, 8,7 % par CHOIX — et les pertes se concentrent
+       * P5-8 (10,0 %), P9-12 (20,3 %), P13+ (16,1 %), alors que P1-4 est à
+       * 0,0 %. Autrement dit : le carnet porte le haut, le balayage par
+       * fréquence marginale choisit mal le milieu et le bas (la fréquence
+       * d'un slot P9+ est faible par construction, donc les patterns qui en
+       * contiennent sont classés derrière).
+       *
+       * `marcheBase` (null = production, comportement inchangé) :
+       *   'hauts'     → les 3 hauts = la cote la plus courte de chaque
+       *                 sous-bande (P9-18 étalé, comme le quota) ;
+       *   'hauts+mid' → idem + P5-P8 rempli par les cotes les plus courtes
+       *                 (P1-P4 reste au carnet : 0 % de pertes mesurées) ;
+       *   'tout'      → les 5 bas par la cote, les 3 hauts par bande.
+       * Sans cote complète, chaque zone retombe sur le balayage d'avant.
+       * Mesure : tools/exp-base8.mjs (1067 courses à cotes complètes). */
+      const numBySlotM = {}
+      for (const c of ordre || []) if (c.slot != null) numBySlotM[c.slot] = c.num
+      const coteDeNum = (n) => {
+        const v = typeof cotes.get === 'function' ? cotes.get(n) : cotes[n]
+        if (v == null) return null
+        const x = Number(typeof v === 'object' ? (v.cote ?? v.odds ?? v.rapport) : v)
+        return Number.isFinite(x) && x > 0 ? x : null
+      }
+      const marcheActif = !!(marcheBase && cotes && need > 0)
       while (ptr < candidates.length && picks.length < need && scanned < 80) {
         const cand = candidates[ptr++]
         scanned++
@@ -389,6 +416,72 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         if (picks.length >= need) break
         if (usedLocal.has(n)) continue
         usedLocal.add(n); picks.push(n); low++
+      }
+      /* ⭐ 13/12/2026 — LE MARCHÉ CHOISIT DANS LES ZONES, LA STRUCTURE NE BOUGE PAS.
+       *
+       * La structure de la BASE 1 (5 bas P1-P8 + 3 hauts étalés, un par
+       * sous-bande) est celle du propriétaire : on n'y touche pas. Ce qui
+       * change, c'est le CHEVAL choisi dans chaque zone — la cote la plus
+       * courte au lieu du premier numéro rencontré dans les patterns.
+       *
+       * Pourquoi ce post-pass et pas un remplissage direct : le pointeur de
+       * patterns (`ptr`) doit rester consommé exactement comme en production,
+       * sinon les 5 combinaisons changent et l'union s'effondre (mesuré :
+       * union 5/5 59,4 % → 29,7 % en remplissant la base directement).
+       *
+       * `marcheBase = 'tout'` : les 5 bas = cotes les plus courtes de P1-P8,
+       * les 3 hauts = la cote la plus courte de chaque sous-bande.
+       * `'hauts'` : seuls les 3 hauts passent au marché.
+       * `'hauts+mid'` : hauts au marché + P5-P8 aux cotes (P1-P4 au carnet).
+       * Cote manquante dans une zone → on garde le choix de production. */
+      if (marcheActif && picks.length === need) {
+        const typedLow = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8).length
+        const typedHigh = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+        const parCote = (slots) => slots
+          .map((s) => numBySlotM[s])
+          .filter((n) => n != null && !typedNums.includes(n) && !absents.has(n))
+          .map((n) => ({ n, c: coteDeNum(n) }))
+          .filter((o) => o.c != null)
+          .sort((a, b) => a.c - b.c)
+        const objetifBas = Math.max(0, 5 - typedLow)
+        const objetifHauts = Math.max(0, 3 - typedHigh)
+        const anciensBas = picks.filter((n) => slotByNum[n] != null && slotByNum[n] <= 8)
+        const nouveauxBas = []
+        if (marcheBase === 'tout') {
+          for (const o of parCote([1, 2, 3, 4, 5, 6, 7, 8])) {
+            if (nouveauxBas.length >= objetifBas) break
+            nouveauxBas.push(o.n)
+          }
+        } else if (marcheBase === 'hauts+mid') {
+          for (const n of anciensBas) if (slotByNum[n] <= 4 && nouveauxBas.length < objetifBas) nouveauxBas.push(n)
+          for (const o of parCote([5, 6, 7, 8])) {
+            if (nouveauxBas.length >= objetifBas) break
+            if (nouveauxBas.filter((n) => slotByNum[n] >= 5).length >= 3) break
+            if (!nouveauxBas.includes(o.n)) nouveauxBas.push(o.n)
+          }
+        }
+        for (const n of anciensBas) {
+          if (nouveauxBas.length >= objetifBas) break
+          if (!nouveauxBas.includes(n)) nouveauxBas.push(n)
+        }
+        const nouveauxHauts = []
+        for (let bi = 0; bi < bands.length && nouveauxHauts.length < objetifHauts; bi++) {
+          const choix = parCote(bands[bi]).filter((o) => !nouveauxBas.includes(o.n) && !nouveauxHauts.includes(o.n))
+          if (choix.length) { nouveauxHauts.push(choix[0].n); continue }
+          const garde = picks.find((n) => slotByNum[n] != null && bandeDe[slotByNum[n]] === bi &&
+            !nouveauxBas.includes(n) && !nouveauxHauts.includes(n))
+          if (garde != null) nouveauxHauts.push(garde)
+        }
+        for (const n of picks) {
+          if (nouveauxHauts.length >= objetifHauts) break
+          const s = slotByNum[n]
+          if (s != null && s >= 9 && !nouveauxBas.includes(n) && !nouveauxHauts.includes(n)) nouveauxHauts.push(n)
+        }
+        const next = [...typedNums, ...nouveauxBas, ...nouveauxHauts]
+        if (next.length === need && new Set(next).size === need) {
+          picks.length = 0
+          picks.push(...next)
+        }
       }
       if (picks.length < need) {
         while (ptr < candidates.length && picks.length < need) {

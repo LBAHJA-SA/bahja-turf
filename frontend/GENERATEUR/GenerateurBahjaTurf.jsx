@@ -4,7 +4,7 @@ import {
   aujourdhui, fetchRecap, fetchArchive, dateCorrespondALaDate, fetchArchiveDb,
 } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
-import { chargerParticipants } from './participants.js'
+import { chargerParticipants, chargerCotes } from './participants.js'
 import GenDonnees from './GenDonnees.jsx'
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -85,6 +85,9 @@ export default function GenerateurBahjaTurf() {
   })
   const [gen, setGen] = useState({})          // résultats du moteur { b1: [5,6,...] }
   const [genBusy, setGenBusy] = useState(false)
+  /* ⭐ 13/12/2026 — le marché du jour, gardé par date (une seule requête). */
+  const [cotes, setCotes] = useState(null)
+  const [cotesDate, setCotesDate] = useState(null)
 
   useEffect(() => {
     let vivant = true
@@ -158,9 +161,42 @@ export default function GenerateurBahjaTurf() {
       if (besoinDeparts && !coursesActuelles) coursesActuelles = await chargerDeparts()
       const hip = (archiveDb?.[date]?.hippodrome) || metaJour?.hippodrome || null
       const dist = (archiveDb?.[date]?.distance) ?? metaJour?.distance ?? null
-      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist })
+      /* ⭐ 13/12/2026 — LE MARCHÉ DU JOUR POUR LE CHOIX DES 8.
+       * Mesuré sur 1067 courses (tools/exp-base8.mjs) :
+       * BASE 5/5 4,3 → 9,6 % · 4+ 34,8 → 44,6 % · 3+ 73,4 → 85,1 %
+       * · union 59,4 → 67,1 % — mieux dans les DEUX moitiés et dans les
+       * trois disciplines. Sans cote, le moteur retombe sur la production
+       * (le choix d'avant), donc aucune régression possible. */
+      let cotesJour = cotesDate === date ? cotes : null
+      if (!cotesJour) {
+        try {
+          const infos = await chargerParticipants(date, data.ordre.map((o) => o.num))
+          const pmu = infos?.pmu
+          const m = pmu ? await chargerCotes(date, pmu.r, pmu.c) : null
+          if (m && Object.keys(m).length >= Math.max(8, Math.round(data.ordre.length * 0.8))) cotesJour = m
+        } catch { /* pas de marché en direct */ }
+        /* repli : le cache publié par le job du jour (public/data/cotes.json) */
+        if (!cotesJour) {
+          try {
+            const rep = await fetch('/data/cotes.json')
+            if (rep.ok) {
+              const j = await rep.json()
+              const cle = Object.keys(j).find((k) => k.startsWith(date + '_'))
+              const ent = cle ? j[cle] : null
+              if (ent && Array.isArray(ent.cotes)) {
+                const m = {}
+                for (const c of ent.cotes) if (c && c.num && c.cote > 1) m[c.num] = { cote: c.cote }
+                if (Object.keys(m).length >= Math.max(8, Math.round(data.ordre.length * 0.8))) cotesJour = m
+              }
+            }
+          } catch { /* pas de cache */ }
+        }
+        setCotes(cotesJour || null)
+        setCotesDate(date)
+      }
+      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour })
       setGen(out)
-      setMaquetteNote(TXT_GENERE)
+      setMaquetteNote(cotesJour ? `${TXT_GENERE} · base : marché (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE)
     } catch (e) {
       console.error(e)
       setMaquetteNote(TXT_ECHEC)

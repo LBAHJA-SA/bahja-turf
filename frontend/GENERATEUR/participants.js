@@ -108,3 +108,42 @@ export async function chargerParticipants(date, synthese = []) {
     return null
   }
 }
+
+/* ============================================================ LE MARCHÉ ===
+ * 13/12/2026 — les cotes Equidia du jour, pour que la BASE 1 choisisse ses
+ * 8 chevaux au marché et plus seulement dans les patterns d'archive.
+ *
+ * Même source que la page Quinté (`src/lib/quinte.js::fetchCotes`) et même
+ * proxy Vite (`/api/eq` → equidia.fr), mais SANS import : cette page reste
+ * autonome (règle du 13/11/2026). Equidia colle tout l'état du marché dans
+ * <script id="serverApp-state"> ; la clé utile est
+ * `courses/{date}/R{r}/C{c}/pari_simple` → `rapp_evol` = la cote.
+ *
+ * Renvoie { num: { cote, ouverture, tendance, favori } } ou null.
+ * ======================================================================= */
+export async function chargerCotes(date, r, c) {
+  if (!date || !r || !c) return null
+  try {
+    const rep = await fetch(`/api/eq/courses/${date}/R${r}/C${c}`, { headers: { Accept: 'text/html' } })
+    if (!rep.ok) return null
+    const html = await rep.text()
+    const m = String(html).match(/<script id="serverApp-state" type="application\/json">([\s\S]*?)<\/script>/)
+    if (!m) return null
+    const txt = m[1]
+      .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+    let etat
+    try { etat = JSON.parse(txt) } catch { return null }
+    const brut = etat[`courses/${date}/R${r}/C${c}/pari_simple`] || []
+    const out = {}
+    for (const x of brut) {
+      const num = Number(x.num_partant)
+      const cote = Number(x.rapp_evol)
+      if (!Number.isFinite(num) || !Number.isFinite(cote) || cote <= 0) continue
+      out[num] = { cote, ouverture: x.rapp_ref ?? null, tendance: x.tendance_signe || '=', favori: !!x.favori }
+    }
+    return Object.keys(out).length ? out : null
+  } catch {
+    return null
+  }
+}
