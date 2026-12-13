@@ -203,7 +203,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosDepuisBase = 1, baseExtraP13 = 1 }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -363,6 +363,64 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   let fptr = 0
   let nCombo = 0   /* rang de la combinaison de 5 (les gagnants s'y répartissent) */
 
+  /* ⭐ 13/12/2026 — LES COMBINAISONS SE CONSTRUISENT DEPUIS LA BASE 1.
+   *
+   * Ordre du propriétaire : « الأرقام التي اختيرت في BASE 1 هي من يجب
+   * الاعتماد عليها في التركيبات الخماسية لا غير، ممكن إضافة رقم اليها من
+   * P13+ » — les combinaisons de 5 ne se construisent QUE depuis les
+   * numéros de la BASE 1, avec l'ajout possible d'UN numéro P13+.
+   * Précisé ensuite : le pool devient 5 numéros P1-P8 + 4 numéros P9+
+   * (les 3 hauts de la BASE + 1 P13+ ajouté), et « هذه الأرقام هي من ستكون
+   * التركيبات » — ce sont ces numéros qui feront les combinaisons.
+   * Le ticket BASE 1 lui-même reste 8 numéros (5+3, ordre « 8 cases »
+   * répété) : le 9e numéro n'existe que comme source des combinaisons.
+   *
+   * `combosDepuisBase = 0` rétablit les combinaisons libres (avant).
+   * `baseExtraP13 = 0` = pool limité aux 8 de la BASE, sans ajout P13+.
+   * Le numéro P13+ ajouté est choisi par fusion rang(cote)+rang(pool)
+   * (le pool disciplinaire), jamais un numéro tapé ni ignoré. */
+  const combosBaseOn = Number(combosDepuisBase) || 0
+  const extraP13Count = Math.max(0, Math.floor(Number(baseExtraP13)) || 0)
+  let poolCombos = null
+  const calculerPoolCombos = () => {
+    const base = (out.b1 || []).filter((n) => Number.isFinite(n))
+    if (!base.length) return null
+    const pool = new Set(base)
+    if (extraP13Count > 0) {
+      const freqS = {}
+      const bestS = {}
+      candidates.forEach((c, ci) => {
+        for (const s of c.slots) {
+          if (bestS[s] == null) bestS[s] = ci
+          freqS[s] = (freqS[s] || 0) + 1
+        }
+      })
+      const coteDe = (n) => {
+        if (!cotes) return null
+        const v = typeof cotes.get === 'function' ? cotes.get(n) : cotes[n]
+        if (v == null) return null
+        const x = Number(typeof v === 'object' ? (v.cote ?? v.odds ?? v.rapport) : v)
+        return Number.isFinite(x) && x > 0 ? x : null
+      }
+      const cand13 = (ordre || [])
+        .filter((c) => c.slot != null && c.slot >= 13 && !pool.has(c.num) && !absents.has(c.num))
+        .map((c) => ({ ...c, cote: coteDe(c.num) }))
+      const coteRank = {}
+      const poolRank = {}
+      cand13.filter((x) => x.cote != null).slice().sort((a, b) => a.cote - b.cote || a.slot - b.slot).forEach((x, i) => { coteRank[x.num] = i })
+      cand13.slice()
+        .sort((a, b) => ((bestS[a.slot] ?? Infinity) - (bestS[b.slot] ?? Infinity)) || ((freqS[b.slot] || 0) - (freqS[a.slot] || 0)) || (a.slot - b.slot))
+        .forEach((x, i) => { poolRank[x.num] = i })
+      cand13.sort((a, b) => {
+        const sa = (coteRank[a.num] ?? 99) + (poolRank[a.num] ?? 99)
+        const sb = (coteRank[b.num] ?? 99) + (poolRank[b.num] ?? 99)
+        return (sa - sb) || ((a.cote ?? Infinity) - (b.cote ?? Infinity)) || (a.slot - b.slot)
+      })
+      for (const c of cand13.slice(0, extraP13Count)) pool.add(c.num)
+    }
+    return pool
+  }
+
   const makeKey = (typedNums, picks) => [...typedNums.slice().sort((a,b)=>a-b), ...picks.slice().sort((a,b)=>a-b)].join('-')
 
   for (const id of keys) {
@@ -372,6 +430,14 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const usedLocal = new Set(typedNums)
     const picks = []
     const indexCombo = ligne.cible === 5 ? nCombo++ : -1
+
+    /* Restriction « combinaisons depuis la BASE » (voir plus haut) : un
+     * numéro hors du pool (BASE 1 + l'ajout P13+) est refusé partout —
+     * balayage, différés, repli carnet — sauf numéro tapé à la main. */
+    const restrictionBase = combosBaseOn && ligne.cible === 5 && indexCombo >= 0
+    if (restrictionBase && !poolCombos) poolCombos = calculerPoolCombos()
+    const poolSet = restrictionBase ? poolCombos : null
+    const autoriseCombo = (n) => !poolSet || poolSet.has(n) || typedNums.includes(n)
 
     /* ⭐ 13/12/2026 — PLAFONDS DE COMPOSITION P1-P4 ET P5-P8.
      *
@@ -406,6 +472,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     let nbP1P4 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] <= 4).length
     let nbP5P8 = typedNums.filter((n) => slotByNum[n] != null && slotByNum[n] >= 5 && slotByNum[n] <= 8).length
     const dansLePlafond = (n) => {
+      if (!autoriseCombo(n)) return false
       const s = slotByNum[n]
       if (s == null) return true
       if (s <= 4) return plafond == null ? true : nbP1P4 < plafond
@@ -658,6 +725,46 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           }
         }
       }
+      /* ⭐ 13/12/2026 — LES CHOIX DE « LE GAGNANT » ENTRENT DANS LA BASE.
+       *
+       * Décision du propriétaire (réponse à la question « s'il n'est pas
+       * dans la BASE ? ») : « اضافة، لأني أرى أن الاختيارات عند المحرك
+       * لازالت جبانة » — les ajouter, car les choix du moteur restent
+       * timides. Concrètement : si un gagnant n'est pas dans les 8, il
+       * échange sa place avec le dernier cheval de SA zone (même
+       * sous-zone P1-P4/P5-P8 de préférence, même bande haute sinon),
+       * jamais un numéro tapé. La structure 5+3 et les plafonds restent
+       * tenus. `combosDepuisBase = 0` désactive aussi ce forçage. */
+      if (combosBaseOn && Array.isArray(gagnants) && picks.length === need) {
+        const gagnantsNums = gagnants.map((v) => Number(v)).filter((n) => Number.isFinite(n))
+        for (const n of gagnantsNums) {
+          if (n <= 0 || picks.includes(n) || typedNums.includes(n) || absents.has(n)) continue
+          const sg = slotByNum[n]
+          if (sg == null) continue
+          const memeSousZone = (m) => {
+            const s = slotByNum[m]
+            if (s == null) return false
+            if (sg <= 4) return s <= 4
+            if (sg <= 8) return s >= 5 && s <= 8
+            return s >= 9
+          }
+          const memeZone = (m) => {
+            const s = slotByNum[m]
+            return s != null && ((sg <= 8 && s <= 8) || (sg >= 9 && s >= 9))
+          }
+          let idx = -1
+          if (sg >= 9) idx = picks.findIndex((m) => !typedNums.includes(m) && slotByNum[m] != null && slotByNum[m] >= 9 && bandeDe[slotByNum[m]] === bandeDe[sg])
+          if (idx < 0) idx = picks.findIndex((m) => !typedNums.includes(m) && memeSousZone(m) && !gagnantsNums.includes(m))
+          if (idx < 0) idx = picks.findIndex((m) => !typedNums.includes(m) && memeZone(m) && !gagnantsNums.includes(m))
+          if (idx < 0) idx = picks.findIndex((m) => !typedNums.includes(m) && memeZone(m))
+          if (idx >= 0) {
+            const sorti = picks[idx]
+            picks.splice(idx, 1, n)
+            usedLocal.delete(sorti)
+            usedLocal.add(n)
+          }
+        }
+      }
     } else if (quotaP9On) {
       /* ⭐ 13/12/2026 — LES DEUX CHOIX DE « LE GAGNANT » ENTRENT DANS LES COMBINAISONS.
        *
@@ -677,6 +784,9 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           if (!Number.isFinite(n) || n <= 0) continue
           if (indexCombo >= limites[si]) continue
           if (typedNums.includes(n) || usedLocal.has(n) || absents.has(n)) continue
+          /* Combinaisons depuis la BASE : un gagnant hors du pool n'entre
+           * pas (ils sont forcés dans la BASE plus haut, donc dans le pool) */
+          if (!autoriseCombo(n)) continue
           seeds.push(n)
         }
       }
@@ -713,7 +823,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         const cand = candidates[ptr++]
         for (const n of cand.nums) {
           if (picks.length >= need) break
-          if (usedLocal.has(n)) continue
+          if (usedLocal.has(n) || !autoriseCombo(n)) continue
           usedLocal.add(n)
           picks.push(n)
         }
@@ -735,7 +845,18 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
 
     /* Sécurité : un plafond ne doit JAMAIS laisser un ticket incomplet
      * (ex. plafond P1-P4 = 2 + P5-P8 = 2 avec 5 bas voulus est impossible).
-     * Dans ce cas on complète au carnet, plafonds ignorés. */
+     * Dans ce cas on complète au carnet, plafonds ignorés — mais sous la
+     * restriction « combinaisons depuis la BASE », le pool reste respecté
+     * au premier passage ; le passage non restreint n'est qu'un dernier
+     * recours pour ne jamais rendre un ticket incomplet. */
+    if (picks.length < need && poolSet) {
+      for (let i = 0; i < ordre.length && picks.length < need; i++) {
+        const n = ordre[(fptr + i) % ordre.length].num
+        if (usedLocal.has(n) || absents.has(n) || !autoriseCombo(n)) continue
+        usedLocal.add(n)
+        picks.push(n)
+      }
+    }
     if (picks.length < need) {
       for (let i = 0; i < ordre.length && picks.length < need; i++) {
         const n = ordre[(fptr + i) % ordre.length].num
@@ -758,6 +879,7 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
         guard++
         const n = c.num
         if (usedLocal.has(n) || absents.has(n) || picks.includes(n)) continue
+        if (!autoriseCombo(n)) continue
         // test si ce choix donne une cl? nouvelle
         const test = [...picks, n]
         const testKey = makeKey(typedNums, test)
@@ -768,7 +890,14 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           break
         }
       }
-      // si toujours bloqu?, force un d?calage
+      // si toujours bloqu?, force un d?calage (pool BASE d'abord si restriction)
+      if (picks.length < need && poolSet) {
+        for (let i = 0; i < ordre.length && picks.length < need; i++) {
+          const n = ordre[(fptr + i) % ordre.length].num
+          if (usedLocal.has(n) || absents.has(n) || picks.includes(n) || !autoriseCombo(n)) continue
+          picks.push(n); usedLocal.add(n)
+        }
+      }
       if (picks.length < need) {
         for (let i = 0; i < ordre.length && picks.length < need; i++) {
           const n = ordre[(fptr + i) % ordre.length].num
