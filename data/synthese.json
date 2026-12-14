@@ -3,7 +3,7 @@
     "date": "2026-12-14",
     "found": true,
     "placeholder": false,
-    "source": "proprietaire",
+    "source": "pronostics-turf.info",
     "synthese": [
       3,
       4,
@@ -19,8 +19,7 @@
       10,
       13,
       2,
-      8,
-      15
+      8
     ],
     "runners": [
       1,
@@ -94,7 +93,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-13T16:46:20.906Z",
+    "collecte": "2026-12-14T05:24:00.873Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-13T16:46:20.906Z",
     "ticketMatin": [
@@ -222,7 +221,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-13T14:34:01.448Z",
+    "cloture": "2026-12-14T05:23:58.642Z",
     "collecte": "2026-12-13T13:31:21.005Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-13T13:31:21.002Z",
