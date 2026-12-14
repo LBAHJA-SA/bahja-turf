@@ -352,8 +352,8 @@
    "age": 7,
    "couleur": "",
    "proprietaire": "M.HOVELACQUE",
-   "cote": 7.7,
-   "coteRef": 7.7,
+   "cote": null,
+   "coteRef": null,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261214-r1c6p7-png-1",
@@ -404,6 +404,6 @@
   7,
   15
  ],
- "collecteLe": "2026-12-14T17:55:05.217Z",
+ "collecteLe": "2026-12-14T20:31:40.823Z",
  "collecteApresCourse": true
 }

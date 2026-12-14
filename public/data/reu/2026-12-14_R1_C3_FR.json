@@ -214,8 +214,8 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "ME.UZAN",
-   "cote": 11,
-   "coteRef": 11,
+   "cote": null,
+   "coteRef": null,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261214-r1c3p8-png-1",
@@ -237,8 +237,8 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "LE THENNEY",
-   "cote": 27,
-   "coteRef": 27,
+   "cote": null,
+   "coteRef": null,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261214-r1c3p10-png-1",
@@ -260,6 +260,6 @@
   8,
   10
  ],
- "collecteLe": "2026-12-14T17:54:59.267Z",
+ "collecteLe": "2026-12-14T20:31:32.453Z",
  "collecteApresCourse": true
 }

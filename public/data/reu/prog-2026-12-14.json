@@ -78,7 +78,7 @@
      "partants": 15,
      "hippodrome": "LE CROISE LAROCHE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "9-6-12-4-5-14-8-15-1-10-2-7-11-3"
     },
     {
      "date": "2026-12-14",
@@ -93,7 +93,7 @@
      "partants": 13,
      "hippodrome": "LE CROISE LAROCHE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "9-6-4-8-13-10-12-11-2-7-5"
     },
     {
      "date": "2026-12-14",
@@ -108,7 +108,7 @@
      "partants": 14,
      "hippodrome": "LE CROISE LAROCHE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "4-7-3-6-9-12-14-2-13-1"
     },
     {
      "date": "2026-12-14",
@@ -123,7 +123,7 @@
      "partants": 13,
      "hippodrome": "LE CROISE LAROCHE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-10-7-1-8-3-4-11-12-9-2-13-5"
     }
    ]
   },
@@ -189,7 +189,7 @@
      "partants": 16,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": "2-1-8-4-3-9-6-10-16-15-7"
+     "arrivee": "2-1-8-4-3-9-6-10-16-15-7-5-11"
     },
     {
      "date": "2026-12-14",
@@ -204,7 +204,7 @@
      "partants": 10,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-4-5-6-8-7-3-9-1"
     },
     {
      "date": "2026-12-14",
@@ -219,7 +219,7 @@
      "partants": 18,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-16-6-17-18-7-13-1-8-3-9-10-15-12-2"
     },
     {
      "date": "2026-12-14",
@@ -234,7 +234,7 @@
      "partants": 10,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "1-4-5-9-7-2-6-10-3-8"
     },
     {
      "date": "2026-12-14",
@@ -249,7 +249,7 @@
      "partants": 10,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "5-3-8-7-9-6"
     }
    ]
   },
@@ -270,7 +270,7 @@
      "partants": 15,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "14-10-8-11-4-5-1-6-9-3-13-7-12-2-15"
     },
     {
      "date": "2026-12-14",
@@ -366,7 +366,7 @@
      "partants": 11,
      "hippodrome": "PALERMO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-5-10-8-3"
     },
     {
      "date": "2026-12-14",
@@ -824,5 +824,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-14T17:55:51.233Z"
+ "collecteLe": "2026-12-14T20:33:12.012Z"
 }

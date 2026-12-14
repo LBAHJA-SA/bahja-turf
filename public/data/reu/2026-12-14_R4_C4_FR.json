@@ -352,15 +352,15 @@
    "age": 5,
    "couleur": "",
    "proprietaire": "SCUDERIA MAN ARDEA",
-   "cote": 15,
-   "coteRef": 15,
+   "cote": null,
+   "coteRef": null,
    "depart": "5",
    "def": "4",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261214-r4c4p5-png-1",
    "dernierPassage": "0aDa1aDa2a2aDa5aDaDa",
    "gains": 43135,
    "musique": "0aDa1aDa2a2aDa5aDaDa",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 11,
@@ -383,7 +383,7 @@
    "dernierPassage": "4a7a6a1a2a5aDa3a6a3a",
    "gains": 36220,
    "musique": "4a7a6a1a2a5aDa3a6a3a",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -397,8 +397,10 @@
   10,
   16,
   15,
-  7
+  7,
+  5,
+  11
  ],
- "collecteLe": "2026-12-14T17:54:24.675Z",
+ "collecteLe": "2026-12-14T20:30:40.434Z",
  "collecteApresCourse": true
 }

@@ -183,8 +183,8 @@
    "cheval": "EL FERROVIARIO",
    "nom": "EL FERROVIARIO",
    "poids": 54,
-   "driver": "FRANCISCO MORALES UBILLA",
-   "jockey": "FRANCISCO MORALES UBILLA",
+   "driver": "RAFAEL FRANCISCO CISTERNAS AYALA",
+   "jockey": "RAFAEL FRANCISCO CISTERNAS AYALA",
    "entraineur": "SERGIO EDUARDO MORALES",
    "valeur": null,
    "sexe": "M",
@@ -229,8 +229,8 @@
    "cheval": "WUALALA",
    "nom": "WUALALA",
    "poids": 55,
-   "driver": "VICTOR MANUEL CIFUENTES PEDRAZA",
-   "jockey": "VICTOR MANUEL CIFUENTES PEDRAZA",
+   "driver": "CARLOS ALEJANDRO ORTEGA TAPIA",
+   "jockey": "CARLOS ALEJANDRO ORTEGA TAPIA",
    "entraineur": "JOSE ARAYA BAHAMONDES",
    "valeur": null,
    "sexe": "M",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-14T17:54:36.091Z"
+ "collecteLe": "2026-12-14T20:30:55.671Z"
 }
