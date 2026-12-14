@@ -13,7 +13,12 @@
      "nom": "PRIX DE L'HIVER",
      "heure": "16:34",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": "4-10-3-9-5-1-7-6-13-12-11-14"
     },
     {
      "date": "2026-12-14",
@@ -23,7 +28,12 @@
      "nom": "PRIX DU MONT DES CATS",
      "heure": "17:10",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": "7-8-2-3-1-13-15-9-12-14-5"
     },
     {
      "date": "2026-12-14",
@@ -33,7 +43,12 @@
      "nom": "PRIX DU MONT CASSEL",
      "heure": "17:44",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": "8-1-3-9-11-4-5-16-15-13-14-12-7"
     },
     {
      "date": "2026-12-14",
@@ -43,7 +58,12 @@
      "nom": "PRIX DU MONT NOIR",
      "heure": "18:19",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": "3-5-13-4-7-1-8-15-2-11-10-12-14-9-16-6"
     },
     {
      "date": "2026-12-14",
@@ -53,7 +73,12 @@
      "nom": "PRIX DES MONTS DES FLANDRES",
      "heure": "18:54",
      "distance": 2825,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -63,7 +88,12 @@
      "nom": "PRIX D'AMIENS",
      "heure": "19:27",
      "distance": 2825,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -73,7 +103,12 @@
      "nom": "PRIX DU MONT DE L'ENCLUS",
      "heure": "19:59",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -83,7 +118,12 @@
      "nom": "PRIX DU MONT DES RECOLLETS",
      "heure": "20:31",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "LE CROISE LAROCHE",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -99,7 +139,12 @@
      "nom": "PRIX VELINOTTE",
      "heure": "16:52",
      "distance": 2925,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "2-10-7-9-1-6-3-8"
     },
     {
      "date": "2026-12-14",
@@ -109,7 +154,12 @@
      "nom": "PRIX ICO KIKI",
      "heure": "17:27",
      "distance": 2150,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "4-5-3-8-12-7-1-11-15-6-13-14-9"
     },
     {
      "date": "2026-12-14",
@@ -119,7 +169,12 @@
      "nom": "PRIX MAGE DE LA MERITE",
      "heure": "18:02",
      "distance": 2925,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "8-7-10-6-4-12-1-9-11-2-5"
     },
     {
      "date": "2026-12-14",
@@ -129,7 +184,12 @@
      "nom": "PRIX DES EGLANTINES",
      "heure": "18:37",
      "distance": 2150,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "2-1-8-4-3-9-6-10-16-15-7"
     },
     {
      "date": "2026-12-14",
@@ -139,7 +199,12 @@
      "nom": "PRIX BERETTONI ELECTRICITE (PX MACRINE)",
      "heure": "19:11",
      "distance": 2150,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -149,7 +214,12 @@
      "nom": "PRIX KESACO PHEDO",
      "heure": "19:43",
      "distance": 2925,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 18,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -159,7 +229,12 @@
      "nom": "PRIX MEAULNES DU CORTA",
      "heure": "20:15",
      "distance": 2700,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -169,7 +244,12 @@
      "nom": "PRIX KING BLACK",
      "heure": "20:47",
      "distance": 2925,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -185,7 +265,12 @@
      "nom": "PREMIO TIEMPO ALEGRE",
      "heure": "21:00",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -195,7 +280,12 @@
      "nom": "TEE TANIC H.",
      "heure": "21:30",
      "distance": 1200,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -205,7 +295,12 @@
      "nom": "SOLARIA S.",
      "heure": "22:00",
      "distance": 1200,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -215,7 +310,12 @@
      "nom": "PREMIO TILBURY",
      "heure": "22:30",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -225,7 +325,12 @@
      "nom": "THE HIGH KING H.",
      "heure": "23:00",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -235,7 +340,12 @@
      "nom": "TIMSON H.",
      "heure": "23:30",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -251,7 +361,12 @@
      "nom": "REY DE LA CALLE (ALT)",
      "heure": "21:15",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -261,7 +376,12 @@
      "nom": "CLASICO PROVINCIAS UNIDAS",
      "heure": "21:45",
      "distance": 1800,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -271,7 +391,12 @@
      "nom": "EMMA DANCE",
      "heure": "22:15",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -281,7 +406,12 @@
      "nom": "CLASICO LUIS BONETTO",
      "heure": "22:45",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-14",
@@ -291,7 +421,12 @@
      "nom": "SUGAR MISS",
      "heure": "23:15",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -307,7 +442,12 @@
      "nom": "PRIX DU MARAIS DE LA TROUBLERIE",
      "heure": "11:25",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "7-5-6-2-9-3-4-1-8"
     },
     {
      "date": "2026-12-14",
@@ -317,7 +457,12 @@
      "nom": "PRIX DE LA PISTE PLAISANTERIE",
      "heure": "12:02",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "12-8-1-5-4-16-6-9-13-14-3-7-15-2-10-11"
     },
     {
      "date": "2026-12-14",
@@ -327,7 +472,12 @@
      "nom": "PRIX DE L'ANCIEN POTAGER",
      "heure": "12:35",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "2-3-5-6-1-9-4-7-8-10"
     },
     {
      "date": "2026-12-14",
@@ -337,7 +487,12 @@
      "nom": "PRIX DU JARDIN DES CASCADES",
      "heure": "13:12",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "10-7-8-9-1-11-3-5-4-6-2"
     },
     {
      "date": "2026-12-14",
@@ -347,7 +502,12 @@
      "nom": "PRIX DE LA PISTE DES LIONS",
      "heure": "13:55",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "1-3-9-5-16-13-14-7-6-8-12-10-11-15-4-2"
     },
     {
      "date": "2026-12-14",
@@ -357,7 +517,12 @@
      "nom": "PRIX DES PISTES DE LAMORLAYE",
      "heure": "14:31",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "14-6-12-5-4-16-13-2-10-11-1-9-3-8-7-15"
     },
     {
      "date": "2026-12-14",
@@ -367,7 +532,12 @@
      "nom": "PRIX DE LA PISTE D'AVILLY",
      "heure": "15:05",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "10-16-8-15-3-14-6-11-5-13-9-4-1-12-2-7"
     },
     {
      "date": "2026-12-14",
@@ -377,7 +547,12 @@
      "nom": "PRIX DE L'ENGUERANDE",
      "heure": "15:41",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "3-12-15-16-6-4-9-7-2-14-10-5-11-8-13-1"
     },
     {
      "date": "2026-12-14",
@@ -387,7 +562,12 @@
      "nom": "PRIX DE LA PELOUSE AUX YEARLINGS",
      "heure": "16:15",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "CHANTILLY",
+     "source": "Equidia",
+     "arrivee": "8-4-7-5-2-10-14-3-9-1-15-12-13-11-6-16"
     }
    ]
   },
@@ -403,7 +583,12 @@
      "nom": "PRIX SAS ROBERT LUDOVIC",
      "heure": "11:42",
      "distance": 2950,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "5-12-2-10-6-9-11"
     },
     {
      "date": "2026-12-14",
@@ -413,7 +598,12 @@
      "nom": "PRIX LA GEE - L'EQUIPEMENT DU CHEVAL",
      "heure": "12:17",
      "distance": 2850,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "15-14-13-7-3-1-11-2-8-12-4-10-5-16"
     },
     {
      "date": "2026-12-14",
@@ -423,7 +613,12 @@
      "nom": "PRIX GROUPE LANDEAU - FINANC'MANS",
      "heure": "12:54",
      "distance": 2200,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "2-6-7-11-14-10-16-5-3"
     },
     {
      "date": "2026-12-14",
@@ -433,7 +628,12 @@
      "nom": "PRIX CCMB",
      "heure": "13:27",
      "distance": 2200,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "5-12-11-4-1-9-2-6-13-8-7-15"
     },
     {
      "date": "2026-12-14",
@@ -443,7 +643,12 @@
      "nom": "PRIX CONFORT ENERGIES CONCEPT",
      "heure": "14:12",
      "distance": 2950,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "3-13-9-2-5-7-4-1-10-8-6"
     },
     {
      "date": "2026-12-14",
@@ -453,7 +658,12 @@
      "nom": "PRIX MAXUS - PONTHOU VEHICULES UTILITAIRES",
      "heure": "14:47",
      "distance": 2950,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "1-6-7-9-3-5-12-2-10-13-11"
     },
     {
      "date": "2026-12-14",
@@ -463,7 +673,12 @@
      "nom": "PRIX JEAN FREON ELAGAGE",
      "heure": "15:22",
      "distance": 2950,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "14-16-7-9-8-11-4-1-13-6-10-2"
     },
     {
      "date": "2026-12-14",
@@ -473,7 +688,12 @@
      "nom": "PRIX DES ETABLISSEMENTS ROMET",
      "heure": "15:57",
      "distance": 2950,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 17,
+     "hippodrome": "LE MANS",
+     "source": "Equidia",
+     "arrivee": "8-1-4-16-11-2-3-5-17-6-15-14-7-10-9-13"
     }
    ]
   },
@@ -489,7 +709,12 @@
      "nom": "PRIX DE NOEL",
      "heure": "12:00",
      "distance": 2275,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "10-7-3-8-11-12-5-9-4"
     },
     {
      "date": "2026-12-14",
@@ -499,7 +724,12 @@
      "nom": "PRIX REX GRANDCHAMP",
      "heure": "12:30",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "6-11-9-8-15-12-13-14-7"
     },
     {
      "date": "2026-12-14",
@@ -509,7 +739,12 @@
      "nom": "PRIX QUIRINUS III (GR A)",
      "heure": "13:00",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "14-3-8-10-13-4-6-11-5-7"
     },
     {
      "date": "2026-12-14",
@@ -519,7 +754,12 @@
      "nom": "PRIX DU TROPHY TOUR (GR B)",
      "heure": "13:30",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "13-5-11-1-6-10-3-9"
     },
     {
      "date": "2026-12-14",
@@ -529,7 +769,12 @@
      "nom": "PRIX DE LA SOCIETE DU TROTTEUR FRANCAIS",
      "heure": "14:00",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "8-3-5-10-14-2-4-13-12-11"
     },
     {
      "date": "2026-12-14",
@@ -539,7 +784,12 @@
      "nom": "PRIX CHAMBON P",
      "heure": "14:30",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "16-8-4-12-11-1-14-2-3-15-5-9-13"
     },
     {
      "date": "2026-12-14",
@@ -549,7 +799,12 @@
      "nom": "PRIX DES SOCIETAIRES",
      "heure": "15:03",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "2-15-14-7-5-12-11-13-8"
     },
     {
      "date": "2026-12-14",
@@ -559,10 +814,15 @@
      "nom": "PRIX DE LA FNCH",
      "heure": "15:33",
      "distance": 3000,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "NANTES",
+     "source": "Equidia",
+     "arrivee": "13-12-9-11-2-8-5-16-1-7-6"
     }
    ]
   }
  ],
- "collecteLe": "2026-12-14T17:54:00.674Z"
+ "collecteLe": "2026-12-14T17:55:51.233Z"
 }

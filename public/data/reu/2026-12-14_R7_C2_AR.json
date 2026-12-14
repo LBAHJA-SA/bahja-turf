@@ -68,8 +68,8 @@
    "cheval": "SEA ETTE",
    "nom": "SEA ETTE",
    "poids": 55,
-   "driver": "NON COMMUNIQUE",
-   "jockey": "NON COMMUNIQUE",
+   "driver": "JORGE LUIS PERALTA",
+   "jockey": "JORGE LUIS PERALTA",
    "entraineur": "LORENA ELISABET CEPEDA",
    "valeur": null,
    "sexe": "F",
@@ -226,5 +226,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-14T08:25:21.831Z"
+ "collecteLe": "2026-12-14T17:54:47.106Z"
 }
