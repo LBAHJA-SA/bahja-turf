@@ -79,11 +79,11 @@
      "nom": "PRIX RAYMOND SOUROSTE",
      "heure": "11:12",
      "distance": 2650,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 18,
+     "type": "ATTELE",
+     "dist": 2650,
+     "partants": 14,
      "hippodrome": "LE BOUSCAT",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -109,11 +109,11 @@
      "nom": "PRIX GERARD PAILLE",
      "heure": "12:16",
      "distance": 2550,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
+     "type": "ATTELE",
+     "dist": 2550,
+     "partants": 16,
      "hippodrome": "LE BOUSCAT",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -794,5 +794,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-14T07:19:36.531Z"
+ "collecteLe": "2026-12-14T08:28:50.213Z"
 }
