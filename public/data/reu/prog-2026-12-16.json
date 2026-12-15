@@ -547,11 +547,11 @@
      "nom": "FILLIES' NOVICE STAKES (CLASS 3)",
      "heure": "18:15",
      "distance": 2400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 5,
+     "type": "PLAT",
+     "dist": 2400,
+     "partants": 9,
      "hippodrome": "KEMPTON PARK",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -950,5 +950,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-15T11:52:53.335Z"
+ "collecteLe": "2026-12-15T12:38:33.291Z"
 }
