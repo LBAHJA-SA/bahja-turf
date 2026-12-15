@@ -43,7 +43,17 @@ export function estCourseAutostart(e, courses) {
 
 export function attributionSlots(synthese, runners) {
   const partants = new Set((runners || []).filter((n) => Number.isFinite(n) && n > 0))
-  const synthe = (synthese || []).filter((n) => Number.isFinite(n) && n > 0 && (partants.size === 0 || partants.has(n)))
+  /* ⭐ 15/12/2026 — garde + dédoublonnage (audit externe) : sans aucun
+   * partant valide, `ordre[0]` plus bas plantait ; un numéro répété dans
+   * la synthèse consommait une case fantôme et écrasait sa propre case. */
+  const vus = new Set()
+  const synthe = (synthese || []).filter((n) => {
+    if (!Number.isFinite(n) || n <= 0 || vus.has(n)) return false
+    if (partants.size !== 0 && !partants.has(n)) return false
+    vus.add(n)
+    return true
+  })
+  if (!synthe.length && !partants.size) return {}
   const ordre = [
     ...synthe.map((num) => ({ num, presse: true })),
     ...[...partants].filter((n) => !synthe.includes(n)).sort((a, b) => a - b).map((num) => ({ num, presse: false })),
@@ -231,7 +241,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -259,12 +269,24 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   /* `pool` sert à la MESURE (tools/exp-*.mjs) : la page ne le passe jamais et
    * prend donc la discipline. Les autres valeurs reproduisent les variantes
    * comparées, pour que les outils restent rejouables. */
+  /* ⭐ 15/12/2026 — DATE DE LA COURSE (audit externe) : `dateCourse` (AAAA-MM-JJ)
+   * fixe la borne temporelle effective (dateMax ?? dateCourse) — la page la
+   * passe toujours, donc le moteur garantit lui-même de ne lire que des
+   * courses strictement antérieures. */
+  const dateMaxEff = dateMax ?? dateCourse
+  /* ⭐ 15/12/2026 — SEMAINE DU MOIS ACTIVÉE (mesuré, §18.25) : quand la date
+   * de la course est connue, le filtre semaine de patternsFromArchive
+   * s'active par défaut (constitution §② « منهج كل أسبوع »). Mesure sur
+   * 1068 courses (exp-combos-base) : union 73,4 → 83,5 % (+10 pts, mieux
+   * dans les deux moitiés), BASE inchangée (48,7 → 48,6 % de 4+).
+   * `semaine = 0` force la désactivation ; `semaine = 1..4` force une semaine. */
+  const semaineEff = semaine === 0 ? null : (semaine ?? (dateCourse ? weekOfMonth(dateCourse) : null))
   let patterns
-  if (pool === 'global') patterns = patternsFromArchive(db, null, null, departs, null, null, dateMax)
-  else if (pool === 'hippodrome') patterns = patternsFromArchive(db, null, null, departs, hippodrome || null, null, dateMax)
-  else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null, dateMax)
-  else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, null, departs, null, distance ?? null, dateMax)
-  else patterns = patternsFromArchive(db, disc, null, departs, null, null, dateMax)
+  if (pool === 'global') patterns = patternsFromArchive(db, null, semaineEff, departs, null, null, dateMaxEff)
+  else if (pool === 'hippodrome') patterns = patternsFromArchive(db, null, semaineEff, departs, hippodrome || null, null, dateMaxEff)
+  else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, semaineEff, departs, hippodrome || null, distance ?? null, dateMaxEff)
+  else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, semaineEff, departs, null, distance ?? null, dateMaxEff)
+  else patterns = patternsFromArchive(db, disc, semaineEff, departs, null, null, dateMaxEff)
   /* Fréquences réelles (toutes occurrences) attachées par
    * patternsFromArchive — capturées AVANT le réordonnancement « milieu »
    * qui reconstruit le tableau des patterns. */
@@ -437,7 +459,12 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
    * apparaître dans au moins une combinaison. */
   const poolUsage = {}
   const calculerPoolCombos = () => {
-    const base = (out.b1 || []).filter((n) => Number.isFinite(n))
+    /* ⭐ 15/12/2026 — le pool = LA BASE 1 COMPLÈTE : les numéros générés
+     * (`out.b1`) PLUS les numéros TAPÉS de la ligne b1. Avant : les tapés
+     * étaient invisibles du pool — la rotation et le quota ≥3 les
+     * ignoraient alors qu'ils font partie de la BASE affichée. */
+    const tapesB1 = [...new Set(((lignes && lignes.b1 && lignes.b1.typed) || []).map((v) => Number(v)).filter((n) => Number.isFinite(n) && n > 0))]
+    const base = [...new Set([...tapesB1, ...((out.b1 || []).filter((n) => Number.isFinite(n)))])]
     if (!base.length) return null
     const pool = new Set(base)
     /* BASE à 9 numéros : le P13+ ajouté est DÉJÀ dans la BASE (4e haut) —
@@ -478,7 +505,11 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     return pool
   }
 
-  const makeKey = (typedNums, picks) => [...typedNums.slice().sort((a,b)=>a-b), ...picks.slice().sort((a,b)=>a-b)].join('-')
+  /* ⭐ 15/12/2026 — clé = l'ENSEMBLE final (union triée), pas deux
+   * segments triés séparément : avant, le même ensemble avec une frontière
+   * tapés/générés différente produisait deux clés distinctes et le
+   * doublon passait inaperçu. */
+  const makeKey = (typedNums, picks) => [...new Set([...typedNums, ...picks])].sort((a,b)=>a-b).join('-')
 
   for (const id of keys) {
     const ligne = lignes[id]
@@ -791,15 +822,23 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           const s = slotByNum[n]
           if (s != null && s >= 9 && !nouveauxBas.includes(n) && !nouveauxHauts.includes(n)) nouveauxHauts.push(n)
         }
-        const next = [...typedNums, ...nouveauxBas, ...nouveauxHauts]
-        /* ⭐ 15/12/2026 — BUG CORRIGÉ (audit externe) : `need` = restants à
-         * compléter (cible − tapés), mais `next` contient AUSSI les tapés :
-         * le test old `next.length === need` échouait dès qu'un numéro était
-         * tapé à la main, et le choix marché/fusion était silencieusement
-         * abandonné. Le total visé est `ligne.cible`. */
-        if (next.length === ligne.cible && new Set(next).size === ligne.cible) {
+        /* ⭐ 15/12/2026 — reconstruction + SYNCHRONISATION (audit externe).
+         * Deux bugs corrigés ici :
+         *  1) le test comparait le total (tapés inclus) au reste à compléter
+         *     (`need`) : dès un numéro tapé, le choix marché/fusion était
+         *     silencieusement abandonné → le total visé est `ligne.cible` ;
+         *  2) `picks` recevait AUSSI les tapés (affichage en double côté
+         *     page) et `usedLocal` n'était pas resynchronisé (numéros
+         *     sortants bloqués, entrants non enregistrés).
+         * Contrat restauré : `picks` = numéros AJOUTÉS par le moteur
+         * seulement — les tapés restent dans leurs cases, hors `picks`. */
+        const totalReconstruit = [...typedNums, ...nouveauxBas, ...nouveauxHauts]
+        if (totalReconstruit.length === ligne.cible && new Set(totalReconstruit).size === ligne.cible) {
           picks.length = 0
-          picks.push(...next)
+          picks.push(...nouveauxBas, ...nouveauxHauts)
+          usedLocal.clear()
+          for (const n of typedNums) usedLocal.add(n)
+          for (const n of picks) usedLocal.add(n)
         }
       }
       if (picks.length < need) {
@@ -977,6 +1016,88 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     }
 
     // 3) anti-doublon: si la combinaison existe d?j?, remplacer le dernier pick par le suivant disponible
+    /* ⭐ 15/12/2026 — RÉPARATIONS FINALES (audit externe) : les chemins de
+     * repli (différés, sécurité, anti-doublon à venir) peuvent casser les
+     * invariants des branches principales. On les vérifie et on les répare
+     * ici, sur le ticket TERMINÉ (tapés + picks), AVANT l'anti-doublon :
+     *  · BASE (cible ≥8) : exactement `basAbs` bas + `hautAbs` hauts, et —
+     *    pour hautAbs ≥4 — au moins un haut de P13+ (le « 4e ajouté ») ;
+     *  · Combinaisons (cible 5) : 1 à 3 numéros P9+ au total.
+     * Échanges avec des numéros libres (pool d'abord), jamais sur un tapé
+     * ni sur un gagnant imposé. */
+    const compteZone = (ns) => {
+      let bas = 0, haut = 0, p13 = 0
+      for (const n of ns) {
+        const s = slotByNum[n]
+        if (s == null) continue
+        if (s <= 8) bas++
+        else { haut++; if (s >= 13) p13++ }
+      }
+      return { bas, haut, p13 }
+    }
+    const estGagnantImpose = (n) => Array.isArray(gagnants) && gagnants.map(Number).includes(n)
+    const echangerPick = (idx, entrant) => {
+      const sorti = picks[idx]
+      picks.splice(idx, 1, entrant)
+      usedLocal.delete(sorti)
+      usedLocal.add(entrant)
+      return sorti
+    }
+    const candidatLibre = (pred) => {
+      const dansOrdre = (src) => (src || []).find((n) => pred(n) && !usedLocal.has(n) && !absents.has(n) && !typedNums.includes(n))
+      if (poolSet) {
+        const depuisPool = dansOrdre([...poolSet])
+        if (depuisPool != null) return depuisPool
+      }
+      return dansOrdre((ordre || []).map((c) => c.num))
+    }
+    const dernierIdx = (pred) => {
+      for (let i = picks.length - 1; i >= 0; i--) {
+        const n = picks[i]
+        if (!typedNums.includes(n) && !estGagnantImpose(n) && pred(n)) return i
+      }
+      return -1
+    }
+    if (ligne.cible >= 8 && picks.length === need) {
+      let cz = compteZone([...typedNums, ...picks])
+      while (cz.bas > basAbs) {
+        const idx = dernierIdx((n) => slotByNum[n] != null && slotByNum[n] <= 8)
+        const entrant = idx >= 0 ? candidatLibre((n) => slotByNum[n] != null && slotByNum[n] >= 9) : null
+        if (idx < 0 || entrant == null) break
+        echangerPick(idx, entrant)
+        cz = compteZone([...typedNums, ...picks])
+      }
+      while (cz.haut > hautAbs) {
+        const idx = dernierIdx((n) => slotByNum[n] != null && slotByNum[n] >= 9)
+        const entrant = idx >= 0 ? candidatLibre((n) => slotByNum[n] != null && slotByNum[n] <= 8) : null
+        if (idx < 0 || entrant == null) break
+        echangerPick(idx, entrant)
+        cz = compteZone([...typedNums, ...picks])
+      }
+      if (hautAbs >= 4 && cz.p13 === 0 && cz.haut > 0) {
+        const idx = dernierIdx((n) => slotByNum[n] != null && slotByNum[n] >= 9)
+        const entrant = idx >= 0 ? candidatLibre((n) => slotByNum[n] != null && slotByNum[n] >= 13) : null
+        if (idx >= 0 && entrant != null) echangerPick(idx, entrant)
+      }
+    }
+    if (ligne.cible === 5 && picks.length === need) {
+      let cz = compteZone([...typedNums, ...picks])
+      while (cz.haut === 0) {
+        const idx = dernierIdx((n) => slotByNum[n] == null || slotByNum[n] < 9)
+        const entrant = idx >= 0 ? candidatLibre((n) => slotByNum[n] != null && slotByNum[n] >= 9) : null
+        if (idx < 0 || entrant == null) break
+        echangerPick(idx, entrant)
+        cz = compteZone([...typedNums, ...picks])
+      }
+      while (cz.haut > 3) {
+        const idx = dernierIdx((n) => slotByNum[n] != null && slotByNum[n] >= 9)
+        const entrant = idx >= 0 ? candidatLibre((n) => slotByNum[n] != null && slotByNum[n] < 9) : null
+        if (idx < 0 || entrant == null) break
+        echangerPick(idx, entrant)
+        cz = compteZone([...typedNums, ...picks])
+      }
+    }
+
     let key = makeKey(typedNums, picks)
     let tries = 0
     while (usedKeys.has(key) && tries < ordre.length * 3) {
@@ -1031,6 +1152,31 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
       key = makeKey(typedNums, picks)
     }
 
+    /* ⭐ 15/12/2026 — GARANTIE FINALE anti-doublon (audit externe) : si la
+     * boucle n'a produit aucune clé nouvelle, forcer l'échange du dernier
+     * pick contre le premier numéro libre qui change la clé (pool d'abord,
+     * puis tout numéro libre). Plus de ticket dupliqué accepté en silence
+     * tant qu'un échange existe. */
+    if (usedKeys.has(key) && picks.length > 0) {
+      const triesOrdre = poolSet
+        ? [...poolSet, ...(ordre || []).map((c) => c.num)]
+        : (ordre || []).map((c) => c.num)
+      for (const cand of triesOrdre) {
+        if (usedLocal.has(cand) || absents.has(cand) || typedNums.includes(cand)) continue
+        const idxDernier = picks.length - 1
+        const sorti = picks[idxDernier]
+        picks[idxDernier] = cand
+        const nk = makeKey(typedNums, picks)
+        if (!usedKeys.has(nk)) {
+          usedLocal.delete(sorti)
+          usedLocal.add(cand)
+          key = nk
+          break
+        }
+        picks[idxDernier] = sorti
+      }
+    }
+
     if (key) usedKeys.add(key)
     /* ⭐ 13/12/2026 — L'ORDRE DE LA COMBINAISON EST CELUI DES PLACES.
      * Le propriétaire : « l'ordre des P dans chaque combinaison est très
@@ -1062,10 +1208,11 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
 }
 
 /** Stats par position (slot): 1er/2e/3e + top5 + nombre d'apparitions du slot. */
-export function statsParPosition(db, departs, dateMax = null) {
+export function statsParPosition(db, departs, dateMax = null, dateCourse = null) {
+  const dateMaxEff = dateMax ?? dateCourse
   const res = {}
   for (const [k, e] of Object.entries(db || {})) {
-    if (dateMax && k >= dateMax) continue
+    if (dateMaxEff && k >= dateMaxEff) continue
     if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
     if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
     const slots = attributionSlots(e.synthese, e.runners)
@@ -1094,13 +1241,14 @@ export function statsParPosition(db, departs, dateMax = null) {
   return res
 }
 
-export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null }) {
+export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null }) {
+  const dateMaxEff = dateMax ?? dateCourse
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
     for (const [k, e] of Object.entries(db || {})) {
-      if (dateMax && k >= dateMax) continue
+      if (dateMaxEff && k >= dateMaxEff) continue
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
@@ -1132,7 +1280,7 @@ export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, de
     return { num: c.num, slot: c.slot, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen, win: st.win, top3: st.top3, top5: st.top5 }
   })
 
-  // Délaissés = les plus faibles par présence TOP5 dans le contexte (archive + hippodrome), suggestion seulement.
+  // Délaissés = les plus faibles par présence TOP5 dans le contexte (discipline seule, §18.7), suggestion seulement.
   const pick = (min, max, n) => list
     .filter((x) => x.slot >= min && x.slot <= max)
     .slice()
@@ -1142,7 +1290,8 @@ export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, de
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null }) {
+export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null }) {
+  const dateMaxEff = dateMax ?? dateCourse
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   if (!Array.isArray(ordre) || !ordre.length) return null
@@ -1150,7 +1299,7 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
     for (const [k, e] of Object.entries(db || {})) {
-      if (dateMax && k >= dateMax) continue
+      if (dateMaxEff && k >= dateMaxEff) continue
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
@@ -1210,9 +1359,13 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
    * dans 93,7 % des courses quand le sélecteur change, V7).
    * Replis ≥3 puis tous slots si le champ n'a pas de slot ≥9.
    * Mesure du coût : tools/exp-gagnant-disc.mjs (V5 ≥8, V6/V7 ≥9). */
+  /* ⚠ Comportement explicite (audit 15/12) : si AUCUN autre numéro n'existe
+   * (peloton dégénéré), g2 reste `undefined` — jamais égalé à g1. La page
+   * l'affiche vide, le moteur l'ignore (graines), le trio se complète par
+   * le repli existant. Avant : `?? g1` masquait ce cas en doublon. */
   const g2 = ([...scored].filter(x=>x.slot>=9 && x.num!==g1).sort(byT5)[0]
     || [...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0]
-    || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num ?? g1
+    || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num
 
   const g1o = scored.find(x=>x.num===g1) || [...scored].sort(byT5)[0]
   const g2o = scored.find(x=>x.num===g2) || [...scored].filter(x=>x.num!==g1o?.num).sort(byT5)[0]

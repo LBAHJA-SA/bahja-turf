@@ -18,7 +18,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { genererMoteur, attributionSlots, choisirPredictions } from '../frontend/GENERATEUR/moteur.js'
+import { genererMoteur, attributionSlots, choisirPredictions, weekOfMonth } from '../frontend/GENERATEUR/moteur.js'
 import { normDiscipline } from '../frontend/GENERATEUR/synthese.js'
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -81,6 +81,7 @@ const IDS = ['n1', 'n2', 'n3', 'n4', 'n5']
 
 const VARIANTES = [
   { cle: 'avant', txt: 'avant (combos libres)', minBase: 0, force: 0, baseExtraP13: 1 },
+  { cle: 'semaine', txt: 'avant + filtre semaine', minBase: 0, force: 0, baseExtraP13: 1, semaine: 1 },
   { cle: 'min3', txt: 'NEW ≥3 du pool', minBase: 3, force: 1, baseExtraP13: 1 },
   { cle: 'min3nf', txt: '≥3 sans forçage gagnants', minBase: 3, force: 0, baseExtraP13: 1 },
   { cle: 'min4', txt: '≥4 du pool', minBase: 4, force: 1, baseExtraP13: 1 },
@@ -99,6 +100,7 @@ async function jouer(date, e, v) {
     milieu: 1, milieuTrio: 1, quotaP9: 1, cotes: cotesDe(date),
     gagnants: [pred?.gagnant1, pred?.gagnant2],
     combosMinBase: v.minBase, gagnantsDansBase: v.force, baseExtraP13: v.baseExtraP13,
+    semaine: v.semaine ? weekOfMonth(date) : null, dateCourse: date,
   })
   const sl = {}
   for (const c of ordre) sl[c.num] = c.slot
