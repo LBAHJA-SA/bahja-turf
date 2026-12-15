@@ -241,7 +241,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 0.5, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -719,6 +719,9 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
        * `'fusion'` : chaque zone est triée par rang(cote) + `marcheAlpha` ×
        * rang(pool) — le pool étant filtré par la DISCIPLINE choisie, changer
        * de discipline change alors la BASE 1 (voir ci-dessous).
+       * ⭐ 15/12/2026 — α par défaut passé de 1 à 0,5 (mesuré, 1068 courses,
+       * exp-combos-base) : couverture BASE 4+ 47,0 → 48,6 %, 5/5 10,2 → 11,0 %,
+       * union 72,4 → 71,5 %. Le marché pèse un peu plus dans le choix des 9.
        * Cote manquante dans une zone → on garde le choix de production.
        *
        * ⭐ 13/12/2026 — BUG CORRIGÉ : avec `'tout'`, la BASE 1 ne changeait
