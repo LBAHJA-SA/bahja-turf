@@ -872,6 +872,10 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           if (!Number.isFinite(n) || n <= 0) continue
           if (indexCombo >= limites[si]) continue
           if (typedNums.includes(n) || usedLocal.has(n) || absents.has(n)) continue
+          /* ⭐ 15/12/2026 — garde anti-doublon : si gagnants[1] === gagnants[0]
+           * (repli de choisirPredictions sur petit peloton), le numéro ne
+           * doit pas entrer deux fois dans les picks. */
+          if (seeds.includes(n)) continue
           /* Combinaisons depuis la BASE : un gagnant hors du pool n'entre
            * pas (ils sont forcés dans la BASE plus haut, donc dans le pool) */
           if (!autoriseCombo(n)) continue

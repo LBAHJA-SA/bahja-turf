@@ -89,6 +89,20 @@ export default function GenerateurBahjaTurf() {
   const [cotes, setCotes] = useState(null)
   const [cotesDate, setCotesDate] = useState(null)
 
+  /* ⭐ 15/12/2026 — CHANGEMENT DE DATE = PAGE VIERGE (audit externe).
+   * Avant : nums/gen/ignores/maquetteNote de l'ancienne course SURVIVAIENT
+   * au changement de date — des numéros tapés ou des résultats générés
+   * pour un autre hippodrome restaient affichés sans signal. Maintenant
+   * tout l'état de génération est lié à la date et repart à zéro. */
+  const changerDate = (v) => {
+    setDate(v)
+    setNums({ b1: ['', '', '', '', ''], n1: [], n2: [], n3: [], n4: [], n5: [] })
+    setGen({})
+    setGenBusy(false)
+    setIgnores(new Set())
+    setMaquetteNote('')
+  }
+
   useEffect(() => {
     let vivant = true
     setChargement(true)
@@ -114,14 +128,23 @@ export default function GenerateurBahjaTurf() {
        *   الصحافة (لا كوجود في الأرشيف إلا بعد نهاية السباق). */
       const runnersArch = arch?.runners || []
       let runners = runnersArch
+      /* ⭐ 15/12/2026 — les EXCLUS (status === false chez casacourses :
+       * non-partants/rayés) ne doivent JAMAIS entrer dans l'ordre, même
+       * s'ils figurent dans la synthèse de presse (audit externe : la
+       * liste `exclus` était extraite mais jamais consommée). */
+      let exclusLive = new Set()
       if (!runners.length) {
         const live = await chargerParticipants(date, base.synthese).catch(() => null)
-        if (live?.runners?.length) runners = live.runners
+        if (live?.runners?.length) {
+          runners = live.runners
+          exclusLive = new Set(live.exclus || [])
+        }
       }
+      const cites = base.synthese.filter((n) => Number.isFinite(n) && !exclusLive.has(n))
       const ordre = [
-        ...base.synthese.map((num) => ({ num, presse: true })),
-        ...runners.filter((n) => !base.synthese.includes(n)).sort((a, b) => a - b).map((num) => ({ num, presse: false })),
-      ]
+        ...cites.map((num) => ({ num, presse: true })),
+        ...runners.filter((n) => Number.isFinite(n) && !exclusLive.has(n) && !cites.includes(n)).sort((a, b) => a - b).map((num) => ({ num, presse: false })),
+      ].filter((c, i, a) => a.findIndex((x) => x.num === c.num) === i)
       setData({ ordre, source: base.source, discipline: arch?.discipline || null })
     })()
       .catch(() => { if (vivant) setErreur(TXT_VIDE) })
@@ -191,8 +214,14 @@ export default function GenerateurBahjaTurf() {
             }
           } catch { /* pas de cache */ }
         }
-        setCotes(cotesJour || null)
-        setCotesDate(date)
+        /* ⭐ 15/12/2026 — la date du marché n'est enregistrée QU'EN CAS DE
+         * SUCCÈS (audit externe) : avant, un échec de chargement marquait
+         * la date comme « servie » et GENERER ne réessayait plus jamais
+         * pour cette date, même après retour du réseau. */
+        if (cotesJour) {
+          setCotes(cotesJour)
+          setCotesDate(date)
+        }
       }
       /* ⭐ 13/12/2026 — LE GAGNANT PILOTE LES COMBINAISONS.
        * Le propriétaire : « LE GAGNANT a choisi 18 et 10 ; le générateur doit
@@ -202,7 +231,9 @@ export default function GenerateurBahjaTurf() {
       const pred = (data?.ordre?.length && db)
         ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist })
         : null
-      const gagnants = [pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n))
+      /* ⭐ dédoublonnés (15/12) : si choisirPredictions retombe sur g1 pour
+       * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
+      const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants })
       setGen(out)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
@@ -335,7 +366,7 @@ export default function GenerateurBahjaTurf() {
                   type="date"
                   className="gen-date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => changerDate(e.target.value)}
                   style={{
                     colorScheme: 'dark', background: 'rgba(255,215,0,.05)', color: '#ffe97a',
                     border: '1px solid rgba(218,165,32,.45)', borderRadius: 10, padding: '6px 10px', fontSize: 13,
