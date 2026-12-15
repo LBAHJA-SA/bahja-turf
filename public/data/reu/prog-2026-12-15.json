@@ -2,6 +2,132 @@
  "date": "2026-12-15",
  "reunions": [
   {
+   "hippodrome": "VINCENNES",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX DES IRIS",
+     "heure": "14:12",
+     "distance": 2100,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": "3-2-7-4-5-9-6-1-10-8"
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX DE SAINT-MALO",
+     "heure": "14:49",
+     "distance": 2100,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": "6-7-2-13-11-9-3-10-8-14-5"
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX DE COLLIOURE",
+     "heure": "15:22",
+     "distance": 2700,
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": "8-7-5-13-2-3-12-11-4"
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX DE BAZAS",
+     "heure": "15:57",
+     "distance": 2850,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX DE VILLEROY",
+     "heure": "16:32",
+     "distance": 2700,
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX D'ANDERNOS-LES-BAINS",
+     "heure": "17:08",
+     "distance": 2100,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX DE LUSSAC",
+     "heure": "17:45",
+     "distance": 2175,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-15",
+     "reunion": "R4",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX DE QUISSAC",
+     "heure": "18:20",
+     "distance": 2175,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "PAU",
    "pays": "FR",
    "courses": [
@@ -93,7 +219,7 @@
      "partants": 17,
      "hippodrome": "PAU",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-4-7-6-15-16-12-10-11-5"
     },
     {
      "date": "2026-12-15",
@@ -122,132 +248,6 @@
      "dist": null,
      "partants": 16,
      "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
-   "hippodrome": "VINCENNES",
-   "pays": "FR",
-   "courses": [
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C1",
-     "pays": "FR",
-     "nom": "PRIX DES IRIS",
-     "heure": "14:12",
-     "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "3-2-7-4-5-9-6-1-10-8"
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C2",
-     "pays": "FR",
-     "nom": "PRIX DE SAINT-MALO",
-     "heure": "14:49",
-     "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "6-7-2-13-11-9-3-10-8-14-5"
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C3",
-     "pays": "FR",
-     "nom": "PRIX DE COLLIOURE",
-     "heure": "15:22",
-     "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "8-7-5-13-2-3-12"
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C4",
-     "pays": "FR",
-     "nom": "PRIX DE BAZAS",
-     "heure": "15:57",
-     "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C5",
-     "pays": "FR",
-     "nom": "PRIX DE VILLEROY",
-     "heure": "16:32",
-     "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C6",
-     "pays": "FR",
-     "nom": "PRIX D'ANDERNOS-LES-BAINS",
-     "heure": "17:08",
-     "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C7",
-     "pays": "FR",
-     "nom": "PRIX DE LUSSAC",
-     "heure": "17:45",
-     "distance": 2175,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-15",
-     "reunion": "R4",
-     "code": "C8",
-     "pays": "FR",
-     "nom": "PRIX DE QUISSAC",
-     "heure": "18:20",
-     "distance": 2175,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
      "source": "Equidia",
      "arrivee": null
     }
@@ -754,12 +754,12 @@
      "nom": "GRAND PRIX DE NOEL",
      "heure": "13:29",
      "distance": 2550,
-     "type": "ATTELE",
-     "dist": 2550,
+     "type": "Attelé",
+     "dist": null,
      "partants": 12,
      "hippodrome": "LE BOUSCAT",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "7-1-2-4-6-9-5-8-12-11"
     },
     {
      "date": "2026-12-15",
@@ -794,5 +794,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-15T14:32:34.676Z"
+ "collecteLe": "2026-12-15T14:58:59.264Z"
 }
