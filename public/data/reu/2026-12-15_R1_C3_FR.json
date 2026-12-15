@@ -374,7 +374,7 @@
    "sexe": "H",
    "age": 9,
    "couleur": "",
-   "proprietaire": "ECURIE RACING PARTNERS",
+   "proprietaire": "ECURIE RACING PARTNERS SA",
    "cote": 18,
    "coteRef": 18,
    "depart": null,
@@ -400,6 +400,6 @@
   10,
   2
  ],
- "collecteLe": "2026-12-15T13:32:36.615Z",
+ "collecteLe": "2026-12-15T14:30:53.529Z",
  "collecteApresCourse": true
 }

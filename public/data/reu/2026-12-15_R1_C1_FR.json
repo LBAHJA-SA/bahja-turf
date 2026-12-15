@@ -144,7 +144,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "HARAS DE SAINT-VOIR",
+   "proprietaire": "HARAS ST VOIR/EC DELAUNAY",
    "cote": 35,
    "coteRef": 35,
    "depart": null,
@@ -190,7 +190,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "HARAS DE SAINT-VOIR",
+   "proprietaire": "HARAS ST VOIR/EC DELAUNAY",
    "cote": 56,
    "coteRef": 56,
    "depart": null,
@@ -306,6 +306,6 @@
   5,
   10
  ],
- "collecteLe": "2026-12-15T13:32:32.429Z",
+ "collecteLe": "2026-12-15T14:30:49.121Z",
  "collecteApresCourse": true
 }
