@@ -383,7 +383,7 @@
    "dernierPassage": "6s7sTs1s(25)3s7s1s3s5s",
    "gains": 62255,
    "musique": "6s7sTs1s(25)3s7s1s3s5s",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 14,
@@ -406,7 +406,7 @@
    "dernierPassage": "Ah(25)8s4s2s4s(24)7hAs6s",
    "gains": 139115,
    "musique": "Ah(25)8s4s2s4s(24)7hAs6s",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -419,8 +419,10 @@
   12,
   10,
   11,
-  5
+  5,
+  8,
+  14
  ],
- "collecteLe": "2026-12-15T14:57:07.484Z",
+ "collecteLe": "2026-12-15T20:33:12.411Z",
  "collecteApresCourse": true
 }

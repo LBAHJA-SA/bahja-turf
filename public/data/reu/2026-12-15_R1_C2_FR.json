@@ -29,7 +29,7 @@
    "sexe": "H",
    "age": 9,
    "couleur": "",
-   "proprietaire": "ECURIE PATRICK JOUBERT",
+   "proprietaire": "ECURIE P.JOUBERT/ECURIE COUDERC",
    "cote": 3,
    "coteRef": 3,
    "depart": null,
@@ -187,6 +187,6 @@
   2,
   7
  ],
- "collecteLe": "2026-12-15T14:30:51.170Z",
+ "collecteLe": "2026-12-15T20:32:24.772Z",
  "collecteApresCourse": true
 }
