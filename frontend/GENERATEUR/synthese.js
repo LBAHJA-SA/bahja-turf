@@ -32,6 +32,21 @@ export function dateCorrespondALaDate(datePage, demandee) {
   if (!demandee) return false
   // Date illisible : on refuse. Le site peut avoir deja bascule sur le lendemain.
   if (!datePage) return false
+  /* ⭐ 15/12/2026 — COMPARAISON COMPLÈTE (audit externe) : quand les deux
+   * dates portent l'année, on compare le jour, le mois ET l'année (avant :
+   * JJ-MM seulement — un même jour/mois d'une autre année « correspondait »).
+   * Repli JJ-MM si l'année est absente d'un côté. */
+  const pleine = (t) => {
+    const s = String(t || '').trim()
+    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/)
+    if (iso) return iso[3] + '-' + iso[2] + '-' + iso[1]
+    const fr = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/)
+    if (fr) return fr[1].padStart(2, '0') + '-' + fr[2].padStart(2, '0') + '-' + fr[3]
+    return ''
+  }
+  const a = pleine(datePage)
+  const b = pleine(demandee)
+  if (a && b) return a === b
   return enJJMM(datePage) === enJJMM(demandee)
 }
 
@@ -66,7 +81,7 @@ function dateDansPage(html) {
 export function parseRecap(html) {
   const i = String(html).toUpperCase().indexOf('RECAPITULATIVE')
   if (i < 0) return null
-  const seg = String(html).slice(i, i + 9000)
+  const seg = String(html).slice(i, i + 20000)
   const brutes = []
   for (const m of seg.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cellules = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)]
@@ -81,9 +96,20 @@ export function parseRecap(html) {
     if (brutes.length >= 20) break
   }
   if (!brutes.length) return null
-  const avecPos = brutes.filter((x) => x.position != null)
-  const trie = avecPos.length >= 2 && avecPos.length >= brutes.length - 1
-  const rows = (trie ? avecPos.sort((a, b) => a.position - b.position) : brutes)
+  /* ⭐ 15/12/2026 — VALIDATION STRICTE (audit externe) : numéros entiers
+   * valides et sans doublon ; positions presse COMPLÈTES (1..n, toutes
+   * présentes) ou rien — plus de repli silencieux sur l'ordre des lignes
+   * quand les positions sont partielles/absentes. Tableau incomplet
+   * (< 8 lignes) refusé aussi. En cas de refus, fetchRecap lève une erreur
+   * et la page bascule sur l'archive (source ②) : rien n'est inventé. */
+  if (brutes.length < 8) return null
+  const numsBruts = brutes.map((x) => x.num)
+  if (numsBruts.some((n) => !Number.isInteger(n) || n < 1 || n > 99)) return null
+  if (new Set(numsBruts).size !== numsBruts.length) return null
+  if (brutes.some((x) => x.position == null)) return null
+  const positionsTriees = brutes.map((x) => x.position).sort((a, b) => a - b)
+  if (!positionsTriees.every((p, idx) => p === idx + 1)) return null
+  const rows = brutes.slice().sort((a, b) => a.position - b.position)
     .map((x) => ({ num: x.num, fois: x.fois }))
   const am = String(html).match(/R[ée]sultat\s+QUINTE[^:]*:\s*([\d\s\-–]{5,40})/i)
   return {
@@ -133,11 +159,16 @@ export function normDiscipline(d) {
 let CACHE_DISCIPLINES = null
 async function chargerDisciplines() {
   if (CACHE_DISCIPLINES) return CACHE_DISCIPLINES
+  /* ⭐ 15/12/2026 — un ÉCHEC de chargement ne se met JAMAIS en cache
+   * (audit externe) : avant, un {} transitoire restait « la carte » pour
+   * toute la vie de la page. Maintenant seul un chargement réussi est
+   * caché ; l'échec rend {} pour cet appel et sera retenté au prochain. */
   try {
     const r = await fetch('/data/disciplines.json', { headers: { Accept: 'application/json' } })
-    CACHE_DISCIPLINES = r.ok ? await r.json() : {}
-  } catch { CACHE_DISCIPLINES = {} }
-  return CACHE_DISCIPLINES
+    if (!r.ok) return {}
+    CACHE_DISCIPLINES = await r.json()
+    return CACHE_DISCIPLINES
+  } catch { return {} }
 }
 
 export async function fetchArchiveDb() {

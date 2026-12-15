@@ -86,10 +86,17 @@ function memeDistance(a, b, tol = 200) {
 /** Patterns P (quinté) depuis l'archive.
  *  Contexte (fallback): hippodrome+discipline+distance -> hippodrome+discipline -> discipline+distance -> discipline -> tout.
  *  Classement: présence TOP5 (slots les plus présents dans les quintés du contexte). */
-export function patternsFromArchive(db, discipline, week, courses, hippodrome = null, distance = null) {
+export function patternsFromArchive(db, discipline, week, courses, hippodrome = null, distance = null, dateMax = null) {
   const build = (onlyDisc, onlyHippo, onlyDist) => {
     const items = []
     for (const [k, e] of Object.entries(db || {})) {
+      /* ⭐ 15/12/2026 — GARDE ANTI-FUITE TEMPORELLE (audit externe) : avec
+       * `dateMax`, seules les courses STRICTEMENT antérieures sont lues.
+       * La page ne le passe pas (son archive ne contient que le passé) ;
+       * les outils de mesure passent déjà des bases tronquées — ceinture
+       * et bretelles pour que le moteur garantisse lui-même l'absence de
+       * fuite, au lieu de dépendre de l'appelant. */
+      if (dateMax && k >= dateMax) continue
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 5) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') {
@@ -104,12 +111,33 @@ export function patternsFromArchive(db, discipline, week, courses, hippodrome = 
       const key = comboS.slice().sort((a, b) => a - b).join('-')
       items.push({ slots: comboS, key, date: k })
     }
-    const seen = new Set()
-    const dedup = items.filter((p) => (seen.has(p.key) ? false : (seen.add(p.key), true)))
+    /* ⭐ 15/12/2026 — FRÉQUENCES SUR TOUTES LES OCCURRENCES (audit externe).
+     * Avant : `top5Freq` était compté sur la liste DÉDUPLIQUÉE — un pattern
+     * vu trois fois pesait comme vu une fois, et deux arrivées de même
+     * ensemble mais d'ordre différent fusionnaient en une seule clé.
+     * Maintenant : fréquences de présence ET matrice case×place comptées
+     * sur CHAQUE course archivée (chaque occurrence, dans son ordre
+     * d'arrivée) ; seules les candidates de balayage restent dédupliquées
+     * (occurrence la plus récente de chaque ensemble), classées par ces
+     * fréquences réelles. La matrice voyage sur le tableau retourné
+     * (`dedup.placeFreq`) pour que `genererMoteur` l'utilise telle quelle. */
     const top5Freq = {}
-    for (const p of dedup) for (const s of p.slots) top5Freq[s] = (top5Freq[s] || 0) + 1
+    const placeFreqAll = {}
+    for (const p of items) {
+      for (let j = 0; j < p.slots.length; j++) {
+        const s = p.slots[j]
+        top5Freq[s] = (top5Freq[s] || 0) + 1
+        const t = placeFreqAll[s] || (placeFreqAll[s] = [0, 0, 0, 0, 0])
+        if (j < 5) t[j]++
+      }
+    }
+    const seen = new Set()
+    const parDateDesc = items.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    const dedup = parDateDesc.filter((p) => (seen.has(p.key) ? false : (seen.add(p.key), true)))
     const score = (p) => p.slots.reduce((sum, s) => sum + (top5Freq[s] || 0), 0)
     dedup.sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)))
+    dedup.placeFreq = placeFreqAll
+    dedup.top5Freq = top5Freq
     return dedup
   }
 
@@ -203,7 +231,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1 }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 1, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -232,11 +260,16 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
    * prend donc la discipline. Les autres valeurs reproduisent les variantes
    * comparées, pour que les outils restent rejouables. */
   let patterns
-  if (pool === 'global') patterns = patternsFromArchive(db, null, null, departs, null, null)
-  else if (pool === 'hippodrome') patterns = patternsFromArchive(db, null, null, departs, hippodrome || null, null)
-  else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null)
-  else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, null, departs, null, distance ?? null)
-  else patterns = patternsFromArchive(db, disc, null, departs, null, null)
+  if (pool === 'global') patterns = patternsFromArchive(db, null, null, departs, null, null, dateMax)
+  else if (pool === 'hippodrome') patterns = patternsFromArchive(db, null, null, departs, hippodrome || null, null, dateMax)
+  else if (pool === 'discHip') patterns = patternsFromArchive(db, disc, null, departs, hippodrome || null, distance ?? null, dateMax)
+  else if (pool === 'discDist') patterns = patternsFromArchive(db, disc, null, departs, null, distance ?? null, dateMax)
+  else patterns = patternsFromArchive(db, disc, null, departs, null, null, dateMax)
+  /* Fréquences réelles (toutes occurrences) attachées par
+   * patternsFromArchive — capturées AVANT le réordonnancement « milieu »
+   * qui reconstruit le tableau des patterns. */
+  const poolPlaceFreq = patterns.placeFreq || null
+  const poolTop5Freq = patterns.top5Freq || null
 
   /* ⭐ 10/12/2026 — LA 5ᵉ COMBINAISON SERT À COUVRIR LE MILIEU DU CARNET.
    *
@@ -291,8 +324,8 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   const k = Number(milieu) || 0
   const bonusTrio = Number(milieuTrio) || 0
   if (k > 0 && patterns.length >= 7) {
-    const freq = {}
-    for (const p of patterns) for (const s of p.slots) freq[s] = (freq[s] || 0) + 1
+    const freq = poolTop5Freq || {}
+    if (!poolTop5Freq) for (const p of patterns) for (const s of p.slots) freq[s] = (freq[s] || 0) + 1
     const debut = Math.max(2, 7 - k)
     const garde = patterns.slice(0, debut)
     const couverts = new Set()
@@ -331,13 +364,18 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
    * sans requête supplémentaire. Elle sert à ordonner chaque combinaison
    * (voir ordonnerParPlaces) — la part de P10+ monte avec la place :
    * 1er 14,3 % · 2e 19,0 % · 3e 24,2 % · 4e 27,6 % · 5e 31,0 %. */
-  const placeFreq = {}
-  for (const p of patterns) {
-    for (let j = 0; j < 5 && j < p.slots.length; j++) {
-      const s = p.slots[j]
-      if (s == null) continue
-      const t = placeFreq[s] || (placeFreq[s] = [0, 0, 0, 0, 0])
-      t[j]++
+  /* Matrice réelle (toutes occurrences, attachée par patternsFromArchive)
+   * de préférence ; repli sur le calcul depuis les patterns dédupliqués
+   * si l'appelant a fourni ses propres patterns. */
+  const placeFreq = poolPlaceFreq || {}
+  if (!poolPlaceFreq) {
+    for (const p of patterns) {
+      for (let j = 0; j < 5 && j < p.slots.length; j++) {
+        const s = p.slots[j]
+        if (s == null) continue
+        const t = placeFreq[s] || (placeFreq[s] = [0, 0, 0, 0, 0])
+        t[j]++
+      }
     }
   }
   const ordrePlacesOn = Number(ordrePlaces) || 0
@@ -754,7 +792,12 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           if (s != null && s >= 9 && !nouveauxBas.includes(n) && !nouveauxHauts.includes(n)) nouveauxHauts.push(n)
         }
         const next = [...typedNums, ...nouveauxBas, ...nouveauxHauts]
-        if (next.length === need && new Set(next).size === need) {
+        /* ⭐ 15/12/2026 — BUG CORRIGÉ (audit externe) : `need` = restants à
+         * compléter (cible − tapés), mais `next` contient AUSSI les tapés :
+         * le test old `next.length === need` échouait dès qu'un numéro était
+         * tapé à la main, et le choix marché/fusion était silencieusement
+         * abandonné. Le total visé est `ligne.cible`. */
+        if (next.length === ligne.cible && new Set(next).size === ligne.cible) {
           picks.length = 0
           picks.push(...next)
         }
@@ -935,14 +978,26 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     while (usedKeys.has(key) && tries < ordre.length * 3) {
       tries++
       // retire le dernier pick et cherche une alternative
-      if (picks.length > 0) picks.pop()
+      /* ⭐ 15/12/2026 — SYNCHRONISATION (audit externe) : le numéro retiré
+       * sort aussi de `usedLocal` et des compteurs de plafonds, sinon
+       * l'état interne diverge de `picks` (numéro bloqué à tort, compteurs
+       * gonflés). Le remplacement ci-dessous re-applique en plus les
+       * plafonds via dansLePlafond (avant : ignorés dans cette boucle). */
+      if (picks.length > 0) {
+        const sorti = picks[picks.length - 1]
+        picks.pop()
+        usedLocal.delete(sorti)
+        const ss = slotByNum[sorti]
+        if (ss != null && ss <= 4 && nbP1P4 > 0) nbP1P4--
+        else if (ss != null && ss <= 8 && nbP5P8 > 0) nbP5P8--
+      }
       let guard = 0
       while (picks.length < need && guard < ordre.length * 2) {
         const c = ordre[(fptr + guard) % ordre.length]
         guard++
         const n = c.num
         if (usedLocal.has(n) || absents.has(n) || picks.includes(n)) continue
-        if (!autoriseCombo(n)) continue
+        if (!autoriseCombo(n) || !dansLePlafond(n)) continue
         // test si ce choix donne une cl? nouvelle
         const test = [...picks, n]
         const testKey = makeKey(typedNums, test)
@@ -1003,9 +1058,10 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
 }
 
 /** Stats par position (slot): 1er/2e/3e + top5 + nombre d'apparitions du slot. */
-export function statsParPosition(db, departs) {
+export function statsParPosition(db, departs, dateMax = null) {
   const res = {}
-  for (const e of Object.values(db || {})) {
+  for (const [k, e] of Object.entries(db || {})) {
+    if (dateMax && k >= dateMax) continue
     if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
     if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
     const slots = attributionSlots(e.synthese, e.runners)
@@ -1034,12 +1090,13 @@ export function statsParPosition(db, departs) {
   return res
 }
 
-export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance }) {
+export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null }) {
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
-    for (const e of Object.values(db || {})) {
+    for (const [k, e] of Object.entries(db || {})) {
+      if (dateMax && k >= dateMax) continue
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
@@ -1081,14 +1138,15 @@ export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, de
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance }) {
+export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null }) {
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
   if (!Array.isArray(ordre) || !ordre.length) return null
 
   const collect = (onlyDisc, onlyHippo, onlyDist) => {
     const out = []
-    for (const e of Object.values(db || {})) {
+    for (const [k, e] of Object.entries(db || {})) {
+      if (dateMax && k >= dateMax) continue
       if (!e || !Array.isArray(e.arrivee) || e.arrivee.length < 3) continue
       if (!Array.isArray(e.synthese) || !Array.isArray(e.runners)) continue
       if (onlyDisc === 'AUTOSTART') { if (!estCourseAutostart(e, departs)) continue }
