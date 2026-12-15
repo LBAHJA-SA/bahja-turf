@@ -107,7 +107,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-15T12:36:28.142Z"
+    "collecte": "2026-12-15T13:35:10.667Z"
   },
   "2026-12-15": {
     "date": "2026-12-15",
@@ -155,7 +155,13 @@
     "hippodrome": "PAU",
     "distance": 4000,
     "courseId": "2026-12-15_R1_C3",
-    "arrivee": null,
+    "arrivee": [
+      6,
+      3,
+      4,
+      9,
+      15
+    ],
     "ticket": [
       9,
       2,
@@ -203,8 +209,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": null,
-    "collecte": "2026-12-15T12:33:41.072Z",
+    "cloture": "2026-12-15T13:35:07.643Z",
+    "collecte": "2026-12-15T13:32:16.559Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-14T17:59:32.529Z",
     "ticketMatin": [
@@ -328,7 +334,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-15T12:33:39.942Z",
+    "cloture": "2026-12-15T13:32:14.492Z",
     "collecte": "2026-12-14T08:23:46.994Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-13T16:46:20.906Z",

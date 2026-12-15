@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 6,
    "couleur": "",
-   "proprietaire": "SANGWIN BLOODSTOCK LTD",
+   "proprietaire": "SANGWIN BLOODSTOCK/HARAS ST VOIR",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-15T12:37:01.135Z"
+ "collecteLe": "2026-12-15T13:35:41.117Z"
 }
