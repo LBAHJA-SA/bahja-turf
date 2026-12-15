@@ -1,9 +1,119 @@
 {
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      9,
+      8,
+      4,
+      1,
+      15,
+      14,
+      6,
+      3,
+      2,
+      5,
+      13,
+      12,
+      10,
+      11,
+      16,
+      7
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "nbPartants": 17,
+    "discipline": "Attelé",
+    "hippodrome": "PARIS-VINCENNES",
+    "distance": 2100,
+    "courseId": "2026-12-16_R1_C3",
+    "arrivee": null,
+    "ticket": [
+      9,
+      2,
+      4,
+      6,
+      8,
+      13,
+      14,
+      15
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          9,
+          8,
+          4
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          15,
+          14,
+          6
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          2
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          13
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-12-15T11:50:35.790Z",
+    "ticketMoteur": [
+      9,
+      2,
+      4,
+      6,
+      8,
+      13,
+      14,
+      15
+    ],
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-12-15T11:50:35.790Z"
+  },
   "2026-12-15": {
     "date": "2026-12-15",
     "found": true,
     "placeholder": false,
-    "source": "proprietaire",
+    "source": "pronostics-turf.info",
     "synthese": [
       9,
       8,
@@ -41,7 +151,7 @@
       16
     ],
     "nbPartants": 16,
-    "discipline": "STEEPLE",
+    "discipline": "STEEPLECHASE",
     "hippodrome": "PAU",
     "distance": 4000,
     "courseId": "2026-12-15_R1_C3",
@@ -94,7 +204,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-14T17:59:32.529Z",
+    "collecte": "2026-12-15T11:47:34.813Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-14T17:59:32.529Z",
     "ticketMatin": [
@@ -122,24 +232,24 @@
     "date": "2026-12-14",
     "found": true,
     "placeholder": false,
-    "source": "pronostics-turf.info",
+    "source": "proprietaire",
     "synthese": [
-      9,
-      8,
-      4,
-      1,
-      15,
-      14,
-      6,
       3,
-      2,
+      4,
+      6,
+      1,
       5,
-      13,
-      12,
-      10,
-      11,
+      7,
+      14,
       16,
-      7
+      9,
+      12,
+      11,
+      10,
+      13,
+      2,
+      8,
+      15
     ],
     "runners": [
       1,
@@ -218,8 +328,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-14T17:53:56.175Z",
-    "collecte": "2026-12-14T20:30:11.621Z",
+    "cloture": "2026-12-15T11:47:32.697Z",
+    "collecte": "2026-12-14T08:23:46.994Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-13T16:46:20.906Z",
     "ticketMatin": [
@@ -347,7 +457,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-14T20:30:06.797Z",
+    "cloture": "2026-12-14T08:23:45.103Z",
     "collecte": "2026-12-13T13:31:21.005Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-13T13:31:21.002Z",
