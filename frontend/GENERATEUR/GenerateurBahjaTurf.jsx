@@ -193,9 +193,21 @@ export default function GenerateurBahjaTurf() {
       let cotesJour = cotesDate === date ? cotes : null
       if (!cotesJour) {
         try {
-          const infos = await chargerParticipants(date, data.ordre.map((o) => o.num))
-          const pmu = infos?.pmu
-          const m = pmu ? await chargerCotes(date, pmu.r, pmu.c) : null
+          /* ⭐ 16/12/2026 — coordonnées Equidia depuis l'entrée d'archive
+           * d'abord (courseId {date}_R{r}_C{c}) : évite les deux appels
+           * casacourses de chargerParticipants (programme + détail) à
+           * chaque GENERER — c'était l'essentiel de la lenteur perçue
+           * (le calcul moteur lui-même prend < 100 ms, mesuré).
+           * chargerParticipants ne sert qu'en repli, sans courseId archivé. */
+          let pmuCoords = null
+          const cid = archiveDb?.[date]?.courseId || metaJour?.courseId || db?.[date]?.courseId || ''
+          const mm = String(cid).match(/_R(\d+)_C(\d+)$/)
+          if (mm) pmuCoords = { r: Number(mm[1]), c: Number(mm[2]) }
+          if (!pmuCoords) {
+            const infos = await chargerParticipants(date, data.ordre.map((o) => o.num))
+            pmuCoords = infos?.pmu ? { r: infos.pmu.r, c: infos.pmu.c } : null
+          }
+          const m = pmuCoords ? await chargerCotes(date, pmuCoords.r, pmuCoords.c) : null
           if (m && Object.keys(m).length >= Math.max(8, Math.round(data.ordre.length * 0.8))) cotesJour = m
         } catch { /* pas de marché en direct */ }
         /* repli : le cache publié par le job du jour (public/data/cotes.json) */

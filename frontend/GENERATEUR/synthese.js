@@ -171,7 +171,16 @@ async function chargerDisciplines() {
   } catch { return {} }
 }
 
+/* ⭐ 16/12/2026 — CACHE MÉMOIRE 2 MINUTES (plainte « GENERER très lent ») :
+ * profilage local — le calcul du moteur prend < 100 ms ; la lenteur venait
+ * des re-téléchargements à chaque pression (archive 1,9 Mo en `no-store`).
+ * Le cache évite les re-téléchargements rapprochés ; au-delà de 2 minutes
+ * (ou premier appel), on re-télécharge frais comme avant. */
+let CACHE_DB = null
+let CACHE_DB_LE = 0
 export async function fetchArchiveDb() {
+  const maintenant = Date.now()
+  if (CACHE_DB && maintenant - CACHE_DB_LE < 120000) return CACHE_DB
   try {
     /* `no-store` (09/12/2026) : la page garde l'archive en mémoire au montage.
      * Servie depuis le cache du navigateur, elle peut être ANTÉRIEURE à
@@ -181,9 +190,13 @@ export async function fetchArchiveDb() {
     if (!r.ok) return null
     const db = await r.json()
     const map = await chargerDisciplines()
-    if (!map || !Object.keys(map).length) return db
-    const out = {}
-    for (const [k, e] of Object.entries(db || {})) out[k] = map[k] ? { ...e, discipline: map[k] } : e
+    let out = db
+    if (map && Object.keys(map).length) {
+      out = {}
+      for (const [k, e] of Object.entries(db || {})) out[k] = map[k] ? { ...e, discipline: map[k] } : e
+    }
+    CACHE_DB = out
+    CACHE_DB_LE = Date.now()
     return out
   } catch {
     return null
