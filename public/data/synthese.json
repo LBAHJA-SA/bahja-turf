@@ -102,7 +102,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-16T08:15:24.080Z"
+    "collecte": "2026-12-16T08:55:41.814Z"
   },
   "2026-12-16": {
     "date": "2026-12-16",
@@ -195,7 +195,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-16T08:11:59.041Z",
+    "collecte": "2026-12-16T08:52:24.944Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-15T15:01:24.305Z",
     "ticketMatin": [
@@ -319,7 +319,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-16T08:11:56.478Z",
+    "cloture": "2026-12-16T08:52:22.802Z",
     "collecte": "2026-12-15T14:30:47.190Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-14T17:59:32.529Z",
