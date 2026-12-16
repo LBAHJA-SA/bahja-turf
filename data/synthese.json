@@ -1,9 +1,9 @@
 {
-  "2026-12-16": {
-    "date": "2026-12-16",
+  "2026-12-17": {
+    "date": "2026-12-17",
     "found": true,
     "placeholder": false,
-    "source": "proprietaire",
+    "source": "pronostics-turf.info",
     "synthese": [
       9,
       3,
@@ -18,7 +18,112 @@
       10,
       11,
       1,
-      2
+      0
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "nbPartants": 14,
+    "discipline": "Attelé",
+    "hippodrome": "PARIS-VINCENNES",
+    "distance": 2100,
+    "courseId": "2026-12-17_R1_C1",
+    "arrivee": null,
+    "ticket": [
+      9,
+      3,
+      4,
+      5,
+      7,
+      10,
+      13,
+      14
+    ],
+    "ticketMode": "defaut",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          9,
+          4,
+          3
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          5,
+          14,
+          7
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          13
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          10
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-12-16T07:18:55.786Z",
+    "ticketMoteur": [
+      9,
+      3,
+      4,
+      5,
+      7,
+      10,
+      13,
+      14
+    ],
+    "cloture": null,
+    "scores": null,
+    "collecte": "2026-12-16T07:18:55.786Z"
+  },
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "found": true,
+    "placeholder": false,
+    "source": "pronostics-turf.info",
+    "synthese": [
+      9,
+      3,
+      4,
+      12,
+      5,
+      14,
+      7,
+      13,
+      6,
+      8,
+      10,
+      11,
+      1,
+      0
     ],
     "runners": [
       1,
@@ -90,7 +195,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-15T15:01:24.305Z",
+    "collecte": "2026-12-16T07:15:42.287Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-15T15:01:24.305Z",
     "ticketMatin": [
@@ -214,7 +319,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-15T14:33:46.119Z",
+    "cloture": "2026-12-16T07:15:39.728Z",
     "collecte": "2026-12-15T14:30:47.190Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-14T17:59:32.529Z",
