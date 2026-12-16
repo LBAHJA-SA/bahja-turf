@@ -2,153 +2,6 @@
  "date": "2026-12-16",
  "reunions": [
   {
-   "hippodrome": "VALPARAISO",
-   "pays": "CL",
-   "courses": [
-    {
-     "date": "2026-12-16",
-     "reunion": "R8",
-     "code": "C1",
-     "pays": "CL",
-     "nom": "VICTOR RABY Y CARLOS RABY S.",
-     "heure": "22:00",
-     "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VALPARAISO",
-     "source": "Equidia",
-     "arrivee": "9-5-1-3-10-4-11-12-8-14-7-6-2-13"
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R8",
-     "code": "C2",
-     "pays": "CL",
-     "nom": "RABINO H.",
-     "heure": "22:30",
-     "distance": 1100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "VALPARAISO",
-     "source": "Equidia",
-     "arrivee": "8-12-16-5-2-9-4-11-6-14-10-15-3-1-7-13"
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R8",
-     "code": "C3",
-     "pays": "CL",
-     "nom": "RACCONTO H.",
-     "heure": "23:00",
-     "distance": 1100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "VALPARAISO",
-     "source": "Equidia",
-     "arrivee": "11-3-10-8-2-4-6-5-1-9-7"
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R8",
-     "code": "C4",
-     "pays": "CL",
-     "nom": "ROY H.",
-     "heure": "23:30",
-     "distance": 1100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VALPARAISO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
-   "hippodrome": "SAN ISIDRO",
-   "pays": "AR",
-   "courses": [
-    {
-     "date": "2026-12-16",
-     "reunion": "R7",
-     "code": "C8",
-     "pays": "AR",
-     "nom": "CLASICO TRESIETE (L)",
-     "heure": "21:45",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "3-7-5-4-2-6-1-8"
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R7",
-     "code": "C9",
-     "pays": "AR",
-     "nom": "PREMIO HOLE IN ONE 2018",
-     "heure": "22:15",
-     "distance": 1400,
-     "type": "PLAT",
-     "dist": 1400,
-     "partants": 11,
-     "hippodrome": "SAN ISIDRO",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R7",
-     "code": "C10",
-     "pays": "AR",
-     "nom": "PREMIO ORDAK DAN 2016",
-     "heure": "22:45",
-     "distance": 1200,
-     "type": "PLAT",
-     "dist": 1200,
-     "partants": 7,
-     "hippodrome": "SAN ISIDRO",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R7",
-     "code": "C11",
-     "pays": "AR",
-     "nom": "PREMIO ALMA DE ACERO 2014",
-     "heure": "23:15",
-     "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "1-4-7-2-5-3-6"
-    },
-    {
-     "date": "2026-12-16",
-     "reunion": "R7",
-     "code": "C12",
-     "pays": "AR",
-     "nom": "PREMIO JOLLY GOOD 2019",
-     "heure": "23:45",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
    "hippodrome": "HAPPY VALLEY",
    "pays": "HK",
    "courses": [
@@ -160,12 +13,12 @@
      "nom": "HERON HANDICAP",
      "heure": "11:40",
      "distance": 2200,
-     "type": "PLAT",
-     "dist": 2200,
+     "type": "Plat",
+     "dist": null,
      "partants": 12,
      "hippodrome": "HAPPY VALLEY",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "12-1-5-7-4-8-6-9-11-10-2-3"
     },
     {
      "date": "2026-12-16",
@@ -175,12 +28,12 @@
      "nom": "LARK HANDICAP",
      "heure": "12:10",
      "distance": 1000,
-     "type": "PLAT",
-     "dist": 1000,
+     "type": "Plat",
+     "dist": null,
      "partants": 12,
      "hippodrome": "HAPPY VALLEY",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "2-1-7-4-10-11-12-8-9-6-3-5"
     },
     {
      "date": "2026-12-16",
@@ -205,12 +58,12 @@
      "nom": "ROBIN HANDICAP",
      "heure": "13:10",
      "distance": 1800,
-     "type": "PLAT",
-     "dist": 1800,
+     "type": "Plat",
+     "dist": null,
      "partants": 12,
      "hippodrome": "HAPPY VALLEY",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "5-4-10-1-8-12-3-11-2-9-7-6"
     },
     {
      "date": "2026-12-16",
@@ -316,12 +169,12 @@
      "nom": "PRIX DU COL DE FENESTRE",
      "heure": "12:25",
      "distance": 3400,
-     "type": "HAIE",
-     "dist": 3400,
+     "type": "Haies",
+     "dist": null,
      "partants": 6,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "3-6-1-4-2-5"
     },
     {
      "date": "2026-12-16",
@@ -331,12 +184,12 @@
      "nom": "PRIX DU MONT FALOURDE",
      "heure": "12:55",
      "distance": 3700,
-     "type": "STEEPLECHASE",
-     "dist": 3700,
+     "type": "Steeple Chase",
+     "dist": null,
      "partants": 8,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "1-3-8-4-2-7-6"
     },
     {
      "date": "2026-12-16",
@@ -361,12 +214,12 @@
      "nom": "PRIX DE LA VESUBIE",
      "heure": "14:16",
      "distance": 3300,
-     "type": "HAIE",
-     "dist": 3300,
+     "type": "Haies",
+     "dist": null,
      "partants": 10,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "8-2-5-3-1-6-7-4-9"
     },
     {
      "date": "2026-12-16",
@@ -948,7 +801,154 @@
      "arrivee": "4-3-2-7-9-1-5-8-6"
     }
    ]
+  },
+  {
+   "hippodrome": "SAN ISIDRO",
+   "pays": "AR",
+   "courses": [
+    {
+     "date": "2026-12-16",
+     "reunion": "R7",
+     "code": "C8",
+     "pays": "AR",
+     "nom": "CLASICO TRESIETE (L)",
+     "heure": "21:45",
+     "distance": 2000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "3-7-5-4-2-6-1-8"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R7",
+     "code": "C9",
+     "pays": "AR",
+     "nom": "PREMIO HOLE IN ONE 2018",
+     "heure": "22:15",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "1-3-8-2-5-4-11-9-10-6-7"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R7",
+     "code": "C10",
+     "pays": "AR",
+     "nom": "PREMIO ORDAK DAN 2016",
+     "heure": "22:45",
+     "distance": 1200,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "4-1-2-5-3-7-6"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R7",
+     "code": "C11",
+     "pays": "AR",
+     "nom": "PREMIO ALMA DE ACERO 2014",
+     "heure": "23:15",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "1-4-7-2-5-3-6"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R7",
+     "code": "C12",
+     "pays": "AR",
+     "nom": "PREMIO JOLLY GOOD 2019",
+     "heure": "23:45",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "1-11-6-4-7-10-3-8-9-5-2"
+    }
+   ]
+  },
+  {
+   "hippodrome": "VALPARAISO",
+   "pays": "CL",
+   "courses": [
+    {
+     "date": "2026-12-16",
+     "reunion": "R8",
+     "code": "C1",
+     "pays": "CL",
+     "nom": "VICTOR RABY Y CARLOS RABY S.",
+     "heure": "22:00",
+     "distance": 1500,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "VALPARAISO",
+     "source": "Equidia",
+     "arrivee": "9-5-1-3-10-4-11-12-8-14-7-6-2-13"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R8",
+     "code": "C2",
+     "pays": "CL",
+     "nom": "RABINO H.",
+     "heure": "22:30",
+     "distance": 1100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "VALPARAISO",
+     "source": "Equidia",
+     "arrivee": "8-12-16-5-2-9-4-11-6-14-10-15-3-1-7-13"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R8",
+     "code": "C3",
+     "pays": "CL",
+     "nom": "RACCONTO H.",
+     "heure": "23:00",
+     "distance": 1100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "VALPARAISO",
+     "source": "Equidia",
+     "arrivee": "11-3-10-8-2-4-6-5-1-9-7"
+    },
+    {
+     "date": "2026-12-16",
+     "reunion": "R8",
+     "code": "C4",
+     "pays": "CL",
+     "nom": "ROY H.",
+     "heure": "23:30",
+     "distance": 1100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "VALPARAISO",
+     "source": "Equidia",
+     "arrivee": "6-12-8-11-1-2-10-3-7-9-5-4-13"
+    }
+   ]
   }
  ],
- "collecteLe": "2026-12-16T22:30:37.597Z"
+ "collecteLe": "2026-12-16T23:01:00.212Z"
 }
