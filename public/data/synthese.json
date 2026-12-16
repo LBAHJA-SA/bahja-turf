@@ -108,7 +108,7 @@
     "date": "2026-12-16",
     "found": true,
     "placeholder": false,
-    "source": "pronostics-turf.info",
+    "source": "proprietaire",
     "synthese": [
       9,
       3,
@@ -123,7 +123,7 @@
       10,
       11,
       1,
-      0
+      2
     ],
     "runners": [
       1,
@@ -146,7 +146,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2850,
     "courseId": "2026-12-16_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      14,
+      4,
+      3,
+      13,
+      9
+    ],
     "ticket": [
       9,
       3,
@@ -193,11 +199,11 @@
     ],
     "scores": [],
     "surprises": [],
-    "ticketMode": "defaut",
-    "cloture": null,
-    "collecte": "2026-12-16T08:52:24.944Z",
+    "ticketMode": "defaut+marche",
+    "cloture": "2026-12-16T18:19:19.211Z",
+    "collecte": "2026-12-16T18:19:15.562Z",
     "ticketSource": "auto",
-    "ticketPoseLe": "2026-12-15T15:01:24.305Z",
+    "ticketPoseLe": "2026-12-16T18:19:15.562Z",
     "ticketMatin": [
       9,
       3,
