@@ -91,8 +91,8 @@
    "cheval": "SAGRADA FAMILIA",
    "nom": "SAGRADA FAMILIA",
    "poids": 56,
-   "driver": "NON COMMUNIQUE",
-   "jockey": "NON COMMUNIQUE",
+   "driver": "EDUARDO ORTEGA PAVON",
+   "jockey": "EDUARDO ORTEGA PAVON",
    "entraineur": "CRISTIAN PATRICIO VILLABONA",
    "valeur": null,
    "sexe": "F",
@@ -206,8 +206,8 @@
    "cheval": "NECOCHEA",
    "nom": "NECOCHEA",
    "poids": 56,
-   "driver": "NON COMMUNIQUE.",
-   "jockey": "NON COMMUNIQUE.",
+   "driver": "BRIAN RODRIGO ENRIQUE",
+   "jockey": "BRIAN RODRIGO ENRIQUE",
    "entraineur": "AGUSTIN PAVLOVSKY",
    "valeur": null,
    "sexe": "F",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-16T08:54:07.293Z"
+ "collecteLe": "2026-12-16T18:16:01.560Z"
 }

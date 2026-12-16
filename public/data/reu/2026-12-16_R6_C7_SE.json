@@ -68,8 +68,8 @@
    "cheval": "MIDAS MANA",
    "nom": "MIDAS MANA",
    "poids": null,
-   "driver": "P. LENNARTSSON",
-   "jockey": "P. LENNARTSSON",
+   "driver": "T. TIETZ",
+   "jockey": "T. TIETZ",
    "entraineur": "N. MOXNESS",
    "valeur": null,
    "sexe": "F",
@@ -226,5 +226,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-16T08:53:56.137Z"
+ "collecteLe": "2026-12-16T18:14:15.480Z"
 }
