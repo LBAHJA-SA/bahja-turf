@@ -3,22 +3,22 @@
     "date": "2026-12-17",
     "found": true,
     "placeholder": false,
-    "source": "pronostics-turf.info",
+    "source": "proprietaire",
     "synthese": [
-      9,
-      3,
-      4,
-      12,
       5,
-      14,
+      4,
+      3,
       7,
-      13,
-      6,
-      8,
-      10,
-      11,
       1,
-      0
+      8,
+      6,
+      12,
+      10,
+      9,
+      2,
+      14,
+      11,
+      13
     ],
     "runners": [
       1,
@@ -37,27 +37,26 @@
       14
     ],
     "nbPartants": 14,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-17_R1_C1",
     "arrivee": null,
     "ticket": [
-      9,
+      5,
+      1,
+      2,
       3,
       4,
-      5,
+      6,
       7,
-      10,
-      13,
-      14
+      10
     ],
-    "ticketMode": "defaut",
     "groupes": [
       {
         "id": "G1",
         "pris": [
-          9,
+          5,
           4,
           3
         ]
@@ -65,21 +64,21 @@
       {
         "id": "G2",
         "pris": [
-          5,
-          14,
-          7
+          7,
+          6,
+          1
         ]
       },
       {
         "id": "G3",
         "pris": [
-          13
+          10
         ]
       },
       {
         "id": "G4",
         "pris": [
-          10
+          2
         ]
       },
       {
@@ -87,22 +86,33 @@
         "pris": []
       }
     ],
-    "ticketSource": "auto",
+    "scores": [],
     "surprises": [],
-    "ticketPoseLe": "2026-12-16T07:18:55.786Z",
-    "ticketMoteur": [
-      9,
+    "ticketMode": "defaut",
+    "cloture": null,
+    "collecte": "2026-12-16T18:54:28.104Z",
+    "ticketSource": "auto",
+    "ticketPoseLe": "2026-12-16T18:54:28.104Z",
+    "ticketMatin": [
+      5,
+      1,
+      2,
       3,
       4,
-      5,
+      6,
       7,
-      10,
-      13,
-      14
+      10
     ],
-    "cloture": null,
-    "scores": null,
-    "collecte": "2026-12-16T08:55:41.814Z"
+    "ticketMoteur": [
+      5,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      10
+    ]
   },
   "2026-12-16": {
     "date": "2026-12-16",
