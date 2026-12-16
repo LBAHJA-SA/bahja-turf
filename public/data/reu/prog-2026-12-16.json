@@ -340,11 +340,11 @@
      "nom": "PRIX DE LANGEAC",
      "heure": "17:01",
      "distance": 2175,
-     "type": "MONTE",
-     "dist": 2175,
+     "type": "Monté",
+     "dist": null,
      "partants": 12,
      "hippodrome": "VINCENNES",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -436,11 +436,11 @@
      "nom": "PRIX DES FORGES",
      "heure": "17:55",
      "distance": 3100,
-     "type": "PLAT",
-     "dist": 3100,
+     "type": "Plat",
+     "dist": null,
      "partants": 13,
      "hippodrome": "PORNICHET",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -950,5 +950,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-16T07:42:19.015Z"
+ "collecteLe": "2026-12-16T08:14:03.590Z"
 }
