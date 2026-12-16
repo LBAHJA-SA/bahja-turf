@@ -30,8 +30,8 @@
    "age": 8,
    "couleur": "",
    "proprietaire": "KING POWER RACING CO LTD",
-   "cote": 1.1,
-   "coteRef": 1.1,
+   "cote": 1.2,
+   "coteRef": 1.2,
    "depart": "3",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261216-r5c7p1-png-1",
@@ -76,8 +76,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "RATHMOY RACING",
-   "cote": 4.2,
-   "coteRef": 4.2,
+   "cote": 5.1,
+   "coteRef": 5.1,
    "depart": "7",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261216-r5c7p3-png-1",
@@ -122,8 +122,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "KENNET VALLEY SYNDICATES IX",
-   "cote": null,
-   "coteRef": null,
+   "cote": 5.1,
+   "coteRef": 5.1,
    "depart": "6",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261216-r5c7p5-png-1",
@@ -249,5 +249,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-16T07:16:53.879Z"
+ "collecteLe": "2026-12-16T07:41:34.212Z"
 }
