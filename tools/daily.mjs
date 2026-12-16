@@ -891,6 +891,19 @@ async function collecterJour(date) {
     if (hors.length) log(`     note : ${hors.length} numero(s) hors peloton (${hors.join(', ')}) - conserves tels quels`)
   }
 
+  /* ⭐ 16/12/2026 — UNE SYNTHÈSE « proprietaire » NE SE REMPLACE JAMAIS.
+   * Le propriétaire envoie la Synthèse du lendemain (souvent le soir) ;
+   * le site bascule ensuite sur le lendemain — un run du soir peut alors
+   * écraser la bonne liste par celle d'une autre course (vécu les 14 et
+   * 17/12 : liste du lendemain ou tronquée sous la mauvaise date).
+   * Si l'entrée archivée vient du propriétaire, SA liste fait foi : ce
+   * run la conserve telle quelle (le reste du cycle suit son cours). */
+  if (avant.source === 'proprietaire' && Array.isArray(avant.synthese) && avant.synthese.length) {
+    syn = avant.synthese
+    source = 'proprietaire'
+    log(`     ${date}  synthèse proprietaire conservée (${syn.length} numéros) - pas d'écrasement par le site`)
+  }
+
   const dejaPose = Array.isArray(avant.ticket) && avant.ticket.length > 0
   const forcerMoteur = process.argv.includes('--moteur')
 
