@@ -144,7 +144,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "M.CHAOUAT/R.OLIVIER",
+   "proprietaire": "M.CHAOUAT",
    "cote": 18,
    "coteRef": 18,
    "depart": "8",
@@ -260,6 +260,6 @@
   10,
   1
  ],
- "collecteLe": "2026-12-16T18:14:49.178Z",
+ "collecteLe": "2026-12-16T22:29:41.264Z",
  "collecteApresCourse": true
 }

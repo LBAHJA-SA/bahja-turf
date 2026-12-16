@@ -121,7 +121,7 @@
    "sexe": "F",
    "age": 5,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "ECURIE MICHEL DOINEAU",
    "cote": 18,
    "coteRef": 18,
    "depart": "6",
@@ -190,7 +190,7 @@
    "sexe": "F",
    "age": 5,
    "couleur": "",
-   "proprietaire": "M.CHAOUAT/R.OLIVIER",
+   "proprietaire": "M.CHAOUAT",
    "cote": 22,
    "coteRef": 22,
    "depart": "13",
@@ -332,6 +332,6 @@
   12,
   8
  ],
- "collecteLe": "2026-12-16T18:14:36.825Z",
+ "collecteLe": "2026-12-16T22:29:37.243Z",
  "collecteApresCourse": true
 }

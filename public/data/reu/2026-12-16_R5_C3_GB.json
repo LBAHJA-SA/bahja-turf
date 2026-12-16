@@ -18,6 +18,29 @@
  },
  "participants": [
   {
+   "num": 4,
+   "cheval": "WOSTA",
+   "nom": "WOSTA",
+   "poids": 58,
+   "driver": "ROBERT HAVLIN",
+   "jockey": "ROBERT HAVLIN",
+   "entraineur": "JOHN & THADY GOSDEN",
+   "valeur": null,
+   "sexe": "F",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "PRINCE A. A. FAISAL",
+   "cote": null,
+   "coteRef": null,
+   "depart": "4",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261216-r5c3p4-png-1",
+   "dernierPassage": "2p2p",
+   "gains": null,
+   "musique": "2p2p",
+   "place": "01"
+  },
+  {
    "num": 1,
    "cheval": "SISTER CECILIA",
    "nom": "SISTER CECILIA",
@@ -38,7 +61,7 @@
    "dernierPassage": "3p4p3p8p",
    "gains": null,
    "musique": "3p4p3p8p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 2,
@@ -61,7 +84,7 @@
    "dernierPassage": "2p2p3p",
    "gains": null,
    "musique": "2p2p3p",
-   "place": null
+   "place": "03"
   },
   {
    "num": 3,
@@ -84,30 +107,7 @@
    "dernierPassage": "3p4p0p6p2p",
    "gains": 4641,
    "musique": "3p4p0p6p2p",
-   "place": null
-  },
-  {
-   "num": 4,
-   "cheval": "WOSTA",
-   "nom": "WOSTA",
-   "poids": 58,
-   "driver": "ROBERT HAVLIN",
-   "jockey": "ROBERT HAVLIN",
-   "entraineur": "JOHN & THADY GOSDEN",
-   "valeur": null,
-   "sexe": "F",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "PRINCE A. A. FAISAL",
-   "cote": null,
-   "coteRef": null,
-   "depart": "4",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261216-r5c3p4-png-1",
-   "dernierPassage": "2p2p",
-   "gains": null,
-   "musique": "2p2p",
-   "place": null
+   "place": "04"
   },
   {
    "num": 5,
@@ -130,9 +130,16 @@
    "dernierPassage": "3p3p(25)4p",
    "gains": null,
    "musique": "3p3p(25)4p",
-   "place": null
+   "place": "05"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-16T08:53:30.198Z"
+ "arrivee": [
+  4,
+  1,
+  2,
+  3,
+  5
+ ],
+ "collecteLe": "2026-12-16T22:29:57.923Z",
+ "collecteApresCourse": true
 }

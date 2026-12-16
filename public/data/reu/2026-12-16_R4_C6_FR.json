@@ -29,7 +29,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "ECURIE MICHEL DOINEAU",
    "cote": 3.3,
    "coteRef": 3.3,
    "depart": "3",
@@ -212,6 +212,6 @@
   5,
   6
  ],
- "collecteLe": "2026-12-16T18:15:27.466Z",
+ "collecteLe": "2026-12-16T22:29:43.215Z",
  "collecteApresCourse": true
 }
