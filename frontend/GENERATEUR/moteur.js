@@ -1555,20 +1555,29 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   if (disc) { const a = collect(disc, null, null); if (a.length >= 6) base = a }
   if (!base.length) base = collect(null, null, null)
 
+  /* Stats par slot (type de course) : nombre de fois vu et arrivée aux positions 1..5 */
   const slotStat = {}
-  const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0,win:0,top3:0,top5:0}; return slotStat[sl] }
+  const ensure = (sl) => { if(!slotStat[sl]) slotStat[sl]={seen:0, pos:[0,0,0,0,0], win:0,top3:0,top5:0}; return slotStat[sl] }
   for (const it of base) {
     for (const sl of new Set(Object.values(it.slots || {}))) ensure(sl).seen++
-    ;(it.arrivee || []).slice(0,5).forEach((n,i)=>{ const sl=(it.slots||{})[n]; if(!sl) return; const o=ensure(sl); if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
+    ;(it.arrivee || []).slice(0,5).forEach((n,i)=>{ const sl=(it.slots||{})[n]; if(!sl) return; const o=ensure(sl); o.pos[i]++; if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
   }
 
   /* ⭐ 16/12/2026 — les NP ne peuvent pas être gagnants : exclus des scores. */
   const npSet = new Set(Array.from(nonPartants || []).map((n) => Number(n)))
   const scored = ordre.filter((c) => !npSet.has(Number(c.num))).map((c) => {
-    const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
+    const st = slotStat[c.slot] || {seen:0,pos:[0,0,0,0,0],win:0,top3:0,top5:0}
     const seen = st.seen || 0
+    const probPos = (k) => ((st.pos[k - 1] || 0) + 0.2) / (seen + 5) // lissage
+    // score d'arrivée attendu (petit = plus tôt) — pour départager, jamais presse/cote
+    let e = 0
+    for (let k = 1; k <= 5; k++) e += k * probPos(k)
+    e += 6 * Math.max(0, 1 - (st.top5 / (seen || 1)))
     return {
       ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5,
+      pos: st.pos,
+      p1: probPos(1), p2: probPos(2), p3: probPos(3), p4: probPos(4), p5: probPos(5),
+      arrScore: e,
       winScore: (st.win + 0.5) / (seen + 20),
       top3Score: (st.top3 + 0.5) / (seen + 10),
       top5Score: (st.top5 + 0.5) / (seen + 10),
@@ -1577,79 +1586,23 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   })
   if (!scored.length) return { trio1: [], trio2: [], gagnant1: undefined, gagnant2: undefined, topWinners: [] }
 
-  /* ⭐ 17/12/2026 — REFONTE MESURÉE (tools/exp-refonte.mjs, 1080 courses
-   * hors échantillon) : le marché choisit LE GAGNANT (« marché seul » :
-   * g1 vainqueur 27,7 % vs 24,2 % production ; g1 t3 52,6 vs 48,6 ; g2 t5
-   * 36,4 vs 26,7 ; trio ≥2 25,6 vs 20,7 ; exact 1,4 vs 0,6 ; P1 choisi
-   * 78,4 % vs 97 % — le gagnant n'est plus figé en P1). Sans cote complète,
-   * repli sur le taux de VICTOIRE par slot du TYPE DE COURSE (winR, g1
-   * libre sur tous les slots) : g1 vainqueur 24,5 %, g2 t5 27,3 %, P1
-   * choisi 93,8 % et variable selon la discipline. Le g2 reste pris dans
-   * les slots ≥9 quand il en existe (constitution §18.22), choisi par le
-   * marché ou par winR. */
-  const coteDe = (n) => {
-    if (!cotes) return null
-    const v = typeof cotes.get === 'function' ? cotes.get(n) : cotes[n]
-    if (v == null) return null
-    const x = Number(typeof v === 'object' ? (v.cote ?? v.odds ?? v.rapport) : v)
-    return Number.isFinite(x) && x > 1 ? x : null
+  /* Le type de course impose 1er/2e/3e selon les statistiques (position d'arrivée
+   * 1..5 dans la quintuple, par discipline). Pas de presse, pas de cote. */
+  const pickPos = (k, pool) => {
+    const key = `p${k}`
+    return pool.slice().sort((a, b) =>
+      (b[key] - a[key])
+      || (a.arrScore - b.arrScore)
+      || (b.top5Score - a.top5Score)
+    )[0] || null
   }
-  const avecCote = scored.map((x) => ({ ...x, cote: coteDe(x.num) }))
-  const nCotes = avecCote.filter((x) => x.cote != null).length
-  const marcheOk = nCotes >= Math.max(6, Math.ceil(0.8 * scored.length))
 
-  const parMarche = (arr) => arr.slice().sort((a, b) =>
-    (a.cote ?? Infinity) - (b.cote ?? Infinity)
-    || a.slot - b.slot
-    || b.top5Score - a.top5Score
-    || a.num - b.num)
-  const parWin = (arr) => arr.slice().sort((a, b) =>
-    b.winScore - a.winScore
-    || a.slot - b.slot
-    || b.top5Score - a.top5Score
-    || a.num - b.num)
-  const parTop3 = (arr) => arr.slice().sort((a, b) =>
-    b.top3Score - a.top3Score
-    || b.top5Score - a.top5Score
-    || b.winScore - a.winScore
-    || a.slot - b.slot
-    || a.num - b.num)
+  const g1o = pickPos(1, scored)
+  const reste1 = scored.filter((x) => x.num !== g1o?.num)
+  const g2o = pickPos(2, reste1) || pickPos(1, reste1)
+  const reste2 = reste1.filter((x) => x.num !== g2o?.num)
+  const t3o = pickPos(3, reste2) || pickPos(2, reste2) || pickPos(1, reste2)
 
-  const pickG1 = () => {
-    if (marcheOk) {
-      const m = avecCote.filter((x) => x.cote != null)
-      const t = parMarche(m)[0]
-      if (t) return t
-    }
-    return parWin(scored)[0]
-  }
-  const g1o = pickG1()
-  const autreQue = (x) => x.num !== g1o?.num
-  const pickG2 = () => {
-    if (marcheOk) {
-      const m = avecCote.filter((x) => x.cote != null && autreQue(x))
-      const h = parMarche(m.filter((x) => x.slot >= 9))[0]
-      if (h) return h
-      const bas = parMarche(m.filter((x) => x.slot >= 3))[0] || parMarche(m)[0]
-      if (bas) return bas
-    }
-    const w = parWin(scored.filter(autreQue))
-    return w.find((x) => x.slot >= 9)
-      || w.find((x) => x.slot >= 3)
-      || w[0]
-      || null
-  }
-  const g2o = pickG2()
-
-  /* BASE TRIO = [g1, g2, t3] : la 3e jambe est le meilleur top3R du TYPE DE
-   * COURSE parmi les numéros restants (mêmes statistiques de discipline,
-   * jamais un P fixe). L'ordre affiché suit LE GAGNANT. */
-  const resteTrio = scored.filter((x) => x.num !== g1o?.num && x.num !== g2o?.num)
-  const t3o = parTop3(resteTrio.filter((x) => x.slot >= 9 && x.slot <= 18))[0]
-    || parTop3(resteTrio.filter((x) => x.slot >= 9))[0]
-    || parTop3(resteTrio)[0]
-    || parWin(resteTrio)[0]
-    || null
   const trioNums = [g1o?.num, g2o?.num, t3o?.num].filter((n, i, a) => Number.isFinite(n) && a.indexOf(n) === i)
   const trio1 = trioNums.slice(0, 3)
 
@@ -1660,10 +1613,10 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
     gagnant2: g2o?.num,
     topWinners: [g1o?.num, g2o?.num].filter((n, i, a) => Number.isFinite(n) && a.indexOf(n) === i),
     trioCotes: {
-      marche: marcheOk,
-      nCotes,
-      coteG1: g1o?.cote ?? null,
-      coteG2: g2o?.cote ?? null,
+      marche: false,
+      nCotes: 0,
+      coteG1: null,
+      coteG2: null,
     },
   }
 }

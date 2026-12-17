@@ -5,7 +5,7 @@ import {
 } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
 import { chargerParticipants, chargerCotes } from './participants.js'
-import { statsParDiscipline, ticketArchive53 } from '../../src/lib/quinte.js'
+import { statsParDiscipline, ticketArchive53, ordonnerParArrivee } from '../../src/lib/quinte.js'
 import GenDonnees from './GenDonnees.jsx'
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -268,7 +268,15 @@ export default function GenerateurBahjaTurf() {
        * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
       const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
-      setGen(out)
+      // Ordre d'arrivée attendu (stats type de course) — pas presse, pas cote.
+      const synthNums = (data?.ordre || []).map((x) => x.num)
+      const outOrd = { ...out }
+      for (const k of Object.keys(outOrd)) {
+        if (/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k])) {
+          outOrd[k] = ordonnerParArrivee(outOrd[k], synthNums, statsByDiscipline, data?.discipline || disciplineCourse || discipline)
+        }
+      }
+      setGen(outOrd)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
       setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché × discipline (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)
     } catch (e) {

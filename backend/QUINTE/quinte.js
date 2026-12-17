@@ -1628,6 +1628,30 @@ export function statsParDiscipline(records) {
  * - Résultat : les chevaux P9-P16 peuvent occuper des positions hautes (1er/2e/3e) si la
  *   statistique du type de course le montre — ils ne sont pas relégués en fin de ticket.
  */
+/** Score d'arrivée attendu (petit = attendu plus tôt) pour un rang P, selon stats discipline. */
+export function scoreArriveeP(rangP, stats) {
+  const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
+  const st = pp ? pp[rangP - 1] : null
+  if (!st) return 100 + rangP
+  const t5 = (Number(st.top5) || 0) / 100
+  const dist = Array.isArray(st.p) ? st.p : null
+  let e = 0
+  for (let k = 1; k <= 5; k++) { const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2; e += k * t5 * pk }
+  e += 6 * (1 - t5)
+  return e
+}
+
+/** Réordonne une liste de numéros par ordre d'arrivée attendu (stats type course). */
+export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline) {
+  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null
+  const pos = new Map((synthese || []).map((n, i) => [Number(n), i + 1]))
+  return (nums || []).slice().sort((a, b) => {
+    const ra = pos.get(Number(a)) || 999
+    const rb = pos.get(Number(b)) || 999
+    return (scoreArriveeP(ra, stats) - scoreArriveeP(rb, stats)) || (ra - rb)
+  })
+}
+
 export function ticketArchive53(rec, statsByDiscipline) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
