@@ -37,8 +37,8 @@
       14
     ],
     "nbPartants": 14,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2026-12-17_R1_C1",
     "arrivee": null,
@@ -90,7 +90,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-16T23:37:11.878Z",
+    "collecte": "2026-12-17T00:41:25.422Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-16T18:54:28.104Z",
     "ticketMatin": [
@@ -210,7 +210,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-16T23:37:07.563Z",
+    "cloture": "2026-12-17T00:41:22.914Z",
     "collecte": "2026-12-16T22:58:49.686Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-16T18:19:15.562Z",
