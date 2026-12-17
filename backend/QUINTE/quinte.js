@@ -1618,29 +1618,40 @@ export function statsParDiscipline(records) {
  * structure 5+3 par type de course, sans réécrire l'archive.
  *
  * Règle (demande propriétaire) : 5 chevaux entre P1-P8 et 3 chevaux entre P9-P16.
- * Toutes les places comptent ; le choix dans chaque bande suit le taux top5 de la
- * place pour la discipline du cheval (statistiques d'archive). À égalité : rang P.
- * Repli (pas de stats) : P1-P5 + P9-P11.
+ * Pas de P forcé : le type de course impose l'ordre d'arrivée attendu selon les
+ * statistiques (position 1..5 dans la même quintuple). Aucun ordre de presse, aucune cote.
+ * Sélection 5+3 = les rangs au meilleur score d'arrivée attendu (dans chaque bande).
+ * Ordre du ticket = ordre d'arrivée attendu (score croissant).
  */
 export function ticketArchive53(rec, statsByDiscipline) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
   const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null
   const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
-  const rate = (r) => {
-    if (!pp) return -1
-    const st = pp[r - 1]
-    return st ? (Number(st.top5) || 0) : 0
+  // score d'arrivée attendu (plus petit = attendu plus tôt). Basé sur la distribution
+  // des positions 1..5 dans le quintuple (stats par type de course). Repli: rang P.
+  const scoreArrivee = (r) => {
+    const st = pp ? pp[r - 1] : null
+    if (!st) return 100 + r
+    const t5 = (Number(st.top5) || 0) / 100
+    const dist = Array.isArray(st.p) ? st.p : null
+    let e = 0
+    for (let k = 1; k <= 5; k++) {
+      const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
+      e += k * t5 * pk
+    }
+    e += 6 * (1 - t5) // hors top5
+    return e
   }
   const bandA = []
-  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1], t5: rate(p) })
+  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1], e: scoreArrivee(p) })
   const bandB = []
-  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1], t5: rate(p) })
-  bandA.sort((a, b) => (b.t5 - a.t5) || (a.p - b.p))
-  bandB.sort((a, b) => (b.t5 - a.t5) || (a.p - b.p))
-  const pickA = bandA.slice(0, 5).map((x) => x.n)
-  const pickB = bandB.slice(0, 3).map((x) => x.n)
-  const out = [...pickA, ...pickB]
+  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1], e: scoreArrivee(p) })
+  bandA.sort((a, b) => (a.e - b.e) || (a.p - b.p))
+  bandB.sort((a, b) => (a.e - b.e) || (a.p - b.p))
+  const pick = [...bandA.slice(0, 5), ...bandB.slice(0, 3)]
+  pick.sort((a, b) => (a.e - b.e) || (a.p - b.p))
+  const out = pick.map((x) => x.n)
   // sécurité : compléter si la synthèse est courte (rare)
   for (const n of synthese) { if (out.length >= 8) break; if (!out.includes(n)) out.push(n) }
   return out.slice(0, 8)
