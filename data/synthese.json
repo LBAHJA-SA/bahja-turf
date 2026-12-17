@@ -1,4 +1,123 @@
 {
+  "2026-12-18": {
+    "date": "2026-12-18",
+    "found": true,
+    "placeholder": false,
+    "source": "proprietaire",
+    "synthese": [
+      11,
+      2,
+      4,
+      8,
+      3,
+      1,
+      16,
+      6,
+      10,
+      14,
+      5,
+      9,
+      7,
+      15,
+      13,
+      12
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "PLAT",
+    "hippodrome": "DEAUVILLE",
+    "distance": 1900,
+    "courseId": "2026-12-18_R1_C8",
+    "arrivee": null,
+    "ticket": [
+      11,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      16
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          11,
+          2,
+          4
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          1,
+          8,
+          16
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          10
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "scores": [],
+    "surprises": [],
+    "ticketMode": "defaut",
+    "cloture": null,
+    "collecte": "2026-12-17T16:08:15.112Z",
+    "ticketSource": "auto",
+    "ticketPoseLe": "2026-12-17T16:08:15.112Z",
+    "ticketMatin": [
+      11,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      16
+    ],
+    "ticketMoteur": [
+      11,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      16
+    ]
+  },
   "2026-12-17": {
     "date": "2026-12-17",
     "found": true,
