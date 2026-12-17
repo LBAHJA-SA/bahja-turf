@@ -132,11 +132,21 @@ export function patternsFromArchive(db, discipline, week, courses, hippodrome = 
      * fréquences réelles. La matrice voyage sur le tableau retourné
      * (`dedup.placeFreq`) pour que `genererMoteur` l'utilise telle quelle. */
     const top5Freq = {}
+    const top3Freq = {}
+    const winFreq = {}
+    const seenFreq = {}
     const placeFreqAll = {}
     for (const p of items) {
+      /* 15/12/2026 — présences et places sur CHAQUE occurrence (voir §18.23).
+       * On ajoute win/top3/seen pour que le moteur choisisse le gagnant et le
+       * trio avec les statistiques du TYPE DE COURSE (discipline), pas un
+       * verrou P1-P4. */
+      for (const s of new Set(p.slots)) seenFreq[s] = (seenFreq[s] || 0) + 1
       for (let j = 0; j < p.slots.length; j++) {
         const s = p.slots[j]
         top5Freq[s] = (top5Freq[s] || 0) + 1
+        if (j < 3) top3Freq[s] = (top3Freq[s] || 0) + 1
+        if (j === 0) winFreq[s] = (winFreq[s] || 0) + 1
         const t = placeFreqAll[s] || (placeFreqAll[s] = [0, 0, 0, 0, 0])
         if (j < 5) t[j]++
       }
@@ -148,6 +158,9 @@ export function patternsFromArchive(db, discipline, week, courses, hippodrome = 
     dedup.sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)))
     dedup.placeFreq = placeFreqAll
     dedup.top5Freq = top5Freq
+    dedup.top3Freq = top3Freq
+    dedup.winFreq = winFreq
+    dedup.seenFreq = seenFreq
     return dedup
   }
 
@@ -241,7 +254,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 0.5, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null, nonPartants = null }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 0.5, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, gagnant2Min = 2, trioCombosMin = 1, trioCombosMax = 1, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null, nonPartants = null }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -292,6 +305,46 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
    * qui reconstruit le tableau des patterns. */
   const poolPlaceFreq = patterns.placeFreq || null
   const poolTop5Freq = patterns.top5Freq || null
+  const poolTop3Freq = patterns.top3Freq || null
+  const poolWinFreq = patterns.winFreq || null
+  const poolSeenFreq = patterns.seenFreq || null
+  /* Repli si l'appelant fournit ses propres patterns sans statistiques. */
+  const statSlot = (() => {
+    if (poolWinFreq && poolTop3Freq && poolTop5Freq && poolSeenFreq) {
+      return { win: poolWinFreq, top3: poolTop3Freq, top5: poolTop5Freq, seen: poolSeenFreq }
+    }
+    const st = { win: {}, top3: {}, top5: {}, seen: {} }
+    for (const p of patterns || []) {
+      for (const s of new Set(p.slots || [])) st.seen[s] = (st.seen[s] || 0) + 1
+      ;(p.slots || []).slice(0, 5).forEach((s, j) => {
+        st.top5[s] = (st.top5[s] || 0) + 1
+        if (j < 3) st.top3[s] = (st.top3[s] || 0) + 1
+        if (j === 0) st.win[s] = (st.win[s] || 0) + 1
+      })
+    }
+    return st
+  })()
+  /* Taux par slot du TYPE DE COURSE (discipline) — sert au gagnant, au
+   * 2e choix (P9+), à la 3e jambe du trio et à l'ordre par places. */
+  const tauxSlot = (s, crit) => {
+    if (s == null) return 0
+    const raw = statSlot[crit] ? (statSlot[crit][s] || 0) : 0
+    const seen = statSlot.seen[s] || 0
+    return (raw + 0.5) / (seen + (crit === 'win' ? 20 : 10))
+  }
+  /* ⭐ 17/12/2026 — L'ORDRE SUIT LE TYPE DE COURSE : « P10+ en 3e » n'est
+   * forcé que si la discipline de la course en met réellement en 3e place
+   * (seuil 25 %, mesuré : ATTELÉ 19,4 % · PLAT 29,3 % · HAIE 27,6 % ·
+   * STEEPLE 22,6 %). Avant : forcé pour toutes les disciplines. */
+  let p10Total3 = 0
+  let p10Sum10 = 0
+  for (const s of Object.keys(poolPlaceFreq || {})) {
+    const p3 = poolPlaceFreq[s] && poolPlaceFreq[s][2]
+    if (!p3) continue
+    p10Total3 += p3
+    if (Number(s) >= 10) p10Sum10 += p3
+  }
+  const p10TroisTaux = p10Total3 > 0 ? p10Sum10 / p10Total3 : null
 
   /* ⭐ 10/12/2026 — LA 5ᵉ COMBINAISON SERT À COUVRIR LE MILIEU DU CARNET.
    *
@@ -429,6 +482,24 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
   let ptr = 0
   let fptr = 0
   let nCombo = 0   /* rang de la combinaison de 5 (les gagnants s'y répartissent) */
+  /* ⭐ 17/12/2026 — COHÉRENCE LE GAGNANT · BASE TRIO · COMBINAISONS.
+   * Le propriétaire : « le trio contredit les combinaisons ; pas de
+   * cohérence entre le trio, le gagnant et les combinaisons générées ;
+   * 10 doit être dans deux ou trois combinaisons, pas toutes ».
+   *  · trio = [g1, g2, t3] où t3 est choisi DANS LA BASE 1 (un haut P9+ de
+   *    préférence) par les statistiques du type de course (top5R puis winR).
+   *  · chaque numéro du trio entre dans la BASE 1 par construction.
+   *  · g1 présent dans les 5 combinaisons ; g2 dans 2 à 3 combinaisons
+   *    (jamais 4 ou 5) — quota `gagnant2Min/Max` ; t3 dans la 1re
+   *    combinaison seulement (`trioCombosMin/Max` = 1 par défaut, mesuré
+   *    meilleur que 2 combinaisons : la 1re combinaison porte le trio complet
+   *    [g1,g2,t3], et union 5/5 64,6 % · 1combo4 26,6 % contre 59,8/18,4
+   *    avec 2 combinaisons sur 1068 courses).
+   *  · ordre des combinaisons = matrice CASE × PLACE du pool disciplinaire. */
+  const nbCombosTotal = keys.filter((k) => lignes[k] && lignes[k].cible === 5).length
+  let trioNums = null
+  const comboControle = new Map()
+  const comboApparitions = {}
 
   /* ⭐ 13/12/2026 — LES COMBINAISONS S'APPUIENT SUR LA BASE 1 (3 minimum).
    *
@@ -525,6 +596,14 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const usedLocal = new Set(typedNums)
     const picks = []
     const indexCombo = ligne.cible === 5 ? nCombo++ : -1
+    /* Contrôle du trio dans les combinaisons (voir plus haut). Actif
+     * seulement si la BASE a déjà été générée avant les combinaisons. */
+    const ctrlActif = ligne.cible === 5 && indexCombo >= 0 && comboControle.size > 0
+    const excluControle = (n) => {
+      if (!ctrlActif || !comboControle.has(n)) return false
+      const c = comboControle.get(n)
+      return !c.indices.has(indexCombo)
+    }
 
     /* Quota « appui sur la BASE » (voir plus haut) : au plus
      * (cible − combosMinBase) numéros hors du pool (BASE 1 + l'ajout P13+)
@@ -536,7 +615,9 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     const poolSet = restrictionBase ? poolCombos : null
     const horsPool = (n) => poolSet != null && !poolSet.has(n)
     const autoriseCombo = (n) => {
-      if (!poolSet || poolSet.has(n) || typedNums.includes(n)) return true
+      if (typedNums.includes(n)) return true
+      if (excluControle(n)) return false
+      if (!poolSet || poolSet.has(n)) return true
       const dehors = typedNums.filter(horsPool).length + picks.filter(horsPool).length
       return dehors < Math.max(0, ligne.cible - combosMinBaseEff)
     }
@@ -914,19 +995,19 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
        * `gagnants = null` rétablit la production à l'identique.
        * Les seeds comptent dans la règle 1-3 P9+ comme n'importe quel pick. */
       const seeds = []
-      if (Array.isArray(gagnants) && indexCombo >= 0) {
-        const limites = [gagnant1Combos, gagnant2Combos]
-        for (let si = 0; si < 2; si++) {
-          const n = Number(gagnants[si])
-          if (!Number.isFinite(n) || n <= 0) continue
-          if (indexCombo >= limites[si]) continue
+      if (ctrlActif && indexCombo >= 0) {
+        /* ⭐ 17/12/2026 — COHÉRENCE DU TRIO DANS LES COMBINAISONS :
+         * g1 (1er choix) entre dans TOUTES les combinaisons ; g2 entre dans
+         * les `gagnant2Combos` premières (2–3) ; t3 (3e jambe du trio)
+         * entre dans la 1re combinaison (trio complet dans COMBINAISON 3).
+         * Au-delà de leurs indices, `excluControle` les refuse — jamais
+         * 4 ou 5 fois pour g2, jamais hors de sa combinaison pour t3. */
+        for (const n of trioNums) {
+          const c = comboControle.get(n)
+          if (!c || !Number.isFinite(n) || n <= 0) continue
+          if (!c.indices.has(indexCombo)) continue
           if (typedNums.includes(n) || usedLocal.has(n) || absents.has(n)) continue
-          /* ⭐ 15/12/2026 — garde anti-doublon : si gagnants[1] === gagnants[0]
-           * (repli de choisirPredictions sur petit peloton), le numéro ne
-           * doit pas entrer deux fois dans les picks. */
           if (seeds.includes(n)) continue
-          /* Combinaisons depuis la BASE : un gagnant hors du pool n'entre
-           * pas (ils sont forcés dans la BASE plus haut, donc dans le pool) */
           if (!autoriseCombo(n)) continue
           seeds.push(n)
         }
@@ -1187,6 +1268,70 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
       }
     }
 
+    /* ⭐ 17/12/2026 — GARANTIE FINALE DU TRIO DANS CHAQUE COMBINAISON.
+     * Les seeds ont couvert g1 (toutes), g2 (2–3 combinaisons) et t3 (1re
+     * combinaison), mais les chemins de repli / la sécurité / l'anti-doublon
+     * peuvent les écraser. On rétablit ici, sur le ticket terminé : g1
+     * présent partout ; g2 et t3 présents sur leurs combinaisons requises et
+     * ABSENTS ailleurs (jamais 4 ou 5 combinaisons pour g2). Les échanges
+     * respectent plafonds, quota P9+ (1–3), pool ≥ combosMinBase et
+     * l'anti-doublon. */
+    if (ctrlActif && picks.length === need) {
+      const respecte = (candPicks) => {
+        if (candPicks.length !== need) return false
+        const all = [...new Set([...typedNums, ...candPicks])]
+        if (all.length !== typedNums.length + candPicks.length) return false
+        const n14 = all.filter((n) => slotByNum[n] != null && slotByNum[n] <= 4).length
+        if (plafond != null && n14 > plafond) return false
+        const n58 = all.filter((n) => slotByNum[n] != null && slotByNum[n] >= 5 && slotByNum[n] <= 8).length
+        if (plafond58 != null && n58 > plafond58) return false
+        const n9 = all.filter((n) => slotByNum[n] != null && slotByNum[n] >= 9).length
+        if (quotaP9On && (n9 < 1 || n9 > 3)) return false
+        if (poolSet && combosMinBaseEff > 0) {
+          const dansPool = all.filter((n) => poolSet.has(n)).length
+          if (dansPool < Math.min(combosMinBaseEff, ligne.cible)) return false
+        }
+        return !usedKeys.has(makeKey(typedNums, candPicks))
+      }
+      const doitEtrePresent = (n) => {
+        const c = comboControle.get(n)
+        return !!c && c.indices.has(indexCombo)
+      }
+      const doitEtreAbsent = (n) => {
+        const c = comboControle.get(n)
+        return !!c && !c.indices.has(indexCombo)
+      }
+      const ordreNums = poolSet ? [...poolSet, ...(ordre || []).map((c) => c.num)] : (ordre || []).map((c) => c.num)
+      const mustPresent = new Set(trioNums.filter((n) => doitEtrePresent(n) && !typedNums.includes(n)))
+      for (const n of trioNums) {
+        if (!doitEtreAbsent(n) || typedNums.includes(n)) continue
+        const idx = picks.indexOf(n)
+        if (idx < 0) continue
+        for (const cand of ordreNums) {
+          if (usedLocal.has(cand) || absents.has(cand) || typedNums.includes(cand)) continue
+          if (comboControle.has(cand) || trioNums.includes(cand)) continue
+          const test = picks.slice(); test[idx] = cand
+          if (!respecte(test)) continue
+          picks[idx] = cand
+          usedLocal.delete(n); usedLocal.add(cand)
+          break
+        }
+      }
+      for (const n of [...mustPresent]) {
+        if (picks.includes(n)) continue
+        for (let idx = picks.length - 1; idx >= 0; idx--) {
+          const sorti = picks[idx]
+          if (mustPresent.has(sorti)) continue
+          const test = picks.slice(); test[idx] = n
+          if (!respecte(test)) continue
+          picks[idx] = n
+          usedLocal.delete(sorti); usedLocal.add(n)
+          break
+        }
+      }
+      key = makeKey(typedNums, picks)
+    }
+
     if (key) usedKeys.add(key)
     /* ⭐ 13/12/2026 — L'ORDRE DE LA COMBINAISON EST CELUI DES PLACES.
      * Le propriétaire : « l'ordre des P dans chaque combinaison est très
@@ -1204,16 +1349,97 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
      * premières combinaisons, pour que le ticket porte cette lecture aussi.
      * Le coût est mesuré : tools/exp-gagnants.mjs. */
     const forcer10 = Number(p10Place3) || 0
-    if (forcer10 > 0 && ligne.cible === 5 && indexCombo < forcer10 && final.length >= 3) {
+    const p10SelonType = p10TroisTaux == null ? true : p10TroisTaux >= 0.25
+    if (forcer10 > 0 && p10SelonType && ligne.cible === 5 && indexCombo < forcer10 && final.length >= 3) {
       const copie = final.slice()
       const i10 = copie.findIndex((n) => slotByNum[n] != null && slotByNum[n] >= 10)
       if (i10 >= 0 && i10 !== 2) { const a = copie[2]; copie[2] = copie[i10]; copie[i10] = a }
       final = copie
     }
     if (poolSet) for (const n of [...typedNums, ...final]) if (poolSet.has(n)) poolUsage[n] = (poolUsage[n] || 0) + 1
+    if (ctrlActif) {
+      for (const n of new Set([...typedNums, ...final])) {
+        if (comboControle.has(n)) comboApparitions[n] = (comboApparitions[n] || 0) + 1
+      }
+    }
     out[id] = final
+    /* ⭐ 17/12/2026 — LE TRIO SORT DE LA BASE 1, ORDONNÉ PAR LE TYPE DE COURSE.
+     * `[g1, g2, t3]` : les deux choix de LE GAGNANT (dans l'ordre affiché)
+     * + le meilleur P9-P18 restant de la BASE par top3R de la discipline,
+     * repli sur tout autre numéro de la BASE. Chaque numéro du trio est donc
+     * dans la BASE, et le contrôle ci-dessus le retrouve dans les
+     * combinaisons : g1 partout, g2 et t3 dans 2–3 combinaisons. */
+    if (id === 'b1' && trioNums == null) {
+      const baseNums = [...new Set([...typedNums, ...final])]
+        .filter((n) => Number.isFinite(n) && n > 0 && !absents.has(n) && slotByNum[n] != null)
+      const classer = (arr, crit) => arr.slice().sort((a, b) =>
+        tauxSlot(slotByNum[b], crit) - tauxSlot(slotByNum[a], crit)
+        || tauxSlot(slotByNum[b], 'top3') - tauxSlot(slotByNum[a], 'top3')
+        || tauxSlot(slotByNum[b], 'top5') - tauxSlot(slotByNum[a], 'top5')
+        || tauxSlot(slotByNum[b], 'win') - tauxSlot(slotByNum[a], 'win')
+        || slotByNum[a] - slotByNum[b] || a - b)
+      const gNums = Array.isArray(gagnants)
+        ? gagnants.map(Number).filter((n) => Number.isFinite(n) && n > 0 && !absents.has(n))
+        : []
+      const g1 = gNums[0] != null ? gNums[0] : (classer(baseNums, 'win')[0] ?? null)
+      let g2 = gNums[1] != null && gNums[1] !== g1 ? gNums[1] : null
+      if (g2 == null) {
+        g2 = classer(baseNums.filter((n) => n !== g1 && slotByNum[n] >= 9), 'win')[0]
+          ?? classer(baseNums.filter((n) => n !== g1), 'win')[0]
+          ?? null
+      }
+      /* 3e jambe : meilleur P9–P18 restant de la BASE (constitution
+       * §18.10), statistiques top3R du TYPE DE COURSE ; repli sur la BASE. */
+      const resteBase = baseNums.filter((n) => n !== g1 && n !== g2)
+      const t3 = classer(resteBase.filter((n) => slotByNum[n] >= 9 && slotByNum[n] <= 18), 'top3')[0]
+        ?? classer(resteBase.filter((n) => slotByNum[n] >= 9), 'top3')[0]
+        ?? classer(resteBase, 'top3')[0]
+        ?? classer(resteBase, 'top5')[0]
+        ?? null
+      trioNums = [g1, g2, t3].filter((n) => n != null)
+      const nb = Math.max(0, nbCombosTotal)
+      const borne = (v) => Math.max(0, Math.min(nb, Math.floor(Number(v) || 0)))
+      /* Indices des combinaisons qui portent chaque numéro du trio, étalés
+       * sur les `nb` combinaisons (jamais tous les mêmes) :
+       *  · g1 : toutes (`gagnant1Combos`, 5) ;
+       *  · g2 : `gagnant2Combos` (3) — borné par gagnant2Min/Max ;
+       *  · t3 : `trioCombosMin` (1 par défaut) — borné par trioCombosMin/Max.
+       * Un numéro du trio ne peut apparaître QUE dans ses combinaisons :
+       * g2 2–3 fois (jamais 4 ou 5), t3 dans la 1re seulement (sauf g1). */
+      const etaler = (total, count) => {
+        const c = Math.max(0, Math.min(total, Math.floor(Number(count) || 0)))
+        if (c <= 0) return new Set()
+        if (c >= total) return new Set(Array.from({ length: total }, (_, i) => i))
+        if (c === 1) return new Set([0])
+        if (c === 2) return new Set([0, total - 1])
+        const outIdx = new Set()
+        for (let i = 0; i < c; i++) outIdx.add(Math.round((i * (total - 1)) / (c - 1)))
+        let k = 0
+        while (outIdx.size < c && k < total) { outIdx.add(k); k++ }
+        return outIdx
+      }
+      for (const n of trioNums) {
+        let count
+        if (n === g1) count = borne(gagnant1Combos)
+        else if (n === g2) {
+          const max = borne(gagnant2Combos)
+          const min = Math.min(borne(gagnant2Min), max)
+          count = Math.max(min, max)
+        } else {
+          const max = borne(trioCombosMax)
+          const min = Math.min(borne(trioCombosMin), max)
+          count = min
+        }
+        if (count > 0) comboControle.set(n, { indices: etaler(nb, count), min: 0, max: count })
+      }
+    }
   }
 
+  /* Le trio est publié sans être une ligne de ticket : hors `Object.keys(out)`. */
+  Object.defineProperty(out, 'trio1', {
+    value: trioNums ? trioNums.slice() : [],
+    enumerable: false,
+  })
   return out
 }
 
@@ -1300,7 +1526,7 @@ export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, de
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null, nonPartants = null }) {
+export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null, nonPartants = null, cotes = null }) {
   const dateMaxEff = dateMax ?? dateCourse
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
@@ -1340,57 +1566,104 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   const npSet = new Set(Array.from(nonPartants || []).map((n) => Number(n)))
   const scored = ordre.filter((c) => !npSet.has(Number(c.num))).map((c) => {
     const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
-    const seen = st.seen || 1
-    return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen }
+    const seen = st.seen || 0
+    return {
+      ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5,
+      winScore: (st.win + 0.5) / (seen + 20),
+      top3Score: (st.top3 + 0.5) / (seen + 10),
+      top5Score: (st.top5 + 0.5) / (seen + 10),
+      winR: st.win / (st.seen || 1), top3R: st.top3 / (st.seen || 1), top5R: st.top5 / (st.seen || 1),
+    }
   })
+  if (!scored.length) return { trio1: [], trio2: [], gagnant1: undefined, gagnant2: undefined, topWinners: [] }
 
-  // Critère: PLUS PRÉSENT DANS LE QUINTÉ (top5) selon l'archive du contexte. Pas "le plus haut winR".
-  const byT5 = (a,b)=> b.top5R-a.top5R || b.top5-a.top5 || b.top3R-a.top3R || b.winR-a.winR || a.slot-b.slot
-  const byT3 = (a,b)=> b.top3R-a.top3R || b.top5R-a.top5R || b.top5-a.top5 || b.winR-a.winR || a.slot-b.slot
+  /* ⭐ 17/12/2026 — REFONTE MESURÉE (tools/exp-refonte.mjs, 1080 courses
+   * hors échantillon) : le marché choisit LE GAGNANT (« marché seul » :
+   * g1 vainqueur 27,7 % vs 24,2 % production ; g1 t3 52,6 vs 48,6 ; g2 t5
+   * 36,4 vs 26,7 ; trio ≥2 25,6 vs 20,7 ; exact 1,4 vs 0,6 ; P1 choisi
+   * 78,4 % vs 97 % — le gagnant n'est plus figé en P1). Sans cote complète,
+   * repli sur le taux de VICTOIRE par slot du TYPE DE COURSE (winR, g1
+   * libre sur tous les slots) : g1 vainqueur 24,5 %, g2 t5 27,3 %, P1
+   * choisi 93,8 % et variable selon la discipline. Le g2 reste pris dans
+   * les slots ≥9 quand il en existe (constitution §18.22), choisi par le
+   * marché ou par winR. */
+  const coteDe = (n) => {
+    if (!cotes) return null
+    const v = typeof cotes.get === 'function' ? cotes.get(n) : cotes[n]
+    if (v == null) return null
+    const x = Number(typeof v === 'object' ? (v.cote ?? v.odds ?? v.rapport) : v)
+    return Number.isFinite(x) && x > 1 ? x : null
+  }
+  const avecCote = scored.map((x) => ({ ...x, cote: coteDe(x.num) }))
+  const nCotes = avecCote.filter((x) => x.cote != null).length
+  const marcheOk = nCotes >= Math.max(6, Math.ceil(0.8 * scored.length))
 
-  // ⭐ 10/12/2026 — LE TRIO CONTIENT LES DEUX GAGNANTS + LE MEILLEUR P9-P18.
-  // Avant : zones P1-P4 / P5-P8 / P9-P18 — le 2e gagnant (slot ≥3, souvent le
-  // slot 3) n'avait aucune place dans le trio, et la jambe P5-P8 y était la
-  // plus faible. Après : trio1 = [gagnant1, gagnant2, meilleur slot 9-18],
-  // trié par top3R (inchangé). Les zones P1-P16→P18 du §⑩ restent acquises.
-  // Mesuré hors échantillon (tools/exp-trio-disc.mjs V6 vs V0, 1073 courses) :
-  //   trio ≥2 17,4 → 20,2 % (+30 courses) · trio x/3 0,88 → 0,94 · exact 0,6 → 0,7 %
-  //   moitiés : 15,3/19,6 → 19,2/21,2 · par discipline : ATTELÉ 21,5 → 25,4 ·
-  //   PLAT 14,7 → 16,4 · HAIE 5,7 → 10,3 (STEEPLE n=30 : 13,3 → 6,7, 2 courses).
-  //   Bootstrap apparié : meilleur dans 99,7 % des tirages (trio ≥2).
-  //   gag1/gag2 inchangés par construction. Pour revenir aux zones :
-  //   trio = [pickZone(1,4), pickZone(5,8), pickZone(9,18)] (voir §⑩).
-  const g1 = ([...scored].filter(x=>x.slot<=4).sort(byT5)[0] || [...scored].sort(byT5)[0])?.num
-  /* ⭐ 13/12/2026 — LE 2e CHOIX VIENT DE P8+ (ordre du propriétaire :
-   * « GAGNANT 2ÈME CHOIX يجب أن يكون من P8+ »), précisé le même jour :
-   * « يعني من P9 P10 P11 P13 P14 P15 P16 حسب احصائيات نوع السباق وليس
-   * تحديدا P8 » — P8+ signifie slots ≥9, choisis selon les statistiques
-   * DU TYPE DE COURSE, pas un slot fixe. Avant : slot ≥3 (souvent P3).
-   * Maintenant : meilleur top5R du pool disciplinaire parmi les slots
-   * ≥9 — le slot varie selon la discipline (mesuré : la paire change
-   * dans 93,7 % des courses quand le sélecteur change, V7).
-   * Replis ≥3 puis tous slots si le champ n'a pas de slot ≥9.
-   * Mesure du coût : tools/exp-gagnant-disc.mjs (V5 ≥8, V6/V7 ≥9). */
-  /* ⚠ Comportement explicite (audit 15/12) : si AUCUN autre numéro n'existe
-   * (peloton dégénéré), g2 reste `undefined` — jamais égalé à g1. La page
-   * l'affiche vide, le moteur l'ignore (graines), le trio se complète par
-   * le repli existant. Avant : `?? g1` masquait ce cas en doublon. */
-  const g2 = ([...scored].filter(x=>x.slot>=9 && x.num!==g1).sort(byT5)[0]
-    || [...scored].filter(x=>x.slot>=3 && x.num!==g1).sort(byT5)[0]
-    || [...scored].filter(x=>x.num!==g1).sort(byT5)[0])?.num
+  const parMarche = (arr) => arr.slice().sort((a, b) =>
+    (a.cote ?? Infinity) - (b.cote ?? Infinity)
+    || a.slot - b.slot
+    || b.top5Score - a.top5Score
+    || a.num - b.num)
+  const parWin = (arr) => arr.slice().sort((a, b) =>
+    b.winScore - a.winScore
+    || a.slot - b.slot
+    || b.top5Score - a.top5Score
+    || a.num - b.num)
+  const parTop3 = (arr) => arr.slice().sort((a, b) =>
+    b.top3Score - a.top3Score
+    || b.top5Score - a.top5Score
+    || b.winScore - a.winScore
+    || a.slot - b.slot
+    || a.num - b.num)
 
-  const g1o = scored.find(x=>x.num===g1) || [...scored].sort(byT5)[0]
-  const g2o = scored.find(x=>x.num===g2) || [...scored].filter(x=>x.num!==g1o?.num).sort(byT5)[0]
-  const z3 = [...scored].filter(x=>x.slot>=9 && x.slot<=18 && x.num!==g1 && x.num!==g2).sort(byT5)[0]
-  const trio = [g1o,g2o,z3].filter(Boolean)
-  for (const c of [...scored].sort(byT5)) { if (trio.length>=3) break; if (!trio.find(x=>x.num===c.num)) trio.push(c) }
-  const trio1 = trio.slice(0,3).sort(byT3).map(x=>x.num)
+  const pickG1 = () => {
+    if (marcheOk) {
+      const m = avecCote.filter((x) => x.cote != null)
+      const t = parMarche(m)[0]
+      if (t) return t
+    }
+    return parWin(scored)[0]
+  }
+  const g1o = pickG1()
+  const autreQue = (x) => x.num !== g1o?.num
+  const pickG2 = () => {
+    if (marcheOk) {
+      const m = avecCote.filter((x) => x.cote != null && autreQue(x))
+      const h = parMarche(m.filter((x) => x.slot >= 9))[0]
+      if (h) return h
+      const bas = parMarche(m.filter((x) => x.slot >= 3))[0] || parMarche(m)[0]
+      if (bas) return bas
+    }
+    const w = parWin(scored.filter(autreQue))
+    return w.find((x) => x.slot >= 9)
+      || w.find((x) => x.slot >= 3)
+      || w[0]
+      || null
+  }
+  const g2o = pickG2()
+
+  /* BASE TRIO = [g1, g2, t3] : la 3e jambe est le meilleur top3R du TYPE DE
+   * COURSE parmi les numéros restants (mêmes statistiques de discipline,
+   * jamais un P fixe). L'ordre affiché suit LE GAGNANT. */
+  const resteTrio = scored.filter((x) => x.num !== g1o?.num && x.num !== g2o?.num)
+  const t3o = parTop3(resteTrio.filter((x) => x.slot >= 9 && x.slot <= 18))[0]
+    || parTop3(resteTrio.filter((x) => x.slot >= 9))[0]
+    || parTop3(resteTrio)[0]
+    || parWin(resteTrio)[0]
+    || null
+  const trioNums = [g1o?.num, g2o?.num, t3o?.num].filter((n, i, a) => Number.isFinite(n) && a.indexOf(n) === i)
+  const trio1 = trioNums.slice(0, 3)
 
   return {
     trio1,
     trio2: trio1,
-    gagnant1: g1,
-    gagnant2: g2,
-    topWinners: [g1,g2].filter((n,i,a)=>Number.isFinite(n)&&a.indexOf(n)===i),
+    gagnant1: g1o?.num,
+    gagnant2: g2o?.num,
+    topWinners: [g1o?.num, g2o?.num].filter((n, i, a) => Number.isFinite(n) && a.indexOf(n) === i),
+    trioCotes: {
+      marche: marcheOk,
+      nCotes,
+      coteG1: g1o?.cote ?? null,
+      coteG2: g2o?.cote ?? null,
+    },
   }
 }

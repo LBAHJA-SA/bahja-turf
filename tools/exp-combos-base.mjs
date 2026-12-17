@@ -84,6 +84,8 @@ const VARIANTES = [
   { cle: 'semaine', txt: 'avant + filtre semaine', minBase: 0, force: 0, baseExtraP13: 1, semaine: 1 },
   { cle: 'min3', txt: 'NEW ≥3 du pool', minBase: 3, force: 1, baseExtraP13: 1 },
   { cle: 'min3a05', txt: '≥3 α=0,5', minBase: 3, force: 1, baseExtraP13: 1, alpha: 0.5 },
+  { cle: 'min3a05not3', txt: '≥3 α=0,5 · t3 libre (contrôle trio coupé)', minBase: 3, force: 1, baseExtraP13: 1, alpha: 0.5, trioMin: 0, trioMax: 0 },
+  { cle: 'min3a05t1', txt: '≥3 α=0,5 · t3 dans 1 combo', minBase: 3, force: 1, baseExtraP13: 1, alpha: 0.5, trioMin: 1, trioMax: 1 },
   { cle: 'min3a0', txt: '≥3 marché pur α=0', minBase: 3, force: 1, baseExtraP13: 1, alpha: 0 },
   { cle: 'min3nf', txt: '≥3 sans forçage gagnants', minBase: 3, force: 0, baseExtraP13: 1 },
   { cle: 'min4', txt: '≥4 du pool', minBase: 4, force: 1, baseExtraP13: 1 },
@@ -95,14 +97,16 @@ async function jouer(date, e, v) {
   for (const d of dates) { if (d >= date) break; dbPrev[d] = db[d] }
   const ordre = ordreDuJour(e)
   const disc = normDiscipline(e.discipline)
-  const pred = choisirPredictions({ ordre, discipline: null, disciplineCourse: disc, db: dbPrev, departs: null, hippodrome: e.hippodrome, distance: e.distance })
+  const cotesJour = cotesDe(date)
+  const pred = choisirPredictions({ ordre, discipline: null, disciplineCourse: disc, db: dbPrev, departs: null, hippodrome: e.hippodrome, distance: e.distance, cotes: cotesJour })
   const out = await genererMoteur({
     ordre, discipline: null, disciplineCourse: disc,
     ignored: [], lignes, db: dbPrev, hippodrome: e.hippodrome || null, distance: e.distance ?? null,
-    milieu: 1, milieuTrio: 1, quotaP9: 1, cotes: cotesDe(date),
+    milieu: 1, milieuTrio: 1, quotaP9: 1, cotes: cotesJour,
     gagnants: [pred?.gagnant1, pred?.gagnant2],
     combosMinBase: v.minBase, gagnantsDansBase: v.force, baseExtraP13: v.baseExtraP13,
     marcheAlpha: v.alpha ?? 1,
+    trioCombosMin: v.trioMin ?? 2, trioCombosMax: v.trioMax ?? 3,
     semaine: v.semaine ? weekOfMonth(date) : null, dateCourse: date,
   })
   const sl = {}

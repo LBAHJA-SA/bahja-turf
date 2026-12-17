@@ -979,3 +979,96 @@ LE GAGNANT        = الأول من P1-P4 (كما قبل) · الثاني من P
 **اختبار** : ‏NP=[9,14] على سباق ‏16/12 — ‏g1 صار ‏4 (لا ‏9)، كل
 الأسطر كاملة بلا ‏NP وبلا تكرار.
 
+---
+
+### 18.29 ⭐ REFONTE MESURÉE — LE GAGNANT MARCHÉ, BASE TRIO COHÉRENT, ORDRE PAR TYPE DE COURSE (17/12/2026)
+
+> Critique du propriétaire après le 17/12 : « le moteur ignore les statistiques
+> et l'archive, qui prouvent que les combinaisons quinté ordonnées ne se
+> répètent jamais » ; « le gagnant ne doit pas être figé en P1 : parfois il
+> sort de P10 P5 P12 P6 P7 P13 P11 P9 P6 P4 » ; « le trio contredit le gagnant
+> et les combinaisons générées » ; « pas d'ordre serré par type de course » ;
+> « le moteur ne jure que par P1–P5 ».
+
+#### ① Les faits vérifiés sur l'archive (1080 courses)
+
+- **Quinté ordonné : 1080/1080 uniques** (0 répétition). En désordre :
+  931 uniques / 149 répétitions ; en slots désordre : 709 / 371. L'ordre des
+  places porte donc une information réelle ; l'anti-doublon du moteur reste
+  justifié.
+- **Par type de course** : part du vainqueur venant de P9+ — ATTELÉ 9,5 % ·
+  PLAT 26,7 % · HAIE 27,6 % · STEEPLE 35,5 %. Part de P10+ en 3e place —
+  ATTELÉ 19,4 % · PLAT 29,3 % · HAIE 27,6 % · STEEPLE 22,6 %. Part du vainqueur
+  en P1 — ATTELÉ 32,7 % · PLAT 18,2 % · HAIE 17,2 % · STEEPLE 9,7 %.
+- **Mesure hors échantillon (`tools/exp-refonte.mjs`)** :
+  le marché choisit LE GAGNANT — g1 vainqueur **27,7 %** contre 24,2 % en
+  production ; g1 en P1 **78,4 %** contre 97–100 % avant ; g2 top5 **36,4 %**
+  contre 26,7 % ; les 2 choix dans le top5 80,8 % contre 73,4 % ; trio ≥2
+  **25,6 %** contre 20,7 % ; trio exact 1,4 % contre 0,8 %.
+  Sans cote complète, repli sur le **winScore du type de course**, g1 libre sur
+  tous les slots : vainqueur 24,5 %, g2 top5 27,3 %, P1 93,8 % et variable
+  selon la discipline (ex. STEEPLE).
+
+#### ② Ce qui est appliqué
+
+- **`choisirPredictions({ …, cotes })`** : avec cotes complètes (seuil
+  `max(6, ceil(0.8 × partants notés))`), g1 = cote la plus courte tous slots,
+  g2 = cote la plus courte parmi les slots ≥9 (repli ≥3 puis tous). Sans cote,
+  g1 = meilleur `winScore` libre (plus de verrou P1–P4), g2 = meilleur
+  `winScore` des slots ≥9. La paire (g1,g2) varie désormais avec la
+  discipline et le marché.
+- **BASE TRIO = `[g1, g2, t3]`** (ordre LE GAGNANT) : t3 est choisi **dans la
+  BASE 1**, parmi les P9–P18 restants par `top3R` du type de course (replis
+  BASE). Publié non-énuméré sur `out.trio1`. La page affiche
+  `gen?.trio1 || predictions?.trio1` : après génération, le trio est cohérent
+  avec la BASE et les combinaisons.
+- **Contrôle du trio dans les combinaisons** : g1 dans les 5 combinaisons ;
+  g2 dans 3 combinaisons (indices 0,2,4 — borné `gagnant2Min=2/Max=3`) ;
+  t3 dans **la 1re combinaison seulement** (`trioCombosMin/Max = 1`), donc
+  **COMBINAISON 3 contient le trio complet [g1,g2,t3]**. Tout numéro du trio
+  hors de ses indices est refusé (`excluControle`) ; une réparation finale
+  rétablit présence/absence en respectant plafonds 3/2, quota P9+ 1–3,
+  pool ≥3 et anti-doublon.
+  - Bug corrigé au passage : `etaler(total, 1)` produisait `NaN`
+    (division par `c−1`) ; cas `c === 1` → `{0}`.
+  - **Mesure 1068 courses** (`tools/exp-combos-base.mjs --only=min3a05,min3a05t1,min3a05not3`,
+    cotes PMU direct, α=0,5, marché passé à predictions) :
+
+| règle t3 | BASE 5/5 | BASE 4+ | union 5/5 | union 4+ | 1combo5 | 1combo4 | moitiés union |
+|---|---|---|---|---|---|---|---|
+| libre (contrôle coupé) | 12,0 % | 51,5 % | 68,4 % | 95,0 % | 0,8 % | 24,2 % | 73,8 / 63,1 |
+| 2 combinaisons | 12,0 % | 51,5 % | 59,8 % | 94,1 % | 0,7 % | 18,4 % | 59,9 / 59,7 |
+| **1 combinaison (appliqué)** | **12,0 %** | **51,5 %** | **63,9 %** | **95,2 %** | **0,8 %** | **20,3 %** | **64,8 / 62,9** |
+
+  Le t3 dans 1 combinaison coûte −4,5 pts d'union et −3,9 pts de 1combo4 face
+  au t3 libre, mais gagne +4,1 pts d'union et +1,9 pt de 1combo4 face à
+  2 combinaisons, et garantit que la 1re combinaison porte le trio complet.
+- **`p10Place3` conditionné au type de course** : forcé seulement si la part
+  réelle de P10+ en 3e place de la discipline est ≥25 % — PLAT 29,3 % et HAIE
+  27,6 % oui ; ATTELÉ 19,4 % et STEEPLE 22,6 % non.
+- **Page (`GenerateurBahjaTurf.jsx`)** : l'état `cotes/cotesDate` est remonté
+  avant le mémo `predictions` (TDZ), `predictions` reçoit les cotes du jour,
+  `lancerGeneration` passe `cotesJour` à `choisirPredictions` et
+  `genererMoteur`, le panneau BASE TRIO lit `gen?.trio1 || predictions?.trio1`.
+  Avant génération le 3e numéro peut différer (prédiction hors BASE) ;
+  après génération il est exact.
+- **`tools/apercu-generateur.mjs`** aligné : α par défaut **0,5**, cotes
+  passées à `choisirPredictions`, affichage du BASE TRIO moteur et du trio
+  provisoire avant génération.
+
+#### ③ Vérifications du 17/12
+
+- `node tools/test-moteur.mjs 2026-12-17`, `2026-12-16`, `2026-12-14` :
+  **1 conforme · 0 défaut** chacun (quotas 3-3-1-1-0 intacts).
+- `node tools/apercu-generateur.mjs 2026-12-17` : BASE TRIO `5(P1) 9(P9) 11(P11)`,
+  COMBINAISON 1 `5-3-8-9-11` contient le trio ; BASE 9 = 3 bas P1-P4 + 2 P5-P8
+  + 4 P9+ ; `--disc=PLAT` change BASE et combinaisons.
+- Sur `2026-01-05` (cotes PMU direct archivées) : marché actif, g1=15(P1),
+  g2=14(P10), BASE TRIO `15-14-10`, COMBINAISON 1 `15-5-13-10-14` contient le
+  trio ; `--disc=PLAT` déplace la BASE et les combinaisons.
+
+**Retour arrière** : `trioCombosMin = trioCombosMax = 0` libère t3 ;
+ne plus passer `cotes` à `choisirPredictions` rétablit le choix par winScore
+(mais g1 reste libre) ; `gagnants = null` coupe le forçage des gagnants ;
+`p10Place3 = 0` coupe le P10+ en 3e. Aucun quota d'archive (3-3-1-1-0) touché.
+

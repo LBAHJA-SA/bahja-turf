@@ -78,7 +78,13 @@ export default function GenerateurBahjaTurf() {
   const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
   const hippodrome = metaJour?.hippodrome || null
   const distanceCourse = metaJour?.distance ?? null
-  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse, dateCourse: date, nonPartants: npCache.date === date ? npCache.liste : [] }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse, date, npCache])
+  /* ⭐ 13/12/2026 — le marché du jour, gardé par date (une seule requête). */
+  const [cotes, setCotes] = useState(null)
+  const [cotesDate, setCotesDate] = useState(null)
+  /* ⭐ 17/12/2026 — LE MARCHÉ CHOISIT LE GAGNANT (tools/exp-refonte.mjs) :
+   * le panneau LE GAGNANT et la BASE TRIO lisent le même choix que le
+   * moteur, cotes du jour incluses ; sans cotes, repli winR de discipline. */
+  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse, dateCourse: date, nonPartants: npCache.date === date ? npCache.liste : [], cotes: cotesDate === date ? cotes : null }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse, date, npCache, cotes, cotesDate])
   const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
   const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
   const [nums, setNums] = useState({
@@ -88,9 +94,6 @@ export default function GenerateurBahjaTurf() {
   })
   const [gen, setGen] = useState({})          // résultats du moteur { b1: [5,6,...] }
   const [genBusy, setGenBusy] = useState(false)
-  /* ⭐ 13/12/2026 — le marché du jour, gardé par date (une seule requête). */
-  const [cotes, setCotes] = useState(null)
-  const [cotesDate, setCotesDate] = useState(null)
 
   /* ⭐ 15/12/2026 — CHANGEMENT DE DATE = PAGE VIERGE (audit externe).
    * Avant : nums/gen/ignores/maquetteNote de l'ancienne course SURVIVAIENT
@@ -257,7 +260,7 @@ export default function GenerateurBahjaTurf() {
         } catch { /* NP inconnus : génération normale */ }
       }
       const pred = (data?.ordre?.length && db)
-        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants })
+        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants, cotes: cotesJour })
         : null
       /* ⭐ dédoublonnés (15/12) : si choisirPredictions retombe sur g1 pour
        * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
@@ -575,7 +578,7 @@ export default function GenerateurBahjaTurf() {
               fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800,
               letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap',
             }}>BASE TRIO SYSTÈME</span>
-            {[predictions?.trio1].map((trio, i) => (
+            {[gen?.trio1 || predictions?.trio1].map((trio, i) => (
               <div key={i}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, fontSize: 8, fontWeight: 800, letterSpacing: '.08em', color: '#a89468' }}>
                   <div style={{ textAlign: 'center' }}>1ER</div>

@@ -33,7 +33,7 @@ const optA = (n, def = null) => {
 const SELEC = optA('--disc', null) /* ATTELÉ · PLAT · HAIE · STEEPLE · TOUS · null = discipline de la course */
 const COTES_MODE = optA('--cotes', 'non') /* cache = data/cotes.json du jour · non = aucun marché */
 const MARCHE = optA('--marche', 'fusion') /* défaut du moteur depuis le 13/12 (2e correction) */
-const ALPHA = Number(optA('--alpha', 1)) || 1
+const ALPHA = Number(optA('--alpha', 0.5)) || 0.5
 const e = db[date]
 if (!e) { console.error(`date absente de l'archive : ${date}`); process.exit(1) }
 
@@ -50,7 +50,6 @@ for (const d of dates) { if (d >= date) break; dbPrev[d] = db[d] }
 
 const disc = normDiscipline(e.discipline)
 const sel = SELEC === null ? null : SELEC
-const pred = choisirPredictions({ ordre, discipline: sel, disciplineCourse: disc, db: dbPrev, departs: null, hippodrome: e.hippodrome, distance: e.distance })
 let cotesJour = null
 if (COTES_MODE === 'cache' && fs.existsSync(path.join(RACINE, 'data', 'cotes.json'))) {
   const j = JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'cotes.json'), 'utf8'))
@@ -61,6 +60,7 @@ if (COTES_MODE === 'cache' && fs.existsSync(path.join(RACINE, 'data', 'cotes.jso
     for (const c of ent.cotes) if (c && c.num && c.cote > 1) cotesJour[c.num] = { cote: c.cote }
   }
 }
+const pred = choisirPredictions({ ordre, discipline: sel, disciplineCourse: disc, db: dbPrev, departs: null, hippodrome: e.hippodrome, distance: e.distance, dateCourse: date, cotes: cotesJour })
 const lignes = {
   b1: { typed: [], cible: 9 },
   n1: { typed: [], cible: 5 }, n2: { typed: [], cible: 5 }, n3: { typed: [], cible: 5 },
@@ -81,6 +81,7 @@ const compo = (ns) => {
 }
 console.log(`\n${date} · ${e.hippodrome || '?'} · ${e.discipline || '?'} · ${e.distance || '?'} m · sélecteur DISCIPLINE = ${sel === null ? '(course : ' + disc + ')' : sel} · cotes = ${cotesJour ? Object.keys(cotesJour).length : 'aucune'} · marcheBase = ${MARCHE}${MARCHE === 'fusion' ? ' α=' + ALPHA : ''}\n`)
 console.log(`LE GAGNANT : 1er choix ${pred?.gagnant1} (${sl(pred?.gagnant1)}) · 2e choix ${pred?.gagnant2} (${sl(pred?.gagnant2)})\n`)
+console.log(`BASE TRIO : ${(out.trio1 || []).map((n) => `${String(n).padStart(2)}(${sl(n)})`).join(' ')}${pred ? `   [avant génération : ${pred.trio1.map((n) => `${String(n).padStart(2)}(${sl(n)})`).join(' ')}]` : ''}\n`)
 const show = (nom, ns) => {
   if (!ns) return
   const txt = ns.map((n) => `${String(n).padStart(2)}(${sl(n)})`).join(' ')
