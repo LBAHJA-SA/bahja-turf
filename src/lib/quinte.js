@@ -1652,6 +1652,47 @@ export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline
   })
 }
 
+/** Sélection + ordre d'arrivée attendu, structure 5 P1-8 + 3 P9-16 (ou ratio adapté). */
+export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5, nB = 3) {
+  const syn = (synthese || []).map(Number).filter(Number.isFinite)
+  if (!syn.length) return []
+  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null
+  const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
+  const probPos = (r, k) => {
+    const st = pp ? pp[r - 1] : null
+    if (!st) return 0
+    const t5 = (Number(st.top5) || 0) / 100
+    const dist = Array.isArray(st.p) ? st.p : null
+    const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
+    return t5 * pk
+  }
+  const scoreA = (r) => scoreArriveeP(r, stats)
+  const bandA = []; for (let p = 1; p <= Math.min(8, syn.length); p++) bandA.push({ p, n: syn[p - 1] })
+  const bandB = []; for (let p = 9; p <= Math.min(16, syn.length); p++) bandB.push({ p, n: syn[p - 1] })
+  const shareB = []
+  for (let k = 1; k <= 5; k++) {
+    const sA = bandA.reduce((a, x) => a + probPos(x.p, k), 0)
+    const sB = bandB.reduce((a, x) => a + probPos(x.p, k), 0)
+    const tot = sA + sB
+    shareB.push({ k, share: tot > 0 ? sB / tot : 0 })
+  }
+  const slotsCount = nA + nB
+  const bSlots = shareB.slice().sort((a, b) => (b.share - a.share) || (b.k - a.k)).slice(0, Math.max(0, Math.min(nB, 5))).map(x => x.k)
+  const isB = new Set(bSlots)
+  const used = new Set(); const out = []
+  for (let k = 1; k <= Math.min(5, slotsCount); k++) {
+    const band = isB.has(k) ? bandB : bandA
+    let best = null
+    for (const c of band) { if (used.has(c.n)) continue; const pr = probPos(c.p, k); if (!best || pr > best.pr || (pr === best.pr && scoreA(c.p) < scoreA(best.p))) best = { ...c, pr } }
+    if (!best) { const other = isB.has(k) ? bandA : bandB; for (const c of other) { if (used.has(c.n)) continue; const pr = probPos(c.p, k); if (!best || pr > best.pr || (pr === best.pr && scoreA(c.p) < scoreA(best.p))) best = { ...c, pr } } }
+    if (best) { used.add(best.n); out.push(best.n) }
+  }
+  const rest = [...bandA, ...bandB].filter((c) => !used.has(c.n)).sort((a,b) => scoreA(a.p)-scoreA(b.p) || a.p-b.p)
+  for (const c of rest) { if (out.length >= slotsCount) break; out.push(c.n); used.add(c.n) }
+  for (const n of syn) { if (out.length >= slotsCount) break; if (!out.includes(n)) out.push(n) }
+  return out.slice(0, slotsCount)
+}
+
 export function ticketArchive53(rec, statsByDiscipline) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
