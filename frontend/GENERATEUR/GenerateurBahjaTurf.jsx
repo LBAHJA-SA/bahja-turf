@@ -5,6 +5,7 @@ import {
 } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
 import { chargerParticipants, chargerCotes } from './participants.js'
+import { ticketArchive8 } from '../../src/lib/quinte.js'
 import GenDonnees from './GenDonnees.jsx'
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -529,6 +530,21 @@ export default function GenerateurBahjaTurf() {
                     ))}
                   </div>
                 </div>
+                {/* Copie du ticket archivé (8 chevaux) sous la Synthèse */}
+                {(() => {
+                  const t8 = ticketArchive8(metaJour)
+                  if (!t8.length) return null
+                  return (
+                    <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + BRONZE.bord, background: BRONZE.carte }}>
+                      <span style={{ display: 'block', fontSize: 10, letterSpacing: '.14em', color: BRONZE.muted, fontWeight: 800, textTransform: 'uppercase' }}>
+                        Ticket archivé · copie (8 chevaux)
+                      </span>
+                      <div style={{ marginTop: 4, fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 16, fontWeight: 800, color: '#ffd766', letterSpacing: '.04em' }}>
+                        {t8.join(' · ')}
+                      </div>
+                    </div>
+                  )
+                })()}
               </>
             )}
           </section>

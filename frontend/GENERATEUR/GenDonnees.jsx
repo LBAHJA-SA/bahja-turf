@@ -12,7 +12,7 @@
  * ════════════════════════════════════════════════════════════════════════ */
 import { useEffect, useMemo, useState } from 'react'
 import { fetchArchiveDb } from './synthese.js'
-import { computeStats, buildGrid, ticketValide } from '../../src/lib/quinte.js'
+import { computeStats, buildGrid, ticketValide, ticketArchive8 } from '../../src/lib/quinte.js'
 
 const OR = {
   bord: 'rgba(218,165,32,.4)',
@@ -142,7 +142,7 @@ export default function GenDonnees({ vue = 'archive' }) {
             <b style={{ color: OR.accent }}>{nb}</b> courses · <b style={{ color: OR.accent }}>{clos.length}</b> avec ticket · <b style={{ color: OR.accent }}>{withArr.length}</b> avec arrivée
           </span>
           <span style={{ fontSize: 11, color: OR.muted }}>
-            Les tickets existants sont affichés tels quels — ils ne sont jamais modifiés ici.
+            Les tickets existants sont affichés à 8 chevaux (quotas 3-3-1-1-0), sans jamais modifier l’archive.
           </span>
         </div>
         <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
@@ -161,7 +161,7 @@ export default function GenDonnees({ vue = 'archive' }) {
                  *   pour les courses qui en ont une ; l'ANCIENNE tiquette Quinté
                  *   (bronce, 'ex') pour toutes les autres. Rien ne disparaît. */
                 const gt = Array.isArray(a.genTicket) ? a.genTicket : []
-                const oldT = ticketValide(a)
+                const oldT = ticketArchive8(a)
                 const isGen = gt.length > 0
                 const ticket = isGen ? gt : oldT
                 const tSet = new Set(ticket)

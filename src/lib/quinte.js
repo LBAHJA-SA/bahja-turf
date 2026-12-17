@@ -1560,6 +1560,33 @@ export function ticketValide(rec) {
 }
 
 /**
+ * `ticketArchive8(rec)` = le ticket d'archive AFFICHÉ, ramené à 8 chevaux
+ * (quotas du carnet 3-3-1-1-0) sans jamais réécrire l'archive.
+ *
+ * Les tickets d'avant le 11/12/2026 portent 9 ou 10 numéros (anciens quotas).
+ * On garde les chevaux des groupes selon les quotas actuels (G1 3 · G2 3 ·
+ * G3 1 · G4 1 · G5 0), dans l'ordre du ticket archivé. Un ticket déjà à
+ * 8 chevaux ou moins est rendu tel quel. Aucun numéro n'est inventé.
+ */
+export function ticketArchive8(rec) {
+  const base = ticketValide(rec)
+  if (base.length <= 8) return base
+  const QUOTAS = { G1: 3, G2: 3, G3: 1, G4: 1, G5: 0 }
+  const gardes = new Set()
+  for (const g of (rec?.groupes || [])) {
+    const q = QUOTAS[String(g?.id || '').toUpperCase()] ?? 0
+    if (q <= 0) continue
+    const pris = [...new Set((g?.pris || []).map(Number).filter(Number.isFinite))]
+    for (const n of pris.slice(0, q)) if (base.includes(n)) gardes.add(n)
+  }
+  if (gardes.size === 8) {
+    const out = base.filter((n) => gardes.has(n))
+    if (out.length === 8) return out
+  }
+  return base.slice(0, 8)
+}
+
+/**
  * `ticketAffiche(ticket, rempli)` = le ticket AFFICHÉ (§11.17).
  *
  * Même règle : les numéros absents de la grille du jour sont des fantômes,
