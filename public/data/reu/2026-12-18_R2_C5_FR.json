@@ -29,7 +29,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "ARF RACING/PA.VALEYRE",
+   "proprietaire": "ARF RACING",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -364,5 +364,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-17T20:30:16.181Z"
+ "collecteLe": "2026-12-17T21:37:36.314Z"
 }

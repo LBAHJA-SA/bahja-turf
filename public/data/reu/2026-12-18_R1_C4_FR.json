@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 4,
    "couleur": "",
-   "proprietaire": "EC.M.DOINEAU/G.FERRON/W.MANIER",
+   "proprietaire": "EC M.DOINEAU/M.LE BERRE",
    "cote": null,
    "coteRef": null,
    "depart": "2",
@@ -236,7 +236,7 @@
    "sexe": "H",
    "age": 5,
    "couleur": "",
-   "proprietaire": "EC.M.DOINEAU/G.FERRON/W.MANIER",
+   "proprietaire": "EC M.DOINEAU/M.LE BERRE",
    "cote": null,
    "coteRef": null,
    "depart": "6",
@@ -387,5 +387,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-17T20:31:01.501Z"
+ "collecteLe": "2026-12-17T21:38:33.069Z"
 }

@@ -75,7 +75,7 @@
    "sexe": "H",
    "age": 8,
    "couleur": "",
-   "proprietaire": "ARF RACING/PA.VALEYRE",
+   "proprietaire": "ARF RACING",
    "cote": 9.6,
    "coteRef": 9.6,
    "depart": "8",
@@ -259,7 +259,7 @@
    "sexe": "F",
    "age": 4,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "EC M.DOINEAU/M.LE BERRE",
    "cote": 18,
    "coteRef": 18,
    "depart": "14",
@@ -380,6 +380,6 @@
   9,
   1
  ],
- "collecteLe": "2026-12-17T20:28:26.636Z",
+ "collecteLe": "2026-12-17T21:35:10.944Z",
  "collecteApresCourse": true
 }

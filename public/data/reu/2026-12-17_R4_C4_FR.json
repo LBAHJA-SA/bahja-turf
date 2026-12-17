@@ -52,7 +52,7 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "EC M.DOINEAU/M.LE BERRE",
    "cote": 11,
    "coteRef": 11,
    "depart": "5",
@@ -260,6 +260,6 @@
   9,
   2
  ],
- "collecteLe": "2026-12-17T20:28:29.890Z",
+ "collecteLe": "2026-12-17T21:35:15.329Z",
  "collecteApresCourse": true
 }

@@ -52,7 +52,7 @@
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "A.MOUKNASS",
+   "proprietaire": "A.MOUKNASS/CUADRA AFF SL",
    "cote": 2.6,
    "coteRef": 2.6,
    "depart": "6",
@@ -98,7 +98,7 @@
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "B.GIRAUDON/LE MARAIS SAS",
+   "proprietaire": "B.GIRAUDON",
    "cote": 33,
    "coteRef": 33,
    "depart": "15",
@@ -380,6 +380,6 @@
   14,
   9
  ],
- "collecteLe": "2026-12-17T20:28:34.791Z",
+ "collecteLe": "2026-12-17T21:35:21.409Z",
  "collecteApresCourse": true
 }

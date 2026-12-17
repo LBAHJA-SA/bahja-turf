@@ -98,7 +98,7 @@
    "sexe": "M",
    "age": 2,
    "couleur": "",
-   "proprietaire": "A.MOUKNASS",
+   "proprietaire": "A.MOUKNASS/CUADRA AFF SL",
    "cote": 15,
    "coteRef": 15,
    "depart": "8",
@@ -337,7 +337,7 @@
    "dernierPassage": "6p9p5p9p0p",
    "gains": 840,
    "musique": "6p9p5p9p0p",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -353,8 +353,9 @@
   6,
   9,
   1,
-  5
+  5,
+  14
  ],
- "collecteLe": "2026-12-17T20:28:33.204Z",
+ "collecteLe": "2026-12-17T21:35:19.499Z",
  "collecteApresCourse": true
 }
