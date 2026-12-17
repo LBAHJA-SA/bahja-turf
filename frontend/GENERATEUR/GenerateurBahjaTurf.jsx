@@ -272,14 +272,26 @@ export default function GenerateurBahjaTurf() {
       const synthNums = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
-      // BASE 1 : 5 P1-8 + 3 P9-16, ordre d'arrivée attendu
-      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 5, 3)
-      // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, ordre d'arrivée attendu
-      for (const k of Object.keys(outOrd)) {
-        if (/^n\d+$/.test(k) && Array.isArray(outOrd[k])) {
-          outOrd[k] = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 3, 2)
-        }
+      // BASE 1 : 5 P1-8 + 4 P9-16 (9 chevaux), ordre d'arrivée attendu
+      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 5, 4)
+      // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques)
+      const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
+      const bandA = synthNums.filter((_, i) => i < 8)
+      const bandB = synthNums.filter((_, i) => i >= 8 && i < 16)
+      const rankA = ordonnerParArrivee(bandA, synthNums, statsByDiscipline, discCourse)
+      const rankB = ordonnerParArrivee(bandB, synthNums, statsByDiscipline, discCourse)
+      const pickCombo = (i) => {
+        // varier les choix A/B par rotation pour éviter les doublons
+        const a = [0,1,2].map((j, idx) => rankA[(i + j + (idx===2?i%2:0)) % Math.max(1, rankA.length)])
+        const b = [0,1].map((j) => rankB[(i + j) % Math.max(1, rankB.length)])
+        // dédupliquer en conservant l'ordre
+        const seen = new Set(); const combo = []
+        for (const n of [...a, ...b]) { if (!seen.has(n)) { seen.add(n); combo.push(n) } }
+        // compléter si dédup a réduit
+        for (const n of [...rankA, ...rankB]) { if (combo.length >= 5) break; if (!seen.has(n)) { seen.add(n); combo.push(n) } }
+        return ordonnerParArrivee(combo.slice(0,5), synthNums, statsByDiscipline, discCourse)
       }
+      comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
       // toute autre ligne numérique : réordonner par arrivée attendue
       for (const k of Object.keys(outOrd)) {
         if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
