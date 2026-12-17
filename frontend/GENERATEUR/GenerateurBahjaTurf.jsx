@@ -262,14 +262,15 @@ export default function GenerateurBahjaTurf() {
         } catch { /* NP inconnus : génération normale */ }
       }
       const pred = (data?.ordre?.length && db)
-        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants, cotes: cotesJour })
+        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants: [...new Set([...(nonPartants||[]), ...([...ignores].map(Number))])], cotes: cotesJour })
         : null
       /* ⭐ dédoublonnés (15/12) : si choisirPredictions retombe sur g1 pour
        * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
       const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       // Ordre d'arrivée attendu (stats type course) — pas presse, pas cote.
-      const synthNums = (data?.ordre || []).map((x) => x.num)
+      const ignoresSet = new Set([...ignores].map(Number))
+      const synthNums = (data?.ordre || []).map((x) => x.num).filter((n) => !ignoresSet.has(Number(n)))
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
       // BASE 1 : 5 P1-8 + 4 P9-16 (9 chevaux), ordre d'arrivée attendu
