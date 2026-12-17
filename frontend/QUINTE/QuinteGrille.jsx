@@ -8,6 +8,7 @@ import {
   fetchRecapSite, fetchArchiveDisque,
   buildGrid, classerPartants, classerPhysique, remplirGrille, GROUPES, quotasEffectifs,
   scorePhysique, filtres, ordonnerParStats, ordonnerTicket, ticketValide, ticketAffiche, ticketArchive8,
+  statsParDiscipline, ticketArchive53,
   saveArchive, listArchive, deleteArchive, attachResult, attachTicket,
   loadCarriere, syncDepuisDisque, getArchive,
   clearArchive,
@@ -374,6 +375,7 @@ export default function QuinteGrille() {
   const [bassmatDiscipline, setBassmatDiscipline] = useState('all')   // all / plat / attelé / haies
   const [statsTrot, setStatsTrot] = useState('all')   // all / autostart / volte / monte (pour le trot)
   const [archive, setArchive] = useState([])
+  const statsByDiscipline = useMemo(() => statsParDiscipline(archive), [archive])
   const [carriere, setCarriere] = useState({})      // { n° : [runs] }
   // 📈 LE MARCHÉ — equidia.fr, lu en direct. { n° : { cote, ouverture, … } }
   const [cotes, setCotes] = useState({})
@@ -455,7 +457,7 @@ export default function QuinteGrille() {
       //   course de 15 partants. Seule exception : un ticket MANUEL est
       //   intouchable (\u00a713.3 règle 4).
       if (rec?.ticket?.length && ((rec.arrivee || []).length > 0 || rec.ticketSource === 'manuel')) {
-        setTicketManuel(ticketArchive8(rec))
+        setTicketManuel(ticketArchive53(rec, statsByDiscipline))
       }
       if (rec?.synthese?.length) {
         j = {
@@ -2742,14 +2744,14 @@ const LIGNE_CARNET = (cellule, quotaGroupe) => (cellule ? (
                 </thead>
                 <tbody>
                   {archive.map((a) => {
-                    const t = new Set(ticketArchive8(a))
+                    const t = new Set(ticketArchive53(a, statsByDiscipline))
                     const p = (a.arrivee || []).filter((n) => t.has(n)).length
                     /* ⭐ Les 3 indicateurs (09/10/2026) : le x/5 ne suffit pas.
                      *   Un 4/5 qui rate le 1er est une feuille perdante : on
                      *   compte le Top3 à part, et on signale le 1er manqué. */
                     const top3 = (a.arrivee || []).slice(0, 3)
                     const hit3 = top3.filter((n) => t.has(n)).length
-                    const manque1er = (a.arrivee || []).length > 0 && ticketArchive8(a).length > 0 && !t.has(a.arrivee[0])
+                    const manque1er = (a.arrivee || []).length > 0 && ticketArchive53(a, statsByDiscipline).length > 0 && !t.has(a.arrivee[0])
                     return (
                       <tr key={a.date} style={{ borderBottom: '1px solid rgba(255,255,255,.07)',                         background: a.placeholder ? SK.danger : (a.found ? SK.ligne : SK.alt) }}>
                         <td style={{ ...s.td, fontWeight: 700 }}>{a.date}</td>
@@ -2765,7 +2767,7 @@ const LIGNE_CARNET = (cellule, quotaGroupe) => (cellule ? (
   {/* ⭐ ORDRE VIVANT (20/10/2026, §11.32) : l'archive affiche les MÊMES
       chevaux, remis dans l'ordre de LA PRESSE du jour — le gel fige la
       SÉLECTION, jamais l'ordre (§17.2). */}
-  {ordonnerTicket(ticketArchive8(a), buildGrid(a.synthese || [], a.runners || [])).join(' ') || '—'}
+  {ordonnerTicket(ticketArchive53(a, statsByDiscipline), buildGrid(a.synthese || [], a.runners || [])).join(' ') || '—'}
 </td>
                         {/* ⭐ UN SEUL TEMPS : l'heure où le ticket a été POSÉ (le gel).
                             Pas l'heure d'enregistrement de la Synthèse — ce

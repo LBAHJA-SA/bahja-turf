@@ -1586,6 +1586,66 @@ export function ticketArchive8(rec) {
   return base.slice(0, 8)
 }
 
+function normDStat(d) {
+  const s = String(d || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]/g, '')
+  if (s.startsWith('PLAT')) return 'PLAT'
+  if (s.startsWith('HAI')) return 'HAIE'
+  if (s.startsWith('STEEP')) return 'STEEPLECHASE'
+  if (s.startsWith('MON')) return 'MONTE'
+  if (s.startsWith('ATT') || s.startsWith('TROT')) return 'ATTELE'
+  if (s.startsWith('OBST')) return 'OBSTACLE'
+  return s || 'AUTRE'
+}
+
+/**
+ * `statsParDiscipline(records)` → Map discipline → computeStats(records de cette discipline).
+ * Sert à choisir le ticket selon le type de course (archive/statistiques).
+ */
+export function statsParDiscipline(records) {
+  const by = {}
+  for (const r of (records || [])) {
+    if (!r || !r.discipline) continue
+    const d = normDStat(r.discipline)
+    ;(by[d] ||= []).push(r)
+  }
+  const m = new Map()
+  for (const [d, rs] of Object.entries(by)) m.set(d, computeStats(rs))
+  return m
+}
+
+/**
+ * `ticketArchive53(rec, statsByDiscipline)` = ticket d'archive AFFICHÉ (8 chevaux),
+ * structure 5+3 par type de course, sans réécrire l'archive.
+ *
+ * Règle (demande propriétaire) : 5 chevaux entre P1-P8 et 3 chevaux entre P9-P16.
+ * Toutes les places comptent ; le choix dans chaque bande suit le taux top5 de la
+ * place pour la discipline du cheval (statistiques d'archive). À égalité : rang P.
+ * Repli (pas de stats) : P1-P5 + P9-P11.
+ */
+export function ticketArchive53(rec, statsByDiscipline) {
+  const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
+  if (!synthese.length) return []
+  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null
+  const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
+  const rate = (r) => {
+    if (!pp) return -1
+    const st = pp[r - 1]
+    return st ? (Number(st.top5) || 0) : 0
+  }
+  const bandA = []
+  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1], t5: rate(p) })
+  const bandB = []
+  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1], t5: rate(p) })
+  bandA.sort((a, b) => (b.t5 - a.t5) || (a.p - b.p))
+  bandB.sort((a, b) => (b.t5 - a.t5) || (a.p - b.p))
+  const pickA = bandA.slice(0, 5).map((x) => x.n)
+  const pickB = bandB.slice(0, 3).map((x) => x.n)
+  const out = [...pickA, ...pickB]
+  // sécurité : compléter si la synthèse est courte (rare)
+  for (const n of synthese) { if (out.length >= 8) break; if (!out.includes(n)) out.push(n) }
+  return out.slice(0, 8)
+}
+
 /**
  * `ticketAffiche(ticket, rempli)` = le ticket AFFICHÉ (§11.17).
  *
