@@ -1617,42 +1617,90 @@ export function statsParDiscipline(records) {
  * `ticketArchive53(rec, statsByDiscipline)` = ticket d'archive AFFICHÉ (8 chevaux),
  * structure 5+3 par type de course, sans réécrire l'archive.
  *
- * Règle (demande propriétaire) : 5 chevaux entre P1-P8 et 3 chevaux entre P9-P16.
- * Pas de P forcé : le type de course impose l'ordre d'arrivée attendu selon les
- * statistiques (position 1..5 dans la même quintuple). Aucun ordre de presse, aucune cote.
- * Sélection 5+3 = les rangs au meilleur score d'arrivée attendu (dans chaque bande).
- * Ordre du ticket = ordre d'arrivée attendu (score croissant).
+ * Règle (demande propriétaire) :
+ * - 5 chevaux de P1-P8 + 3 chevaux de P9-P16 (structure 5+3).
+ * - Pas de P forcé, pas d'ordre de presse, pas de cote.
+ * - Le type de course impose les positions d'arrivée : les 3 places de la bande P9-P16
+ *   sont placées aux positions d'arrivée où cette bande arrive le plus souvent (statistique
+ *   par position 1..5 dans la même quintuple, par type). Les 5 places P1-P8 occupent le reste.
+ * - Dans chaque position, on prend le cheval (non utilisé) de la bande assignée dont la
+ *   probabilité pour CETTE position d'arrivée est la plus forte (stat type de course).
+ * - Résultat : les chevaux P9-P16 peuvent occuper des positions hautes (1er/2e/3e) si la
+ *   statistique du type de course le montre — ils ne sont pas relégués en fin de ticket.
  */
 export function ticketArchive53(rec, statsByDiscipline) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
   const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null
   const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
-  // score d'arrivée attendu (plus petit = attendu plus tôt). Basé sur la distribution
-  // des positions 1..5 dans le quintuple (stats par type de course). Repli: rang P.
+
+  const probPos = (r, k) => { // proba que le rang P=r finisse à la position k (1..5)
+    const st = pp ? pp[r - 1] : null
+    if (!st) return 0
+    const t5 = (Number(st.top5) || 0) / 100
+    const dist = Array.isArray(st.p) ? st.p : null
+    const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
+    return t5 * pk
+  }
+  // score global d'arrivée (petit = attendu plus tôt) pour les slots de réserve
   const scoreArrivee = (r) => {
     const st = pp ? pp[r - 1] : null
     if (!st) return 100 + r
     const t5 = (Number(st.top5) || 0) / 100
     const dist = Array.isArray(st.p) ? st.p : null
     let e = 0
-    for (let k = 1; k <= 5; k++) {
-      const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
-      e += k * t5 * pk
-    }
-    e += 6 * (1 - t5) // hors top5
+    for (let k = 1; k <= 5; k++) { const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2; e += k * t5 * pk }
+    e += 6 * (1 - t5)
     return e
   }
-  const bandA = []
-  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1], e: scoreArrivee(p) })
-  const bandB = []
-  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1], e: scoreArrivee(p) })
-  bandA.sort((a, b) => (a.e - b.e) || (a.p - b.p))
-  bandB.sort((a, b) => (a.e - b.e) || (a.p - b.p))
-  const pick = [...bandA.slice(0, 5), ...bandB.slice(0, 3)]
-  pick.sort((a, b) => (a.e - b.e) || (a.p - b.p))
-  const out = pick.map((x) => x.n)
-  // sécurité : compléter si la synthèse est courte (rare)
+
+  const bandA = [] // P1-P8
+  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1] })
+  const bandB = [] // P9-P16
+  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1] })
+
+  // où la bande B (P9-P16) arrive-t-elle le plus, par position d'arrivée 1..5 ?
+  const shareB = []
+  for (let k = 1; k <= 5; k++) {
+    const sA = bandA.reduce((a, x) => a + probPos(x.p, k), 0)
+    const sB = bandB.reduce((a, x) => a + probPos(x.p, k), 0)
+    const tot = sA + sB
+    shareB.push({ k, share: tot > 0 ? sB / tot : 0 })
+  }
+  // les 3 positions d'arrivée (parmi 1..5) les plus favorables à la bande B
+  const slotsB = shareB.slice().sort((a, b) => (b.share - a.share) || (b.k - a.k)).slice(0, 3).map((x) => x.k)
+  const isB = new Set(slotsB)
+
+  const used = new Set()
+  const out = []
+
+  // slots 1..5 : position d'arrivée k, bande imposée par la stat du type de course
+  for (let k = 1; k <= 5; k++) {
+    const band = isB.has(k) ? bandB : bandA
+    let best = null
+    for (const c of band) {
+      if (used.has(c.n)) continue
+      const pr = probPos(c.p, k)
+      if (!best || pr > best.pr || (pr === best.pr && scoreArrivee(c.p) < scoreArrivee(best.p))) best = { ...c, pr }
+    }
+    // repli: autre bande
+    if (!best) {
+      const other = isB.has(k) ? bandA : bandB
+      for (const c of other) {
+        if (used.has(c.n)) continue
+        const pr = probPos(c.p, k)
+        if (!best || pr > best.pr || (pr === best.pr && scoreArrivee(c.p) < scoreArrivee(best.p))) best = { ...c, pr }
+      }
+    }
+    if (best) { used.add(best.n); out.push(best.n) }
+  }
+
+  // slots 6..8 : compléter (2 restants de A, 1 restant de B) par score d'arrivée attendu
+  const rest = [...bandA, ...bandB].filter((c) => !used.has(c.n))
+    .sort((a, b) => (scoreArrivee(a.p) - scoreArrivee(b.p)) || (a.p - b.p))
+  for (const c of rest) { if (out.length >= 8) break; out.push(c.n); used.add(c.n) }
+
+  // sécurité : compléter si synthèse courte
   for (const n of synthese) { if (out.length >= 8) break; if (!out.includes(n)) out.push(n) }
   return out.slice(0, 8)
 }
