@@ -265,11 +265,11 @@
      "nom": "BUSINESS BAY CHALLENGE SPONSORED BY EMAAR",
      "heure": "15:05",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
+     "type": "PLAT",
+     "dist": 1400,
+     "partants": 14,
      "hippodrome": "MEYDAN (E.A.U)",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -354,13 +354,9 @@
      "pays": "AE",
      "nom": "DUBAI RACING CLUB CLASSIC SPONSORED BY EMAAR",
      "heure": "18:35",
-     "distance": 2410,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "MEYDAN (E.A.U)",
-     "source": "Equidia",
-     "arrivee": null
+     "distance": null,
+     "type": "",
+     "partants": null
     },
     {
      "date": "2026-12-18",
@@ -451,11 +447,11 @@
      "nom": "PRIX DES SILENES",
      "heure": "18:05",
      "distance": 2750,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
+     "type": "ATTELE",
+     "dist": 2750,
+     "partants": 14,
      "hippodrome": "CABOURG",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -743,5 +739,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-17T21:38:56.843Z"
+ "collecteLe": "2026-12-17T22:43:13.855Z"
 }
