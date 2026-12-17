@@ -121,7 +121,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "CH.CH.PLISSON (S)",
+   "proprietaire": "JACOB/DOUSSOT/DOINEAU/KAMBRUN",
    "cote": 23,
    "coteRef": 23,
    "depart": "1",
@@ -260,6 +260,6 @@
   9,
   2
  ],
- "collecteLe": "2026-12-17T19:29:29.438Z",
+ "collecteLe": "2026-12-17T20:28:29.890Z",
  "collecteApresCourse": true
 }

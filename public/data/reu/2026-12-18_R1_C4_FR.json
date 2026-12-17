@@ -121,7 +121,7 @@
    "sexe": "H",
    "age": 4,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "EC.M.DOINEAU/G.FERRON/W.MANIER",
    "cote": null,
    "coteRef": null,
    "depart": "2",
@@ -236,7 +236,7 @@
    "sexe": "H",
    "age": 5,
    "couleur": "",
-   "proprietaire": "EC. MICHEL DOINEAU/J. BOSSERT",
+   "proprietaire": "EC.M.DOINEAU/G.FERRON/W.MANIER",
    "cote": null,
    "coteRef": null,
    "depart": "6",
@@ -387,5 +387,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-17T19:33:34.674Z"
+ "collecteLe": "2026-12-17T20:31:01.501Z"
 }
