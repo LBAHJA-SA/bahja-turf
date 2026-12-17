@@ -273,7 +273,7 @@ export default function GenerateurBahjaTurf() {
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
       // BASE 1 : 5 P1-8 + 4 P9-16 (9 chevaux), ordre d'arrivée attendu
-      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 5, 4)
+      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 4, 3)
       // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques)
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
       const bandA = synthNums.filter((_, i) => i < 8)
