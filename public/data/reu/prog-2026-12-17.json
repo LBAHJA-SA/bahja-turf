@@ -13,12 +13,7 @@
      "nom": "PRIX DE MONTAUBAN",
      "heure": "11:05",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -26,14 +21,9 @@
      "code": "C2",
      "pays": "FR",
      "nom": "PRIX DE GRENADE-SUR-GARONNE",
-     "heure": "11:35",
+     "heure": "11:40",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -41,14 +31,9 @@
      "code": "C3",
      "pays": "FR",
      "nom": "PRIX DE CASTERA-VERDUZAN",
-     "heure": "12:07",
+     "heure": "12:11",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -56,14 +41,9 @@
      "code": "C4",
      "pays": "FR",
      "nom": "PRIX DE CASTELSARRASIN",
-     "heure": "12:39",
+     "heure": "12:44",
      "distance": 2550,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -73,12 +53,7 @@
      "nom": "PRIX D'EAUZE - PRIX AUBERGE DE LA GIMONE",
      "heure": "13:11",
      "distance": 2550,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 17,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -88,12 +63,7 @@
      "nom": "PRIX D'AUCH - PRIX MAISON MICOULEAU",
      "heure": "13:43",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -103,153 +73,7 @@
      "nom": "PRIX DE FLEURANCE",
      "heure": "14:15",
      "distance": 2550,
-     "type": "Monté",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "BEAUMONT DE LOMAGNE",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
-   "hippodrome": "PAU",
-   "pays": "FR",
-   "courses": [
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C1",
-     "pays": "FR",
-     "nom": "PRIX RAAZIQ A",
-     "heure": "11:21",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C2",
-     "pays": "FR",
-     "nom": "PRIX DE PAU BEARN PYRENEES",
-     "heure": "11:51",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C3",
-     "pays": "FR",
-     "nom": "PRIX RAAZIQ B",
-     "heure": "12:23",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C4",
-     "pays": "FR",
-     "nom": "PRIX DE COARRAZE",
-     "heure": "12:55",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C5",
-     "pays": "FR",
-     "nom": "PRIX SHATEH",
-     "heure": "13:27",
-     "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C6",
-     "pays": "FR",
-     "nom": "PRIX BARDOS",
-     "heure": "14:12",
-     "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C7",
-     "pays": "FR",
-     "nom": "PRIX DE GAN",
-     "heure": "14:47",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C8",
-     "pays": "FR",
-     "nom": "PRIX DE MEILLON",
-     "heure": "15:22",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-17",
-     "reunion": "R3",
-     "code": "C9",
-     "pays": "FR",
-     "nom": "PRIX DE MAUCOR",
-     "heure": "15:57",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "MONTE"
     }
    ]
   },
@@ -265,12 +89,7 @@
      "nom": "PRIX DE ROANNE",
      "heure": "13:55",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -280,12 +99,7 @@
      "nom": "PRIX DE LA FORET SUR SEVRE",
      "heure": "14:30",
      "distance": 2200,
-     "type": "Monté",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "MONTE"
     },
     {
      "date": "2026-12-17",
@@ -295,12 +109,7 @@
      "nom": "PRIX DES FREESIAS",
      "heure": "15:05",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -310,12 +119,7 @@
      "nom": "PRIX DE CLAMART",
      "heure": "15:40",
      "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -325,12 +129,7 @@
      "nom": "PRIX DE CONCHES",
      "heure": "16:15",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -340,12 +139,7 @@
      "nom": "PRIX DE JUSSY",
      "heure": "16:50",
      "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -355,12 +149,7 @@
      "nom": "PRIX DE TOURCOING",
      "heure": "17:25",
      "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-17",
@@ -370,12 +159,103 @@
      "nom": "PRIX DE DIVONNE-LES-BAINS",
      "heure": "18:00",
      "distance": 2175,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "ATTELE"
+    }
+   ]
+  },
+  {
+   "hippodrome": "PAU",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX RAAZIQ A",
+     "heure": "11:21",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX DE PAU BEARN PYRENEES",
+     "heure": "11:56",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX RAAZIQ B",
+     "heure": "12:26",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX DE COARRAZE",
+     "heure": "12:55",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX SHATEH",
+     "heure": "13:27",
+     "distance": 1600,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX BARDOS",
+     "heure": "14:12",
+     "distance": 1200,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX DE GAN",
+     "heure": "14:47",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX DE MEILLON",
+     "heure": "15:22",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R3",
+     "code": "C9",
+     "pays": "FR",
+     "nom": "PRIX DE MAUCOR",
+     "heure": "15:57",
+     "distance": 2000,
+     "type": "PLAT"
     }
    ]
   },
@@ -391,12 +271,7 @@
      "nom": "PRIX DE MORTAGNE-AU-PERCHE",
      "heure": "16:32",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -406,12 +281,7 @@
      "nom": "PRIX DU PARC DES AIGLES",
      "heure": "17:07",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -421,12 +291,7 @@
      "nom": "PRIX DES CANTERS",
      "heure": "17:42",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -436,12 +301,7 @@
      "nom": "PRIX DE PENNEDEPIE",
      "heure": "18:20",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -451,12 +311,7 @@
      "nom": "PRIX DES PISTES",
      "heure": "18:55",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -466,12 +321,7 @@
      "nom": "PRIX DU HAUT GUE",
      "heure": "19:27",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -481,12 +331,7 @@
      "nom": "PRIX DU PETIT GUE",
      "heure": "19:59",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -496,12 +341,7 @@
      "nom": "PRIX DU LIEU CALICE",
      "heure": "20:31",
      "distance": 1900,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -511,12 +351,103 @@
      "nom": "PRIX DU CHALET MOZIN",
      "heure": "21:01",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "DEAUVILLE",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
+    }
+   ]
+  },
+  {
+   "hippodrome": "GULFSTREAM PARK",
+   "pays": "US",
+   "courses": [
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C1",
+     "pays": "US",
+     "nom": "MAIDEN CLAIMING 1200",
+     "heure": "18:23",
+     "distance": 1200,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C2",
+     "pays": "US",
+     "nom": "STARTER OPTIONAL CLAIMING 1600",
+     "heure": "18:55",
+     "distance": 1600,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C3",
+     "pays": "US",
+     "nom": "CLAIMING 1200",
+     "heure": "19:27",
+     "distance": 1200,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C4",
+     "pays": "US",
+     "nom": "MAIDEN SPECIAL WEIGHT 1700",
+     "heure": "19:58",
+     "distance": 1700,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C5",
+     "pays": "US",
+     "nom": "MAIDEN OPTIONAL CLAIMING 1000",
+     "heure": "20:28",
+     "distance": 1000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C6",
+     "pays": "US",
+     "nom": "CLAIMING 1600",
+     "heure": "20:58",
+     "distance": 1600,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C7",
+     "pays": "US",
+     "nom": "CLAIMING 1600",
+     "heure": "21:28",
+     "distance": 1600,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C8",
+     "pays": "US",
+     "nom": "STARTER OPTIONAL CLAIMING 1000",
+     "heure": "21:58",
+     "distance": 1000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-17",
+     "reunion": "R6",
+     "code": "C9",
+     "pays": "US",
+     "nom": "CLAIMING 1000",
+     "heure": "22:28",
+     "distance": 1000,
+     "type": "PLAT"
     }
    ]
   },
@@ -532,12 +463,7 @@
      "nom": "OPEN MONS",
      "heure": "18:37",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -547,12 +473,7 @@
      "nom": "PETIT OPEN MONS",
      "heure": "19:11",
      "distance": 1550,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -562,12 +483,7 @@
      "nom": "PRIX RIVIERA CLAIRE",
      "heure": "19:43",
      "distance": 1550,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -577,12 +493,7 @@
      "nom": "PHILBA",
      "heure": "20:15",
      "distance": 2100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -592,12 +503,7 @@
      "nom": "ESPRIT DE CORPS",
      "heure": "20:46",
      "distance": 950,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -607,12 +513,7 @@
      "nom": "DUFOUR",
      "heure": "21:17",
      "distance": 2100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-17",
@@ -622,15 +523,10 @@
      "nom": "ALL AGES RACE",
      "heure": "21:47",
      "distance": 1550,
-     "type": "Plat",
-     "dist": null,
-     "partants": 6,
-     "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     }
    ]
   }
  ],
- "collecteLe": "2026-12-17T00:42:59.432Z"
+ "collecteLe": "2026-12-17T12:35:06.063Z"
 }
