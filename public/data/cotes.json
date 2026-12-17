@@ -4930,22 +4930,22 @@
    {
     "num": 7,
     "nom": "LINDIR",
-    "cote": 4.2,
+    "cote": 4.3,
     "ouverture": 4.3,
-    "tendance": "-",
+    "tendance": "+",
     "favori": true,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 5,
     "nom": "LE PORTO",
-    "cote": 5.4,
+    "cote": 5,
     "ouverture": 5.5,
-    "tendance": "+",
+    "tendance": "-",
     "favori": false,
-    "enjeu": 147842,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 1,
@@ -4954,58 +4954,58 @@
     "ouverture": 6,
     "tendance": "-",
     "favori": false,
-    "enjeu": 147842,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 4,
     "nom": "LARABIEN",
-    "cote": 8.1,
+    "cote": 8.2,
     "ouverture": 8,
     "tendance": "+",
     "favori": false,
-    "enjeu": 147842,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 10,
     "nom": "L'ESPOIR BELRI",
-    "cote": 12,
+    "cote": 13,
     "ouverture": 12,
-    "tendance": "-",
+    "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 155309,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 3,
     "nom": "LITTLE CASH",
     "cote": 14,
     "ouverture": 14,
-    "tendance": "-",
+    "tendance": "+",
     "favori": false,
-    "enjeu": 147842,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 12,
     "nom": "LUTIN DE LA FYE",
-    "cote": 14,
+    "cote": 15,
     "ouverture": 14,
     "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 8,
     "nom": "LEO PERRINE",
     "cote": 20,
     "ouverture": 20,
-    "tendance": "+",
+    "tendance": "-",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 155309,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 9,
@@ -5014,8 +5014,8 @@
     "ouverture": 19,
     "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 155309,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 6,
@@ -5024,48 +5024,48 @@
     "ouverture": 20,
     "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 155309,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 2,
     "nom": "LINGUIST D'HERIPRE",
-    "cote": 27,
+    "cote": 28,
     "ouverture": 27,
     "tendance": "+",
     "favori": false,
-    "enjeu": 147842,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 155309,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 14,
     "nom": "LAZZARO THE BEST",
-    "cote": 36,
+    "cote": 37,
     "ouverture": 35,
-    "tendance": "+",
+    "tendance": "-",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 11,
     "nom": "LE BOSS DANOVER",
-    "cote": 50,
+    "cote": 51,
     "ouverture": 49,
     "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    },
    {
     "num": 13,
     "nom": "LEOLIO",
-    "cote": 71,
+    "cote": 73,
     "ouverture": 69,
     "tendance": "+",
     "favori": false,
-    "enjeu": 201602.06,
-    "heure": "2026-12-17T13:34:00+01:00"
+    "enjeu": 208107.95,
+    "heure": "2026-12-17T13:39:00+01:00"
    }
   ]
  }

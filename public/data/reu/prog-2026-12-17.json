@@ -93,7 +93,7 @@
      "partants": 16,
      "hippodrome": "BEAUMONT DE LOMAGNE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-4-6-1-9-11-16-8-7-12-10"
     },
     {
      "date": "2026-12-17",
@@ -285,7 +285,7 @@
      "partants": 13,
      "hippodrome": "PAU",
      "source": "Equidia",
-     "arrivee": "10-9-11-5-3-6-7-1-13-2-4-8"
+     "arrivee": "10-9-11-5-3-6-7-1-13-2-4-8-12"
     },
     {
      "date": "2026-12-17",
@@ -315,7 +315,7 @@
      "partants": 16,
      "hippodrome": "PAU",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-13-9-1-2-15-5-3-11-16-12-6-10-8-14-4"
     },
     {
      "date": "2026-12-17",
@@ -733,11 +733,11 @@
      "nom": "ESPRIT DE CORPS",
      "heure": "20:46",
      "distance": 950,
-     "type": "PLAT",
-     "dist": 950,
+     "type": "Plat",
+     "dist": null,
      "partants": 9,
      "hippodrome": "MONS (GHLIN)",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -773,5 +773,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-17T12:40:03.214Z"
+ "collecteLe": "2026-12-17T13:01:42.018Z"
 }
