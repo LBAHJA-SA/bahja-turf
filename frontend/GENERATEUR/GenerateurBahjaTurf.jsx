@@ -39,6 +39,9 @@ export default function GenerateurBahjaTurf() {
   const [data, setData] = useState(null) // { synthese, source }
   const [erreur, setErreur] = useState('')
   const [ignores, setIgnores] = useState(() => new Set())
+  /* ⭐ 16/12/2026 — non-partants (NP) du jour, cachés par date comme les cotes :
+   * le moteur les reconnaît et ne les choisit jamais (voir lancerGeneration). */
+  const [npCache, setNpCache] = useState({ date: null, liste: [] })
   const toggleIgnore = (n) => setIgnores((s) => {
     const next = new Set(s)
     if (next.has(n)) next.delete(n); else next.add(n)
@@ -75,7 +78,7 @@ export default function GenerateurBahjaTurf() {
   const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
   const hippodrome = metaJour?.hippodrome || null
   const distanceCourse = metaJour?.distance ?? null
-  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse, dateCourse: date }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
+  const predictions = useMemo(() => (archiveDb && data?.ordre?.length ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse, dateCourse: date, nonPartants: npCache.date === date ? npCache.liste : [] }) : null), [archiveDb, data, discipline, courses, hippodrome, distanceCourse, date, npCache])
   const exclusionsAuto = useMemo(() => (archiveDb && data?.ordre?.length ? exclusionsParStats({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db: archiveDb, departs: courses, hippodrome, distance: distanceCourse }) : { p1p6: [], p7p14: [] }), [archiveDb, data, discipline, courses, hippodrome, distanceCourse])
   const exclusionsNums = useMemo(() => [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => x.num), [exclusionsAuto])
   const [nums, setNums] = useState({
@@ -128,22 +131,19 @@ export default function GenerateurBahjaTurf() {
        *   الصحافة (لا كوجود في الأرشيف إلا بعد نهاية السباق). */
       const runnersArch = arch?.runners || []
       let runners = runnersArch
-      /* ⭐ 15/12/2026 — les EXCLUS (status === false chez casacourses :
-       * non-partants/rayés) ne doivent JAMAIS entrer dans l'ordre, même
-       * s'ils figurent dans la synthèse de presse (audit externe : la
-       * liste `exclus` était extraite mais jamais consommée). */
-      let exclusLive = new Set()
       if (!runners.length) {
         const live = await chargerParticipants(date, base.synthese).catch(() => null)
-        if (live?.runners?.length) {
-          runners = live.runners
-          exclusLive = new Set(live.exclus || [])
-        }
+        if (live?.runners?.length) runners = live.runners
       }
-      const cites = base.synthese.filter((n) => Number.isFinite(n) && !exclusLive.has(n))
+      /* ⭐ 16/12/2026 — les NP (non-partants) RESTENT dans l'ordre : leurs
+       * cases P restent stables par rapport à l'archive (les retirer ici
+       * renuméroterait tout le carnet). C'est le MOTEUR qui les exclut des
+       * choix via `nonPartants` (absents fusionnés) — voir lancerGeneration.
+       * (Le filtre d'ordre du 15/12 est donc retiré au profit du moteur.) */
+      const cites = base.synthese.filter((n) => Number.isFinite(n))
       const ordre = [
         ...cites.map((num) => ({ num, presse: true })),
-        ...runners.filter((n) => Number.isFinite(n) && !exclusLive.has(n) && !cites.includes(n)).sort((a, b) => a - b).map((num) => ({ num, presse: false })),
+        ...runners.filter((n) => Number.isFinite(n) && !cites.includes(n)).sort((a, b) => a - b).map((num) => ({ num, presse: false })),
       ].filter((c, i, a) => a.findIndex((x) => x.num === c.num) === i)
       setData({ ordre, source: base.source, discipline: arch?.discipline || null })
     })()
@@ -240,13 +240,29 @@ export default function GenerateurBahjaTurf() {
        * respecter 18 dans les cinq combinaisons et 10 dans deux ou trois ».
        * Les deux choix sont recalculés sur l'archive fraîche (db), pas sur
        * l'état de la page : la même source que le panneau LE GAGNANT. */
+      /* ⭐ 16/12/2026 — NON-PARTANTS (NP) du jour, reconnus par le moteur.
+       * Source : le détail casacourses de LA course (runners[].status),
+       * un seul appel caché par date dans l'état (comme le marché).
+       * Échec → liste vide : le moteur fonctionne comme avant. */
+      let nonPartants = npCache.date === date ? npCache.liste : []
+      if (npCache.date !== date) {
+        try {
+          const cidNp = archiveDb?.[date]?.courseId || metaJour?.courseId || db?.[date]?.courseId || ''
+          const mmNp = String(cidNp).match(/_R(\d+)_C(\d+)$/)
+          if (mmNp) {
+            const detNp = await (await fetch(`https://pro.casacourses.com/api/race/pmu-R${mmNp[1]}C${mmNp[2]}?date=${date}`)).json()
+            nonPartants = (detNp.runners || []).filter((x) => x.status === false).map((x) => Number(x.number)).filter((n) => Number.isFinite(n) && n > 0)
+            setNpCache({ date, liste: nonPartants })
+          }
+        } catch { /* NP inconnus : génération normale */ }
+      }
       const pred = (data?.ordre?.length && db)
-        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date })
+        ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants })
         : null
       /* ⭐ dédoublonnés (15/12) : si choisirPredictions retombe sur g1 pour
        * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
       const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
-      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date })
+      const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       setGen(out)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
       setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché × discipline (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)

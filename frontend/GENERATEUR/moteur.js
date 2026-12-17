@@ -241,7 +241,7 @@ function ordonnerParPlaces(nums, slotByNum, placeFreq) {
   return best ? best.map((i) => nums[i]) : nums
 }
 
-export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 0.5, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null }) {
+export async function genererMoteur({ ordre, discipline, disciplineCourse, ignored, lignes, db, departs, hippodrome, distance, pool = 'discipline', milieu = 1, milieuTrio = 1, quotaP9 = 1, cotes = null, marcheBase = 'fusion', marcheAlpha = 0.5, gagnants = null, gagnant1Combos = 5, gagnant2Combos = 3, plafondP1P4 = 3, plafondP5P8 = 2, partBas = 5, ordrePlaces = 1, p10Place3 = 1, combosMinBase = 3, baseExtraP13 = 1, gagnantsDansBase = 1, dateMax = null, dateCourse = null, semaine = null, nonPartants = null }) {
   /* ⭐ 08/12/2026 — LE POOL EST LA DISCIPLINE (mesuré, hors échantillon).
    *
    * Avant, le pool était l'HIPPODROME (quand la discipline = TOUS), ou
@@ -401,7 +401,14 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
     }
   }
   const ordrePlacesOn = Number(ordrePlaces) || 0
-  const absents = new Set(ignored || [])
+  /* ⭐ 16/12/2026 — NON-PARTANTS (NP) reconnus par le moteur (ordre du
+   * propriétaire) : les numéros NP sont fusionnés aux absents — ils ne
+   * peuvent donc entrer ni par les patterns (candidates filtrées), ni
+   * par les graines/rotation, ni par le pool, ni par aucun repli.
+   * Ils RESTENT dans `ordre` (leurs cases P restent stables par rapport
+   * à l'archive — les retirer renuméroterait le carnet) ; seul le choix
+   * les exclut. Un numéro tapé à la main reste possible (choix explicite). */
+  const absents = new Set([...(ignored || []), ...Array.from(nonPartants || [])])
   const candidates = candidatesFromPatterns(patterns, ordre, absents)
   const slotByNum = {}
   for (const c of ordre || []) if (c.slot != null) slotByNum[c.num] = c.slot
@@ -1293,7 +1300,7 @@ export function exclusionsParStats({ ordre, discipline, disciplineCourse, db, de
   return { p1p6: pick(1, 6, 2), p7p14: pick(7, 14, 2) }
 }
 
-export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null }) {
+export function choisirPredictions({ ordre, discipline, disciplineCourse, db, departs, hippodrome, distance, dateMax = null, dateCourse = null, nonPartants = null }) {
   const dateMaxEff = dateMax ?? dateCourse
   const choisie = discipline && discipline !== 'TOUS' ? discipline : normDiscipline(disciplineCourse)
   const disc = choisie && choisie !== 'AUTRE' ? choisie : null
@@ -1329,7 +1336,9 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
     ;(it.arrivee || []).slice(0,5).forEach((n,i)=>{ const sl=(it.slots||{})[n]; if(!sl) return; const o=ensure(sl); if(i===0)o.win++; if(i<3)o.top3++; o.top5++; })
   }
 
-  const scored = ordre.map((c) => {
+  /* ⭐ 16/12/2026 — les NP ne peuvent pas être gagnants : exclus des scores. */
+  const npSet = new Set(Array.from(nonPartants || []).map((n) => Number(n)))
+  const scored = ordre.filter((c) => !npSet.has(Number(c.num))).map((c) => {
     const st = slotStat[c.slot] || {seen:0,win:0,top3:0,top5:0}
     const seen = st.seen || 1
     return { ...c, seen: st.seen, win: st.win, top3: st.top3, top5: st.top5, winR: st.win/seen, top3R: st.top3/seen, top5R: st.top5/seen }

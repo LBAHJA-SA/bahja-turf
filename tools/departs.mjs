@@ -60,10 +60,21 @@ try {
 const liste = [...dates].sort()
 console.log(`\n  ${liste.length} dates à lire sur le programme PMU\n`)
 
-const out = { genere: new Date().toISOString(), outil: 'tools/departs.mjs', source: 'PMU programme', courses: {} }
-let ok = 0, vides = 0
+/* ⭐ 16/12/2026 — INCRÉMENTAL : le fichier existant est CONSERVÉ, seules
+ * les dates non couvertes sont relues au programme PMU. Sans cela, le
+ * fichier gelé au 05/11 ne connaissait AUCUNE course de décembre — le
+ * sélecteur AUTOSTART du générateur ne reconnaissait même pas la course
+ * du jour. Un run ne coûte plus que les dates nouvelles (~1-2 s chacune). */
+let existant = {}
+try { existant = JSON.parse(fs.readFileSync('data/departs.json', 'utf8')) } catch { /* premier run */ }
+const dejaCouvertes = new Set(Object.keys(existant.courses || {}).map((k) => k.slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))
+const aLire = liste.filter((d) => !dejaCouvertes.has(d))
+console.log(`  ${dejaCouvertes.size} dates déjà couvertes — ${aLire.length} à lire\n`)
 
-for (const date of liste) {
+const out = { genere: new Date().toISOString(), outil: 'tools/departs.mjs', source: 'PMU programme', courses: existant.courses || {} }
+let ok = dejaCouvertes.size, vides = 0
+
+for (const date of aLire) {
   const [y, m, d] = date.split('-')
   const url = PMU + `${d}${m}${y}`
   try {
