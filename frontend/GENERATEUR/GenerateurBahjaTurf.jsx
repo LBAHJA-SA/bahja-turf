@@ -272,19 +272,20 @@ export default function GenerateurBahjaTurf() {
       const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...exclusSet], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       // Ordre d'arrivée attendu (stats type course) — pas presse, pas cote.
-      // Délaissés (par type de course) + ignorés manuels : exclus et remplacés.
+      // Délaissés (par type de course) : exclus de LE GAGNANT/BASE TRIO + BASE 1 (ticket moteur) uniquement.
       const exclusAutoTicket = [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => Number(x.num)).filter(Number.isFinite)
-      const ignoresSet = new Set([...ignores].map(Number))
-      for (const n of exclusAutoTicket) ignoresSet.add(n)
+      const manualIgnSet = new Set([...ignores].map(Number))
+      const ticketExclSet = new Set(manualIgnSet)
+      for (const n of exclusAutoTicket) ticketExclSet.add(n)
       const synthNumsAll = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
       // BASE 1 : 4 P1-8 + 3 P9-16 (7 chevaux), ordre d'arrivée attendu (P-rangs conservés)
-      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ignoresSet)
-      // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques)
+      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ticketExclSet)
+      // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques) — ignorés manuels seulement
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
-      const bandA = synthNumsAll.filter((n, i) => i < 8 && !ignoresSet.has(Number(n)))
-      const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !ignoresSet.has(Number(n)))
+      const bandA = synthNumsAll.filter((n, i) => i < 8 && !manualIgnSet.has(Number(n)))
+      const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !manualIgnSet.has(Number(n)))
       const rankA = ordonnerParArrivee(bandA, synthNumsAll, statsByDiscipline, discCourse)
       const rankB = ordonnerParArrivee(bandB, synthNumsAll, statsByDiscipline, discCourse)
       const pickCombo = (i) => {
@@ -294,15 +295,15 @@ export default function GenerateurBahjaTurf() {
         // dédupliquer en conservant l'ordre
         const seen = new Set(); const combo = []
         for (const n of [...a, ...b]) { const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
-        // compléter si dédup a réduit (en respectant les ignorés)
-        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!ignoresSet.has(Number(x)))]) { if (combo.length >= 5) break; const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
+        // compléter si dédup a réduit (en respectant les ignorés manuels)
+        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]) { if (combo.length >= 5) break; const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
         return ordonnerParArrivee(combo.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
-      // toute autre ligne numérique : réordonner par arrivée attendue
+      // toute autre ligne numérique : réordonner par arrivée attendue (ignorés manuels seulement)
       for (const k of Object.keys(outOrd)) {
         if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
-          outOrd[k] = ordonnerParArrivee(outOrd[k].filter(n=>!ignoresSet.has(Number(n))), synthNumsAll, statsByDiscipline, discCourse)
+          outOrd[k] = ordonnerParArrivee(outOrd[k].filter(n=>!manualIgnSet.has(Number(n))), synthNumsAll, statsByDiscipline, discCourse)
         }
       }
       setGen(outOrd)
