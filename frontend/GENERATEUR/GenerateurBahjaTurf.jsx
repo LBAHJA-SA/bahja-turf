@@ -571,7 +571,8 @@ export default function GenerateurBahjaTurf() {
                 </div>
                 {/* Copie du ticket archivé (8 chevaux) sous la Synthèse */}
                 {(() => {
-                  const t8 = ticketArchive53(metaJour, statsByDiscipline)
+                  const delaissesSet = new Set(exclusionsNums.map(Number))
+                  const t8 = ticketArrivee53(metaJour?.synthese || [], statsByDiscipline, metaJour?.discipline, 5, 3, delaissesSet)
                   if (!t8.length) return null
                   return (
                     <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + BRONZE.bord, background: BRONZE.carte }}>
