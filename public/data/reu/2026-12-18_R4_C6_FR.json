@@ -260,8 +260,8 @@
    "age": 4,
    "couleur": "",
    "proprietaire": "F. LETONTURIER",
-   "cote": null,
-   "coteRef": null,
+   "cote": 72,
+   "coteRef": 72,
    "depart": null,
    "def": "2",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r4c6p3-png-1",
@@ -281,6 +281,6 @@
   10,
   3
  ],
- "collecteLe": "2026-12-18T19:24:44.596Z",
+ "collecteLe": "2026-12-18T20:31:39.344Z",
  "collecteApresCourse": true
 }
