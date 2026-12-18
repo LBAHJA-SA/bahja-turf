@@ -12,7 +12,8 @@
  * ════════════════════════════════════════════════════════════════════════ */
 import { useEffect, useMemo, useState } from 'react'
 import { fetchArchiveDb } from './synthese.js'
-import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, ticketArchive53 } from '../../src/lib/quinte.js'
+import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, ticketArchive53, ticketArrivee53 } from '../../src/lib/quinte.js'
+import { exclusionsParStats } from './moteur.js'
 
 const OR = {
   bord: 'rgba(218,165,32,.4)',
@@ -162,7 +163,13 @@ export default function GenDonnees({ vue = 'archive' }) {
                  *   pour les courses qui en ont une ; l'ANCIENNE tiquette Quinté
                  *   (bronce, 'ex') pour toutes les autres. Rien ne disparaît. */
                 const gt = Array.isArray(a.genTicket) ? a.genTicket : []
-                const oldT = ticketArchive53(a, statsByDiscipline)
+                const ordreRec = Array.isArray(a.synthese) ? a.synthese.map((n, i) => ({ num: Number(n), slot: i + 1 })) : []
+                let delaissesSet = new Set()
+                try {
+                  const ex = exclusionsParStats({ ordre: ordreRec, discipline: a.discipline, disciplineCourse: a.discipline, db, dateCourse: a.date })
+                  delaissesSet = new Set([...(ex?.p1p6||[]), ...(ex?.p7p14||[])].map((x) => Number(x.num)).filter(Number.isFinite))
+                } catch {}
+                const oldT = ticketArrivee53(a.synthese || [], statsByDiscipline, a.discipline, 5, 3, delaissesSet)
                 const isGen = gt.length > 0
                 const ticket = isGen ? gt : oldT
                 const tSet = new Set(ticket)

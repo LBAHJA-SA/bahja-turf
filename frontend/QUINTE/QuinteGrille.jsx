@@ -8,7 +8,7 @@ import {
   fetchRecapSite, fetchArchiveDisque,
   buildGrid, classerPartants, classerPhysique, remplirGrille, GROUPES, quotasEffectifs,
   scorePhysique, filtres, ordonnerParStats, ordonnerTicket, ticketValide, ticketAffiche, ticketArchive8,
-  statsParDiscipline, ticketArchive53,
+  statsParDiscipline, ticketArchive53, ticketArrivee53,
   saveArchive, listArchive, deleteArchive, attachResult, attachTicket,
   loadCarriere, syncDepuisDisque, getArchive,
   clearArchive,
@@ -18,6 +18,7 @@ import {
   fetchBlocPm, fetchBassmat, formeMarche, fetchHuit, fetchBassmatChoix, ticketBassmat,
   fetchBassmatMois, jugerTicket, fetchDeparts,
 } from '../../src/lib/quinte'
+import { exclusionsParStats } from '../GENERATEUR/moteur.js'
 /* ⭐ 08/11/2026 — LE SIÈGE PLAT (9ᵉ cheval, hors quota). Module séparé : le
  *   moteur `quinte.js` et sa copie backend ne sont pas touchés (§11.49). */
 import { siegePlat, avecSiegePlat } from '../../src/lib/siege-plat'
@@ -2767,7 +2768,7 @@ const LIGNE_CARNET = (cellule, quotaGroupe) => (cellule ? (
   {/* ⭐ ORDRE VIVANT (20/10/2026, §11.32) : l'archive affiche les MÊMES
       chevaux, remis dans l'ordre de LA PRESSE du jour — le gel fige la
       SÉLECTION, jamais l'ordre (§17.2). */}
-  {ordonnerTicket(ticketArchive53(a, statsByDiscipline), buildGrid(a.synthese || [], a.runners || [])).join(' ') || '—'}
+  {ordonnerTicket(ticketA, buildGrid(a.synthese || [], a.runners || [])).join(' ') || '—'}
 </td>
                         {/* ⭐ UN SEUL TEMPS : l'heure où le ticket a été POSÉ (le gel).
                             Pas l'heure d'enregistrement de la Synthèse — ce
