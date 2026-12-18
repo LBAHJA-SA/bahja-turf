@@ -13,7 +13,12 @@
      "nom": "I MAKTOUM CHALLENGE SPONSORED BY EMAAR",
      "heure": "14:30",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "2-3-14-1-10-9-4-8-12-11-15-13-5-7-6"
     },
     {
      "date": "2026-12-18",
@@ -23,7 +28,12 @@
      "nom": "BUSINESS BAY CHALLENGE SPONSORED BY EMAAR",
      "heure": "15:05",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "1-5-3-8-2-7-4-6-9"
     },
     {
      "date": "2026-12-18",
@@ -33,7 +43,12 @@
      "nom": "SHAHAMA STAKES SPONSORED BY EMAAR",
      "heure": "15:40",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "8-2-1-7-9-3-10-4-5-6"
     },
     {
      "date": "2026-12-18",
@@ -43,7 +58,12 @@
      "nom": "ERTIJAAL DUBAI DASH SPONSORED BY EMAAR",
      "heure": "16:15",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "5-1-6-2-7-10-8-9-4-3-11"
     },
     {
      "date": "2026-12-18",
@@ -53,7 +73,12 @@
      "nom": "THE ENTISAR SPONSORED BY EMAAR",
      "heure": "16:50",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "10-6-4-8-9-3-2-7-5-1"
     },
     {
      "date": "2026-12-18",
@@ -63,7 +88,12 @@
      "nom": "AL RASHIDIYA SPONSORED BY EMAAR",
      "heure": "17:25",
      "distance": 1800,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "1-8-7-6-2-3-4-5"
     },
     {
      "date": "2026-12-18",
@@ -73,7 +103,12 @@
      "nom": "AL MAKTOUM MILE SPONSORED BY EMAAR",
      "heure": "18:00",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": "8-1-7-9-3-4-6-2"
     },
     {
      "date": "2026-12-18",
@@ -83,7 +118,12 @@
      "nom": "DUBAI RACING CLUB CLASSIC SPONSORED BY EMAAR",
      "heure": "18:35",
      "distance": 2410,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -93,7 +133,12 @@
      "nom": "EMAAR SIGNATURE RACE",
      "heure": "19:10",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "MEYDAN (E.A.U)",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -109,7 +154,12 @@
      "nom": "PRIX DES ORTIES",
      "heure": "15:47",
      "distance": 2725,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": "2-10-4-6-8-7-9-5-3-1"
     },
     {
      "date": "2026-12-18",
@@ -119,7 +169,12 @@
      "nom": "PRIX DE VASSY",
      "heure": "16:20",
      "distance": 2725,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": "11-2-9-4-1-3-12-8"
     },
     {
      "date": "2026-12-18",
@@ -129,7 +184,12 @@
      "nom": "PRIX DES SAPONAIRES",
      "heure": "16:55",
      "distance": 2725,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": "7-5-14-11-2-6-1-3-12-8-13"
     },
     {
      "date": "2026-12-18",
@@ -139,7 +199,12 @@
      "nom": "PRIX DES MUFLIERS",
      "heure": "17:30",
      "distance": 2725,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": "7-4-2-9-5-13-14-8-10-12-11-6-1"
     },
     {
      "date": "2026-12-18",
@@ -149,7 +214,12 @@
      "nom": "PRIX DES SILENES",
      "heure": "18:05",
      "distance": 2750,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": "12-10-11-1-5-6-3-2"
     },
     {
      "date": "2026-12-18",
@@ -159,7 +229,12 @@
      "nom": "PRIX DU BUIS",
      "heure": "18:40",
      "distance": 2750,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -169,7 +244,12 @@
      "nom": "PRIX DES ORMES",
      "heure": "19:15",
      "distance": 2750,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -179,7 +259,12 @@
      "nom": "PRIX DES OXALIS",
      "heure": "19:50",
      "distance": 2750,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "CABOURG",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -195,7 +280,12 @@
      "nom": "MAIDEN CLAIMING 1200",
      "heure": "18:23",
      "distance": 1200,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": "1-2-8"
     },
     {
      "date": "2026-12-18",
@@ -205,7 +295,12 @@
      "nom": "CLAIMING 1400",
      "heure": "18:52",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -215,7 +310,12 @@
      "nom": "MAIDEN OPTIONAL CLAIMING 1000",
      "heure": "19:21",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -225,7 +325,12 @@
      "nom": "CLAIMING 1100",
      "heure": "19:50",
      "distance": 1100,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -235,7 +340,12 @@
      "nom": "MAIDEN OPTIONAL CLAIMING 1600",
      "heure": "20:20",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -245,7 +355,12 @@
      "nom": "ALLOWANCE OPTIONAL CLAIMING 1200",
      "heure": "20:50",
      "distance": 1200,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 6,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -255,7 +370,12 @@
      "nom": "MAIDEN CLAIMING 1600",
      "heure": "21:21",
      "distance": 1600,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -265,7 +385,12 @@
      "nom": "STARTER OPTIONAL CLAIMING 1670",
      "heure": "21:52",
      "distance": 1670,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -275,7 +400,12 @@
      "nom": "STARTER OPTIONAL CLAIMING 1000",
      "heure": "22:22",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GULFSTREAM PARK",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -291,7 +421,12 @@
      "nom": "PRIX BILL WILLIAMSON",
      "heure": "16:05",
      "distance": 1500,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": "4-6-10-8-2-7-5-3-1-9-11"
     },
     {
      "date": "2026-12-18",
@@ -301,7 +436,12 @@
      "nom": "PRIX DU MERLERAULT",
      "heure": "16:39",
      "distance": 1300,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": "7-3-4-5-6-2-1-8"
     },
     {
      "date": "2026-12-18",
@@ -311,7 +451,12 @@
      "nom": "PRIX DE LA PLACIERE",
      "heure": "17:13",
      "distance": 1300,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": "10-6-1-3-5-4-7-11-8-9-2"
     },
     {
      "date": "2026-12-18",
@@ -321,7 +466,12 @@
      "nom": "PRIX DE BOURGEAUVILLE",
      "heure": "17:48",
      "distance": 1400,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": "15-5-4-1-14-6-7-13-11-8-9-10-12-3-2-16"
     },
     {
      "date": "2026-12-18",
@@ -331,7 +481,12 @@
      "nom": "PRIX DE SAINT-SAUVEUR-LE-VICOMTE",
      "heure": "18:23",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": "7-3-8-9-2"
     },
     {
      "date": "2026-12-18",
@@ -341,7 +496,12 @@
      "nom": "PRIX DE SAINTE-MARIE DU MONT",
      "heure": "18:58",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -351,7 +511,12 @@
      "nom": "PRIX DE SAINT-COME-DU-MONT",
      "heure": "19:33",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -361,7 +526,12 @@
      "nom": "PRIX DE SAINTE-MERE-EGLISE",
      "heure": "20:15",
      "distance": 1900,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "DEAUVILLE",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -377,7 +547,12 @@
      "nom": "URANITO",
      "heure": "20:00",
      "distance": 1200,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -387,7 +562,12 @@
      "nom": "UBICATE H.",
      "heure": "20:30",
      "distance": 1300,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -397,7 +577,12 @@
      "nom": "BREEDER'S CUP S.",
      "heure": "21:00",
      "distance": 1800,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -407,7 +592,12 @@
      "nom": "UVITA AZUL",
      "heure": "21:30",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -417,7 +607,12 @@
      "nom": "ULTRAREY H.",
      "heure": "22:00",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -427,7 +622,12 @@
      "nom": "VEEDOR S.",
      "heure": "22:30",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-18",
@@ -437,7 +637,12 @@
      "nom": "UKASE H.",
      "heure": "23:00",
      "distance": 1000,
-     "type": "PLAT"
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "SANTIAGO",
+     "source": "Equidia",
+     "arrivee": null
     }
    ]
   },
@@ -453,7 +658,12 @@
      "nom": "PRIX DU TRAINEAU",
      "heure": "11:32",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "13-1-15-2-4-11-12-14-16-9-6-10-7"
     },
     {
      "date": "2026-12-18",
@@ -463,7 +673,12 @@
      "nom": "PRIX BAPTISTE FERCHAUD",
      "heure": "12:06",
      "distance": 2875,
-     "type": "MONTE"
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "13-2-7-3-9-11-12-6"
     },
     {
      "date": "2026-12-18",
@@ -473,7 +688,12 @@
      "nom": "PRIX DES GUIRLANDES",
      "heure": "12:36",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "5-11-15-9-14-13-2-7-6-16-8-1-10-4-12"
     },
     {
      "date": "2026-12-18",
@@ -483,7 +703,12 @@
      "nom": "PRIX DE L'HIVER",
      "heure": "13:08",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "3-15-12-13-8-7-1-11-14-10-6-16"
     },
     {
      "date": "2026-12-18",
@@ -493,7 +718,12 @@
      "nom": "PRIX DES CADEAUX",
      "heure": "13:43",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "11-16-15-5-3-14-10-7-6-13-12"
     },
     {
      "date": "2026-12-18",
@@ -503,7 +733,12 @@
      "nom": "PRIX DE LA NEIGE",
      "heure": "14:19",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "5-6-7-12-11-8-4-10-3-1"
     },
     {
      "date": "2026-12-18",
@@ -513,7 +748,12 @@
      "nom": "PRIX DE NOEL",
      "heure": "14:59",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 18,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "8-13-6-16-10-15-5-7-12-2-11-3-17-18-1-14-4"
     },
     {
      "date": "2026-12-18",
@@ -523,7 +763,12 @@
      "nom": "PRIX FITECO",
      "heure": "15:32",
      "distance": 2875,
-     "type": "ATTELE"
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MESLAY DU MAINE",
+     "source": "Equidia",
+     "arrivee": "14-16-8-15-7-4-3-2-11-9-13-1"
     }
    ]
   },
@@ -539,7 +784,12 @@
      "nom": "PRIX CYBORG",
      "heure": "11:51",
      "distance": 3500,
-     "type": "HAIE"
+     "type": "Haies",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "4-2-7-5-1-3-6"
     },
     {
      "date": "2026-12-18",
@@ -549,7 +799,12 @@
      "nom": "PRIX ANDRE ADELE",
      "heure": "12:21",
      "distance": 3800,
-     "type": "STEEPLECHASE"
+     "type": "Steeple Chase",
+     "dist": null,
+     "partants": 6,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "2-6-3"
     },
     {
      "date": "2026-12-18",
@@ -559,7 +814,12 @@
      "nom": "PRIX DU COMTE DE NICE",
      "heure": "12:52",
      "distance": 4200,
-     "type": "STEEPLECHASE"
+     "type": "Steeple Chase",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "4-2-3-1-6-7-5"
     },
     {
      "date": "2026-12-18",
@@ -569,7 +829,12 @@
      "nom": "PRIX DE CARDIFF",
      "heure": "13:25",
      "distance": 4000,
-     "type": "HAIE"
+     "type": "Haies",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "10-9-5-4-7-3-1-6-8"
     },
     {
      "date": "2026-12-18",
@@ -579,7 +844,12 @@
      "nom": "PRIX CAVALU (PRIX WUTZELINE)",
      "heure": "14:00",
      "distance": 3300,
-     "type": "HAIE"
+     "type": "Haies",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "6-1-8-12-4-15-9-3-5-13"
     },
     {
      "date": "2026-12-18",
@@ -589,7 +859,12 @@
      "nom": "PRIX JEAN-YVES BEAURAIN",
      "heure": "14:35",
      "distance": 3500,
-     "type": "HAIE"
+     "type": "Haies",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "10-8-4-12-7-11-9-1-5"
     },
     {
      "date": "2026-12-18",
@@ -599,10 +874,15 @@
      "nom": "PRIX PHILIPPE LORAIN",
      "heure": "15:15",
      "distance": 3500,
-     "type": "HAIE"
+     "type": "Haies",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "CAGNES/MER",
+     "source": "Equidia",
+     "arrivee": "4-7-2-12-10-11-1-3-9-5-8-13"
     }
    ]
   }
  ],
- "collecteLe": "2026-12-18T17:33:21.364Z"
+ "collecteLe": "2026-12-18T17:35:38.908Z"
 }
