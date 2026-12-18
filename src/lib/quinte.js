@@ -1653,9 +1653,10 @@ export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline
 }
 
 /** Sélection + ordre d'arrivée attendu, structure 5 P1-8 + 3 P9-16 (ou ratio adapté). */
-export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5, nB = 3) {
+export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5, nB = 3, ignored = null) {
   const syn = (synthese || []).map(Number).filter(Number.isFinite)
   if (!syn.length) return []
+  const ign = new Set([...(ignored || [])].map(Number))
   const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null
   const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
   const probPos = (r, k) => {
@@ -1667,8 +1668,8 @@ export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5,
     return t5 * pk
   }
   const scoreA = (r) => scoreArriveeP(r, stats)
-  const bandA = []; for (let p = 1; p <= Math.min(8, syn.length); p++) bandA.push({ p, n: syn[p - 1] })
-  const bandB = []; for (let p = 9; p <= Math.min(16, syn.length); p++) bandB.push({ p, n: syn[p - 1] })
+  const bandA = []; for (let p = 1; p <= Math.min(8, syn.length); p++) { const n = syn[p - 1]; if (!ign.has(n)) bandA.push({ p, n }) }
+  const bandB = []; for (let p = 9; p <= Math.min(16, syn.length); p++) { const n = syn[p - 1]; if (!ign.has(n)) bandB.push({ p, n }) }
   const shareB = []
   for (let k = 1; k <= 5; k++) {
     const sA = bandA.reduce((a, x) => a + probPos(x.p, k), 0)
@@ -1689,7 +1690,7 @@ export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5,
   }
   const rest = [...bandA, ...bandB].filter((c) => !used.has(c.n)).sort((a,b) => scoreA(a.p)-scoreA(b.p) || a.p-b.p)
   for (const c of rest) { if (out.length >= slotsCount) break; out.push(c.n); used.add(c.n) }
-  for (const n of syn) { if (out.length >= slotsCount) break; if (!out.includes(n)) out.push(n) }
+  for (const n of syn) { if (out.length >= slotsCount) break; if (ign.has(n) || used.has(n)) continue; out.push(n); used.add(n) }
   return out.slice(0, slotsCount)
 }
 

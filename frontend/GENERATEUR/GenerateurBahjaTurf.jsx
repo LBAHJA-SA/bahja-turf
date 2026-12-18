@@ -270,33 +270,33 @@ export default function GenerateurBahjaTurf() {
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...ignores], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       // Ordre d'arrivée attendu (stats type course) — pas presse, pas cote.
       const ignoresSet = new Set([...ignores].map(Number))
-      const synthNums = (data?.ordre || []).map((x) => x.num).filter((n) => !ignoresSet.has(Number(n)))
+      const synthNumsAll = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
-      // BASE 1 : 5 P1-8 + 4 P9-16 (9 chevaux), ordre d'arrivée attendu
-      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNums, statsByDiscipline, discCourse, 4, 3)
+      // BASE 1 : 4 P1-8 + 3 P9-16 (7 chevaux), ordre d'arrivée attendu (P-rangs conservés)
+      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ignoresSet)
       // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques)
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
-      const bandA = synthNums.filter((_, i) => i < 8)
-      const bandB = synthNums.filter((_, i) => i >= 8 && i < 16)
-      const rankA = ordonnerParArrivee(bandA, synthNums, statsByDiscipline, discCourse)
-      const rankB = ordonnerParArrivee(bandB, synthNums, statsByDiscipline, discCourse)
+      const bandA = synthNumsAll.filter((n, i) => i < 8 && !ignoresSet.has(Number(n)))
+      const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !ignoresSet.has(Number(n)))
+      const rankA = ordonnerParArrivee(bandA, synthNumsAll, statsByDiscipline, discCourse)
+      const rankB = ordonnerParArrivee(bandB, synthNumsAll, statsByDiscipline, discCourse)
       const pickCombo = (i) => {
         // varier les choix A/B par rotation pour éviter les doublons
-        const a = [0,1,2].map((j, idx) => rankA[(i + j + (idx===2?i%2:0)) % Math.max(1, rankA.length)])
-        const b = [0,1].map((j) => rankB[(i + j) % Math.max(1, rankB.length)])
+        const a = [0,1,2].map((j, idx) => rankA[(i + j + (idx===2?i%2:0)) % Math.max(1, rankA.length)]).filter((n) => Number.isFinite(Number(n)))
+        const b = [0,1].map((j) => rankB[(i + j) % Math.max(1, rankB.length)]).filter((n) => Number.isFinite(Number(n)))
         // dédupliquer en conservant l'ordre
         const seen = new Set(); const combo = []
-        for (const n of [...a, ...b]) { if (!seen.has(n)) { seen.add(n); combo.push(n) } }
-        // compléter si dédup a réduit
-        for (const n of [...rankA, ...rankB]) { if (combo.length >= 5) break; if (!seen.has(n)) { seen.add(n); combo.push(n) } }
-        return ordonnerParArrivee(combo.slice(0,5), synthNums, statsByDiscipline, discCourse)
+        for (const n of [...a, ...b]) { const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
+        // compléter si dédup a réduit (en respectant les ignorés)
+        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!ignoresSet.has(Number(x)))]) { if (combo.length >= 5) break; const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
+        return ordonnerParArrivee(combo.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
       // toute autre ligne numérique : réordonner par arrivée attendue
       for (const k of Object.keys(outOrd)) {
         if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
-          outOrd[k] = ordonnerParArrivee(outOrd[k], synthNums, statsByDiscipline, discCourse)
+          outOrd[k] = ordonnerParArrivee(outOrd[k].filter(n=>!ignoresSet.has(Number(n))), synthNumsAll, statsByDiscipline, discCourse)
         }
       }
       setGen(outOrd)
