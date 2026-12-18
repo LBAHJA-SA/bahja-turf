@@ -167,7 +167,7 @@
    "sexe": "F",
    "age": 3,
    "couleur": "",
-   "proprietaire": "J.FINCH/J.PEARSON-STUTTARD",
+   "proprietaire": "J.FINCH/T.JONES/D.MAUGHAN/N.GOFF",
    "cote": 8.2,
    "coteRef": 8.2,
    "depart": null,
@@ -188,6 +188,6 @@
   3,
   6
  ],
- "collecteLe": "2026-12-18T17:35:21.537Z",
+ "collecteLe": "2026-12-18T19:24:03.317Z",
  "collecteApresCourse": true
 }

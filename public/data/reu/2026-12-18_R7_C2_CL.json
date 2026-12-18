@@ -68,8 +68,8 @@
    "cheval": "CARTMAN",
    "nom": "CARTMAN",
    "poids": 54,
-   "driver": "MANUEL AVELINO MARTINEZ GUAJARDO",
-   "jockey": "MANUEL AVELINO MARTINEZ GUAJARDO",
+   "driver": "ROBERTO RODRIGO AVILA CONTRERAS",
+   "jockey": "ROBERTO RODRIGO AVILA CONTRERAS",
    "entraineur": "SILIO LAUREANO LAPRIDA",
    "valeur": null,
    "sexe": "M",
@@ -203,5 +203,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-18T17:34:41.196Z"
+ "collecteLe": "2026-12-18T19:23:17.803Z"
 }

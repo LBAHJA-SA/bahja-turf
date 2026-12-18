@@ -1,18 +1,19 @@
 {
  "v": 2,
  "pv": 4,
- "source": "pro.casacourses.com (fallback)",
+ "source": "Equidia",
  "race": {
   "numOrdre": 2,
-  "nom": "BUSINESS BAY CHALLENGE SPONSORED BY EMAAR",
-  "distance": 1400,
-  "type": "PLAT",
+  "nom": "",
+  "distance": null,
+  "type": "Plat",
   "date": "2026-12-18",
-  "nbPartants": 14
+  "nbPartants": 9,
+  "meteo": null
  },
  "meeting": {
   "num": 5,
-  "hippodrome": "MEYDAN (E.A.U)",
+  "hippodrome": "",
   "pays": "AE"
  },
  "participants": [
@@ -235,6 +236,6 @@
   6,
   9
  ],
- "collecteLe": "2026-12-18T17:33:24.688Z",
+ "collecteLe": "2026-12-18T19:24:17.983Z",
  "collecteApresCourse": true
 }

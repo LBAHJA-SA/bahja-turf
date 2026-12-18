@@ -174,8 +174,8 @@
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r1c4p7-png-3",
    "dernierPassage": "4p2p7p0p1p",
-   "gains": 57989,
-   "musique": "4p2p7p0p1p8p6p5p5p3p",
+   "gains": 57513,
+   "musique": "4p2p7p0p1p",
    "place": "07"
   },
   {
@@ -404,6 +404,6 @@
   2,
   16
  ],
- "collecteLe": "2026-12-18T17:34:28.642Z",
+ "collecteLe": "2026-12-18T19:24:55.349Z",
  "collecteApresCourse": true
 }

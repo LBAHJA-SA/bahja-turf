@@ -87,27 +87,27 @@
    "place": "03"
   },
   {
-   "num": 3,
-   "cheval": "MY PAL RONNY B",
-   "nom": "MY PAL RONNY B",
+   "num": 9,
+   "cheval": "SIMO AT THE BIG A",
+   "nom": "SIMO AT THE BIG A",
    "poids": 55.5,
-   "driver": "E PEREZ",
-   "jockey": "E PEREZ",
-   "entraineur": "H COLLAZO",
-   "valeur": null,
-   "sexe": "M",
+   "driver": "D A HERRERA",
+   "jockey": "D A HERRERA",
+   "entraineur": "K O'CONNELL",
+   "valeur": 21,
+   "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "HENCO, INC. (HENRY COLLAZO)",
+   "proprietaire": "BYERLEY RACING, LLC AND SEVENSTO",
    "cote": null,
    "coteRef": null,
-   "depart": "3",
+   "depart": "9",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p3-png-1",
-   "dernierPassage": null,
-   "gains": null,
-   "musique": "",
-   "place": null
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p9-png-1",
+   "dernierPassage": "7p4p2p4p7p",
+   "gains": 15856.74,
+   "musique": "7p4p2p4p7p",
+   "place": "04"
   },
   {
    "num": 4,
@@ -130,30 +130,7 @@
    "dernierPassage": "5p",
    "gains": null,
    "musique": "5p",
-   "place": null
-  },
-  {
-   "num": 6,
-   "cheval": "TACITAP",
-   "nom": "TACITAP",
-   "poids": 55.5,
-   "driver": "J TORREALBA",
-   "jockey": "J TORREALBA",
-   "entraineur": "V BARBOZA, JR.",
-   "valeur": 13.5,
-   "sexe": "H",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "GABRILY, LLC",
-   "cote": null,
-   "coteRef": null,
-   "depart": "6",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p6-png-1",
-   "dernierPassage": "2p5p6p5p7p",
-   "gains": null,
-   "musique": "2p5p6p5p7p",
-   "place": null
+   "place": "05"
   },
   {
    "num": 7,
@@ -176,30 +153,53 @@
    "dernierPassage": "3p4p4p3p2p",
    "gains": null,
    "musique": "3p4p4p3p2p",
-   "place": null
+   "place": "06"
   },
   {
-   "num": 9,
-   "cheval": "SIMO AT THE BIG A",
-   "nom": "SIMO AT THE BIG A",
+   "num": 6,
+   "cheval": "TACITAP",
+   "nom": "TACITAP",
    "poids": 55.5,
-   "driver": "D A HERRERA",
-   "jockey": "D A HERRERA",
-   "entraineur": "K O'CONNELL",
-   "valeur": 21,
+   "driver": "J TORREALBA",
+   "jockey": "J TORREALBA",
+   "entraineur": "V BARBOZA, JR.",
+   "valeur": 13.5,
    "sexe": "H",
    "age": 3,
    "couleur": "",
-   "proprietaire": "BYERLEY RACING, LLC AND SEVENSTO",
+   "proprietaire": "GABRILY, LLC",
    "cote": null,
    "coteRef": null,
-   "depart": "9",
+   "depart": "6",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p9-png-1",
-   "dernierPassage": "7p4p2p4p7p",
-   "gains": 15856.74,
-   "musique": "7p4p2p4p7p",
-   "place": null
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p6-png-1",
+   "dernierPassage": "2p5p6p5p7p",
+   "gains": null,
+   "musique": "2p5p6p5p7p",
+   "place": "07"
+  },
+  {
+   "num": 3,
+   "cheval": "MY PAL RONNY B",
+   "nom": "MY PAL RONNY B",
+   "poids": 55.5,
+   "driver": "E PEREZ",
+   "jockey": "E PEREZ",
+   "entraineur": "H COLLAZO",
+   "valeur": null,
+   "sexe": "M",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "HENCO, INC. (HENRY COLLAZO)",
+   "cote": null,
+   "coteRef": null,
+   "depart": "3",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261218-r6c1p3-png-1",
+   "dernierPassage": null,
+   "gains": null,
+   "musique": "",
+   "place": "08"
   },
   {
    "num": 11,
@@ -222,7 +222,7 @@
    "dernierPassage": null,
    "gains": null,
    "musique": "",
-   "place": null
+   "place": "09"
   },
   {
    "num": 5,
@@ -245,7 +245,7 @@
    "dernierPassage": "6p4p5p5p8p",
    "gains": null,
    "musique": "6p4p5p5p8p",
-   "place": null
+   "place": "Non partant"
   },
   {
    "num": 10,
@@ -268,14 +268,22 @@
    "dernierPassage": "4p3p4p7p4p",
    "gains": 447.15,
    "musique": "4p3p4p7p4p",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
   1,
   2,
-  8
+  8,
+  9,
+  4,
+  7,
+  6,
+  3,
+  11,
+  5,
+  10
  ],
- "collecteLe": "2026-12-18T17:33:59.521Z",
+ "collecteLe": "2026-12-18T19:23:29.056Z",
  "collecteApresCourse": true
 }
