@@ -107,12 +107,15 @@ function ValidationTable({ validation }) {
     return <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Validation indisponible ({validation?.reason || 'historique insuffisant'}).</div>
   }
   const rows = [
-    { key: 'top1', label: 'Gagnant' },
+    { key: 'winner_top1', label: '1er choix = gagnant (réel)' },
+    { key: 'top1', label: '1er choix dans le top 2' },
     { key: 'couple_top2', label: 'Couplé exact (top2)' },
     { key: 'couple_top5', label: 'Couplé placé (top5)' },
     { key: 'trio_top3', label: 'Trio exact (top3)' },
     { key: 'trio_top5', label: 'Trio placé (top5)' },
-  ]
+    { key: 'couple_ticket5', label: 'Ticket 5 couplés (≥1 exact)' },
+    { key: 'trio_ticket8', label: 'Ticket 8 trios (≥1 exact)' },
+  ].filter((r) => validation[`core_${r.key}`] != null || validation[`market_${r.key}`] != null)
   const surfaces = [
     { key: 'outsider', label: 'Outsider retrouvé dans le top5' },
     { key: 'tocard', label: 'Tocard retrouvé dans le top5' },
