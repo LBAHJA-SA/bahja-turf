@@ -153,7 +153,7 @@
    "dernierPassage": "5p(25)2p2p3p",
    "gains": 21044,
    "musique": "5p(25)2p2p3p",
-   "place": null
+   "place": "06"
   },
   {
    "num": 7,
@@ -176,7 +176,7 @@
    "dernierPassage": null,
    "gains": null,
    "musique": "",
-   "place": null
+   "place": "07"
   }
  ],
  "arrivee": [
@@ -184,8 +184,10 @@
   3,
   1,
   6,
-  5
+  5,
+  4,
+  7
  ],
- "collecteLe": "2026-12-18T20:32:19.258Z",
+ "collecteLe": "2026-12-18T21:22:09.268Z",
  "collecteApresCourse": true
 }
