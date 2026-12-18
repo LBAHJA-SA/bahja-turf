@@ -1,4 +1,123 @@
 {
+  "2026-12-19": {
+    "date": "2026-12-19",
+    "found": true,
+    "placeholder": false,
+    "source": "proprietaire",
+    "synthese": [
+      9,
+      16,
+      12,
+      10,
+      8,
+      15,
+      2,
+      4,
+      7,
+      13,
+      14,
+      1,
+      5,
+      3,
+      11,
+      6
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "nbPartants": 16,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2175,
+    "courseId": "2026-12-19_R1_C4",
+    "arrivee": null,
+    "ticket": [
+      9,
+      2,
+      4,
+      7,
+      8,
+      10,
+      12,
+      16
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          9,
+          16,
+          12
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          7,
+          10,
+          8
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          2
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          4
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "scores": [],
+    "surprises": [],
+    "ticketMode": "defaut",
+    "cloture": null,
+    "collecte": "2026-12-18T19:59:47.518Z",
+    "ticketSource": "auto",
+    "ticketPoseLe": "2026-12-18T19:59:47.518Z",
+    "ticketMatin": [
+      9,
+      2,
+      4,
+      7,
+      8,
+      10,
+      12,
+      16
+    ],
+    "ticketMoteur": [
+      9,
+      2,
+      4,
+      7,
+      8,
+      10,
+      12,
+      16
+    ]
+  },
   "2026-12-18": {
     "date": "2026-12-18",
     "found": true,
@@ -45,13 +164,7 @@
     "hippodrome": "DEAUVILLE",
     "distance": 1900,
     "courseId": "2026-12-18_R1_C8",
-    "arrivee": [
-      11,
-      3,
-      6,
-      7,
-      10
-    ],
+    "arrivee": null,
     "ticket": [
       11,
       1,
@@ -99,10 +212,10 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-18T19:26:18.008Z",
-    "collecte": "2026-12-18T19:23:14.513Z",
-    "ticketSource": "auto",
-    "ticketPoseLe": "2026-12-17T16:08:15.112Z",
+    "cloture": null,
+    "collecte": "2026-12-18T18:35:22.813Z",
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-12-18T18:35:22.811Z",
     "ticketMatin": [
       11,
       1,
@@ -220,7 +333,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-18T19:23:12.690Z",
+    "cloture": "2026-12-17T22:40:59.106Z",
     "collecte": "2026-12-17T13:00:05.904Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-17T12:41:29.737Z",
