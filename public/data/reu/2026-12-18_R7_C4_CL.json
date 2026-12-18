@@ -137,8 +137,8 @@
    "cheval": "GUARDIA MONTADA",
    "nom": "GUARDIA MONTADA",
    "poids": 55,
-   "driver": "RAFAEL FRANCISCO CISTERNAS AYALA",
-   "jockey": "RAFAEL FRANCISCO CISTERNAS AYALA",
+   "driver": "NICOLAS  MOLINA",
+   "jockey": "NICOLAS  MOLINA",
    "entraineur": "DOMINGO ENRIQUE MATTE",
    "valeur": null,
    "sexe": "F",
@@ -318,5 +318,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-18T19:23:21.618Z"
+ "collecteLe": "2026-12-18T20:33:26.114Z"
 }
