@@ -1,9 +1,7 @@
 {
   "2026-12-19": {
     "date": "2026-12-19",
-    "found": true,
-    "placeholder": false,
-    "source": "proprietaire",
+    "titre": null,
     "synthese": [
       9,
       16,
@@ -22,101 +20,34 @@
       11,
       6
     ],
-    "runners": [
-      1,
-      2,
-      3,
-      4,
-      5,
+    "fois": [
+      54,
+      53,
+      49,
+      45,
+      44,
+      40,
+      37,
+      25,
+      21,
+      19,
+      13,
+      10,
+      8,
       6,
-      7,
-      8,
+      6,
+      2
+    ],
+    "arrivee": [
+      16,
       9,
-      10,
-      11,
-      12,
-      13,
-      14,
       15,
-      16
-    ],
-    "nbPartants": 16,
-    "discipline": "ATTELE",
-    "hippodrome": "VINCENNES",
-    "distance": 2175,
-    "courseId": "2026-12-19_R1_C4",
-    "arrivee": null,
-    "ticket": [
-      9,
-      2,
-      4,
       8,
-      10,
-      12,
-      13,
-      16
+      10
     ],
-    "groupes": [
-      {
-        "id": "G1",
-        "pris": [
-          9,
-          16,
-          12
-        ]
-      },
-      {
-        "id": "G2",
-        "pris": [
-          10,
-          13,
-          8
-        ]
-      },
-      {
-        "id": "G3",
-        "pris": [
-          2
-        ]
-      },
-      {
-        "id": "G4",
-        "pris": [
-          4
-        ]
-      },
-      {
-        "id": "G5",
-        "pris": []
-      }
-    ],
-    "scores": [],
-    "surprises": [],
-    "ticketMode": "defaut+marche",
-    "cloture": null,
-    "collecte": "2026-12-19T13:04:31.664Z",
-    "ticketSource": "final",
-    "ticketPoseLe": "2026-12-19T13:03:22.937Z",
-    "ticketMatin": [
-      9,
-      2,
-      4,
-      7,
-      8,
-      10,
-      12,
-      16
-    ],
-    "ticketMoteur": [
-      9,
-      2,
-      4,
-      8,
-      10,
-      12,
-      13,
-      16
-    ]
+    "nb": 16,
+    "source": "pronostics-turf.info",
+    "collecte": "2026-12-19T15:08:25.179Z"
   },
   "2026-12-18": {
     "date": "2026-12-18",
