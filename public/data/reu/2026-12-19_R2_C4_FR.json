@@ -337,7 +337,7 @@
    "dernierPassage": "0a5a4a4a6a7a4a0aAm0a",
    "gains": 216155,
    "musique": "0a5a4a4a6a7a4a0aAm0a",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -350,8 +350,9 @@
   2,
   10,
   6,
-  1
+  1,
+  11
  ],
- "collecteLe": "2026-12-19T13:05:37.329Z",
+ "collecteLe": "2026-12-19T18:59:47.893Z",
  "collecteApresCourse": true
 }

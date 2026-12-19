@@ -4775,5 +4775,171 @@
     "heure": "2026-12-13T14:15:00+01:00"
    }
   ]
+ },
+ "2026-12-19_R1_C4": {
+  "source": "equidia.fr",
+  "favori": 9,
+  "cotes": [
+   {
+    "num": 9,
+    "nom": "MARVA CALENDES",
+    "cote": 4.2,
+    "ouverture": 4.6,
+    "tendance": "-",
+    "favori": true,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 16,
+    "nom": "METALLICA SMART",
+    "cote": 4.4,
+    "ouverture": 4.2,
+    "tendance": "+",
+    "favori": true,
+    "enjeu": 392552,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 12,
+    "nom": "MOANA MESLOISE",
+    "cote": 6.2,
+    "ouverture": 7.2,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 15,
+    "nom": "MOONSTAR JYL",
+    "cote": 8.6,
+    "ouverture": 12,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 392552,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 10,
+    "nom": "MEXICA BELLA",
+    "cote": 11,
+    "ouverture": 11,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 8,
+    "nom": "MAMAMIA DES ARRIS",
+    "cote": 18,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 2,
+    "nom": "MISS DE LA FERME",
+    "cote": 20,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 7,
+    "nom": "MALVINA MADRIK",
+    "cote": 20,
+    "ouverture": 21,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 13,
+    "nom": "MAGIE DE CHAHAINS",
+    "cote": 20,
+    "ouverture": 15,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 14,
+    "nom": "MUSIQUE CLASSIQUE",
+    "cote": 32,
+    "ouverture": 26,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 4,
+    "nom": "MERYTATON",
+    "cote": 36,
+    "ouverture": 24,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 5,
+    "nom": "MY HAPPY STORY",
+    "cote": 42,
+    "ouverture": 33,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 3,
+    "nom": "MELOPE DU GOUTIER",
+    "cote": 52,
+    "ouverture": 42,
+    "tendance": "-",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 1,
+    "nom": "MA BELLE ATTAQUE",
+    "cote": 63,
+    "ouverture": 47,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 6,
+    "nom": "MONA D'AVRIL",
+    "cote": 155,
+    "ouverture": 91,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   },
+   {
+    "num": 11,
+    "nom": "MISS MOCCA",
+    "cote": 162,
+    "ouverture": 101,
+    "tendance": "+",
+    "favori": false,
+    "enjeu": 425183,
+    "heure": "2026-12-19T15:18:00+01:00"
+   }
+  ]
  }
 }

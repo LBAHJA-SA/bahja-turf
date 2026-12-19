@@ -30,15 +30,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "J.ROMEL",
-   "cote": 9.1,
-   "coteRef": 9.1,
+   "cote": 4,
+   "coteRef": 4,
    "depart": "4",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p1-png-1",
    "dernierPassage": "1p1p7p",
    "gains": 23330,
    "musique": "1p1p7p",
-   "place": null
+   "place": "01"
   },
   {
    "num": 2,
@@ -53,38 +53,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "GOUSSERIE/ G.AUGUSTIN-NORMAND",
-   "cote": 4.4,
-   "coteRef": 4.4,
+   "cote": 3.6,
+   "coteRef": 3.6,
    "depart": "3",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p2-png-1",
    "dernierPassage": "1p1p1p2p2p4p3p2p6p2p",
    "gains": 48300,
    "musique": "1p1p1p2p2p4p3p2p6p2p",
-   "place": null
-  },
-  {
-   "num": 3,
-   "cheval": "JEMAA EL FNA",
-   "nom": "JEMAA EL FNA",
-   "poids": 55.5,
-   "driver": "A.HAMELIN",
-   "jockey": "A.HAMELIN",
-   "entraineur": "C.ESCUDER",
-   "valeur": 38.5,
-   "sexe": "F",
-   "age": 2,
-   "couleur": "",
-   "proprietaire": "B.GIRAUDON/LE MARAIS SAS",
-   "cote": 6,
-   "coteRef": 6,
-   "depart": "7",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p3-png-1",
-   "dernierPassage": "1p1p7p1p7p2p7p9p",
-   "gains": 39125,
-   "musique": "1p1p7p1p7p2p7p9p",
-   "place": null
+   "place": "02"
   },
   {
    "num": 4,
@@ -99,15 +76,38 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "P.DREUX",
-   "cote": 6.6,
-   "coteRef": 6.6,
+   "cote": 12,
+   "coteRef": 12,
    "depart": "6",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p4-png-1",
    "dernierPassage": "1p5p1p7pAp",
    "gains": 24801,
    "musique": "1p5p1p7pAp",
-   "place": null
+   "place": "03"
+  },
+  {
+   "num": 3,
+   "cheval": "JEMAA EL FNA",
+   "nom": "JEMAA EL FNA",
+   "poids": 55.5,
+   "driver": "A.HAMELIN",
+   "jockey": "A.HAMELIN",
+   "entraineur": "C.ESCUDER",
+   "valeur": 38.5,
+   "sexe": "F",
+   "age": 2,
+   "couleur": "",
+   "proprietaire": "B.GIRAUDON/LE MARAIS SAS",
+   "cote": 7.3,
+   "coteRef": 7.3,
+   "depart": "7",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p3-png-1",
+   "dernierPassage": "1p1p7p1p7p2p7p9p",
+   "gains": 39125,
+   "musique": "1p1p7p1p7p2p7p9p",
+   "place": "04"
   },
   {
    "num": 5,
@@ -130,7 +130,7 @@
    "dernierPassage": "1p5p2p",
    "gains": 15330,
    "musique": "1p5p2p",
-   "place": null
+   "place": "05"
   },
   {
    "num": 6,
@@ -145,15 +145,15 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "HARAS DES EVEES/MME R.PERRON",
-   "cote": 6.9,
-   "coteRef": 6.9,
+   "cote": 9.4,
+   "coteRef": 9.4,
    "depart": "5",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p6-png-1",
    "dernierPassage": "1p",
    "gains": 7245,
    "musique": "1p",
-   "place": null
+   "place": "06"
   },
   {
    "num": 7,
@@ -168,17 +168,26 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "ROYAL AU BAR",
-   "cote": 13,
-   "coteRef": 13,
+   "cote": 44,
+   "coteRef": 44,
    "depart": "1",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c5p7-png-1",
    "dernierPassage": "0p",
    "gains": null,
    "musique": "0p",
-   "place": null
+   "place": "07"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-19T13:07:11.785Z"
+ "arrivee": [
+  1,
+  2,
+  4,
+  3,
+  5,
+  6,
+  7
+ ],
+ "collecteLe": "2026-12-19T18:58:46.729Z",
+ "collecteApresCourse": true
 }

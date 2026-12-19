@@ -213,7 +213,7 @@
    "sexe": "F",
    "age": 5,
    "couleur": "",
-   "proprietaire": "EC.H.GUERIN/CHAUVIGNY GLOBAL",
+   "proprietaire": "EC. H.GUERIN/JC.NORBERT BIGNON",
    "cote": 7.8,
    "coteRef": 7.8,
    "depart": null,
@@ -257,6 +257,6 @@
   9,
   3
  ],
- "collecteLe": "2026-12-19T13:05:07.653Z",
+ "collecteLe": "2026-12-19T19:00:03.084Z",
  "collecteApresCourse": true
 }

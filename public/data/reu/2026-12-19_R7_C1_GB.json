@@ -110,29 +110,6 @@
    "place": "04"
   },
   {
-   "num": 1,
-   "cheval": "SNAP FISH",
-   "nom": "SNAP FISH",
-   "poids": 76,
-   "driver": "REX DINGLE",
-   "jockey": "REX DINGLE",
-   "entraineur": "HARRY RYALL",
-   "valeur": null,
-   "sexe": "H",
-   "age": 7,
-   "couleur": "",
-   "proprietaire": "MR H. RYALL",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r7c1p1-png-1",
-   "dernierPassage": "(25)2s1s",
-   "gains": null,
-   "musique": "(25)2s1s",
-   "place": null
-  },
-  {
    "num": 3,
    "cheval": "THAT'S IT PADDY",
    "nom": "THAT'S IT PADDY",
@@ -153,30 +130,7 @@
    "dernierPassage": "1h6h4h6h",
    "gains": null,
    "musique": "1h6h4h6h",
-   "place": null
-  },
-  {
-   "num": 7,
-   "cheval": "NOVELISTA",
-   "nom": "NOVELISTA",
-   "poids": 71,
-   "driver": "JAMES BOWEN",
-   "jockey": "JAMES BOWEN",
-   "entraineur": "WARREN GREATREX",
-   "valeur": null,
-   "sexe": "H",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "BRYCE - TURNER",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r7c1p7-png-1",
-   "dernierPassage": "7h2h7p2h6h",
-   "gains": 60201.871,
-   "musique": "7h2h7p2h6h",
-   "place": null
+   "place": "05"
   },
   {
    "num": 8,
@@ -199,7 +153,7 @@
    "dernierPassage": "3h6h7h0h7p",
    "gains": null,
    "musique": "3h6h7h0h7p",
-   "place": null
+   "place": "06"
   },
   {
    "num": 9,
@@ -222,15 +176,66 @@
    "dernierPassage": "5h8h9p1p5p",
    "gains": 54398,
    "musique": "5h8h9p1p5p",
-   "place": null
+   "place": "07"
+  },
+  {
+   "num": 1,
+   "cheval": "SNAP FISH",
+   "nom": "SNAP FISH",
+   "poids": 76,
+   "driver": "REX DINGLE",
+   "jockey": "REX DINGLE",
+   "entraineur": "HARRY RYALL",
+   "valeur": null,
+   "sexe": "H",
+   "age": 7,
+   "couleur": "",
+   "proprietaire": "MR H. RYALL",
+   "cote": null,
+   "coteRef": null,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r7c1p1-png-1",
+   "dernierPassage": "(25)2s1s",
+   "gains": null,
+   "musique": "(25)2s1s",
+   "place": "08"
+  },
+  {
+   "num": 7,
+   "cheval": "NOVELISTA",
+   "nom": "NOVELISTA",
+   "poids": 71,
+   "driver": "JAMES BOWEN",
+   "jockey": "JAMES BOWEN",
+   "entraineur": "WARREN GREATREX",
+   "valeur": null,
+   "sexe": "H",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "BRYCE - TURNER",
+   "cote": null,
+   "coteRef": null,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r7c1p7-png-1",
+   "dernierPassage": "7h2h7p2h6h",
+   "gains": 60201.871,
+   "musique": "7h2h7p2h6h",
+   "place": "09"
   }
  ],
  "arrivee": [
   5,
   2,
   4,
-  6
+  6,
+  3,
+  8,
+  9,
+  1,
+  7
  ],
- "collecteLe": "2026-12-19T13:04:36.038Z",
+ "collecteLe": "2026-12-19T19:00:32.803Z",
  "collecteApresCourse": true
 }
