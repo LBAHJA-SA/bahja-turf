@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Article from '../frontend/ARTICLE/Article.jsx'
 import GenerateurBahjaTurf from '../frontend/GENERATEUR/GenerateurBahjaTurf.jsx'
+import GenerateurCourses from '../frontend/GENERATEUR_COURSES/GenerateurCourses.jsx'
 
 import Analyse from '../frontend/ANALYSE/Analyse.jsx'
 import Presse from '../frontend/PRESSE/Presse.jsx'
@@ -54,6 +55,7 @@ export default function App(){
 
 
         <Route path="/generateur-bahja-turf" element={<Portail cle="analyse"><GenerateurBahjaTurf /></Portail>} />
+        <Route path="/generateur-coursses" element={<GenerateurCourses />} />
 
         {/* ⚠ 13/11/2026 — LA PAGE « PRONOSTIQUE BAHJA TURF » EST SUPPRIMÉE.
  *  /pronostique-bahja-turf tombe dans l'adresse inconnue → retour à

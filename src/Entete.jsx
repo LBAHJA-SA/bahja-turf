@@ -14,6 +14,7 @@ const LIENS = [
   { cle: 'dna', to: '/dna', libelleKey: 'nav_dna', libelle: 'ANALYSE BAHJA', icone: 'bi-cpu' },
   /* GENERATEUR QUINTE BAHJA TURF — son propre onglet, sa propre lumière. */
   { cle: 'generateur', droit: 'analyse', to: '/generateur-bahja-turf', libelleKey: 'nav_generateur', libelle: 'GENERATEUR QUINTE BAHJA TURF', icone: 'bi-magic' },
+  { cle: 'generateur-coursses', droit: 'analyse', to: '/generateur-coursses', libelleKey: 'nav_generateur_coursses', libelle: 'GÉNÉRATEUR COURSES', icone: 'bi-graph-up-arrow' },
   { cle: 'presse', to: '/presse', libelleKey: 'nav_presse', libelle: 'Presse', icone: 'bi-newspaper' },
   { cle: 'lives', to: '/lives', libelleKey: 'nav_lives', libelle: 'Lives', icone: 'bi-broadcast' },
   { cle: 'resultats', to: '/resultats', libelleKey: 'nav_resultats', libelle: 'Resultats', icone: 'bi-list-ol' },
