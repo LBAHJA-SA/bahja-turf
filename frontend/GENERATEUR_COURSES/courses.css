@@ -1,0 +1,21 @@
+/* Générateur COURSES — identité visuelle indépendante (corail / bleu nuit) */
+.generateur-courses-page .neon-btn {
+  background: linear-gradient(135deg, #ff7a59, #ffb088) !important;
+  color: #1a0f0c !important;
+}
+.generateur-courses-page .mcx-card {
+  border-color: rgba(255,122,89,.25) !important;
+}
+.generateur-courses-page .mcx-reu:hover,
+.generateur-courses-page .mcx-reu.active {
+  border-color: rgba(255,122,89,.45) !important;
+}
+.generateur-courses-page .mcx-race.active {
+  background: rgba(255,122,89,.10) !important;
+  border-color: rgba(255,122,89,.45) !important;
+}
+.generateur-courses-page .mcx-badge {
+  background: rgba(255,122,89,.12) !important;
+  color: #ffb79f !important;
+  border-color: rgba(255,122,89,.28) !important;
+}

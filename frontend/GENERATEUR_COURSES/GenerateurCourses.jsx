@@ -7,7 +7,9 @@ import { aujourdhui, fetchArchiveDb, normDiscipline } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats, attributionSlots } from './moteur.js'
 import { statsParDiscipline, ordonnerParArrivee, ticketArrivee53 } from '../../src/lib/quinte.js'
 import { useNow, raceStatus, statusChip } from '../../src/lib/raceStatus.jsx'
+import { chargerArchive, ajouterArchive, supprimerArchive, telechargerArchive } from './archive.js'
 import './dna.css'
+import './courses.css'
 
 /* Générateur COURSES — page indépendante.
  * - sélection de course comme DNA (date + réunion + course)
@@ -15,16 +17,16 @@ import './dna.css'
  * - moteur indépendant (copie locale), facile à supprimer.
  */
 
-const BRONZE = {
-  bord: 'rgba(218,165,32,.4)',
-  bord2: 'rgba(218,165,32,.18)',
-  fond: 'linear-gradient(150deg, rgba(42,32,10,.65) 0%, rgba(23,18,5,.92) 55%, rgba(10,8,3,.96) 100%)',
-  carte: 'linear-gradient(160deg, #1d1608 0%, #120d04 100%)',
-  accent: '#ffd700',
-  accent2: '#f5c044',
-  bronzeTxt: '#d8b86a',
-  muted: '#a89468',
-  texte: '#f7ead1',
+const T = {
+  bord: 'rgba(255,122,89,.35)',
+  bord2: 'rgba(255,122,89,.16)',
+  fond: 'linear-gradient(150deg, rgba(20,30,38,.75) 0%, rgba(10,18,24,.96) 100%)',
+  carte: 'linear-gradient(160deg, #14222c 0%, #0c151c 100%)',
+  accent: '#ff7a59',
+  accent2: '#ffb088',
+  bronzeTxt: '#ffb79f',
+  muted: '#8ea3ad',
+  texte: '#eef6f8',
 }
 
 const DISCIPLINES = ['ATTELÉ', 'PLAT', 'HAIE', 'STEEPLE', 'MONTÉ', 'AUTOSTART']
@@ -61,6 +63,10 @@ function ordreMarche(participants) {
 }
 
 export default function GenerateurCourses() {
+  const [onglet, setOnglet] = useState('generateur') // generateur | archive
+  const [archive, setArchive] = useState([])
+  const [archiveNote, setArchiveNote] = useState('')
+
   const [date, setDate] = useState(aujourdhui())
   const [meetings, setMeetings] = useState([])
   const [demain, setDemain] = useState(null)
@@ -79,6 +85,7 @@ export default function GenerateurCourses() {
 
   const [archiveDb, setArchiveDb] = useState(null)
   useEffect(() => { let v = true; fetchArchiveDb().then((db) => { if (v) setArchiveDb(db) }); return () => { v = false } }, [])
+  useEffect(() => { chargerArchive().then(setArchive).catch(() => {}) }, [])
 
   const now = useNow()
   const TXT_NON_CHARGE = 'Course non chargée — choisissez une course avec cotes.'
@@ -210,6 +217,43 @@ export default function GenerateurCourses() {
     { id: 'n1', cible: 5 }, { id: 'n2', cible: 5 }, { id: 'n3', cible: 5 }, { id: 'n4', cible: 5 }, { id: 'n5', cible: 5 },
   ]
 
+  const sauverArchive = () => {
+    if (!sel || !data) { setArchiveNote('Aucune course à sauvegarder.'); return }
+    const course = sel.course || {}
+    const arrivee = raceData?.course?.arrivee || raceData?.arrivee || course?.arrivee || null
+    const item = {
+      date,
+      rnum: sel.rnum,
+      cnum: sel.cnum,
+      reunion: sel.meeting?.label || sel.meeting?.nom || sel.meeting?.name || hippoOf(sel.meeting),
+      hippodrome: data.hippodrome || hippoOf(sel.meeting),
+      discipline: data.discipline || normDiscipline(course.discipline || course.specialty || ''),
+      distance: data.distance ?? course.distance ?? null,
+      partants: (raceData?.participants || []).length || data.ordre.length,
+      synthese: (data.ordre || []).map((o) => o.num),
+      marche: (data.ordre || []).map((o) => ({ num: o.num, cote: o.cote ?? null, rang: o.slot ?? null })),
+      cotes: (data.ordre || []).reduce((acc, o) => { if (o.cote != null) acc[o.num] = o.cote; return acc }, {}),
+      ticket: {
+        base1: Array.isArray(gen.b1) ? gen.b1 : [],
+        combinaison3: Array.isArray(gen.n1) ? gen.n1 : [],
+        combinaison4: Array.isArray(gen.n2) ? gen.n2 : [],
+        combinaison5: Array.isArray(gen.n3) ? gen.n3 : [],
+        combinaison6: Array.isArray(gen.n4) ? gen.n4 : [],
+        combinaison7: Array.isArray(gen.n5) ? gen.n5 : [],
+      },
+      gagnant: { choix1: predictions?.gagnant1 ?? null, choix2: predictions?.gagnant2 ?? null },
+      trio: Array.isArray(gen?.trio1) ? gen.trio1 : (Array.isArray(predictions?.trio1) ? predictions.trio1 : []),
+      ignores: [...ignores].sort((a, b) => a - b),
+      delaisses: exclusionsNums,
+      arrivee: Array.isArray(arrivee) ? arrivee : null,
+      statut: course?.status || raceData?.course?.status || null,
+      source: 'generateur-courses/marche',
+    }
+    const next = ajouterArchive(item)
+    setArchive(next)
+    setArchiveNote(`✓ Sauvegardé dans l’archive (${next.length} élément(s)).`)
+  }
+
   const lancerGeneration = async () => {
     setGenBusy(true)
     setMaquetteNote('')
@@ -279,20 +323,92 @@ export default function GenerateurCourses() {
     <>
       <Entete page="generateur-coursses" />
       <main
+        className="generateur-courses-page"
         style={{
           minHeight: 'calc(100vh - 68px)',
           padding: 'clamp(16px, 3vw, 26px) 16px clamp(20px, 5vw, 48px)',
-          color: BRONZE.texte,
-          background: 'radial-gradient(900px 480px at 12% 0%, rgba(255,215,0,.07) 0%, transparent 55%), #0a0803',
+          color: T.texte,
+          background: 'radial-gradient(900px 480px at 12% 0%, rgba(255,122,89,.10) 0%, transparent 55%), #08141a',
         }}
       >
         <div style={{ display: 'grid', gap: 16, width: '100%' }}>
 
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {[
+              { id: 'generateur', lib: 'Générateur' },
+              { id: 'archive', lib: `Archive (${archive.length})` },
+            ].map((t) => {
+              const actif = onglet === t.id
+              return (
+                <button key={t.id} type="button" onClick={() => setOnglet(t.id)}
+                  style={{ padding: '8px 18px', borderRadius: 999, cursor: 'pointer', border: '1px solid ' + (actif ? T.accent : T.bord), background: actif ? 'linear-gradient(150deg, #ffc2ae, #ff7a59 55%, #b84a34)' : 'rgba(255,122,89,.06)', color: actif ? '#2a120d' : T.accent, fontWeight: 800, fontSize: 12, letterSpacing: '.08em' }}>{t.lib}</button>
+              )
+            })}
+          </div>
+
+          {onglet === 'archive' ? (
+            <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>ARCHIVE DES RÉSULTATS</h2>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" onClick={() => telechargerArchive(archive)} style={{ padding: '8px 14px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(255,122,89,.40)', background: 'rgba(255,122,89,.06)', color: T.bronzeTxt, fontWeight: 800, fontSize: 11 }}>⬇ Télécharger JSON</button>
+                  <button type="button" onClick={async () => { const a = await chargerArchive(); setArchive(a) }} style={{ padding: '8px 14px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(255,122,89,.40)', background: 'rgba(255,122,89,.06)', color: T.bronzeTxt, fontWeight: 800, fontSize: 11 }}>Recharger</button>
+                </div>
+              </div>
+              <div style={{ marginTop: 8, fontSize: 11, color: T.muted }}>
+                Base locale (navigateur) + fichier public <code style={{ color: T.bronzeTxt }}>/data/generateur-courses-archive.json</code> si présent. Sert à corriger le moteur.
+              </div>
+              {archiveNote && <div style={{ marginTop: 8, fontSize: 12, color: '#86efac' }}>{archiveNote}</div>}
+              {!archive.length ? (
+                <div style={{ marginTop: 14, color: T.bronzeTxt, fontSize: 13 }}>Aucune sauvegarde pour le moment.</div>
+              ) : (
+                <div style={{ overflowX: 'auto', marginTop: 12 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 980 }}>
+                    <thead>
+                      <tr style={{ color: T.muted, borderBottom: '1px solid rgba(255,122,89,.22)' }}>
+                        {['Date', 'Course', 'Hippodrome', 'Disc.', 'Synthèse marché', 'BASE 1', 'Arrivée', 'Sauvé le', ''].map((h) => <th key={h} style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 800 }}>{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {archive.map((it) => {
+                        const k = it.id || `${it.date}|R${it.rnum}|C${it.cnum}`
+                        const arr = Array.isArray(it.arrivee) ? it.arrivee : []
+                        const b1 = Array.isArray(it.ticket?.base1) ? it.ticket.base1 : []
+                        const hit = arr.length && b1.length ? arr.filter((n) => b1.includes(Number(n))).length : null
+                        return (
+                          <tr key={k} style={{ borderBottom: '1px solid rgba(218,165,32,.10)', verticalAlign: 'top' }}>
+                            <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{it.date}</td>
+                            <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.accent, fontWeight: 800 }}>R{it.rnum}C{it.cnum}</td>
+                            <td style={{ padding: '8px 6px' }}>{it.hippodrome || ''}</td>
+                            <td style={{ padding: '8px 6px' }}>{it.discipline || ''}{it.distance ? ` ${it.distance}m` : ''}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace', color: '#ffd3c7' }}>{(it.synthese || []).slice(0, 12).join('-')}{(it.synthese || []).length > 12 ? '…' : ''}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{b1.join('-') || '—'}{hit != null ? <span style={{ marginLeft: 6, color: hit >= 4 ? '#86efac' : hit >= 2 ? '#fbbf24' : '#fda4af' }}>({hit}/{Math.min(5, arr.length)})</span> : null}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{arr.length ? arr.join('-') : <span style={{ color: T.muted }}>—</span>}</td>
+                            <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.muted }}>{(it.savedAt || '').replace('T', ' ').slice(0, 16)}</td>
+                            <td style={{ padding: '8px 6px' }}><button type="button" onClick={() => { supprimerArchive(k); setArchive((a) => a.filter((x) => (x.id || `${x.date}|R${x.rnum}|C${x.cnum}`) !== k)) }} style={{ cursor: 'pointer', border: '1px solid rgba(248,113,113,.35)', background: 'transparent', color: '#fda4af', borderRadius: 8, padding: '4px 8px', fontSize: 11 }}>Suppr.</button></td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ) : (
+          <>
+
           {/* Sélection de la course (comme DNA) */}
-          <section style={{ padding: 'clamp(12px,2vw,16px)', borderRadius: 18, border: '1px solid ' + BRONZE.bord, background: 'linear-gradient(165deg, rgba(28,22,10,.6) 0%, rgba(13,10,4,.85) 100%)' }}>
-            <div style={{ marginBottom: 10, fontSize: 13, fontWeight: 900, letterSpacing: '.18em', color: BRONZE.accent, fontFamily: 'Georgia, "Times New Roman", serif' }}>
-              GÉNÉRATEUR COURSES — ORDRE DU MARCHÉ
+          <section style={{ padding: 'clamp(12px,2vw,16px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
+              <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: '.18em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif' }}>
+                GÉNÉRATEUR COURSES — ORDRE DU MARCHÉ
+              </div>
+              <button type="button" onClick={sauverArchive} disabled={!data}
+                style={{ padding: '8px 14px', borderRadius: 10, cursor: data ? 'pointer' : 'default', border: '1px solid rgba(34,197,94,.45)', background: data ? 'rgba(34,197,94,.14)' : 'rgba(255,255,255,.04)', color: data ? '#86efac' : T.muted, fontWeight: 800, fontSize: 12 }}>
+                💾 Sauver dans l’archive
+              </button>
             </div>
+            {archiveNote && <div style={{ marginBottom: 8, fontSize: 12, color: '#86efac' }}>{archiveNote}</div>}
             <Programme
               date={date}
               setDate={setDate}
@@ -305,8 +421,8 @@ export default function GenerateurCourses() {
               onAllerDate={allerDate}
             />
             {sel && (
-              <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, color: BRONZE.bronzeTxt }}>
-                <span style={{ fontWeight: 800, color: BRONZE.accent }}>{data?.courseLabel || `${sel.rnum}C${sel.cnum}`}</span>
+              <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, color: T.bronzeTxt }}>
+                <span style={{ fontWeight: 800, color: T.accent }}>{data?.courseLabel || `${sel.rnum}C${sel.cnum}`}</span>
                 <span>{hippoOf(sel.meeting)}</span>
                 <span>{sel.course?.discipline || sel.course?.specialty || ''}</span>
                 {sel.course?.distance ? <span>{sel.course.distance} m</span> : null}
@@ -315,30 +431,30 @@ export default function GenerateurCourses() {
             )}
             {err && <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(244,63,94,.35)', color: '#fecaca', background: 'rgba(127,29,29,.18)', fontSize: 13 }}>{err}</div>}
             {data && (
-              <div style={{ marginTop: 8, fontSize: 11, color: BRONZE.muted }}>
+              <div style={{ marginTop: 8, fontSize: 11, color: T.muted }}>
                 Synthèse = ordre du marché (cote la plus basse = P1) · {data.nbAvecCote} chevaux cotés / {data.ordre.length} partants
-                {data.sansCote?.length ? <span style={{ color: '#d8b86a' }}> · sans cote : {data.sansCote.join(', ')}</span> : null}
+                {data.sansCote?.length ? <span style={{ color: '#ffb79f' }}> · sans cote : {data.sansCote.join(', ')}</span> : null}
               </div>
             )}
           </section>
 
           {/* Corps Générateur */}
           <div className="generateur-row">
-            <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + BRONZE.bord, background: 'linear-gradient(165deg, rgba(28,22,10,.6) 0%, rgba(13,10,4,.85) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)' }}>
+            <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: BRONZE.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>
+                  <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>
                     LA TABLE DE LA SYNTHÈSE (MARCHÉ)
                   </h2>
                   {data && (
-                    <div style={{ marginTop: 4, fontSize: 11, color: BRONZE.muted }}>
+                    <div style={{ marginTop: 4, fontSize: 11, color: T.muted }}>
                       Source : {data.source}
                       {' · '}{data.ordre.length} numéros
                       {data.discipline && <>{' · '} discipline : {data.discipline}</>}
                       {data.hippodrome && <>{' · '} {data.hippodrome}</>}
                       {data.distance ? <>{' · '}{data.distance} m</> : null}
-                      {manquants.length > 0 && <div style={{ marginTop: 2, color: '#d8b86a' }}>+ {manquants.join(' · ')} — sans cote, ajouté en fin</div>}
-                      <div style={{ marginTop: 3, color: BRONZE.muted }}>Cliquez un numéro pour que le moteur l’ignore</div>
+                      {manquants.length > 0 && <div style={{ marginTop: 2, color: '#ffb79f' }}>+ {manquants.join(' · ')} — sans cote, ajouté en fin</div>}
+                      <div style={{ marginTop: 3, color: T.muted }}>Cliquez un numéro pour que le moteur l’ignore</div>
                       {ignores.size > 0 && <div style={{ marginTop: 2, color: '#fda4af' }}>Ignorés : {[...ignores].sort((a, b) => a - b).join(' - ')}</div>}
                       {(data?.ordre?.length > 0) && (
                         <div style={{ marginTop: 6, padding: '6px 8px', borderRadius: 8, border: '1px solid rgba(251,113,133,.28)', background: 'rgba(127,29,29,.18)' }}>
@@ -352,18 +468,18 @@ export default function GenerateurCourses() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
-                <span style={{ fontSize: 10, letterSpacing: '.16em', color: BRONZE.muted, fontWeight: 800 }}>DISCIPLINE</span>
+                <span style={{ fontSize: 10, letterSpacing: '.16em', color: T.muted, fontWeight: 800 }}>DISCIPLINE</span>
                 {[null, ...DISCIPLINES].map((d) => {
                   const actif = discipline === d || (d === null && discipline === null)
                   return (
                     <button key={d || 'TOUS'} type="button" onClick={() => choisirDiscipline(d)} aria-pressed={actif}
-                      style={{ padding: '5px 14px', borderRadius: 999, cursor: 'pointer', fontSize: 11.5, fontWeight: 800, letterSpacing: '.08em', color: actif ? '#241a02' : '#d8b86a', border: actif ? 'none' : '1px solid rgba(218,165,32,.4)', background: actif ? 'linear-gradient(150deg, #ffe97a, #ffd700 55%, #b98410)' : 'rgba(255,215,0,.05)', boxShadow: actif ? '0 3px 12px rgba(255,215,0,.3)' : 'none' }}>{d || 'TOUS'}</button>
+                      style={{ padding: '5px 14px', borderRadius: 999, cursor: 'pointer', fontSize: 11.5, fontWeight: 800, letterSpacing: '.08em', color: actif ? '#2a120d' : '#ffb79f', border: actif ? 'none' : '1px solid rgba(255,122,89,.35)', background: actif ? 'linear-gradient(150deg, #ffd3c7, #ff7a59 55%, #c44a2f)' : 'rgba(255,122,89,.06)', boxShadow: actif ? '0 3px 12px rgba(255,122,89,.28)' : 'none' }}>{d || 'TOUS'}</button>
                   )
                 })}
               </div>
 
-              {!sel && <div style={{ padding: '18px 4px', color: BRONZE.bronzeTxt, fontSize: 13 }}>Choisissez une réunion puis une course dans le programme.</div>}
-              {sel && !data && !err && <div style={{ padding: '18px 4px', color: BRONZE.bronzeTxt, fontSize: 13 }}>{TXT_CHARGEMENT}</div>}
+              {!sel && <div style={{ padding: '18px 4px', color: T.bronzeTxt, fontSize: 13 }}>Choisissez une réunion puis une course dans le programme.</div>}
+              {sel && !data && !err && <div style={{ padding: '18px 4px', color: T.bronzeTxt, fontSize: 13 }}>{TXT_CHARGEMENT}</div>}
               {sel && !data && err && <div style={{ marginTop: 12, padding: '14px 4px', borderRadius: 12, border: '1px solid rgba(244,63,94,.35)', color: '#fecaca', background: 'rgba(127,29,29,.18)', fontSize: 13 }}>{TXT_VIDE}</div>}
 
               {data && carnet && (
@@ -376,10 +492,10 @@ export default function GenerateurCourses() {
                             c ? (
                               <button key={k} type="button" className="gen-carnet-cell" aria-pressed={ignores.has(c.num)} onClick={() => toggleIgnore(c.num)}
                                 title={`P${c.slot} · N°${c.num}${c.cote ? ` · cote ${c.cote}` : ' · sans cote'}${ignores.has(c.num) ? ' — ignoré' : ''}`}
-                                style={{ position: 'relative', cursor: 'pointer', font: 'inherit', display: 'grid', justifyItems: 'center', gap: 2, padding: '7px 6px 8px', borderRadius: 10, background: ignores.has(c.num) ? 'linear-gradient(160deg, rgba(127,29,29,.55) 0%, rgba(30,8,8,.6) 100%)' : BRONZE.carte, border: ignores.has(c.num) ? '1.5px solid rgba(248,113,113,.75)' : (c.presse ? '1px solid rgba(218,165,32,.3)' : '1.5px dashed rgba(255,215,0,.6)'), boxShadow: ignores.has(c.num) ? 'inset 0 0 18px rgba(248,113,113,.25), 0 3px 8px rgba(0,0,0,.5)' : 'inset 0 1px 0 rgba(255,215,0,.2), 0 3px 8px rgba(0,0,0,.5)', opacity: ignores.has(c.num) ? 0.62 : 1 }}>
-                                <span style={{ fontSize: 8, color: ignores.has(c.num) ? '#fca5a5' : BRONZE.muted, letterSpacing: '.18em', fontWeight: 800 }}>P{c.slot}</span>
-                                <span style={{ fontSize: 23, lineHeight: 1.1, fontWeight: 800, fontFamily: 'Georgia, "Times New Roman", serif', color: ignores.has(c.num) ? '#fda4af' : '#ffd766', textDecoration: ignores.has(c.num) ? 'line-through' : 'none', textShadow: ignores.has(c.num) ? 'none' : '0 0 12px rgba(255,215,0,.3)' }}>{c.num}</span>
-                                <span style={{ fontSize: 9, color: ignores.has(c.num) ? '#fca5a5' : '#b59a55' }}>{c.cote ? c.cote : '+'}</span>
+                                style={{ position: 'relative', cursor: 'pointer', font: 'inherit', display: 'grid', justifyItems: 'center', gap: 2, padding: '7px 6px 8px', borderRadius: 10, background: ignores.has(c.num) ? 'linear-gradient(160deg, rgba(127,29,29,.55) 0%, rgba(30,8,8,.6) 100%)' : T.carte, border: ignores.has(c.num) ? '1.5px solid rgba(248,113,113,.75)' : (c.presse ? '1px solid rgba(255,122,89,.25)' : '1.5px dashed rgba(255,122,89,.55)'), boxShadow: ignores.has(c.num) ? 'inset 0 0 18px rgba(248,113,113,.25), 0 3px 8px rgba(0,0,0,.5)' : 'inset 0 1px 0 rgba(255,215,0,.2), 0 3px 8px rgba(0,0,0,.5)', opacity: ignores.has(c.num) ? 0.62 : 1 }}>
+                                <span style={{ fontSize: 8, color: ignores.has(c.num) ? '#fca5a5' : T.muted, letterSpacing: '.18em', fontWeight: 800 }}>P{c.slot}</span>
+                                <span style={{ fontSize: 23, lineHeight: 1.1, fontWeight: 800, fontFamily: 'Georgia, "Times New Roman", serif', color: ignores.has(c.num) ? '#fda4af' : '#ffd3c7', textDecoration: ignores.has(c.num) ? 'line-through' : 'none', textShadow: ignores.has(c.num) ? 'none' : '0 0 12px rgba(255,122,89,.28)' }}>{c.num}</span>
+                                <span style={{ fontSize: 9, color: ignores.has(c.num) ? '#fca5a5' : '#8ea3ad' }}>{c.cote ? c.cote : '+'}</span>
                               </button>
                             ) : <div key={k} style={{ height: 64 }} />
                           ))}
@@ -392,24 +508,24 @@ export default function GenerateurCourses() {
             </section>
 
             {/* Panneau droit */}
-            <section className="gen-panneau" style={{ padding: 'clamp(12px, 2vw, 16px)', borderRadius: 18, border: '1px solid ' + BRONZE.bord, background: 'linear-gradient(165deg, rgba(28,22,10,.6) 0%, rgba(13,10,4,.85) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)', display: 'grid', gap: 10, alignContent: 'start' }}>
-              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', border: '1.5px solid #d8b86a', borderRadius: 6, color: '#ffe97a', background: 'rgba(255,215,0,.05)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>LE GAGNANT</span>
+            <section className="gen-panneau" style={{ padding: 'clamp(12px, 2vw, 16px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)', display: 'grid', gap: 10, alignContent: 'start' }}>
+              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>LE GAGNANT</span>
               {[{ txt: '1ER CHOIX', val: predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: predictions?.gagnant2 }].map(({ txt, val }) => (
                 <div key={txt} style={{ display: 'grid', gridTemplateColumns: '1fr 52px', gap: 6, alignItems: 'center' }}>
-                  <div style={{ padding: '0 10px', height: 44, display: 'flex', alignItems: 'center', border: '1.5px solid rgba(218,165,32,.4)', borderRadius: 8, background: 'rgba(255,215,0,.05)', color: '#ffe97a', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 10, letterSpacing: '.12em', whiteSpace: 'nowrap' }}>{txt}</div>
-                  <div style={{ width: 52, height: 44, borderRadius: 8, border: '1.5px solid rgba(255,215,0,.6)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #5a4410 0%, #3d2c06 100%)', boxShadow: 'inset 0 1px 0 rgba(255,215,0,.35), 0 3px 8px rgba(0,0,0,.45)', display: 'grid', placeItems: 'center', color: '#ffe97a', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{Number.isFinite(val) ? val : '?'}</div>
+                  <div style={{ padding: '0 10px', height: 44, display: 'flex', alignItems: 'center', border: '1.5px solid rgba(255,122,89,.35)', borderRadius: 8, background: 'rgba(255,122,89,.06)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 10, letterSpacing: '.12em', whiteSpace: 'nowrap' }}>{txt}</div>
+                  <div style={{ width: 52, height: 44, borderRadius: 8, border: '1.5px solid rgba(255,122,89,.55)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.28), 0 3px 8px rgba(0,0,0,.45)', display: 'grid', placeItems: 'center', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{Number.isFinite(val) ? val : '?'}</div>
                 </div>
               ))}
 
-              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', marginTop: 6, border: '1.5px solid #d8b86a', borderRadius: 6, color: '#ffe97a', background: 'rgba(255,215,0,.05)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>BASE TRIO SYSTÈME</span>
+              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', marginTop: 6, border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>BASE TRIO SYSTÈME</span>
               {[gen?.trio1 || predictions?.trio1].map((trio, i) => (
                 <div key={i}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, fontSize: 8, fontWeight: 800, letterSpacing: '.08em', color: '#a89468' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, fontSize: 8, fontWeight: 800, letterSpacing: '.08em', color: '#8ea3ad' }}>
                     <div style={{ textAlign: 'center' }}>1ER</div><div style={{ textAlign: 'center' }}>2ÈME</div><div style={{ textAlign: 'center' }}>3ÈME</div>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, marginTop: 3 }}>
                     {[0, 1, 2].map((pos) => (
-                      <div key={pos} style={{ width: 52, height: 44, display: 'grid', placeItems: 'center', borderRadius: 8, border: '1.5px solid rgba(255,215,0,.55)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #5a4410 0%, #3d2c06 100%)', boxShadow: 'inset 0 1px 0 rgba(255,215,0,.35), 0 3px 8px rgba(0,0,0,.45)', color: '#ffe97a', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{trio && Number.isFinite(trio[pos]) ? trio[pos] : '?'}</div>
+                      <div key={pos} style={{ width: 52, height: 44, display: 'grid', placeItems: 'center', borderRadius: 8, border: '1.5px solid rgba(255,122,89,.45)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.28), 0 3px 8px rgba(0,0,0,.45)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{trio && Number.isFinite(trio[pos]) ? trio[pos] : '?'}</div>
                     ))}
                   </div>
                 </div>
@@ -419,13 +535,13 @@ export default function GenerateurCourses() {
 
           {/* BASE QUINTE + COMBINAISONS */}
           <div style={{ maxWidth: 720, margin: 0, marginRight: 'auto', display: 'grid', gap: 16 }}>
-            <section style={{ padding: 'clamp(16px, 3vw, 24px)', borderRadius: 18, border: '1px solid rgba(218,165,32,.45)', background: 'linear-gradient(165deg, rgba(38,29,8,.72) 0%, rgba(16,12,4,.94) 100%)', boxShadow: '0 16px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,215,0,.22)' }}>
+            <section style={{ padding: 'clamp(16px, 3vw, 24px)', borderRadius: 18, border: '1px solid rgba(255,122,89,.40)', background: 'linear-gradient(165deg, rgba(18,34,42,.72) 0%, rgba(8,18,24,.95) 100%)', boxShadow: '0 16px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,122,89,.18)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 18px', borderRadius: 8, border: '1.5px solid #d8b86a', color: '#ffe97a', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 900, letterSpacing: '.3em', fontSize: 14, textIndent: '.3em', boxShadow: 'inset 0 0 14px rgba(255,215,0,.18), 0 2px 8px rgba(0,0,0,.4)', background: 'rgba(255,215,0,.05)' }}>BASE QUINTE</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 18px', borderRadius: 8, border: '1.5px solid #ffb79f', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 900, letterSpacing: '.3em', fontSize: 14, textIndent: '.3em', boxShadow: 'inset 0 0 14px rgba(255,122,89,.16), 0 2px 8px rgba(0,0,0,.4)', background: 'rgba(255,122,89,.06)' }}>BASE QUINTE</span>
                 <button type="button" onClick={lancerGeneration} disabled={genBusy || !data}
-                  style={{ padding: '10px 22px', borderRadius: 10, cursor: (genBusy || !data) ? 'default' : 'pointer', border: 'none', color: '#241a02', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, letterSpacing: '.22em', fontSize: 13, textIndent: '.22em', background: (genBusy || !data) ? 'rgba(255,215,0,.35)' : 'linear-gradient(160deg, #fff3b0 0%, #ffd700 42%, #b98410 100%)', boxShadow: (genBusy || !data) ? 'none' : '0 6px 18px rgba(255,215,0,.32), inset 0 1px 1px rgba(255,255,255,.75)' }}>{genBusy ? 'GENERATION…' : 'GENERER'}</button>
+                  style={{ padding: '10px 22px', borderRadius: 10, cursor: (genBusy || !data) ? 'default' : 'pointer', border: 'none', color: '#2a120d', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, letterSpacing: '.22em', fontSize: 13, textIndent: '.22em', background: (genBusy || !data) ? 'rgba(255,122,89,.28)' : 'linear-gradient(160deg, #ffd8cc 0%, #ff7a59 42%, #c44a2f 100%)', boxShadow: (genBusy || !data) ? 'none' : '0 6px 18px rgba(255,122,89,.30), inset 0 1px 1px rgba(255,255,255,.75)' }}>{genBusy ? 'GENERATION…' : 'GENERER'}</button>
               </div>
-              {maquetteNote && <p style={{ margin: '10px 2px 0', fontSize: 11.5, color: '#d8b86a' }}>{maquetteNote}</p>}
+              {maquetteNote && <p style={{ margin: '10px 2px 0', fontSize: 11.5, color: '#ffb79f' }}>{maquetteNote}</p>}
 
               {[
                 { id: 'b1', cible: 9, label: 'BASE 1', base: true },
@@ -438,21 +554,21 @@ export default function GenerateurCourses() {
                 const TypedCell = (d, i) => {
                   const plein = String(d).trim() !== ''
                   return (
-                    <div key={i} style={{ position: 'relative', width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: plein ? '1px solid rgba(255,215,0,.5)' : '1.5px dashed rgba(218,165,32,.4)', background: plein ? 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #3a2e0c 0%, #241a06 100%)' : 'rgba(255,255,255,.03)', boxShadow: plein ? 'inset 0 1px 0 rgba(255,215,0,.25), 0 3px 8px rgba(0,0,0,.45)' : 'none' }}>
+                    <div key={i} style={{ position: 'relative', width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: plein ? '1px solid rgba(255,122,89,.45)' : '1.5px dashed rgba(255,122,89,.35)', background: plein ? 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #3a1f1a 0%, #1a1212 100%)' : 'rgba(255,255,255,.03)', boxShadow: plein ? 'inset 0 1px 0 rgba(255,122,89,.22), 0 3px 8px rgba(0,0,0,.45)' : 'none' }}>
                       <input type="text" inputMode="numeric" maxLength={2} value={d} onChange={(e) => setDigit(e, id, i)} placeholder="X" aria-label={`Case ${i + 1}`}
-                        style={{ width: '100%', height: '100%', textAlign: 'center', background: 'transparent', border: 'none', outline: 'none', color: plein ? '#ffd766' : '#6f5f2e', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21, caretColor: '#ffd766' }} />
+                        style={{ width: '100%', height: '100%', textAlign: 'center', background: 'transparent', border: 'none', outline: 'none', color: plein ? '#ffd3c7' : '#5f7a86', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21, caretColor: '#ffd3c7' }} />
                       {plein && <button type="button" onClick={() => supprimerDigit(id, i)} title="Supprimer" style={{ position: 'absolute', top: -7, right: -7, width: 22, height: 22, borderRadius: '50%', border: '1px solid rgba(248,113,113,.6)', background: '#3a0a0a', color: '#fda4af', fontSize: 13, cursor: 'pointer' }}>×</button>}
                     </div>
                   )
                 }
-                const EngineCell = (n, i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px solid rgba(255,215,0,.7)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), transparent 55%), linear-gradient(160deg, #5a4410 0%, #3d2c06 100%)', boxShadow: 'inset 0 1px 0 rgba(255,215,0,.4), 0 3px 10px rgba(0,0,0,.5), 0 0 14px rgba(255,215,0,.18)', color: '#ffe97a', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>{n}</div>)
-                const EmptyCell = (i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px dashed rgba(218,165,32,.35)', color: '#6f5f2e', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>?</div>)
-                const RCircle = () => (<span title="R — option aléatoire" style={{ width: 34, height: 34, borderRadius: '50%', display: 'inline-grid', placeItems: 'center', border: '1.5px solid rgba(218,165,32,.6)', color: '#d8b86a', background: 'rgba(255,215,0,.05)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 15, flex: '0 0 auto' }}>R</span>)
+                const EngineCell = (n, i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px solid rgba(255,122,89,.65)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), transparent 55%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.35), 0 3px 10px rgba(0,0,0,.5), 0 0 14px rgba(255,122,89,.16)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>{n}</div>)
+                const EmptyCell = (i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px dashed rgba(255,122,89,.30)', color: '#5f7a86', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>?</div>)
+                const RCircle = () => (<span title="R — option aléatoire" style={{ width: 34, height: 34, borderRadius: '50%', display: 'inline-grid', placeItems: 'center', border: '1.5px solid rgba(255,122,89,.55)', color: '#ffb79f', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 15, flex: '0 0 auto' }}>R</span>)
                 return (
-                  <div key={id} style={{ marginTop: 14, borderTop: '1px solid rgba(218,165,32,.14)', paddingTop: 12 }}>
+                  <div key={id} style={{ marginTop: 14, borderTop: '1px solid rgba(255,122,89,.12)', paddingTop: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                      <span style={{ fontSize: 9, letterSpacing: '.2em', color: '#a89468', fontWeight: 800 }}>{label}</span>
-                      <span style={{ fontSize: 9, color: '#6f5f2e' }}>({cible} cases)</span>
+                      <span style={{ fontSize: 9, letterSpacing: '.2em', color: '#8ea3ad', fontWeight: 800 }}>{label}</span>
+                      <span style={{ fontSize: 9, color: '#5f7a86' }}>({cible} cases)</span>
                     </div>
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
                       {base && (<><div style={{ display: 'flex', gap: 6 }}>{Array.from({ length: 5 }).map((_, i) => TypedCell((nums[id] || [])[i] ?? '', i))}</div><RCircle /></>)}
@@ -467,6 +583,8 @@ export default function GenerateurCourses() {
               })}
             </section>
           </div>
+          </>
+          )}
         </div>
       </main>
     </>
