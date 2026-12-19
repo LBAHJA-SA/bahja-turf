@@ -237,8 +237,8 @@
    "age": 6,
    "couleur": "",
    "proprietaire": "VANESSA SUTOR",
-   "cote": 11,
-   "coteRef": 11,
+   "cote": null,
+   "coteRef": null,
    "depart": "9",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r5c5p9-png-1",
@@ -260,6 +260,6 @@
   3,
   9
  ],
- "collecteLe": "2026-12-19T20:35:02.239Z",
+ "collecteLe": "2026-12-19T21:50:42.254Z",
  "collecteApresCourse": true
 }

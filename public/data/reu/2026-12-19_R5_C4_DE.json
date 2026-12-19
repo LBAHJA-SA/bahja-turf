@@ -260,8 +260,8 @@
    "age": 3,
    "couleur": "",
    "proprietaire": "STALL WIESERHOF",
-   "cote": 12,
-   "coteRef": 12,
+   "cote": null,
+   "coteRef": null,
    "depart": null,
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r5c4p2-png-1",
@@ -283,6 +283,6 @@
   9,
   2
  ],
- "collecteLe": "2026-12-19T20:34:54.617Z",
+ "collecteLe": "2026-12-19T21:50:39.892Z",
  "collecteApresCourse": true
 }

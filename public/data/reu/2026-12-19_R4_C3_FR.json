@@ -352,8 +352,8 @@
    "age": 7,
    "couleur": "",
    "proprietaire": "N.RUGANI",
-   "cote": 59,
-   "coteRef": 59,
+   "cote": null,
+   "coteRef": null,
    "depart": "11",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261219-r4c3p14-png-1",
@@ -404,6 +404,6 @@
   14,
   16
  ],
- "collecteLe": "2026-12-19T20:34:08.151Z",
+ "collecteLe": "2026-12-19T21:50:20.293Z",
  "collecteApresCourse": true
 }
