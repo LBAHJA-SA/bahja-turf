@@ -244,6 +244,61 @@ export async function fetchRace(date, rnum, cnum) {
   return { course, participants }
 }
 
+/* ---------------------------------------------------------------- arrivée -- */
+
+function _normTxt(s) { return String(s || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]+/g, '') }
+
+/** Meilleur effort: récupérer l'arrivée d'une course sauvegardée. */
+export async function fetchArriveeCourse(date, rnum, cnum) {
+  // Maroc (SOREC)
+  if (Number(rnum) >= MAROC_OFFSET) {
+    const data = await courseSorec(date, Number(rnum), Number(cnum)).catch(() => null)
+    const parts = data?.participants || []
+    const arr = parts
+      .filter((p) => Number.isFinite(Number(p.finishorder)) && Number(p.finishorder) > 0)
+      .sort((a, b) => Number(a.finishorder) - Number(b.finishorder))
+      .map((p) => Number(p.num))
+      .filter((n) => Number.isFinite(n) && n > 0)
+    return arr.length ? arr : null
+  }
+
+  // Casacourses (FR / autres)
+  try {
+    const prog = await fetch(`https://pro.casacourses.com/api/programme?date=${date}`, { headers: { Accept: 'application/json' } }).then((r) => r.ok ? r.json() : null)
+    const meetings = prog?.meetings || []
+    let target = null
+    outer: for (const m of meetings) {
+      for (const r of (m.races || [])) {
+        const parNum = Number(r.pmu_reunion) === Number(rnum) && Number(r.pmu_course) === Number(cnum)
+        const parCode = String(m.reunion_code || '') === 'R' + Number(rnum) && String(r.code || '') === 'C' + Number(cnum)
+        if (parNum || parCode) { target = r; break outer }
+      }
+    }
+    if (!target?.id) return null
+    const det = await fetch(`https://pro.casacourses.com/api/race/${target.id}?date=${date}`, { headers: { Accept: 'application/json' } }).then((r) => r.ok ? r.json() : null)
+    const runners = det?.runners || []
+    // formats possibles: finish_order / finish / arrivee
+    let arr = runners
+      .map((x) => ({ num: Number(x.number), pos: Number(x.finish_order ?? x.finish ?? x.rank ?? x.position ?? NaN) }))
+      .filter((x) => Number.isFinite(x.num) && Number.isFinite(x.pos) && x.pos > 0 && x.pos < 99)
+      .sort((a, b) => a.pos - b.pos)
+      .map((x) => x.num)
+    if (!arr.length && Array.isArray(det?.arrivee)) arr = det.arrivee.map(Number).filter((n) => Number.isFinite(n) && n > 0)
+    if (!arr.length && typeof det?.arrivee === 'string') arr = det.arrivee.split(/[^0-9]+/).map(Number).filter((n) => Number.isFinite(n) && n > 0)
+    // dernier recours: champ texte
+    if (!arr.length) {
+      for (const x of runners) {
+        const s = String(x.finish_order || '')
+        const m = s.match(/^(\d+)$/)
+        if (m) { /* handled above */ }
+      }
+    }
+    return arr.length ? arr : null
+  } catch {
+    return null
+  }
+}
+
 /* ------------------------------------------------------------------ moteur -- */
 
 /**
