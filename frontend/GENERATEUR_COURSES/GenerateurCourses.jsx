@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Entete from '../../src/Entete.jsx'
 import Programme from './Programme.jsx'
 import { fetchMeetings, fetchRace, fetchArriveeCourse } from './donnees.js'
@@ -11,10 +11,10 @@ import { chargerArchive, ajouterArchive, supprimerArchive, telechargerArchive } 
 import './dna.css'
 import './courses.css'
 
-/* GÃ©nÃ©rateur COURSES â€” page indÃ©pendante.
- * - sÃ©lection de course comme DNA (date + rÃ©union + course)
- * - synthÃ¨se = ordre du marchÃ© (cote la plus basse = P1)
- * - moteur indÃ©pendant (copie locale), facile Ã  supprimer.
+/* Générateur COURSES — page indépendante.
+ * - sélection de course comme DNA (date + réunion + course)
+ * - synthèse = ordre du marché (cote la plus basse = P1)
+ * - moteur indépendant (copie locale), facile à supprimer.
  */
 
 const T = {
@@ -29,7 +29,7 @@ const T = {
   texte: '#eef6f8',
 }
 
-const DISCIPLINES = ['ATTELÃ‰', 'PLAT', 'HAIE', 'STEEPLE', 'MONTÃ‰', 'AUTOSTART']
+const DISCIPLINES = ['ATTELÉ', 'PLAT', 'HAIE', 'STEEPLE', 'MONTÉ', 'AUTOSTART']
 
 function jourLocal(d = new Date()) {
   const p = (n) => String(n).padStart(2, '0')
@@ -56,7 +56,7 @@ function ordreMarche(participants) {
     ...avecCote.map((p) => ({ num: Number(p.num), presse: true, cote: Number(p.cote) })),
     ...sansCote.map((p) => ({ num: Number(p.num), presse: false, cote: null })),
   ]
-  // dÃ©doublon par numÃ©ro en conservant le premier (meilleur rang marchÃ©)
+  // dédoublon par numéro en conservant le premier (meilleur rang marché)
   const vu = new Set()
   const dedup = ordre.filter((o) => (vu.has(o.num) ? false : (vu.add(o.num), true)))
   return { ordre: dedup, synthese: dedup.map((o) => o.num), sansCote: sansCote.map((p) => Number(p.num)), nbAvecCote: avecCote.length }
@@ -89,9 +89,9 @@ export default function GenerateurCourses() {
   useEffect(() => { chargerArchive().then(setArchive).catch(() => {}) }, [])
 
   const now = useNow()
-  const TXT_NON_CHARGE = 'Course non chargÃ©e â€” choisissez une course avec cotes.'
-  const TXT_CHARGEMENT = 'Chargement du programmeâ€¦'
-  const TXT_VIDE = 'Aucune cote de marchÃ© disponible pour cette course.'
+  const TXT_NON_CHARGE = 'Course non chargée — choisissez une course avec cotes.'
+  const TXT_CHARGEMENT = 'Chargement du programme…'
+  const TXT_VIDE = 'Aucune cote de marché disponible pour cette course.'
 
   const charger = async (d = date) => {
     setLoading(true)
@@ -180,7 +180,7 @@ export default function GenerateurCourses() {
       setData({
         ordre,
         synthese,
-        source: 'marchÃ© (cote la plus basse = P1)',
+        source: 'marché (cote la plus basse = P1)',
         discipline: disc !== 'AUTRE' ? disc : null,
         hippodrome: hip,
         distance: dist,
@@ -188,8 +188,8 @@ export default function GenerateurCourses() {
         nbAvecCote,
         sansCote,
       })
-      // discipline par dÃ©faut = discipline de la course
-      setDiscipline(disc && disc !== 'AUTRE' ? (disc === 'ATTELÃ‰' ? 'ATTELÃ‰' : disc) : null)
+      // discipline par défaut = discipline de la course
+      setDiscipline(disc && disc !== 'AUTRE' ? (disc === 'ATTELÉ' ? 'ATTELÉ' : disc) : null)
     } catch (e) {
       setErr(e.message || 'Course indisponible')
     }
@@ -219,7 +219,7 @@ export default function GenerateurCourses() {
   ]
 
   const sauverArchive = () => {
-    if (!sel || !data) { setArchiveNote('Aucune course Ã  sauvegarder.'); return }
+    if (!sel || !data) { setArchiveNote('Aucune course à sauvegarder.'); return }
     const course = sel.course || {}
     const arrivee = raceData?.course?.arrivee || raceData?.arrivee || course?.arrivee || null
     const hippo = data.hippodrome || hippoOf(sel.meeting) || sel.meeting?.hippodrome || sel.meeting?.track || sel.meeting?.name || ''
@@ -256,7 +256,7 @@ export default function GenerateurCourses() {
     }
     const next = ajouterArchive(item)
     setArchive(next)
-    setArchiveNote(`âœ“ SauvegardÃ© dans lâ€™archive (${next.length} Ã©lÃ©ment(s)).`)
+    setArchiveNote(`✓ Sauvegardé dans l’archive (${next.length} élément(s)).`)
   }
 
   const chargerArrivee = async (item) => {
@@ -266,14 +266,14 @@ export default function GenerateurCourses() {
     try {
       const arr = await fetchArriveeCourse(item.date, item.rnum, item.cnum)
       if (!arr || !arr.length) {
-        setArchiveNote(`Aucune arrivÃ©e trouvÃ©e pour ${item.date} R${item.rnum}C${item.cnum}.`)
+        setArchiveNote(`Aucune arrivée trouvée pour ${item.date} R${item.rnum}C${item.cnum}.`)
         return
       }
       const next = ajouterArchive({ ...item, arrivee: arr })
       setArchive(next.sort((a, b) => String(b.savedAt || b.date || '').localeCompare(String(a.savedAt || a.date || ''))))
-      setArchiveNote(`âœ“ ArrivÃ©e mise Ã  jour: ${arr.join('-')} (${item.date} R${item.rnum}C${item.cnum})`)
+      setArchiveNote(`✓ Arrivée mise à jour: ${arr.join('-')} (${item.date} R${item.rnum}C${item.cnum})`)
     } catch (e) {
-      setArchiveNote(`Erreur arrivÃ©e: ${e.message || e}`)
+      setArchiveNote(`Erreur arrivée: ${e.message || e}`)
     } finally {
       setArrBusy('')
     }
@@ -318,11 +318,11 @@ export default function GenerateurCourses() {
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
       setGen(outOrd)
-      const noteG = gagnants.length === 2 ? ` Â· gagnants ${gagnants[0]}Â·${gagnants[1]}` : ''
-      setMaquetteNote(`âœ“ GÃ©nÃ©ration rÃ©ussie Â· base : marchÃ© (cotes)${noteG}`)
+      const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
+      setMaquetteNote(`✓ Génération réussie · base : marché (cotes)${noteG}`)
     } catch (e) {
       console.error(e)
-      setMaquetteNote('Ã‰chec â€” voir la console.')
+      setMaquetteNote('Échec — voir la console.')
     } finally {
       setGenBusy(false)
     }
@@ -380,7 +380,7 @@ export default function GenerateurCourses() {
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {[
-              { id: 'generateur', lib: 'GÃ©nÃ©rateur' },
+              { id: 'generateur', lib: 'Générateur' },
               { id: 'archive', lib: `Archive (${archive.length})` },
               { id: 'stats', lib: 'Statistiques' },
             ].map((t) => {
@@ -395,21 +395,21 @@ export default function GenerateurCourses() {
           {onglet === 'stats' ? (
             <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>STATISTIQUES â€” TOP 3 RÃ‰EL / POSITION P</h2>
-                <div style={{ fontSize: 11, color: T.muted }}>{statsTop3.rows.length} course(s) avec arrivÃ©e</div>
+                <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>STATISTIQUES — TOP 3 RÉEL / POSITION P</h2>
+                <div style={{ fontSize: 11, color: T.muted }}>{statsTop3.rows.length} course(s) avec arrivée</div>
               </div>
               <div style={{ marginTop: 8, fontSize: 11, color: T.muted }}>
-                Pour chaque course sauvegardÃ©e: les 3 premiers rÃ©els et leur position dans la synthÃ¨se marchÃ© (P1 = cote la plus basse).
+                Pour chaque course sauvegardée: les 3 premiers réels et leur position dans la synthèse marché (P1 = cote la plus basse).
               </div>
               {!statsTop3.rows.length ? (
-                <div style={{ marginTop: 14, color: T.bronzeTxt, fontSize: 13 }}>Aucune arrivÃ©e enregistrÃ©e. Utilise le bouton Â« ArrivÃ©e Â» dans lâ€™archive.</div>
+                <div style={{ marginTop: 14, color: T.bronzeTxt, fontSize: 13 }}>Aucune arrivée enregistrée. Utilise le bouton « Arrivée » dans l’archive.</div>
               ) : (
                 <>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginTop: 14 }}>
-                    {[{ label: '1er rÃ©el', avg: statsTop3.avg1, freq: statsTop3.freq1, color: '#ffd3c7' }, { label: '2e rÃ©el', avg: statsTop3.avg2, freq: statsTop3.freq2, color: '#ffb79f' }, { label: '3e rÃ©el', avg: statsTop3.avg3, freq: statsTop3.freq3, color: '#8ea3ad' }].map((box) => (
+                    {[{ label: '1er réel', avg: statsTop3.avg1, freq: statsTop3.freq1, color: '#ffd3c7' }, { label: '2e réel', avg: statsTop3.avg2, freq: statsTop3.freq2, color: '#ffb79f' }, { label: '3e réel', avg: statsTop3.avg3, freq: statsTop3.freq3, color: '#8ea3ad' }].map((box) => (
                       <div key={box.label} style={{ padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(255,122,89,.20)', background: 'rgba(255,122,89,.05)' }}>
                         <div style={{ fontSize: 11, fontWeight: 800, color: box.color, letterSpacing: '.08em' }}>{box.label}</div>
-                        <div style={{ marginTop: 6, fontSize: 12, color: T.texte }}>Position P moyenne: <b style={{ color: T.accent }}>{box.avg != null ? box.avg.toFixed(2) : 'â€”'}</b></div>
+                        <div style={{ marginTop: 6, fontSize: 12, color: T.texte }}>Position P moyenne: <b style={{ color: T.accent }}>{box.avg != null ? box.avg.toFixed(2) : '—'}</b></div>
                         <div style={{ marginTop: 8, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {box.freq.slice(0, 6).map((x) => (
                             <span key={x.p} style={{ padding: '3px 8px', borderRadius: 999, border: '1px solid rgba(255,122,89,.25)', fontSize: 11, color: T.bronzeTxt }}>P{x.p} <b style={{ color: T.accent }}>{x.n}</b></span>
@@ -423,18 +423,18 @@ export default function GenerateurCourses() {
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 860 }}>
                       <thead>
                         <tr style={{ color: T.muted, borderBottom: '1px solid rgba(255,122,89,.22)' }}>
-                          {['Date', 'Course', 'Hippodrome', '1er (P)', '2e (P)', '3e (P)', 'ArrivÃ©e'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 800 }}>{h}</th>)}
+                          {['Date', 'Course', 'Hippodrome', '1er (P)', '2e (P)', '3e (P)', 'Arrivée'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 800 }}>{h}</th>)}
                         </tr>
                       </thead>
                       <tbody>
                         {statsTop3.rows.map((it) => {
                           const k = `s-${it.id || `${it.date}|R${it.rnum}|C${it.cnum}`}`
-                          const cell = (t) => t?.num != null ? <span><b style={{ color: '#ffd3c7' }}>{t.num}</b> <span style={{ color: T.muted }}>(P{t.p ?? 'â€”'})</span></span> : <span style={{ color: T.muted }}>â€”</span>
+                          const cell = (t) => t?.num != null ? <span><b style={{ color: '#ffd3c7' }}>{t.num}</b> <span style={{ color: T.muted }}>(P{t.p ?? '—'})</span></span> : <span style={{ color: T.muted }}>—</span>
                           return (
                             <tr key={k} style={{ borderBottom: '1px solid rgba(255,122,89,.10)' }}>
                               <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{it.date}</td>
                               <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.accent, fontWeight: 800 }}>R{it.rnum}C{it.cnum}</td>
-                              <td style={{ padding: '8px 6px' }}>{it.hippodrome || <span style={{ color: T.muted }}>â€”</span>}</td>
+                              <td style={{ padding: '8px 6px' }}>{it.hippodrome || <span style={{ color: T.muted }}>—</span>}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[0])}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[1])}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[2])}</td>
@@ -451,14 +451,14 @@ export default function GenerateurCourses() {
           ) : onglet === 'archive' ? (
             <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>ARCHIVE DES RÃ‰SULTATS</h2>
+                <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>ARCHIVE DES RÉSULTATS</h2>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <button type="button" onClick={() => telechargerArchive(archive)} style={{ padding: '8px 14px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(255,122,89,.40)', background: 'rgba(255,122,89,.06)', color: T.bronzeTxt, fontWeight: 800, fontSize: 11 }}>â¬‡ TÃ©lÃ©charger JSON</button>
+                  <button type="button" onClick={() => telechargerArchive(archive)} style={{ padding: '8px 14px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(255,122,89,.40)', background: 'rgba(255,122,89,.06)', color: T.bronzeTxt, fontWeight: 800, fontSize: 11 }}>⬇ Télécharger JSON</button>
                   <button type="button" onClick={async () => { const a = await chargerArchive(); setArchive(a) }} style={{ padding: '8px 14px', borderRadius: 10, cursor: 'pointer', border: '1px solid rgba(255,122,89,.40)', background: 'rgba(255,122,89,.06)', color: T.bronzeTxt, fontWeight: 800, fontSize: 11 }}>Recharger</button>
                 </div>
               </div>
               <div style={{ marginTop: 8, fontSize: 11, color: T.muted }}>
-                Base locale (navigateur) + fichier public <code style={{ color: T.bronzeTxt }}>/data/generateur-courses-archive.json</code> si prÃ©sent. Sert Ã  corriger le moteur.
+                Base locale (navigateur) + fichier public <code style={{ color: T.bronzeTxt }}>/data/generateur-courses-archive.json</code> si présent. Sert à corriger le moteur.
               </div>
               {archiveNote && <div style={{ marginTop: 8, fontSize: 12, color: '#86efac' }}>{archiveNote}</div>}
               {!archive.length ? (
@@ -468,7 +468,7 @@ export default function GenerateurCourses() {
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 980 }}>
                     <thead>
                       <tr style={{ color: T.muted, borderBottom: '1px solid rgba(255,122,89,.22)' }}>
-                        {['Date', 'Course', 'Hippodrome', 'Disc.', 'SynthÃ¨se marchÃ©', 'BASE 1', 'ArrivÃ©e', 'SauvÃ© le', ''].map((h) => <th key={h} style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 800 }}>{h}</th>)}
+                        {['Date', 'Course', 'Hippodrome', 'Disc.', 'Synthèse marché', 'BASE 1', 'Arrivée', 'Sauvé le', ''].map((h) => <th key={h} style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 800 }}>{h}</th>)}
                       </tr>
                     </thead>
                     <tbody>
@@ -483,11 +483,11 @@ export default function GenerateurCourses() {
                             <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.accent, fontWeight: 800 }}>R{it.rnum}C{it.cnum}</td>
                             <td style={{ padding: '8px 6px' }}>{it.hippodrome || ''}</td>
                             <td style={{ padding: '8px 6px' }}>{it.discipline || ''}{it.distance ? ` ${it.distance}m` : ''}</td>
-                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace', color: '#ffd3c7' }}>{(it.synthese || []).slice(0, 12).join('-')}{(it.synthese || []).length > 12 ? 'â€¦' : ''}</td>
-                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{b1.join('-') || 'â€”'}{hit != null ? <span style={{ marginLeft: 6, color: hit >= 4 ? '#86efac' : hit >= 2 ? '#fbbf24' : '#fda4af' }}>({hit}/{Math.min(5, arr.length)})</span> : null}</td>
-                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{arr.length ? arr.join('-') : <span style={{ color: T.muted }}>â€”</span>}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace', color: '#ffd3c7' }}>{(it.synthese || []).slice(0, 12).join('-')}{(it.synthese || []).length > 12 ? '…' : ''}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{b1.join('-') || '—'}{hit != null ? <span style={{ marginLeft: 6, color: hit >= 4 ? '#86efac' : hit >= 2 ? '#fbbf24' : '#fda4af' }}>({hit}/{Math.min(5, arr.length)})</span> : null}</td>
+                            <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{arr.length ? arr.join('-') : <span style={{ color: T.muted }}>—</span>}</td>
                             <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.muted }}>{(it.savedAt || '').replace('T', ' ').slice(0, 16)}</td>
-                            <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}><button type="button" disabled={arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`)} onClick={() => chargerArrivee(it)} style={{ cursor: arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`) ? 'default' : 'pointer', border: '1px solid rgba(34,197,94,.35)', background: 'rgba(34,197,94,.08)', color: '#86efac', borderRadius: 8, padding: '4px 8px', fontSize: 11 }}>{arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`) ? '…' : 'Arrivée'}</button><button type="button" onClick={() => { const k2 = it.id || `${it.date}|R${it.rnum}|C${it.cnum}`; supprimerArchive(k2); setArchive((a) => a.filter((x) => (x.id || `${x.date}|R${x.rnum}|C${x.cnum}`) !== k2)) }} style={{ cursor: 'pointer', border: '1px solid rgba(248,113,113,.35)', background: 'transparent', color: '#fda4af', borderRadius: 8, padding: '4px 8px', fontSize: 11 }}>Suppr.</button></div></td>
+                            <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}><button type="button" disabled={arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`)} onClick={() => chargerArrivee(it)} style={{ cursor: arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`) ? 'default' : 'pointer', border: '1px solid rgba(34,197,94,.35)', background: 'rgba(34,197,94,.08)', color: '#86efac', borderRadius: 8, padding: '4px 8px', fontSize: 11 }}>{arrBusy === (it.id || `${it.date}|R${it.rnum}|C${it.cnum}`) ? '�' : 'Arriv�e'}</button><button type="button" onClick={() => { const k2 = it.id || `${it.date}|R${it.rnum}|C${it.cnum}`; supprimerArchive(k2); setArchive((a) => a.filter((x) => (x.id || `${x.date}|R${x.rnum}|C${x.cnum}`) !== k2)) }} style={{ cursor: 'pointer', border: '1px solid rgba(248,113,113,.35)', background: 'transparent', color: '#fda4af', borderRadius: 8, padding: '4px 8px', fontSize: 11 }}>Suppr.</button></div></td>
                           </tr>
                         )
                       })}
@@ -499,15 +499,15 @@ export default function GenerateurCourses() {
           ) : (
           <>
 
-          {/* SÃ©lection de la course (comme DNA) */}
+          {/* Sélection de la course (comme DNA) */}
           <section style={{ padding: 'clamp(12px,2vw,16px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
               <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: '.18em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif' }}>
-                GÃ‰NÃ‰RATEUR COURSES â€” ORDRE DU MARCHÃ‰
+                GÉNÉRATEUR COURSES — ORDRE DU MARCHÉ
               </div>
               <button type="button" onClick={sauverArchive} disabled={!data}
                 style={{ padding: '8px 14px', borderRadius: 10, cursor: data ? 'pointer' : 'default', border: '1px solid rgba(34,197,94,.45)', background: data ? 'rgba(34,197,94,.14)' : 'rgba(255,255,255,.04)', color: data ? '#86efac' : T.muted, fontWeight: 800, fontSize: 12 }}>
-                ðŸ’¾ Sauver dans lâ€™archive
+                💾 Sauver dans l’archive
               </button>
             </div>
             {archiveNote && <div style={{ marginBottom: 8, fontSize: 12, color: '#86efac' }}>{archiveNote}</div>}
@@ -534,34 +534,34 @@ export default function GenerateurCourses() {
             {err && <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(244,63,94,.35)', color: '#fecaca', background: 'rgba(127,29,29,.18)', fontSize: 13 }}>{err}</div>}
             {data && (
               <div style={{ marginTop: 8, fontSize: 11, color: T.muted }}>
-                SynthÃ¨se = ordre du marchÃ© (cote la plus basse = P1) Â· {data.nbAvecCote} chevaux cotÃ©s / {data.ordre.length} partants
-                {data.sansCote?.length ? <span style={{ color: '#ffb79f' }}> Â· sans cote : {data.sansCote.join(', ')}</span> : null}
+                Synthèse = ordre du marché (cote la plus basse = P1) · {data.nbAvecCote} chevaux cotés / {data.ordre.length} partants
+                {data.sansCote?.length ? <span style={{ color: '#ffb79f' }}> · sans cote : {data.sansCote.join(', ')}</span> : null}
               </div>
             )}
           </section>
 
-          {/* Corps GÃ©nÃ©rateur */}
+          {/* Corps Générateur */}
           <div className="generateur-row">
             <section style={{ padding: 'clamp(14px, 2.5vw, 20px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div>
                   <h2 style={{ margin: 0, fontSize: 15, letterSpacing: '.16em', color: T.accent, fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800 }}>
-                    LA TABLE DE LA SYNTHÃˆSE (MARCHÃ‰)
+                    LA TABLE DE LA SYNTHÈSE (MARCHÉ)
                   </h2>
                   {data && (
                     <div style={{ marginTop: 4, fontSize: 11, color: T.muted }}>
                       Source : {data.source}
-                      {' Â· '}{data.ordre.length} numÃ©ros
-                      {data.discipline && <>{' Â· '} discipline : {data.discipline}</>}
-                      {data.hippodrome && <>{' Â· '} {data.hippodrome}</>}
-                      {data.distance ? <>{' Â· '}{data.distance} m</> : null}
-                      {manquants.length > 0 && <div style={{ marginTop: 2, color: '#ffb79f' }}>+ {manquants.join(' Â· ')} â€” sans cote, ajoutÃ© en fin</div>}
-                      <div style={{ marginTop: 3, color: T.muted }}>Cliquez un numÃ©ro pour que le moteur lâ€™ignore</div>
-                      {ignores.size > 0 && <div style={{ marginTop: 2, color: '#fda4af' }}>IgnorÃ©s : {[...ignores].sort((a, b) => a - b).join(' - ')}</div>}
+                      {' · '}{data.ordre.length} numéros
+                      {data.discipline && <>{' · '} discipline : {data.discipline}</>}
+                      {data.hippodrome && <>{' · '} {data.hippodrome}</>}
+                      {data.distance ? <>{' · '}{data.distance} m</> : null}
+                      {manquants.length > 0 && <div style={{ marginTop: 2, color: '#ffb79f' }}>+ {manquants.join(' · ')} — sans cote, ajouté en fin</div>}
+                      <div style={{ marginTop: 3, color: T.muted }}>Cliquez un numéro pour que le moteur l’ignore</div>
+                      {ignores.size > 0 && <div style={{ marginTop: 2, color: '#fda4af' }}>Ignorés : {[...ignores].sort((a, b) => a - b).join(' - ')}</div>}
                       {(data?.ordre?.length > 0) && (
                         <div style={{ marginTop: 6, padding: '6px 8px', borderRadius: 8, border: '1px solid rgba(251,113,133,.28)', background: 'rgba(127,29,29,.18)' }}>
-                          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.12em', color: '#fda4af', marginBottom: 4 }}>DÃ©laissÃ©s</div>
-                          <div style={{ marginTop: 2, fontSize: 14, color: '#fecdd3', fontWeight: 800, letterSpacing: '.04em' }}>{exclusionsNums.join(' - ') || 'â€”'}</div>
+                          <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '.12em', color: '#fda4af', marginBottom: 4 }}>Délaissés</div>
+                          <div style={{ marginTop: 2, fontSize: 14, color: '#fecdd3', fontWeight: 800, letterSpacing: '.04em' }}>{exclusionsNums.join(' - ') || '—'}</div>
                         </div>
                       )}
                     </div>
@@ -580,7 +580,7 @@ export default function GenerateurCourses() {
                 })}
               </div>
 
-              {!sel && <div style={{ padding: '18px 4px', color: T.bronzeTxt, fontSize: 13 }}>Choisissez une rÃ©union puis une course dans le programme.</div>}
+              {!sel && <div style={{ padding: '18px 4px', color: T.bronzeTxt, fontSize: 13 }}>Choisissez une réunion puis une course dans le programme.</div>}
               {sel && !data && !err && <div style={{ padding: '18px 4px', color: T.bronzeTxt, fontSize: 13 }}>{TXT_CHARGEMENT}</div>}
               {sel && !data && err && <div style={{ marginTop: 12, padding: '14px 4px', borderRadius: 12, border: '1px solid rgba(244,63,94,.35)', color: '#fecaca', background: 'rgba(127,29,29,.18)', fontSize: 13 }}>{TXT_VIDE}</div>}
 
@@ -593,7 +593,7 @@ export default function GenerateurCourses() {
                           {[col.haut, col.bas].map((c, k) => (
                             c ? (
                               <button key={k} type="button" className="gen-carnet-cell" aria-pressed={ignores.has(c.num)} onClick={() => toggleIgnore(c.num)}
-                                title={`P${c.slot} Â· NÂ°${c.num}${c.cote ? ` Â· cote ${c.cote}` : ' Â· sans cote'}${ignores.has(c.num) ? ' â€” ignorÃ©' : ''}`}
+                                title={`P${c.slot} · N°${c.num}${c.cote ? ` · cote ${c.cote}` : ' · sans cote'}${ignores.has(c.num) ? ' — ignoré' : ''}`}
                                 style={{ position: 'relative', cursor: 'pointer', font: 'inherit', display: 'grid', justifyItems: 'center', gap: 2, padding: '7px 6px 8px', borderRadius: 10, background: ignores.has(c.num) ? 'linear-gradient(160deg, rgba(127,29,29,.55) 0%, rgba(30,8,8,.6) 100%)' : T.carte, border: ignores.has(c.num) ? '1.5px solid rgba(248,113,113,.75)' : (c.presse ? '1px solid rgba(255,122,89,.25)' : '1.5px dashed rgba(255,122,89,.55)'), boxShadow: ignores.has(c.num) ? 'inset 0 0 18px rgba(248,113,113,.25), 0 3px 8px rgba(0,0,0,.5)' : 'inset 0 1px 0 rgba(255,215,0,.2), 0 3px 8px rgba(0,0,0,.5)', opacity: ignores.has(c.num) ? 0.62 : 1 }}>
                                 <span style={{ fontSize: 8, color: ignores.has(c.num) ? '#fca5a5' : T.muted, letterSpacing: '.18em', fontWeight: 800 }}>P{c.slot}</span>
                                 <span style={{ fontSize: 23, lineHeight: 1.1, fontWeight: 800, fontFamily: 'Georgia, "Times New Roman", serif', color: ignores.has(c.num) ? '#fda4af' : '#ffd3c7', textDecoration: ignores.has(c.num) ? 'line-through' : 'none', textShadow: ignores.has(c.num) ? 'none' : '0 0 12px rgba(255,122,89,.28)' }}>{c.num}</span>
@@ -612,18 +612,18 @@ export default function GenerateurCourses() {
             {/* Panneau droit */}
             <section className="gen-panneau" style={{ padding: 'clamp(12px, 2vw, 16px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)', display: 'grid', gap: 10, alignContent: 'start' }}>
               <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>LE GAGNANT</span>
-              {[{ txt: '1ER CHOIX', val: predictions?.gagnant1 }, { txt: '2ÃˆME CHOIX', val: predictions?.gagnant2 }].map(({ txt, val }) => (
+              {[{ txt: '1ER CHOIX', val: predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: predictions?.gagnant2 }].map(({ txt, val }) => (
                 <div key={txt} style={{ display: 'grid', gridTemplateColumns: '1fr 52px', gap: 6, alignItems: 'center' }}>
                   <div style={{ padding: '0 10px', height: 44, display: 'flex', alignItems: 'center', border: '1.5px solid rgba(255,122,89,.35)', borderRadius: 8, background: 'rgba(255,122,89,.06)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 10, letterSpacing: '.12em', whiteSpace: 'nowrap' }}>{txt}</div>
                   <div style={{ width: 52, height: 44, borderRadius: 8, border: '1.5px solid rgba(255,122,89,.55)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.28), 0 3px 8px rgba(0,0,0,.45)', display: 'grid', placeItems: 'center', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{Number.isFinite(val) ? val : '?'}</div>
                 </div>
               ))}
 
-              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', marginTop: 6, border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>BASE TRIO SYSTÃˆME</span>
+              <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', marginTop: 6, border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>BASE TRIO SYSTÈME</span>
               {[gen?.trio1 || predictions?.trio1].map((trio, i) => (
                 <div key={i}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, fontSize: 8, fontWeight: 800, letterSpacing: '.08em', color: '#8ea3ad' }}>
-                    <div style={{ textAlign: 'center' }}>1ER</div><div style={{ textAlign: 'center' }}>2ÃˆME</div><div style={{ textAlign: 'center' }}>3ÃˆME</div>
+                    <div style={{ textAlign: 'center' }}>1ER</div><div style={{ textAlign: 'center' }}>2ÈME</div><div style={{ textAlign: 'center' }}>3ÈME</div>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 52px)', gap: 4, marginTop: 3 }}>
                     {[0, 1, 2].map((pos) => (
@@ -641,7 +641,7 @@ export default function GenerateurCourses() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 18px', borderRadius: 8, border: '1.5px solid #ffb79f', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 900, letterSpacing: '.3em', fontSize: 14, textIndent: '.3em', boxShadow: 'inset 0 0 14px rgba(255,122,89,.16), 0 2px 8px rgba(0,0,0,.4)', background: 'rgba(255,122,89,.06)' }}>BASE QUINTE</span>
                 <button type="button" onClick={lancerGeneration} disabled={genBusy || !data}
-                  style={{ padding: '10px 22px', borderRadius: 10, cursor: (genBusy || !data) ? 'default' : 'pointer', border: 'none', color: '#2a120d', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, letterSpacing: '.22em', fontSize: 13, textIndent: '.22em', background: (genBusy || !data) ? 'rgba(255,122,89,.28)' : 'linear-gradient(160deg, #ffd8cc 0%, #ff7a59 42%, #c44a2f 100%)', boxShadow: (genBusy || !data) ? 'none' : '0 6px 18px rgba(255,122,89,.30), inset 0 1px 1px rgba(255,255,255,.75)' }}>{genBusy ? 'GENERATIONâ€¦' : 'GENERER'}</button>
+                  style={{ padding: '10px 22px', borderRadius: 10, cursor: (genBusy || !data) ? 'default' : 'pointer', border: 'none', color: '#2a120d', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 900, letterSpacing: '.22em', fontSize: 13, textIndent: '.22em', background: (genBusy || !data) ? 'rgba(255,122,89,.28)' : 'linear-gradient(160deg, #ffd8cc 0%, #ff7a59 42%, #c44a2f 100%)', boxShadow: (genBusy || !data) ? 'none' : '0 6px 18px rgba(255,122,89,.30), inset 0 1px 1px rgba(255,255,255,.75)' }}>{genBusy ? 'GENERATION…' : 'GENERER'}</button>
               </div>
               {maquetteNote && <p style={{ margin: '10px 2px 0', fontSize: 11.5, color: '#ffb79f' }}>{maquetteNote}</p>}
 
@@ -659,13 +659,13 @@ export default function GenerateurCourses() {
                     <div key={i} style={{ position: 'relative', width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: plein ? '1px solid rgba(255,122,89,.45)' : '1.5px dashed rgba(255,122,89,.35)', background: plein ? 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #3a1f1a 0%, #1a1212 100%)' : 'rgba(255,255,255,.03)', boxShadow: plein ? 'inset 0 1px 0 rgba(255,122,89,.22), 0 3px 8px rgba(0,0,0,.45)' : 'none' }}>
                       <input type="text" inputMode="numeric" maxLength={2} value={d} onChange={(e) => setDigit(e, id, i)} placeholder="X" aria-label={`Case ${i + 1}`}
                         style={{ width: '100%', height: '100%', textAlign: 'center', background: 'transparent', border: 'none', outline: 'none', color: plein ? '#ffd3c7' : '#5f7a86', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21, caretColor: '#ffd3c7' }} />
-                      {plein && <button type="button" onClick={() => supprimerDigit(id, i)} title="Supprimer" style={{ position: 'absolute', top: -7, right: -7, width: 22, height: 22, borderRadius: '50%', border: '1px solid rgba(248,113,113,.6)', background: '#3a0a0a', color: '#fda4af', fontSize: 13, cursor: 'pointer' }}>Ã—</button>}
+                      {plein && <button type="button" onClick={() => supprimerDigit(id, i)} title="Supprimer" style={{ position: 'absolute', top: -7, right: -7, width: 22, height: 22, borderRadius: '50%', border: '1px solid rgba(248,113,113,.6)', background: '#3a0a0a', color: '#fda4af', fontSize: 13, cursor: 'pointer' }}>×</button>}
                     </div>
                   )
                 }
                 const EngineCell = (n, i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px solid rgba(255,122,89,.65)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), transparent 55%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.35), 0 3px 10px rgba(0,0,0,.5), 0 0 14px rgba(255,122,89,.16)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>{n}</div>)
                 const EmptyCell = (i) => (<div key={i} style={{ width: 52, height: 48, display: 'grid', placeItems: 'center', borderRadius: 10, border: '1.5px dashed rgba(255,122,89,.30)', color: '#5f7a86', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 21 }}>?</div>)
-                const RCircle = () => (<span title="R â€” option alÃ©atoire" style={{ width: 34, height: 34, borderRadius: '50%', display: 'inline-grid', placeItems: 'center', border: '1.5px solid rgba(255,122,89,.55)', color: '#ffb79f', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 15, flex: '0 0 auto' }}>R</span>)
+                const RCircle = () => (<span title="R — option aléatoire" style={{ width: 34, height: 34, borderRadius: '50%', display: 'inline-grid', placeItems: 'center', border: '1.5px solid rgba(255,122,89,.55)', color: '#ffb79f', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 15, flex: '0 0 auto' }}>R</span>)
                 return (
                   <div key={id} style={{ marginTop: 14, borderTop: '1px solid rgba(255,122,89,.12)', paddingTop: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>

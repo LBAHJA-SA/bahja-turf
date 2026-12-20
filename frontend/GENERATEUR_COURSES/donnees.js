@@ -1,42 +1,42 @@
-﻿/* =============================================================================
- * backend/DNA/donnees.js â€” LES DONNÃ‰ES DE LA PAGE Â« DNA COURSE Â» (23/10/2026)
+/* =============================================================================
+ * backend/DNA/donnees.js — LES DONNÉES DE LA PAGE « DNA COURSE » (23/10/2026)
  *
- * â›” CE FICHIER TOURNE DANS LE NAVIGATEUR. Aucun import `node:*`.
+ * ⛔ CE FICHIER TOURNE DANS LE NAVIGATEUR. Aucun import `node:*`.
  *
  * POURQUOI IL EXISTE
- *   La page DNA COURSE (frontend/DNA/DnaCourse.jsx) est l'Ã©cran du moteur
+ *   La page DNA COURSE (frontend/DNA/DnaCourse.jsx) est l'écran du moteur
  *   RACE_DNA_ENGINE, repris tel quel. Dans l'application autonome il lisait
  *   deux routes d'un serveur Flask (`/api/programme`, `/api/race`). Ici, il
- *   n'y a plus de serveur Ã  cÃ´tÃ© : la page est une page du site, comme
- *   Analyse course ou QuintÃ© â€” elle prend donc SES donnÃ©es lÃ  oÃ¹ le site les
- *   prend dÃ©jÃ .
+ *   n'y a plus de serveur à côté : la page est une page du site, comme
+ *   Analyse course ou Quinté — elle prend donc SES données là où le site les
+ *   prend déjà.
  *
  * LES TROIS LECTURES
  *
- *   fetchMeetings(date)               â†’ le programme du jour
- *       `backend/ANALYSE/programme.js` (le programme PMU, le mÃªme que la page
- *       Â« Analyse course Â») + `backend/ANALYSE/paris.js` (les pastilles des
- *       paris). On ne rÃ©invente ni la liste, ni les numÃ©ros de rÃ©union : R1,
- *       R2â€¦ sont ceux du PMU.
- *       âš  23/10/2026 â€” ET LA RÃ‰UNION DU MAROC, EN DERNIER : le programme PMU
+ *   fetchMeetings(date)               → le programme du jour
+ *       `backend/ANALYSE/programme.js` (le programme PMU, le même que la page
+ *       « Analyse course ») + `backend/ANALYSE/paris.js` (les pastilles des
+ *       paris). On ne réinvente ni la liste, ni les numéros de réunion : R1,
+ *       R2… sont ceux du PMU.
+ *       ⚠ 23/10/2026 — ET LA RÉUNION DU MAROC, EN DERNIER : le programme PMU
  *       ne contient AUCUNE course marocaine, si bien que Casablanca avait
  *       disparu de la page. `backend/DNA/morocco.js` lit la SOREC
- *       (`e-sorec.ma`) et rend la rÃ©union dans la mÃªme forme, avec
- *       `num = 100 + index` et `country: 'MA'` â€” l'Ã©cran affiche Â« MA Â».
+ *       (`e-sorec.ma`) et rend la réunion dans la même forme, avec
+ *       `num = 100 + index` et `country: 'MA'` — l'écran affiche « MA ».
  *
- *   fetchRace(date, rnum, cnum)       â†’ les partants + la cote
- *       PMU : `backend/ANALYSE/parisTurf.js` (`partantsDeCourse`), la mÃªme
- *       source que la fiche d'un cheval dans Â« Analyse course Â».
- *       Maroc (rnum â‰¥ 100) : `courseSorec` de `morocco.js` â€” la SOREC donne
- *       cote, ouverture, corde, musique et arrivÃ©e.
+ *   fetchRace(date, rnum, cnum)       → les partants + la cote
+ *       PMU : `backend/ANALYSE/parisTurf.js` (`partantsDeCourse`), la même
+ *       source que la fiche d'un cheval dans « Analyse course ».
+ *       Maroc (rnum ≥ 100) : `courseSorec` de `morocco.js` — la SOREC donne
+ *       cote, ouverture, corde, musique et arrivée.
  *
- *   extractDnaCourse(participants, â€¦) â†’ LE MOTEUR
+ *   extractDnaCourse(participants, …) → LE MOTEUR
  *       `POST /api/dna` : la route du site (middleware Vite en local, fonction
  *       Vercel en ligne) qui relaie au moteur RACE_DNA_ENGINE.
  *
- * âš  CE QUE LE MOTEUR LIT VRAIMENT DANS UN PARTANT
+ * ⚠ CE QUE LE MOTEUR LIT VRAIMENT DANS UN PARTANT
  *   `num`, `horse` (le nom, pour retrouver le cheval dans l'archive), `cote`.
- *   Le reste (Ã¢ge, poids, corde) est passÃ© quand on l'a â€” jamais inventÃ©.
+ *   Le reste (âge, poids, corde) est passé quand on l'a — jamais inventé.
  * ========================================================================== */
 
 import { programmePmu } from '../../backend/ANALYSE/programme.js'
@@ -45,14 +45,14 @@ import { parisDuJour, parisDe, partantsCasacourses } from '../../backend/ANALYSE
 import { programmeSorec, courseSorec, MAROC_OFFSET } from './morocco.js'
 
 /* La course telle qu'on l'a lue, pour que `fetchRace` retrouve son identifiant
- * chez la source de chevaux. ClÃ© : Â« 2026-10-23|R1|C3 Â». */
+ * chez la source de chevaux. Clé : « 2026-10-23|R1|C3 ». */
 const COURSES = new Map()
 
 /* ------------------------------------------------------------- discipline -- */
 
 /* Le moteur range l'archive en quatre familles (store.disc_set) : ATTELE,
- * MONTE, PLAT, HAIE, STEEPLE, CROSS. Le programme, lui, Ã©crit Â« AttelÃ© Â»,
- * Â« Plat Â», Â« Haies Â»â€¦ On traduit, sans jamais deviner. */
+ * MONTE, PLAT, HAIE, STEEPLE, CROSS. Le programme, lui, écrit « Attelé »,
+ * « Plat », « Haies »… On traduit, sans jamais deviner. */
 function disciplineCode(brut) {
   const d = String(brut || '')
     .normalize('NFD')
@@ -69,7 +69,7 @@ function disciplineCode(brut) {
 
 /* ---------------------------------------------------------------- l'heure -- */
 
-/** Le dÃ©calage (ms) d'un fuseau Ã  un instant donnÃ© â€” DST compris. */
+/** Le décalage (ms) d'un fuseau à un instant donné — DST compris. */
 function decalage(tz, instantMs) {
   const dtf = new Intl.DateTimeFormat('en-US', {
     timeZone: tz, hour12: false,
@@ -82,9 +82,9 @@ function decalage(tz, instantMs) {
 }
 
 /**
- * Â« 2026-10-23 Â» + Â« 18:23 Â» (heure locale de la rÃ©union) â†’ l'instant en ms.
- * Le Maroc vit Ã  Africa/Casablanca, la France Ã  Europe/Paris : on ne mÃ©lange
- * pas les deux (c'est l'erreur qui dÃ©calait les rÃ©unions marocaines d'une heure).
+ * « 2026-10-23 » + « 18:23 » (heure locale de la réunion) → l'instant en ms.
+ * Le Maroc vit à Africa/Casablanca, la France à Europe/Paris : on ne mélange
+ * pas les deux (c'est l'erreur qui décalait les réunions marocaines d'une heure).
  */
 function instant(date, heure, pays) {
   const m = /(\d{1,2})\s*[:hH]\s*(\d{2})/.exec(String(heure || ''))
@@ -93,7 +93,7 @@ function instant(date, heure, pays) {
   if (!a || !mo || !j) return null
   const tz = String(pays || '').toUpperCase() === 'MA' ? 'Africa/Casablanca' : 'Europe/Paris'
   const naif = Date.UTC(a, mo - 1, j, +m[1], +m[2])
-  /* deux passes : le dÃ©calage peut changer Ã  la seconde prÃ¨s (passage DST) */
+  /* deux passes : le décalage peut changer à la seconde près (passage DST) */
   let ms = naif - decalage(tz, naif)
   ms = naif - decalage(tz, ms)
   return Number.isFinite(ms) ? ms : null
@@ -102,11 +102,11 @@ function instant(date, heure, pays) {
 /* ------------------------------------------------------------- programme -- */
 
 /**
- * Le programme du jour, dans la forme que lit l'Ã©cran DNA.
- * â†’ { meetings: [{ num, hippodrome, country, sorec, courses: [course] }] }
+ * Le programme du jour, dans la forme que lit l'écran DNA.
+ * → { meetings: [{ num, hippodrome, country, sorec, courses: [course] }] }
  *
- * `num` est le numÃ©ro de RÃ‰UNION DU PMU (1, 2, 3â€¦). Aucun regroupement
- * inventÃ© : une rÃ©union du programme = une boÃ®te Ã  l'Ã©cran.
+ * `num` est le numéro de RÉUNION DU PMU (1, 2, 3…). Aucun regroupement
+ * inventé : une réunion du programme = une boîte à l'écran.
  */
 export async function fetchMeetings(date) {
   if (!date) return { meetings: [] }
@@ -151,7 +151,7 @@ export async function fetchMeetings(date) {
     }
   })
 
-  /* LE MAROC â€” en dernier, comme dans la copie autonome. `num` vaut dÃ©jÃ 
+  /* LE MAROC — en dernier, comme dans la copie autonome. `num` vaut déjà
    * 100 + index (aucune collision avec R1..Rn du PMU) et `country` vaut 'MA'.
    * On enregistre ses courses pour que `fetchRace` retrouve le `sorecId`. */
   for (const m of maroc) {
@@ -162,9 +162,9 @@ export async function fetchMeetings(date) {
     }
   }
 
-  // â­ 07/11/2026 â€” Inclure les rÃ©unions internationales SOREC aussi.
-  // `maroc` contient maintenant TOUTES les rÃ©unions SOREC (MA + international).
-  // On fusionne avec les rÃ©unions PMU, en Ã©vitant les doublons (mÃªme num).
+  // ⭐ 07/11/2026 — Inclure les réunions internationales SOREC aussi.
+  // `maroc` contient maintenant TOUTES les réunions SOREC (MA + international).
+  // On fusionne avec les réunions PMU, en évitant les doublons (même num).
   const numsPmu = new Set(meetings.map((m) => m.num))
   const marocFiltres = maroc.filter((m) => !numsPmu.has(m.num))
   return {
@@ -176,19 +176,19 @@ export async function fetchMeetings(date) {
 
 /**
  * Une course et ses partants.
- * â†’ { course, participants: [{ num, horse, cote, age, poids, corde }] }
+ * → { course, participants: [{ num, horse, cote, age, poids, corde }] }
  *
- * âš  Les partants ne sont publiÃ©s par la source de chevaux que pour les courses
- *   qu'elle connaÃ®t (elle donne alors son `id`). Une course du programme PMU
+ * ⚠ Les partants ne sont publiés par la source de chevaux que pour les courses
+ *   qu'elle connaît (elle donne alors son `id`). Une course du programme PMU
  *   qu'elle ignore n'a pas de partants : on le dit, on n'invente rien.
  */
 export async function fetchRace(date, rnum, cnum) {
   const cle = `${date}|${Number(rnum)}|${Number(cnum)}`
   const course = COURSES.get(cle)
-  if (!course) throw new Error("Course inconnue â€” rechargez le programme de cette date.")
+  if (!course) throw new Error("Course inconnue — rechargez le programme de cette date.")
 
-  /* LE MAROC (rnum â‰¥ 100) : la SOREC donne tout elle-mÃªme â€” cote, ouverture,
-   * corde, musique, arrivÃ©e. Aucun croisement avec la source franÃ§aise. */
+  /* LE MAROC (rnum ≥ 100) : la SOREC donne tout elle-même — cote, ouverture,
+   * corde, musique, arrivée. Aucun croisement avec la source française. */
   if (Number(rnum) >= MAROC_OFFSET) {
     const data = await courseSorec(date, Number(rnum), Number(cnum))
     if (!data || !(data.participants || []).length) {
@@ -200,17 +200,17 @@ export async function fetchRace(date, rnum, cnum) {
     return { course: { ...course, ...data.course }, participants: data.participants }
   }
 
-  /* â­ 25/10/2026 â€” LA SOURCE DE CHEVAUX NE PUBLIE PAS TOUTES LES COURSES.
+  /* ⭐ 25/10/2026 — LA SOURCE DE CHEVAUX NE PUBLIE PAS TOUTES LES COURSES.
    *
-   *  Elle donne son `id` pour celles qu'elle connaÃ®t ; les autres n'avaient
-   *  aucun partant et la page s'arrÃªtait sur un message. Or ce ne sont pas
-   *  des Â« rÃ©unions Ã©trangÃ¨res Â» : le 25/10, Agen la Garenne R9 (7 courses),
-   *  Saint Galmier R11 (9), Chatelaillon R14 (7) et Vire R7 le 26/10 (8) â€”
-   *  des rÃ©unions FRANÃ‡AISES entiÃ¨res â€” tombaient dans ce trou.
+   *  Elle donne son `id` pour celles qu'elle connaît ; les autres n'avaient
+   *  aucun partant et la page s'arrêtait sur un message. Or ce ne sont pas
+   *  des « réunions étrangères » : le 25/10, Agen la Garenne R9 (7 courses),
+   *  Saint Galmier R11 (9), Chatelaillon R14 (7) et Vire R7 le 26/10 (8) —
+   *  des réunions FRANÇAISES entières — tombaient dans ce trou.
    *
-   *  casacourses, dÃ©jÃ  lu pour les pastilles, les a avec leur cote. On le
+   *  casacourses, déjà lu pour les pastilles, les a avec leur cote. On le
    *  tente AVANT de renoncer, et on le DIT (`sourcePartants`) pour que
-   *  l'Ã©cran ne fasse pas passer cette source pour la source habituelle. */
+   *  l'écran ne fasse pas passer cette source pour la source habituelle. */
   if (!course.id) {
     const secours = await partantsCasacourses(date, Number(rnum), Number(cnum))
     if (secours.length) {
@@ -220,7 +220,7 @@ export async function fetchRace(date, rnum, cnum) {
       }
     }
     throw new Error(
-      'Les partants de cette course ne sont publiÃ©s par aucune des deux sources ' +
+      'Les partants de cette course ne sont publiés par aucune des deux sources ' +
       '(source de chevaux et casacourses). Le programme, lui, est complet.'
     )
   }
@@ -244,11 +244,11 @@ export async function fetchRace(date, rnum, cnum) {
   return { course, participants }
 }
 
-/* ---------------------------------------------------------------- arrivée -- */
+/* ---------------------------------------------------------------- arriv�e -- */
 
 function _normTxt(s) { return String(s || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]+/g, '') }
 
-/** Meilleur effort: récupérer l'arrivée d'une course sauvegardée. */
+/** Meilleur effort: r�cup�rer l'arriv�e d'une course sauvegard�e. */
 export async function fetchArriveeCourse(date, rnum, cnum) {
   // Maroc (SOREC)
   if (Number(rnum) >= MAROC_OFFSET) {
@@ -302,12 +302,12 @@ export async function fetchArriveeCourse(date, rnum, cnum) {
 /* ------------------------------------------------------------------ moteur -- */
 
 /**
- * LE MOTEUR DNA COURSE â€” `POST /api/dna`.
+ * LE MOTEUR DNA COURSE — `POST /api/dna`.
  *
- * Le corps est exactement celui que le moteur attend (il l'Ã©tait dÃ©jÃ  dans
+ * Le corps est exactement celui que le moteur attend (il l'était déjà dans
  * l'application autonome) : `{ participants, hippodrome, disc, distance,
- * surface, date, runners, config }`. Le dÃ©lai est large : le premier appel
- * aprÃ¨s un dÃ©marrage Ã  froid ouvre l'archive (86 886 courses) et peut prendre
+ * surface, date, runners, config }`. Le délai est large : le premier appel
+ * après un démarrage à froid ouvre l'archive (86 886 courses) et peut prendre
  * une minute.
  */
 export async function extractDnaCourse(participants, options = {}, timeout = 150000) {
@@ -324,7 +324,7 @@ export async function extractDnaCourse(participants, options = {}, timeout = 150
     if (!res.ok) {
       const e = new Error(
         corps.error
-          ? `${corps.error}${corps.detail ? ` â€” ${corps.detail}` : ''}`
+          ? `${corps.error}${corps.detail ? ` — ${corps.detail}` : ''}`
           : `Moteur DNA : erreur ${res.status}`
       )
       e.status = res.status
