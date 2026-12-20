@@ -487,11 +487,11 @@
      "nom": "UP VALLEY (T) H.",
      "heure": "18:37",
      "distance": 1800,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
+     "type": "PLAT",
+     "dist": 1800,
+     "partants": 14,
      "hippodrome": "SANTIAGO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -517,11 +517,11 @@
      "nom": "VAMO A GALUPIAR H.",
      "heure": "19:43",
      "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
+     "type": "PLAT",
+     "dist": 1200,
+     "partants": 14,
      "hippodrome": "SANTIAGO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -562,11 +562,11 @@
      "nom": "VIEJO NO MAS",
      "heure": "21:15",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
+     "type": "PLAT",
+     "dist": 1000,
+     "partants": 8,
      "hippodrome": "SANTIAGO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -577,11 +577,11 @@
      "nom": "EL DEBUT POTRANCAS S.",
      "heure": "21:45",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
+     "type": "PLAT",
+     "dist": 1000,
+     "partants": 8,
      "hippodrome": "SANTIAGO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -703,11 +703,11 @@
      "nom": "PREMIO SEMBRA FE (2DO. TURNO)",
      "heure": "23:00",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
+     "type": "PLAT",
+     "dist": 1000,
+     "partants": 10,
      "hippodrome": "PALERMO",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -728,5 +728,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-20T20:55:27.929Z"
+ "collecteLe": "2026-12-20T22:07:15.020Z"
 }

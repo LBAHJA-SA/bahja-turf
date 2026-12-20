@@ -2,6 +2,117 @@
  "date": "2026-12-20",
  "reunions": [
   {
+   "hippodrome": "MARONAS",
+   "pays": "UY",
+   "courses": [
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C6",
+     "pays": "UY",
+     "nom": "QUIQUENO",
+     "heure": "20:50",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": "11-6-12-8-2-4-1-7-10-3-5-9"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C7",
+     "pays": "UY",
+     "nom": "ARGENTI",
+     "heure": "21:15",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": "12-2-10-9-4-13-3-8-1-6-7-5-11"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C8",
+     "pays": "UY",
+     "nom": "CLÁSICO PABLO GELSI Y WALTER R. BAEZ S.",
+     "heure": "21:45",
+     "distance": 1500,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": "7-3-4-9-8-1-6-10-2-5-11"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C9",
+     "pays": "UY",
+     "nom": "ARES",
+     "heure": "22:15",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": "7-11-12-6-8-2-13-5-1-4-14-10-9-3"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C10",
+     "pays": "UY",
+     "nom": "BERLI ELEGANCIA",
+     "heure": "22:45",
+     "distance": 1500,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": "5-2-4-1-3"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C11",
+     "pays": "UY",
+     "nom": "LENS",
+     "heure": "23:15",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R8",
+     "code": "C12",
+     "pays": "UY",
+     "nom": "ECOUTE MOI",
+     "heure": "23:45",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "MARONAS",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "SAN ISIDRO",
    "pays": "AR",
    "courses": [
@@ -108,7 +219,7 @@
      "partants": 8,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "1-4-7-6-3-8-2-5"
     },
     {
      "date": "2026-12-20",
@@ -123,7 +234,7 @@
      "partants": 12,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-4-10-6-12-9-2-5-7-3-1-8"
     },
     {
      "date": "2026-12-20",
@@ -152,117 +263,6 @@
      "dist": null,
      "partants": 8,
      "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
-   "hippodrome": "MARONAS",
-   "pays": "UY",
-   "courses": [
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C6",
-     "pays": "UY",
-     "nom": "QUIQUENO",
-     "heure": "20:50",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "11-6-12-8-2-4-1-7-10-3-5-9"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C7",
-     "pays": "UY",
-     "nom": "ARGENTI",
-     "heure": "21:15",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "12-2-10-9-4-13-3-8-1-6-7-5-11"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C8",
-     "pays": "UY",
-     "nom": "CLÁSICO PABLO GELSI Y WALTER R. BAEZ S.",
-     "heure": "21:45",
-     "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C9",
-     "pays": "UY",
-     "nom": "ARES",
-     "heure": "22:15",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C10",
-     "pays": "UY",
-     "nom": "BERLI ELEGANCIA",
-     "heure": "22:45",
-     "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C11",
-     "pays": "UY",
-     "nom": "LENS",
-     "heure": "23:15",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R8",
-     "code": "C12",
-     "pays": "UY",
-     "nom": "ECOUTE MOI",
-     "heure": "23:45",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
      "source": "Equidia",
      "arrivee": null
     }
@@ -875,5 +875,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-20T20:52:23.398Z"
+ "collecteLe": "2026-12-20T22:03:59.070Z"
 }
