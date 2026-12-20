@@ -148,6 +148,7 @@
       3,
       4,
       5,
+      6,
       7,
       8,
       9,
@@ -161,7 +162,7 @@
       17,
       18
     ],
-    "nbPartants": 17,
+    "nbPartants": 18,
     "discipline": "ATTELE",
     "hippodrome": "VINCENNES",
     "distance": 2700,
@@ -220,8 +221,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-20T17:23:03.856Z",
-    "collecte": "2026-12-20T11:31:09.256Z",
+    "cloture": "2026-12-20T19:01:48.989Z",
+    "collecte": "2026-12-20T18:58:43.822Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-19T19:38:58.463Z",
     "ticketMatin": [
@@ -317,7 +318,7 @@
     "distance": 2175,
     "hippodrome": "VINCENNES",
     "courseId": "2026-12-19_R1_C4",
-    "cloture": "2026-12-19T19:02:13.391Z",
+    "cloture": "2026-12-20T18:58:42.577Z",
     "ticket": [
       9,
       2,
