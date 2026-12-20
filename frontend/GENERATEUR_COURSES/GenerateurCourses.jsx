@@ -434,7 +434,7 @@ export default function GenerateurCourses() {
                             <tr key={k} style={{ borderBottom: '1px solid rgba(255,122,89,.10)' }}>
                               <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{it.date}</td>
                               <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.accent, fontWeight: 800 }}>R{it.rnum}C{it.cnum}</td>
-                              <td style={{ padding: '8px 6px' }}>{it.hippodrome || <span style={{ color: T.muted }}>—</span>}</td>
+                              <td style={{ padding: '8px 6px' }}>{it.hippodrome || it.reunion || <span style={{ color: T.muted }}>—</span>}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[0])}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[1])}</td>
                               <td style={{ padding: '8px 6px' }}>{cell(it.top[2])}</td>
@@ -481,7 +481,7 @@ export default function GenerateurCourses() {
                           <tr key={k} style={{ borderBottom: '1px solid rgba(218,165,32,.10)', verticalAlign: 'top' }}>
                             <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>{it.date}</td>
                             <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', color: T.accent, fontWeight: 800 }}>R{it.rnum}C{it.cnum}</td>
-                            <td style={{ padding: '8px 6px' }}>{it.hippodrome || ''}</td>
+                            <td style={{ padding: '8px 6px' }}>{it.hippodrome || it.reunion || <span style={{ color: T.muted }}>—</span>}</td>
                             <td style={{ padding: '8px 6px' }}>{it.discipline || ''}{it.distance ? ` ${it.distance}m` : ''}</td>
                             <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace', color: '#ffd3c7' }}>{(it.synthese || []).slice(0, 12).join('-')}{(it.synthese || []).length > 12 ? '…' : ''}</td>
                             <td style={{ padding: '8px 6px', fontFamily: 'ui-monospace, Consolas, monospace' }}>{b1.join('-') || '—'}{hit != null ? <span style={{ marginLeft: 6, color: hit >= 4 ? '#86efac' : hit >= 2 ? '#fbbf24' : '#fda4af' }}>({hit}/{Math.min(5, arr.length)})</span> : null}</td>
