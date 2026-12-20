@@ -2,132 +2,6 @@
  "date": "2026-12-20",
  "reunions": [
   {
-   "hippodrome": "PONT DE VIVAUX",
-   "pays": "FR",
-   "courses": [
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C1",
-     "pays": "FR",
-     "nom": "PRIX LUDOVIC MICHELON",
-     "heure": "16:08",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "4-14-9-8-11-6-3-13-7-5-10-2-1-12"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C2",
-     "pays": "FR",
-     "nom": "PRIX MARCEL RECORDIER",
-     "heure": "16:42",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "6-2-7-14-11-4-13-8-10-9-12-5-1-3"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C3",
-     "pays": "FR",
-     "nom": "PRIX DU VALLON DES AUFFES",
-     "heure": "17:19",
-     "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "2-1-4-9-10-7-11-13-6-12-3-8-14-5"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C4",
-     "pays": "FR",
-     "nom": "PRIX DOMINIQUE GRISONI",
-     "heure": "17:52",
-     "distance": 2600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "9-6-3-5-2-7-1-4-8"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C5",
-     "pays": "FR",
-     "nom": "PRIX DE NOEL",
-     "heure": "18:27",
-     "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "5-2-8-6-1-4-3-7"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C6",
-     "pays": "FR",
-     "nom": "PRIX DE BELSUNCE",
-     "heure": "19:02",
-     "distance": 2600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "7-4-6-3-1-2-5-8"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C7",
-     "pays": "FR",
-     "nom": "PRIX HENRI BRUN",
-     "heure": "19:34",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "3-1-8-4-7-6-5-2"
-    },
-    {
-     "date": "2026-12-20",
-     "reunion": "R5",
-     "code": "C8",
-     "pays": "FR",
-     "nom": "PRIX ALFRED RABAUD",
-     "heure": "20:06",
-     "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
    "hippodrome": "SAN ISIDRO",
    "pays": "AR",
    "courses": [
@@ -174,7 +48,7 @@
      "partants": 11,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": "9-8-1-6-3"
+     "arrivee": "9-8-1-6-3-4-11-7-5-10-2"
     },
     {
      "date": "2026-12-20",
@@ -189,7 +63,7 @@
      "partants": 10,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "5-8-9-3-7-2-6-1-10-4"
     },
     {
      "date": "2026-12-20",
@@ -873,7 +747,133 @@
      "arrivee": "2-10-7-13-4-14-8-3-9-5-15-6-12"
     }
    ]
+  },
+  {
+   "hippodrome": "PONT DE VIVAUX",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX LUDOVIC MICHELON",
+     "heure": "16:08",
+     "distance": 2000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "4-14-9-8-11-6-3-13-7-5-10-2-1-12"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX MARCEL RECORDIER",
+     "heure": "16:42",
+     "distance": 2000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "6-2-7-14-11-4-13-8-10-9-12-5-1-3"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX DU VALLON DES AUFFES",
+     "heure": "17:19",
+     "distance": 1500,
+     "type": "Plat",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "2-1-4-9-10-7-11-13-6-12-3-8-14-5"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX DOMINIQUE GRISONI",
+     "heure": "17:52",
+     "distance": 2600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "9-6-3-5-2-7-1-4-8"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX DE NOEL",
+     "heure": "18:27",
+     "distance": 1500,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "5-2-8-6-1-4-3-7"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX DE BELSUNCE",
+     "heure": "19:02",
+     "distance": 2600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "7-4-6-3-1-2-5-8"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX HENRI BRUN",
+     "heure": "19:35",
+     "distance": 2000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "3-1-8-4-7-6-5-2"
+    },
+    {
+     "date": "2026-12-20",
+     "reunion": "R5",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX ALFRED RABAUD",
+     "heure": "20:06",
+     "distance": 2000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "PONT DE VIVAUX",
+     "source": "Equidia",
+     "arrivee": "3-6-1-7-4-8-2-5"
+    }
+   ]
   }
  ],
- "collecteLe": "2026-12-20T19:00:37.969Z"
+ "collecteLe": "2026-12-20T19:55:37.190Z"
 }
