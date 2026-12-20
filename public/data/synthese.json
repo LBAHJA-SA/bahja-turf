@@ -221,8 +221,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-20T22:05:12.822Z",
-    "collecte": "2026-12-20T22:01:06.719Z",
+    "cloture": null,
+    "collecte": "2026-12-20T11:31:09.256Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-19T19:38:58.463Z",
     "ticketMatin": [
