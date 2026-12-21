@@ -91,8 +91,8 @@
    "cheval": "DIABLA DELASFLORES",
    "nom": "DIABLA DELASFLORES",
    "poids": 55,
-   "driver": "VICTOR MANUEL CIFUENTES PEDRAZA",
-   "jockey": "VICTOR MANUEL CIFUENTES PEDRAZA",
+   "driver": "IGNACIO ISAIAS VALDIVIA",
+   "jockey": "IGNACIO ISAIAS VALDIVIA",
    "entraineur": "JOSE ARAYA BAHAMONDES",
    "valeur": null,
    "sexe": "F",
@@ -114,8 +114,8 @@
    "cheval": "LA VENIE",
    "nom": "LA VENIE",
    "poids": 55,
-   "driver": "HUGO ALEJANDRO OCHOA OLMOS",
-   "jockey": "HUGO ALEJANDRO OCHOA OLMOS",
+   "driver": "BENJAMIN  SANCHO",
+   "jockey": "BENJAMIN  SANCHO",
    "entraineur": "PATRICIO BAEZA ALAMOS",
    "valeur": null,
    "sexe": "F",
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-21T12:10:46.451Z"
+ "collecteLe": "2026-12-21T20:32:18.374Z"
 }

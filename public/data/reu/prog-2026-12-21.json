@@ -78,7 +78,7 @@
      "partants": 14,
      "hippodrome": "CASABLANCA",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-1-5-10-2-7-3-14-9-12-13-4-6-8"
     }
    ]
   },
@@ -144,7 +144,7 @@
      "partants": 18,
      "hippodrome": "ARGENTAN",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "16-3-13-6-5-18-4-2-9-10"
     },
     {
      "date": "2026-12-21",
@@ -159,7 +159,7 @@
      "partants": 18,
      "hippodrome": "ARGENTAN",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "3-13-17-2-8-4-11-15-6-5-1"
     },
     {
      "date": "2026-12-21",
@@ -174,7 +174,7 @@
      "partants": 16,
      "hippodrome": "ARGENTAN",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "13-5-10-11-9-12-7-15-3-6"
     },
     {
      "date": "2026-12-21",
@@ -189,7 +189,7 @@
      "partants": 15,
      "hippodrome": "ARGENTAN",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "15-2-3-12-5-13-11-14-9-8"
     },
     {
      "date": "2026-12-21",
@@ -204,7 +204,7 @@
      "partants": 18,
      "hippodrome": "ARGENTAN",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-11-9-4-3-6-5-16-12-13"
     }
    ]
   },
@@ -225,7 +225,7 @@
      "partants": 16,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "3-8-6-14-1-12-16-2-11-5-13-7-9-10-4-15"
     },
     {
      "date": "2026-12-21",
@@ -240,7 +240,7 @@
      "partants": 14,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "1-11-2-4-7-10-14-5-12-9-6-13-3-8"
     },
     {
      "date": "2026-12-21",
@@ -255,7 +255,7 @@
      "partants": 14,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "4-5-1-8-3-13-12-11-10-6-7-14-9-2"
     },
     {
      "date": "2026-12-21",
@@ -270,7 +270,7 @@
      "partants": 15,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "12-3-2-5-4-13-9-7-15-10-11-14-8-1-6"
     },
     {
      "date": "2026-12-21",
@@ -285,7 +285,7 @@
      "partants": 15,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-2-13-14-12-6-15-9-3-1-10-7-4-8-5"
     },
     {
      "date": "2026-12-21",
@@ -300,7 +300,7 @@
      "partants": 15,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "8-6-12-3-7-2-1-11-14-4-9-15-10-5-13"
     },
     {
      "date": "2026-12-21",
@@ -315,7 +315,7 @@
      "partants": 12,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "4-3-8-6-1-9-10-5-11-12-2-7"
     },
     {
      "date": "2026-12-21",
@@ -330,7 +330,7 @@
      "partants": 16,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-12-13-3-15-5-4-2-10-14-8-1-6-7-9-16"
     },
     {
      "date": "2026-12-21",
@@ -345,7 +345,7 @@
      "partants": 13,
      "hippodrome": "DEAUVILLE",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-5-8-9-7-10-1-13-3-11-2-12-4"
     }
    ]
   },
@@ -366,7 +366,7 @@
      "partants": 13,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-10-4-9-12-6-3-1-7-13"
     },
     {
      "date": "2026-12-21",
@@ -381,7 +381,7 @@
      "partants": 18,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "17-15-8-9-16-11-18-3-4-10-2-13-7"
     },
     {
      "date": "2026-12-21",
@@ -396,7 +396,7 @@
      "partants": 14,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "10-9-12-14-8-1-2-3-4-13"
     },
     {
      "date": "2026-12-21",
@@ -411,7 +411,7 @@
      "partants": 14,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-12-10-6-8-7-9-5-4-1"
     },
     {
      "date": "2026-12-21",
@@ -426,7 +426,7 @@
      "partants": 14,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "12-10-13-8-14-11-7-4-5"
     },
     {
      "date": "2026-12-21",
@@ -441,7 +441,7 @@
      "partants": 13,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "13-12-1-9-3-7-11-10"
     },
     {
      "date": "2026-12-21",
@@ -456,7 +456,7 @@
      "partants": 11,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "11-10-9-6-1"
     },
     {
      "date": "2026-12-21",
@@ -471,7 +471,7 @@
      "partants": 12,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-12-8-1-4-7-2-10-9-11"
     }
    ]
   },
@@ -492,7 +492,7 @@
      "partants": 8,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-3-5-6-4-2-8-1"
     },
     {
      "date": "2026-12-21",
@@ -507,7 +507,7 @@
      "partants": 11,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "9-7-2-5-6-3-8-4-1-10-11"
     },
     {
      "date": "2026-12-21",
@@ -522,7 +522,7 @@
      "partants": 10,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "10-4-6-1-7-3-5-9-8-2"
     },
     {
      "date": "2026-12-21",
@@ -537,7 +537,7 @@
      "partants": 7,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "3-7-1-6-5-2-4"
     },
     {
      "date": "2026-12-21",
@@ -552,7 +552,7 @@
      "partants": 11,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-10-8-2-4-5-3-9-6-1-11"
     },
     {
      "date": "2026-12-21",
@@ -567,7 +567,7 @@
      "partants": 11,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "9-5-4-6-8-7-1-11-2-3-10"
     },
     {
      "date": "2026-12-21",
@@ -648,7 +648,7 @@
      "partants": 11,
      "hippodrome": "PALERMO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "8-6-5-10-7-9-2-3-11-4-1"
     },
     {
      "date": "2026-12-21",
@@ -728,5 +728,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-21T12:11:58.368Z"
+ "collecteLe": "2026-12-21T20:32:48.616Z"
 }
