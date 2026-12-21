@@ -45,7 +45,13 @@
     "hippodrome": "DEAUVILLE",
     "distance": 2500,
     "courseId": "2026-12-21_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      3,
+      8,
+      6,
+      14,
+      1
+    ],
     "ticket": [
       3,
       2,
@@ -92,11 +98,11 @@
     ],
     "scores": [],
     "surprises": [],
-    "ticketMode": "defaut",
-    "cloture": null,
-    "collecte": "2026-12-20T17:23:38.252Z",
-    "ticketSource": "auto",
-    "ticketPoseLe": "2026-12-20T17:23:38.252Z",
+    "ticketMode": "defaut+marche",
+    "cloture": "2026-12-21T13:48:17.948Z",
+    "collecte": "2026-12-21T12:07:19.160Z",
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-12-21T12:04:23.520Z",
     "ticketMatin": [
       3,
       2,
@@ -148,6 +154,7 @@
       3,
       4,
       5,
+      6,
       7,
       8,
       9,
@@ -161,7 +168,7 @@
       17,
       18
     ],
-    "nbPartants": 17,
+    "nbPartants": 18,
     "discipline": "ATTELE",
     "hippodrome": "VINCENNES",
     "distance": 2700,
@@ -220,8 +227,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-20T17:23:03.856Z",
-    "collecte": "2026-12-20T11:31:09.256Z",
+    "cloture": "2026-12-21T12:07:12.100Z",
+    "collecte": "2026-12-20T20:30:29.544Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-19T19:38:58.463Z",
     "ticketMatin": [
@@ -317,7 +324,7 @@
     "distance": 2175,
     "hippodrome": "VINCENNES",
     "courseId": "2026-12-19_R1_C4",
-    "cloture": "2026-12-19T19:02:13.391Z",
+    "cloture": "2026-12-20T20:30:19.055Z",
     "ticket": [
       9,
       2,
