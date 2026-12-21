@@ -2,6 +2,102 @@
  "date": "2026-12-21",
  "reunions": [
   {
+   "hippodrome": "PALERMO",
+   "pays": "AR",
+   "courses": [
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C1",
+     "pays": "AR",
+     "nom": "PREMIO SEMBRA FE",
+     "heure": "21:03",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": "8-6-5-10-7-9-2-3-11-4-1"
+    },
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C2",
+     "pays": "AR",
+     "nom": "PREMIO DESMANTELADA",
+     "heure": "21:33",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": "9-5-2-4-6-1-7-3-8-10"
+    },
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C3",
+     "pays": "AR",
+     "nom": "PREMIO PURA BELLOTA",
+     "heure": "22:00",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": "5-11-6-8-1-7-9-10-3-2-4"
+    },
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C4",
+     "pays": "AR",
+     "nom": "CLASICO GENERAL ALVEAR (LISTED)",
+     "heure": "22:30",
+     "distance": 1000,
+     "type": "PLAT",
+     "dist": 1000,
+     "partants": 6,
+     "hippodrome": "PALERMO",
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C5",
+     "pays": "AR",
+     "nom": "PREMIO SEMBRA FE (2DO. TURNO)",
+     "heure": "23:00",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "PALERMO",
+     "source": "Equidia",
+     "arrivee": "11-10-7-8-9"
+    },
+    {
+     "date": "2026-12-21",
+     "reunion": "R6",
+     "code": "C6",
+     "pays": "AR",
+     "nom": "PREMIO LA FARCE (ALT)",
+     "heure": "23:30",
+     "distance": 1000,
+     "type": "PLAT",
+     "dist": 1000,
+     "partants": 6,
+     "hippodrome": "PALERMO",
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "CASABLANCA",
    "pays": "MA",
    "courses": [
@@ -58,12 +154,12 @@
      "nom": "PRIX AZINE",
      "heure": "12:39",
      "distance": 1750,
-     "type": "Plat",
-     "dist": null,
+     "type": "PLAT",
+     "dist": 1750,
      "partants": 16,
      "hippodrome": "CASABLANCA",
-     "source": "Equidia",
-     "arrivee": "9-11-3-8-6-16-10-12-7-4-15-5-2-1-13-14"
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
     },
     {
      "date": "2026-12-21",
@@ -167,7 +263,7 @@
      "code": "C6",
      "pays": "FR",
      "nom": "PRIX DE LA SARTHE",
-     "heure": "14:47",
+     "heure": "14:54",
      "distance": 2875,
      "type": "Attelé",
      "dist": null,
@@ -182,7 +278,7 @@
      "code": "C7",
      "pays": "FR",
      "nom": "PRIX DE L'EURE",
-     "heure": "15:22",
+     "heure": "15:27",
      "distance": 2875,
      "type": "Attelé",
      "dist": null,
@@ -197,7 +293,7 @@
      "code": "C8",
      "pays": "FR",
      "nom": "PRIX DE L'ORNE",
-     "heure": "15:57",
+     "heure": "15:59",
      "distance": 2875,
      "type": "Attelé",
      "dist": null,
@@ -233,7 +329,7 @@
      "code": "C2",
      "pays": "FR",
      "nom": "PRIX DE LA MAISON DU PIGEON BLANC",
-     "heure": "14:30",
+     "heure": "14:41",
      "distance": 2500,
      "type": "Plat",
      "dist": null,
@@ -248,7 +344,7 @@
      "code": "C3",
      "pays": "FR",
      "nom": "PRIX DE LA MAISON DU POT DE CUIVRE",
-     "heure": "15:05",
+     "heure": "15:13",
      "distance": 2500,
      "type": "Plat",
      "dist": null,
@@ -263,7 +359,7 @@
      "code": "C4",
      "pays": "FR",
      "nom": "PRIX DE LA MAISON DE LA TRUIE QUI FILE",
-     "heure": "15:40",
+     "heure": "15:45",
      "distance": 2500,
      "type": "Plat",
      "dist": null,
@@ -278,7 +374,7 @@
      "code": "C5",
      "pays": "FR",
      "nom": "PRIX DE LA MAISON DE L'ARTICHAUT",
-     "heure": "16:15",
+     "heure": "16:17",
      "distance": 2500,
      "type": "Plat",
      "dist": null,
@@ -485,7 +581,7 @@
      "code": "C1",
      "pays": "CL",
      "nom": "UP VALLEY (T) H.",
-     "heure": "18:37",
+     "heure": "18:42",
      "distance": 1800,
      "type": "Plat",
      "dist": null,
@@ -515,7 +611,7 @@
      "code": "C3",
      "pays": "CL",
      "nom": "VAMO A GALUPIAR H.",
-     "heure": "19:43",
+     "heure": "19:45",
      "distance": 1200,
      "type": "Plat",
      "dist": null,
@@ -582,7 +678,7 @@
      "partants": 11,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "5-4-11-6-3-2-8-7-1-9-10"
     },
     {
      "date": "2026-12-21",
@@ -597,7 +693,7 @@
      "partants": 12,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-4-9-11-12-10-8-3-7-6-5-1"
     },
     {
      "date": "2026-12-21",
@@ -612,7 +708,7 @@
      "partants": 12,
      "hippodrome": "SANTIAGO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-12-2-9-10-6-11-1-8-4-5-3"
     },
     {
      "date": "2026-12-21",
@@ -630,103 +726,7 @@
      "arrivee": null
     }
    ]
-  },
-  {
-   "hippodrome": "PALERMO",
-   "pays": "AR",
-   "courses": [
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C1",
-     "pays": "AR",
-     "nom": "PREMIO SEMBRA FE",
-     "heure": "21:00",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": "8-6-5-10-7-9-2-3-11-4-1"
-    },
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C2",
-     "pays": "AR",
-     "nom": "PREMIO DESMANTELADA",
-     "heure": "21:30",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C3",
-     "pays": "AR",
-     "nom": "PREMIO PURA BELLOTA",
-     "heure": "22:00",
-     "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C4",
-     "pays": "AR",
-     "nom": "CLASICO GENERAL ALVEAR (LISTED)",
-     "heure": "22:30",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 6,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C5",
-     "pays": "AR",
-     "nom": "PREMIO SEMBRA FE (2DO. TURNO)",
-     "heure": "23:00",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-21",
-     "reunion": "R6",
-     "code": "C6",
-     "pays": "AR",
-     "nom": "PREMIO LA FARCE (ALT)",
-     "heure": "23:30",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 6,
-     "hippodrome": "PALERMO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
   }
  ],
- "collecteLe": "2026-12-21T20:32:48.616Z"
+ "collecteLe": "2026-12-21T22:21:07.309Z"
 }

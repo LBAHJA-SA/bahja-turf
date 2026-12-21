@@ -283,8 +283,8 @@
    "age": 2,
    "couleur": "",
    "proprietaire": "SD.BAPTISTA PEREIRA",
-   "cote": 14,
-   "coteRef": 14,
+   "cote": null,
+   "coteRef": null,
    "depart": "9",
    "def": "",
    "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261221-r1c7p7-png-1",
@@ -308,6 +308,6 @@
   2,
   7
  ],
- "collecteLe": "2026-12-21T20:31:19.388Z",
+ "collecteLe": "2026-12-21T22:20:21.614Z",
  "collecteApresCourse": true
 }
