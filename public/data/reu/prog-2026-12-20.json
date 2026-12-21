@@ -13,12 +13,7 @@
      "nom": "QUIQUENO",
      "heure": "20:50",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "11-6-12-8-2-4-1-7-10-3-5-9"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -28,12 +23,7 @@
      "nom": "ARGENTI",
      "heure": "21:15",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "12-2-10-9-4-13-3-8-1-6-7-5-11"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -43,12 +33,7 @@
      "nom": "CLÁSICO PABLO GELSI Y WALTER R. BAEZ S.",
      "heure": "21:45",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "7-3-4-9-8-1-6-10-2-5-11"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -58,12 +43,7 @@
      "nom": "ARES",
      "heure": "22:15",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "7-11-12-6-8-2-13-5-1-4-14-10-9-3"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -73,12 +53,7 @@
      "nom": "BERLI ELEGANCIA",
      "heure": "22:45",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": "5-2-4-1-3"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -88,12 +63,7 @@
      "nom": "LENS",
      "heure": "23:15",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -103,12 +73,7 @@
      "nom": "ECOUTE MOI",
      "heure": "23:45",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "MARONAS",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     }
    ]
   },
@@ -124,12 +89,7 @@
      "nom": "PARADE MARSHAL (USA)",
      "heure": "18:44",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "3-6-2-1-5-4-8-7"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -139,12 +99,7 @@
      "nom": "STORM CAT (USA)",
      "heure": "19:18",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "6-2-3-7-4-1-5"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -154,12 +109,7 @@
      "nom": "CURE THE BLUES (USA) (2øTURNO)",
      "heure": "19:50",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "9-8-1-6-3-4-11-7-5-10-2"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -169,12 +119,7 @@
      "nom": "PURE PRIZE (USA)",
      "heure": "20:22",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "5-8-9-3-7-2-6-1-10-4"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -184,12 +129,7 @@
      "nom": "MISS TALENTO 2025",
      "heure": "21:00",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "4-7-1-8-3-9-2-5-6"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -199,12 +139,7 @@
      "nom": "SEEKING THE GOLD (USA) (1ø TURNO)",
      "heure": "21:30",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "3-5-6-7-9-11-8-10-2-1-4"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -214,12 +149,7 @@
      "nom": "BLUE PRIZE S.",
      "heure": "22:00",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "1-4-7-6-3-8-2-5"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -229,12 +159,7 @@
      "nom": "SEEKING THE GOLD (USA) (2ø TURNO)",
      "heure": "22:30",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "11-4-10-6-12-9-2-5-7-3-1-8"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -244,12 +169,7 @@
      "nom": "STORM BIRD (CAN)",
      "heure": "23:00",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -259,12 +179,7 @@
      "nom": "BLUES FOR SALE",
      "heure": "23:30",
      "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
+     "type": "PLAT"
     }
    ]
   },
@@ -280,12 +195,7 @@
      "nom": "GYMNASTICS & FENCING - SECTION 1",
      "heure": "09:10",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "SHA TIN (HONG KONG)",
-     "source": "Equidia",
-     "arrivee": "3-5-14-13-2-1-7-11-9-4-10-8-12-6"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -295,12 +205,7 @@
      "nom": "WUSHU & KARATEDO - SECTION 2",
      "heure": "09:40",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "SHA TIN (HONG KONG)",
-     "source": "Equidia",
-     "arrivee": "5-6-2-14-12-7-1-9-10-13-4-8-11-3"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -310,12 +215,7 @@
      "nom": "TENNIS & TABLE TENNIS",
      "heure": "10:15",
      "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "SHA TIN (HONG KONG)",
-     "source": "Equidia",
-     "arrivee": "12-7-5-3-11-1-8-6-9-2-4-10"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -325,12 +225,7 @@
      "nom": "CYCLING & ESPORTS",
      "heure": "10:50",
      "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "SHA TIN (HONG KONG)",
-     "source": "Equidia",
-     "arrivee": "3-8-14-2-4-1-7-13-11-12-9-6-5-10"
+     "type": "PLAT"
     }
    ]
   },
@@ -346,12 +241,7 @@
      "nom": "BUNBURY CUP ON SALE HANDICAP (1200 METRES)",
      "heure": "09:25",
      "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "BUNBURY AUSTRALIE",
-     "source": "Equidia",
-     "arrivee": "5-6-1-9-7-2-3-10-4-8"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -361,12 +251,7 @@
      "nom": "REAL PUNTERS PLAY HERE TABTOUCH HANDICAP (1675 METRES)",
      "heure": "10:00",
      "distance": 1675,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "BUNBURY AUSTRALIE",
-     "source": "Equidia",
-     "arrivee": "5-9-6-3-7-8-4-1-2-11-10"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -376,12 +261,7 @@
      "nom": "NIXON ELECTRICAL HANDICAP (1400 METRES)",
      "heure": "10:30",
      "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "BUNBURY AUSTRALIE",
-     "source": "Equidia",
-     "arrivee": "5-4-10-7-9-2-1-6-8-3-11"
+     "type": "PLAT"
     }
    ]
   },
@@ -397,12 +277,7 @@
      "nom": "AUS LIEBE ZUM RENNSPORT",
      "heure": "10:35",
      "distance": 1700,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "3-6-7-5-1-2-8-4"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -412,12 +287,7 @@
      "nom": "PREIS DER WETTSTAR.DE-APP",
      "heure": "11:08",
      "distance": 1700,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "7-4-3-2-5-8-9-6-1"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -427,12 +297,7 @@
      "nom": "GALOPP IMPULS STIFTUNG",
      "heure": "11:43",
      "distance": 2500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "5-2-9-1-10-8-6-7-4-3"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -442,12 +307,7 @@
      "nom": "DAS AUTO WELLER - RENNEN",
      "heure": "12:15",
      "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "2-1-7-4-6-3-12-8-5-10-11-9"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -457,12 +317,7 @@
      "nom": "PREIS VOM WETTSTAR.DE-LIVESTREAM",
      "heure": "12:47",
      "distance": 1800,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "10-8-2-11-4-3-1-9-6-7-5"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -472,12 +327,7 @@
      "nom": "DAS SUPPCHEN FUR'S TRUPPCHEN-RENNEN",
      "heure": "13:25",
      "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
-     "hippodrome": "DORTMUND",
-     "source": "Equidia",
-     "arrivee": "3-1-4-7-2-6-5"
+     "type": "PLAT"
     }
    ]
   },
@@ -493,12 +343,7 @@
      "nom": "PRIX DES SUPPORTERS",
      "heure": "11:27",
      "distance": 2800,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "12-7-1-5-2-10-3-14-13-6-4-11-8-16-9-15"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -508,12 +353,7 @@
      "nom": "PRIX DE LA FORET DU GAVRE",
      "heure": "11:59",
      "distance": 2800,
-     "type": "Monté",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "7-11-15-14-9-10-13-6-8"
+     "type": "MONTE"
     },
     {
      "date": "2026-12-20",
@@ -523,12 +363,7 @@
      "nom": "PRIX BAR LE JOCKEY - DAMGAN",
      "heure": "12:31",
      "distance": 2200,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "12-5-11-10-14-9-1-13-2-7-8"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -538,12 +373,7 @@
      "nom": "PRIX ETABLISSEMENT DUBOURG HERBIGNAC",
      "heure": "13:03",
      "distance": 2800,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "9-1-13-10-7-5-14-8-12-3-2-6"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -553,12 +383,7 @@
      "nom": "PRIX LOIC SEROUX",
      "heure": "13:40",
      "distance": 2800,
-     "type": "Monté",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "14-1-5-8-10-3-4-6-11-7-15-13-12"
+     "type": "MONTE"
     },
     {
      "date": "2026-12-20",
@@ -568,12 +393,7 @@
      "nom": "PRIX SOCIETE DES COURSES DE CARHAIX",
      "heure": "14:15",
      "distance": 2800,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 17,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "4-14-9-13-12-6-15-11-16-10-8-1"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -583,12 +403,7 @@
      "nom": "PRIX SOCIETE DES COURSES DE PLOUESCAT",
      "heure": "14:50",
      "distance": 2800,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "4-9-12-1-5-14-11-3-13-8-10-6"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -598,12 +413,7 @@
      "nom": "GRAND PRIX PARIS-TURF",
      "heure": "15:32",
      "distance": 2800,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 18,
-     "hippodrome": "PONTCHATEAU",
-     "source": "Equidia",
-     "arrivee": "6-3-9-10-15-4-8-1-18-17-16-2-7-11-13-14-12"
+     "type": "ATTELE"
     }
    ]
   },
@@ -619,12 +429,7 @@
      "nom": "PRIX UNE DE MAI",
      "heure": "13:23",
      "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "11-7-6-5-12-8-10-9-4-1-2-3"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -634,12 +439,7 @@
      "nom": "PRIX RFM (PRIX ALBERT RAYON)",
      "heure": "13:58",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "1-3-8-4-10-7-12-5-6-11"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -649,12 +449,7 @@
      "nom": "PRIX DE VINCENNES",
      "heure": "14:33",
      "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "11-10-12-13-6-8-2-1"
+     "type": "MONTE"
     },
     {
      "date": "2026-12-20",
@@ -664,12 +459,7 @@
      "nom": "PRIX DE BRIARE",
      "heure": "15:15",
      "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 18,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "7-8-14-16-1-9-12-4-5-6-3-17-2-13"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -679,12 +469,7 @@
      "nom": "PRIX JAG DE BELLOUET-CORNULIER RACES Q1",
      "heure": "15:51",
      "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "5-4-1-7-12-6-3-8-2"
+     "type": "MONTE"
     },
     {
      "date": "2026-12-20",
@@ -694,12 +479,7 @@
      "nom": "PRIX GENERAL DU POMMEAU",
      "heure": "16:25",
      "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 18,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "14-18-17-11-3-16-4-9-15-7-2-5"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -709,12 +489,7 @@
      "nom": "PRIX BILIBILI-CORNULIER RACES Q2",
      "heure": "17:00",
      "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "7-10-11-6-9-4-5-2-3-1"
+     "type": "MONTE"
     },
     {
      "date": "2026-12-20",
@@ -724,12 +499,7 @@
      "nom": "PRIX JEAN DUMOUCH",
      "heure": "17:35",
      "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "4-1-5-6-3-9-2-12-13-8-10-11"
+     "type": "ATTELE"
     },
     {
      "date": "2026-12-20",
@@ -739,12 +509,7 @@
      "nom": "PRIX JULES LEPENNETIER",
      "heure": "18:10",
      "distance": 2850,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "VINCENNES",
-     "source": "Equidia",
-     "arrivee": "2-10-7-13-4-14-8-3-9-5-15-6-12"
+     "type": "ATTELE"
     }
    ]
   },
@@ -760,12 +525,7 @@
      "nom": "PRIX LUDOVIC MICHELON",
      "heure": "16:08",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "4-14-9-8-11-6-3-13-7-5-10-2-1-12"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -775,12 +535,7 @@
      "nom": "PRIX MARCEL RECORDIER",
      "heure": "16:42",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "6-2-7-14-11-4-13-8-10-9-12-5-1-3"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -790,12 +545,7 @@
      "nom": "PRIX DU VALLON DES AUFFES",
      "heure": "17:19",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "2-1-4-9-10-7-11-13-6-12-3-8-14-5"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -805,12 +555,7 @@
      "nom": "PRIX DOMINIQUE GRISONI",
      "heure": "17:52",
      "distance": 2600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "9-6-3-5-2-7-1-4-8"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -820,12 +565,7 @@
      "nom": "PRIX DE NOEL",
      "heure": "18:27",
      "distance": 1500,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "5-2-8-6-1-4-3-7"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -835,12 +575,7 @@
      "nom": "PRIX DE BELSUNCE",
      "heure": "19:02",
      "distance": 2600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "7-4-6-3-1-2-5-8"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -850,12 +585,7 @@
      "nom": "PRIX HENRI BRUN",
      "heure": "19:35",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "3-1-8-4-7-6-5-2"
+     "type": "PLAT"
     },
     {
      "date": "2026-12-20",
@@ -865,15 +595,10 @@
      "nom": "PRIX ALFRED RABAUD",
      "heure": "20:06",
      "distance": 2000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 8,
-     "hippodrome": "PONT DE VIVAUX",
-     "source": "Equidia",
-     "arrivee": "3-6-1-7-4-8-2-5"
+     "type": "PLAT"
     }
    ]
   }
  ],
- "collecteLe": "2026-12-20T22:03:59.070Z"
+ "collecteLe": "2026-12-20T20:30:32.992Z"
 }
