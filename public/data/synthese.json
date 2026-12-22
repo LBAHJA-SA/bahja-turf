@@ -106,7 +106,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-22T20:41:08.448Z"
+    "collecte": "2026-12-22T21:23:30.046Z"
   },
   "2026-12-22": {
     "date": "2026-12-22",
@@ -210,8 +210,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-22T20:41:05.030Z",
-    "collecte": "2026-12-22T20:38:33.550Z",
+    "cloture": "2026-12-22T21:23:26.356Z",
+    "collecte": "2026-12-22T21:20:52.209Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-21T16:11:15.242Z",
     "ticketMatin": [
@@ -335,7 +335,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-22T20:38:31.196Z",
+    "cloture": "2026-12-22T21:20:49.795Z",
     "collecte": "2026-12-21T12:07:19.160Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-21T12:04:23.520Z",

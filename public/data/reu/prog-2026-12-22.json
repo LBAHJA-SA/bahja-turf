@@ -86,7 +86,7 @@
      "code": "C6",
      "pays": "BE",
      "nom": "PRIX REUNION                            BELGIQUE",
-     "heure": "21:15",
+     "heure": "21:29",
      "distance": 1750,
      "type": "Attelé",
      "dist": null,
@@ -101,14 +101,14 @@
      "code": "C7",
      "pays": "BE",
      "nom": "CRITERIUM DES 5 & 6 ANS                 BELGIQUE",
-     "heure": "21:45",
+     "heure": "21:56",
      "distance": 2300,
      "type": "Attelé",
      "dist": null,
      "partants": 6,
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-5-1-6-3-4"
     },
     {
      "date": "2026-12-22",
@@ -116,7 +116,7 @@
      "code": "C8",
      "pays": "BE",
      "nom": "PRIX MAURICE                            BELGIQUE",
-     "heure": "22:15",
+     "heure": "22:26",
      "distance": 2840,
      "type": "Attelé",
      "dist": null,
@@ -137,7 +137,7 @@
      "code": "C4",
      "pays": "CL",
      "nom": "BRAVAZA",
-     "heure": "21:00",
+     "heure": "21:07",
      "distance": 1000,
      "type": "Plat",
      "dist": null,
@@ -152,14 +152,14 @@
      "code": "C5",
      "pays": "CL",
      "nom": "BOSFORO",
-     "heure": "21:30",
+     "heure": "21:40",
      "distance": 1100,
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "4-7-1-8-9-6-2-3-5"
     },
     {
      "date": "2026-12-22",
@@ -174,7 +174,7 @@
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "5-6-4-3-9"
     },
     {
      "date": "2026-12-22",
@@ -683,5 +683,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-22T20:39:52.829Z"
+ "collecteLe": "2026-12-22T21:22:15.072Z"
 }
