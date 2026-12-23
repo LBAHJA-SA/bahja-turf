@@ -2,87 +2,6 @@
  "date": "2026-12-23",
  "reunions": [
   {
-   "hippodrome": "SAN ISIDRO",
-   "pays": "AR",
-   "courses": [
-    {
-     "date": "2026-12-23",
-     "reunion": "R6",
-     "code": "C7",
-     "pays": "AR",
-     "nom": "PREMIO NEVADA DEL ALBA 2004",
-     "heure": "21:00",
-     "distance": 1600,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "7-6-2-1-3-5-4"
-    },
-    {
-     "date": "2026-12-23",
-     "reunion": "R6",
-     "code": "C8",
-     "pays": "AR",
-     "nom": "PREMIO POLAR STAR",
-     "heure": "21:30",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 6,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": "5-1-4-2-6-3"
-    },
-    {
-     "date": "2026-12-23",
-     "reunion": "R6",
-     "code": "C9",
-     "pays": "AR",
-     "nom": "PREMIO NORTHERN DANCER (CAN)",
-     "heure": "22:00",
-     "distance": 1000,
-     "type": "Plat",
-     "dist": null,
-     "partants": 15,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-23",
-     "reunion": "R6",
-     "code": "C10",
-     "pays": "AR",
-     "nom": "PREMIO OTHELLIZA 2001",
-     "heure": "22:30",
-     "distance": 1400,
-     "type": "Plat",
-     "dist": null,
-     "partants": 9,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    },
-    {
-     "date": "2026-12-23",
-     "reunion": "R6",
-     "code": "C11",
-     "pays": "AR",
-     "nom": "PREMIO CAUSEWAY GIRL 2025",
-     "heure": "23:00",
-     "distance": 1200,
-     "type": "Plat",
-     "dist": null,
-     "partants": 7,
-     "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
    "hippodrome": "HAPPY VALLEY",
    "pays": "HK",
    "courses": [
@@ -771,7 +690,88 @@
      "arrivee": "6-4-1-3-7-5"
     }
    ]
+  },
+  {
+   "hippodrome": "SAN ISIDRO",
+   "pays": "AR",
+   "courses": [
+    {
+     "date": "2026-12-23",
+     "reunion": "R6",
+     "code": "C7",
+     "pays": "AR",
+     "nom": "PREMIO NEVADA DEL ALBA 2004",
+     "heure": "21:00",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "7-6-2-1-3-5-4"
+    },
+    {
+     "date": "2026-12-23",
+     "reunion": "R6",
+     "code": "C8",
+     "pays": "AR",
+     "nom": "PREMIO POLAR STAR",
+     "heure": "21:30",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 6,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "5-1-4-2-6-3"
+    },
+    {
+     "date": "2026-12-23",
+     "reunion": "R6",
+     "code": "C9",
+     "pays": "AR",
+     "nom": "PREMIO NORTHERN DANCER (CAN)",
+     "heure": "22:00",
+     "distance": 1000,
+     "type": "Plat",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "11-13-15-6-3-2-10-14-9-8-1-5-7-4-12"
+    },
+    {
+     "date": "2026-12-23",
+     "reunion": "R6",
+     "code": "C10",
+     "pays": "AR",
+     "nom": "PREMIO OTHELLIZA 2001",
+     "heure": "22:30",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "7-5-6-9-1-8-2-4"
+    },
+    {
+     "date": "2026-12-23",
+     "reunion": "R6",
+     "code": "C11",
+     "pays": "AR",
+     "nom": "PREMIO CAUSEWAY GIRL 2025",
+     "heure": "23:00",
+     "distance": 1200,
+     "type": "Plat",
+     "dist": null,
+     "partants": 7,
+     "hippodrome": "SAN ISIDRO",
+     "source": "Equidia",
+     "arrivee": "5-3-1-4-7-6-2"
+    }
+   ]
   }
  ],
- "collecteLe": "2026-12-23T21:13:02.514Z"
+ "collecteLe": "2026-12-23T22:22:49.740Z"
 }
