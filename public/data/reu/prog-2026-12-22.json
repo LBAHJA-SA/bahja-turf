@@ -2,6 +2,7 @@
  "date": "2026-12-22",
  "reunions": [
   {
+<<<<<<< HEAD
    "hippodrome": "SON PARDO",
    "pays": "ES",
    "courses": [
@@ -335,6 +336,8 @@
    ]
   },
   {
+=======
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
    "hippodrome": "PORNICHET",
    "pays": "FR",
    "courses": [
@@ -346,12 +349,16 @@
      "nom": "PRIX DES GUIRLANDES DE NOEL",
      "heure": "16:32",
      "distance": 3100,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "1-12-5-3-4-9-8-2-11-14-13-10-7-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -361,12 +368,16 @@
      "nom": "PRIX DE NOEL",
      "heure": "17:07",
      "distance": 1700,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "13-7-14-9-1-3-11-6-4-5-10-12-8"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -376,12 +387,16 @@
      "nom": "PRIX LE DAUPHIN (PRIX DE L'HIVER)",
      "heure": "17:42",
      "distance": 1700,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "1-7-4-9-2-3-5-12-10-13-8-11-6-14"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -391,12 +406,16 @@
      "nom": "PRIX SOCIETE WEWRAP PORNICHET",
      "heure": "18:20",
      "distance": 1700,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "3-5-11-7-10-6-2-12-4-14-9-8-13-1"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -406,12 +425,16 @@
      "nom": "PRIX DE LA CALECHE DU PERE NOEL",
      "heure": "18:55",
      "distance": 1700,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "4-2-1-6-5-10-7-12-13-9-14-8-3-11"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -419,6 +442,7 @@
      "code": "C6",
      "pays": "FR",
      "nom": "PRIX DES MARCHES DE NOEL",
+<<<<<<< HEAD
      "heure": "19:28",
      "distance": 1700,
      "type": "Plat",
@@ -427,6 +451,11 @@
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "1-9-10-2-4-3-8-11-5-7-6"
+=======
+     "heure": "19:27",
+     "distance": 1700,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -434,6 +463,7 @@
      "code": "C7",
      "pays": "FR",
      "nom": "PRIX DU SAPIN DE NOEL",
+<<<<<<< HEAD
      "heure": "20:00",
      "distance": 2400,
      "type": "Plat",
@@ -442,6 +472,11 @@
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "5-1-6-8-2-4-7-3"
+=======
+     "heure": "19:59",
+     "distance": 2400,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -451,12 +486,16 @@
      "nom": "PRIX FINALE DU CHALLENGE FRANCE SIRE",
      "heure": "20:31",
      "distance": 2100,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "5-2-8-1-7-9-6-3-4"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     }
    ]
   },
@@ -472,12 +511,16 @@
      "nom": "PRIX GUADELOUPE                         BELGIQUE",
      "heure": "18:37",
      "distance": 2300,
+<<<<<<< HEAD
      "type": "Attelé",
      "dist": null,
      "partants": 12,
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "11-9-7-10-4-3-1-6"
+=======
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -485,6 +528,7 @@
      "code": "C2",
      "pays": "BE",
      "nom": "PRIX HAWAI                              BELGIQUE",
+<<<<<<< HEAD
      "heure": "19:14",
      "distance": 2300,
      "type": "Attelé",
@@ -493,6 +537,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "4-10-7-6-1-5-9-8-11-2"
+=======
+     "heure": "19:11",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -500,6 +549,7 @@
      "code": "C3",
      "pays": "BE",
      "nom": "PRIX WWW.EUROTIERCE.BE                  BELGIQUE",
+<<<<<<< HEAD
      "heure": "19:45",
      "distance": 2300,
      "type": "Attelé",
@@ -508,6 +558,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "9-12-11-4-8-2-10-3-6-1-13"
+=======
+     "heure": "19:43",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -515,6 +570,7 @@
      "code": "C4",
      "pays": "BE",
      "nom": "PRIX ZETURF                             BELGIQUE",
+<<<<<<< HEAD
      "heure": "20:16",
      "distance": 2300,
      "type": "Attelé",
@@ -523,6 +579,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "5-9-3-11-10-1"
+=======
+     "heure": "20:15",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -530,6 +591,7 @@
      "code": "C5",
      "pays": "BE",
      "nom": "PRIX TAHITI                             BELGIQUE",
+<<<<<<< HEAD
      "heure": "20:48",
      "distance": 2300,
      "type": "Attelé",
@@ -538,6 +600,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "1-9-7-8-3-6-11"
+=======
+     "heure": "20:47",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -545,6 +612,7 @@
      "code": "C6",
      "pays": "BE",
      "nom": "PRIX REUNION                            BELGIQUE",
+<<<<<<< HEAD
      "heure": "21:29",
      "distance": 1750,
      "type": "Attelé",
@@ -553,6 +621,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "7-3-9-12-8"
+=======
+     "heure": "21:15",
+     "distance": 1750,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -560,6 +633,7 @@
      "code": "C7",
      "pays": "BE",
      "nom": "CRITERIUM DES 5 & 6 ANS                 BELGIQUE",
+<<<<<<< HEAD
      "heure": "21:56",
      "distance": 2300,
      "type": "Attelé",
@@ -568,6 +642,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "2-5-1-6-3-4"
+=======
+     "heure": "21:45",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -575,6 +654,7 @@
      "code": "C8",
      "pays": "BE",
      "nom": "PRIX MAURICE                            BELGIQUE",
+<<<<<<< HEAD
      "heure": "22:26",
      "distance": 2840,
      "type": "Attelé",
@@ -583,6 +663,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "7-4-5-1-2-3-8"
+=======
+     "heure": "22:15",
+     "distance": 2840,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     }
    ]
   },
@@ -596,6 +681,7 @@
      "code": "C4",
      "pays": "CL",
      "nom": "BRAVAZA",
+<<<<<<< HEAD
      "heure": "21:07",
      "distance": 1000,
      "type": "Plat",
@@ -604,6 +690,11 @@
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "6-2-1-4-9-8-3-7-5"
+=======
+     "heure": "21:00",
+     "distance": 1000,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -611,6 +702,7 @@
      "code": "C5",
      "pays": "CL",
      "nom": "BOSFORO",
+<<<<<<< HEAD
      "heure": "21:40",
      "distance": 1100,
      "type": "Plat",
@@ -619,6 +711,11 @@
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "4-7-1-8-9-6-2-3-5"
+=======
+     "heure": "21:30",
+     "distance": 1100,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -628,12 +725,16 @@
      "nom": "BORGHI",
      "heure": "22:00",
      "distance": 1100,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "5-6-4-3-9-8-2-1-7"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -643,12 +744,16 @@
      "nom": "BAMBO BAR",
      "heure": "22:30",
      "distance": 1100,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "4-3-5-7-9-8-2-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -658,12 +763,16 @@
      "nom": "BISMARK",
      "heure": "23:00",
      "distance": 1100,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 11,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "7-8-5-9-10-11-4-1-2-3-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -673,15 +782,251 @@
      "nom": "BROTADO",
      "heure": "23:30",
      "distance": 1000,
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 13,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": null
+=======
+     "type": "PLAT"
+    }
+   ]
+  },
+  {
+   "hippodrome": "SON PARDO",
+   "pays": "ES",
+   "courses": [
+    {
+     "date": "2026-12-22",
+     "reunion": "R2",
+     "code": "C1",
+     "pays": "ES",
+     "nom": "PREMI JAMBRO NET HC                     ESPAGNE",
+     "heure": "11:10",
+     "distance": 2650,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R2",
+     "code": "C2",
+     "pays": "ES",
+     "nom": "PREMI TALIA                             ESPAGNE",
+     "heure": "11:35",
+     "distance": 2150,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R2",
+     "code": "C3",
+     "pays": "ES",
+     "nom": "PREMI ECU D'OR D                        ESPAGNE",
+     "heure": "12:07",
+     "distance": 2650,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R2",
+     "code": "C4",
+     "pays": "ES",
+     "nom": "PREMI GIATO                             ESPAGNE",
+     "heure": "12:39",
+     "distance": 2650,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R2",
+     "code": "C5",
+     "pays": "ES",
+     "nom": "PREMI FLIPER STAR                       ESPAGNE",
+     "heure": "13:11",
+     "distance": 2650,
+     "type": "ATTELE"
+    }
+   ]
+  },
+  {
+   "hippodrome": "PAU",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX RATHOWAN",
+     "heure": "11:51",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX D'ARETTE",
+     "heure": "12:23",
+     "distance": 1600,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX DE L'ARMAGNAC - CHATEAU DE RAVIGNAN",
+     "heure": "12:55",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX DE BERNADETS",
+     "heure": "13:27",
+     "distance": 2000,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX EN ROUTE VERS L'AMERIQUE (PRIX DE BORDERES)",
+     "heure": "14:12",
+     "distance": 1400,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX DE BEUSTE",
+     "heure": "14:47",
+     "distance": 2400,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX DE NAY",
+     "heure": "15:22",
+     "distance": 2400,
+     "type": "PLAT"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R3",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX DE BORDES",
+     "heure": "15:57",
+     "distance": 2400,
+     "type": "PLAT"
+    }
+   ]
+  },
+  {
+   "hippodrome": "VINCENNES",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX DE LA TREMBLADE",
+     "heure": "13:55",
+     "distance": 2850,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX DE GRIMAULT",
+     "heure": "14:30",
+     "distance": 2850,
+     "type": "MONTE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX DE LAGUIOLE",
+     "heure": "15:05",
+     "distance": 2700,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX DE FLORAC",
+     "heure": "15:40",
+     "distance": 2700,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX DE NEUILLE PONT-PIERRE",
+     "heure": "16:17",
+     "distance": 2700,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX DE BEAUPREAU",
+     "heure": "16:50",
+     "distance": 2700,
+     "type": "ATTELE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX PIERRE GIFFARD",
+     "heure": "17:25",
+     "distance": 2850,
+     "type": "MONTE"
+    },
+    {
+     "date": "2026-12-22",
+     "reunion": "R1",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX DE JUVIGNAC",
+     "heure": "18:00",
+     "distance": 2700,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     }
    ]
   }
  ],
+<<<<<<< HEAD
  "collecteLe": "2026-12-22T22:35:19.131Z"
+=======
+ "collecteLe": "2026-12-22T17:13:58.907Z"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 }

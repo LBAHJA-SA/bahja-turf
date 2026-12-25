@@ -98,7 +98,11 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
+<<<<<<< HEAD
    "proprietaire": "J.PLANQUE(S)/R.RODRIGUES LOPES",
+=======
+   "proprietaire": "J.J.PLANQUE (S)",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
    "cote": 59,
    "coteRef": 59,
    "depart": "12",
@@ -121,7 +125,11 @@
    "sexe": "H",
    "age": 3,
    "couleur": "",
+<<<<<<< HEAD
    "proprietaire": "J.PLANQUE(S)/R.RODRIGUES LOPES",
+=======
+   "proprietaire": "J.J.PLANQUE (S)",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
    "cote": 33,
    "coteRef": 33,
    "depart": "9",
@@ -356,6 +364,10 @@
   7,
   6
  ],
+<<<<<<< HEAD
  "collecteLe": "2026-12-22T22:34:38.328Z",
+=======
+ "collecteLe": "2026-12-22T17:14:00.206Z",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
  "collecteApresCourse": true
 }
