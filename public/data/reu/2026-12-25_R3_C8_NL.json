@@ -34,7 +34,7 @@
    "coteRef": null,
    "depart": "1",
    "def": "",
-   "silk": null,
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r3c8p1-png",
    "dernierPassage": "2aRa",
    "gains": 400,
    "musique": "2aRa",
@@ -57,7 +57,7 @@
    "coteRef": null,
    "depart": "2",
    "def": "",
-   "silk": null,
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r3c8p2-png",
    "dernierPassage": "5a4aRa",
    "gains": 775,
    "musique": "5a4aRa",
@@ -80,7 +80,7 @@
    "coteRef": null,
    "depart": "3",
    "def": "",
-   "silk": null,
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r3c8p3-png",
    "dernierPassage": "4aRaRa",
    "gains": 800,
    "musique": "4aRaRa",
@@ -103,7 +103,7 @@
    "coteRef": null,
    "depart": "4",
    "def": "",
-   "silk": null,
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r3c8p4-png",
    "dernierPassage": "5aRaRa",
    "gains": 500,
    "musique": "5aRaRa",
@@ -126,7 +126,7 @@
    "coteRef": null,
    "depart": "5",
    "def": "",
-   "silk": null,
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r3c8p5-png",
    "dernierPassage": "RaRa",
    "gains": null,
    "musique": "RaRa",
@@ -134,5 +134,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-24T23:19:50.707Z"
+ "collecteLe": "2026-12-25T14:34:19.770Z"
 }
