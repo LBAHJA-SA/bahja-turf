@@ -310,12 +310,12 @@
      "nom": "GRAND PRIX DE NOËL                      PAYS BAS",
      "heure": "18:28",
      "distance": 2600,
-     "type": "Attelé",
-     "dist": null,
+     "type": "ATTELE",
+     "dist": 2600,
      "partants": 6,
      "hippodrome": "WOLVEGA",
-     "source": "Equidia",
-     "arrivee": "1-4-6-2-3-5"
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
     },
     {
      "date": "2026-12-25",
@@ -476,5 +476,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-25T21:14:55.338Z"
+ "collecteLe": "2026-12-25T22:16:04.528Z"
 }
