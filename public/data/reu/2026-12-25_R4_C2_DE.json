@@ -18,29 +18,6 @@
  },
  "participants": [
   {
-   "num": 1,
-   "cheval": "MOUNTAIN AFFAIR",
-   "nom": "MOUNTAIN AFFAIR",
-   "poids": null,
-   "driver": "GRUNDHOFER LASSE",
-   "jockey": "GRUNDHOFER LASSE",
-   "entraineur": "S. SCHMID",
-   "valeur": null,
-   "sexe": "H",
-   "age": 5,
-   "couleur": "",
-   "proprietaire": "SANDRO SCHMID",
-   "cote": null,
-   "coteRef": null,
-   "depart": "1",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r4c2p1-png",
-   "dernierPassage": "2a4a4a5a0a9a7a0a7a5a",
-   "gains": 4555,
-   "musique": "2a4a4a5a0a9a7a0a7a5a",
-   "place": null
-  },
-  {
    "num": 2,
    "cheval": "WILCOX",
    "nom": "WILCOX",
@@ -61,30 +38,30 @@
    "dernierPassage": "1a1a0a",
    "gains": 1600,
    "musique": "1a1a0a",
-   "place": null
+   "place": "01"
   },
   {
-   "num": 3,
-   "cheval": "MA JOLIE",
-   "nom": "MA JOLIE",
+   "num": 1,
+   "cheval": "MOUNTAIN AFFAIR",
+   "nom": "MOUNTAIN AFFAIR",
    "poids": null,
-   "driver": "PLANKL HERBERT",
-   "jockey": "PLANKL HERBERT",
-   "entraineur": "H. PLANKL",
+   "driver": "GRUNDHOFER LASSE",
+   "jockey": "GRUNDHOFER LASSE",
+   "entraineur": "S. SCHMID",
    "valeur": null,
-   "sexe": "F",
-   "age": 4,
+   "sexe": "H",
+   "age": 5,
    "couleur": "",
-   "proprietaire": "HERBERT PLANKL",
+   "proprietaire": "SANDRO SCHMID",
    "cote": null,
    "coteRef": null,
-   "depart": "3",
+   "depart": "1",
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r4c2p3-png",
-   "dernierPassage": "5a7aDa5a2a6a3a2a2a0a",
-   "gains": 1725,
-   "musique": "5a7aDa5a2a6a3a2a2a0a",
-   "place": null
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r4c2p1-png",
+   "dernierPassage": "2a4a4a5a0a9a7a0a7a5a",
+   "gains": 4555,
+   "musique": "2a4a4a5a0a9a7a0a7a5a",
+   "place": "02"
   },
   {
    "num": 4,
@@ -107,7 +84,7 @@
    "dernierPassage": "2a6a2a4a8a2a4a2aDa1a",
    "gains": 3220,
    "musique": "2a6a2a4a8a2a4a2aDa1a",
-   "place": null
+   "place": "03"
   },
   {
    "num": 5,
@@ -130,7 +107,7 @@
    "dernierPassage": "1a1aDa1a1a0a",
    "gains": 4100,
    "musique": "1a1aDa1a1a0a",
-   "place": null
+   "place": "04"
   },
   {
    "num": 6,
@@ -153,9 +130,40 @@
    "dernierPassage": "Da9a6a9aDa5a3a7aDaDa",
    "gains": 4203,
    "musique": "Da9a6a9aDa5a3a7aDaDa",
-   "place": null
+   "place": "05"
+  },
+  {
+   "num": 3,
+   "cheval": "MA JOLIE",
+   "nom": "MA JOLIE",
+   "poids": null,
+   "driver": "PLANKL HERBERT",
+   "jockey": "PLANKL HERBERT",
+   "entraineur": "H. PLANKL",
+   "valeur": null,
+   "sexe": "F",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "HERBERT PLANKL",
+   "cote": null,
+   "coteRef": null,
+   "depart": "3",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261225-r4c2p3-png",
+   "dernierPassage": "5a7aDa5a2a6a3a2a2a0a",
+   "gains": 1725,
+   "musique": "5a7aDa5a2a6a3a2a2a0a",
+   "place": "06"
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-25T14:34:30.813Z"
+ "arrivee": [
+  2,
+  1,
+  4,
+  5,
+  6,
+  3
+ ],
+ "collecteLe": "2026-12-25T20:21:55.924Z",
+ "collecteApresCourse": true
 }

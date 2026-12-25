@@ -365,6 +365,102 @@
    ]
   },
   {
+   "hippodrome": "KEMPTON PARK",
+   "pays": "GB",
+   "courses": [
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C1",
+     "pays": "GB",
+     "nom": "MAIDEN HURDLE (CLASS 2)",
+     "heure": "13:45",
+     "distance": 3200,
+     "type": "Haies",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C2",
+     "pays": "GB",
+     "nom": "WAYWARD LAD NOVICES' CHASE (CLASS 1) (GRADE 2)",
+     "heure": "14:20",
+     "distance": 3200,
+     "type": "Steeple Chase",
+     "dist": null,
+     "partants": 3,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C3",
+     "pays": "GB",
+     "nom": "CHRISTMAS HURDLE (CLASS 1) (GRADE 1)",
+     "heure": "14:55",
+     "distance": 3200,
+     "type": "Haies",
+     "dist": null,
+     "partants": 5,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C4",
+     "pays": "GB",
+     "nom": "KING GEORGE VI CHASE (CLASS 1) (GRADE 1)",
+     "heure": "15:30",
+     "distance": 4800,
+     "type": "Steeple Chase",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C5",
+     "pays": "GB",
+     "nom": "NOVICES' LIMITED HANDICAP CHASE (CLASS 3)",
+     "heure": "16:07",
+     "distance": 4120,
+     "type": "Steeple Chase",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R6",
+     "code": "C6",
+     "pays": "GB",
+     "nom": "MARES' HANDICAP HURDLE (CLASS 2)",
+     "heure": "16:40",
+     "distance": 4930,
+     "type": "Haies",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "KEMPTON PARK",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "GRAIGNES",
    "pays": "FR",
    "courses": [
@@ -818,5 +914,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-24T23:23:28.433Z"
+ "collecteLe": "2026-12-25T20:25:13.091Z"
 }
