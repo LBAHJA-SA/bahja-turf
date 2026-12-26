@@ -78,7 +78,7 @@
      "partants": 9,
      "hippodrome": "GULFSTREAM PARK",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-1-7-5-8-3-4-2-9"
     },
     {
      "date": "2026-12-26",
@@ -93,7 +93,7 @@
      "partants": 8,
      "hippodrome": "GULFSTREAM PARK",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-5-7-1-4-2-8-3"
     },
     {
      "date": "2026-12-26",
@@ -234,7 +234,7 @@
      "partants": 12,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "7-5-1-9-12-8-6-4-3-2-10-11"
     },
     {
      "date": "2026-12-26",
@@ -249,7 +249,7 @@
      "partants": 7,
      "hippodrome": "SAN ISIDRO",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "4-5-7-1-6"
     },
     {
      "date": "2026-12-26",
@@ -323,132 +323,6 @@
      "dist": null,
      "partants": 6,
      "hippodrome": "SAN ISIDRO",
-     "source": "Equidia",
-     "arrivee": null
-    }
-   ]
-  },
-  {
-   "hippodrome": "GRAIGNES",
-   "pays": "FR",
-   "courses": [
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C1",
-     "pays": "FR",
-     "nom": "PRIX GUSTAVE LEFORESTIER",
-     "heure": "16:44",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "6-12-11-5-8-2-7-14"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C2",
-     "pays": "FR",
-     "nom": "PRIX MAURICE JEANNE",
-     "heure": "17:17",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "5-10-7-14-9-8-1-2-12"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C3",
-     "pays": "FR",
-     "nom": "PRIX MAURICE DUPAS",
-     "heure": "17:52",
-     "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "5-16-10-3-11-1-9-13"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C4",
-     "pays": "FR",
-     "nom": "PRIX OLIVIER PHILIPPE HARAS D'ERABLE",
-     "heure": "18:27",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "10-7-2-8-4-5-9-11-6-13"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C5",
-     "pays": "FR",
-     "nom": "PRIX ERNEST LECONTE",
-     "heure": "19:02",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 14,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "14-11-12-8-13-5-3-6-4-2"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C6",
-     "pays": "FR",
-     "nom": "PRIX DE PONTORSON",
-     "heure": "19:36",
-     "distance": 2700,
-     "type": "Monté",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "10-11-4-5-6-1-2"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C7",
-     "pays": "FR",
-     "nom": "PRIX DE CAVIGNY",
-     "heure": "20:06",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 11,
-     "hippodrome": "GRAIGNES",
-     "source": "Equidia",
-     "arrivee": "10-6-9-2-3-5-8-1"
-    },
-    {
-     "date": "2026-12-26",
-     "reunion": "R4",
-     "code": "C8",
-     "pays": "FR",
-     "nom": "PRIX CHARLES NORMAND",
-     "heure": "20:38",
-     "distance": 2700,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 12,
-     "hippodrome": "GRAIGNES",
      "source": "Equidia",
      "arrivee": null
     }
@@ -912,7 +786,133 @@
      "arrivee": "1-6-3-7-4-8-2-9-5"
     }
    ]
+  },
+  {
+   "hippodrome": "GRAIGNES",
+   "pays": "FR",
+   "courses": [
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C1",
+     "pays": "FR",
+     "nom": "PRIX GUSTAVE LEFORESTIER",
+     "heure": "16:44",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "6-12-11-5-8-2-7-14"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C2",
+     "pays": "FR",
+     "nom": "PRIX MAURICE JEANNE",
+     "heure": "17:17",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "5-10-7-14-9-8-1-2-12"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C3",
+     "pays": "FR",
+     "nom": "PRIX MAURICE DUPAS",
+     "heure": "17:52",
+     "distance": 2700,
+     "type": "Monté",
+     "dist": null,
+     "partants": 16,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "5-16-10-3-11-1-9-13"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C4",
+     "pays": "FR",
+     "nom": "PRIX OLIVIER PHILIPPE HARAS D'ERABLE",
+     "heure": "18:27",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "10-7-2-8-4-5-9-11-6-13"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C5",
+     "pays": "FR",
+     "nom": "PRIX ERNEST LECONTE",
+     "heure": "19:02",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "14-11-12-8-13-5-3-6-4-2"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C6",
+     "pays": "FR",
+     "nom": "PRIX DE PONTORSON",
+     "heure": "19:36",
+     "distance": 2700,
+     "type": "Monté",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "10-11-4-5-6-1-2"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C7",
+     "pays": "FR",
+     "nom": "PRIX DE CAVIGNY",
+     "heure": "20:06",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 11,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "10-6-9-2-3-5-8-1"
+    },
+    {
+     "date": "2026-12-26",
+     "reunion": "R4",
+     "code": "C8",
+     "pays": "FR",
+     "nom": "PRIX CHARLES NORMAND",
+     "heure": "20:38",
+     "distance": 2700,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "GRAIGNES",
+     "source": "Equidia",
+     "arrivee": "5-12-11-7-10-8-4-9-1"
+    }
+   ]
   }
  ],
- "collecteLe": "2026-12-26T19:16:19.548Z"
+ "collecteLe": "2026-12-26T20:02:25.428Z"
 }

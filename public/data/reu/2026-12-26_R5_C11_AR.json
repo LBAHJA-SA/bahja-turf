@@ -45,8 +45,8 @@
    "cheval": "ALBALINA",
    "nom": "ALBALINA",
    "poids": 57,
-   "driver": "NON COMMUNIQUE",
-   "jockey": "NON COMMUNIQUE",
+   "driver": "MARTIN JAVIER VALLE",
+   "jockey": "MARTIN JAVIER VALLE",
    "entraineur": "TOMAS EMANUEL CAPALBO",
    "valeur": null,
    "sexe": "F",
@@ -157,5 +157,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-26T19:14:53.896Z"
+ "collecteLe": "2026-12-26T20:00:55.857Z"
 }

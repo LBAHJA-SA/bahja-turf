@@ -183,8 +183,8 @@
    "cheval": "FRONTERIZO",
    "nom": "FRONTERIZO",
    "poids": 57,
-   "driver": "NON COMMUNIQUE",
-   "jockey": "NON COMMUNIQUE",
+   "driver": "PABLO DAMIAN CARRIZO",
+   "jockey": "PABLO DAMIAN CARRIZO",
    "entraineur": "RAMON ORLANDO ZALAZAR",
    "valeur": null,
    "sexe": "M",
@@ -206,8 +206,8 @@
    "cheval": "MANNING",
    "nom": "MANNING",
    "poids": 57,
-   "driver": "NON COMMUNIQUE.",
-   "jockey": "NON COMMUNIQUE.",
+   "driver": "IVAN MONASTEROLO",
+   "jockey": "IVAN MONASTEROLO",
    "entraineur": "TOMAS EMANUEL CAPALBO",
    "valeur": null,
    "sexe": "M",
@@ -226,5 +226,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-26T19:14:51.597Z"
+ "collecteLe": "2026-12-26T20:00:53.908Z"
 }
