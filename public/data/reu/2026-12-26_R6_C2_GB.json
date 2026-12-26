@@ -18,29 +18,6 @@
  },
  "participants": [
   {
-   "num": 1,
-   "cheval": "KLUB DE REVE",
-   "nom": "KLUB DE REVE",
-   "poids": 71.5,
-   "driver": "PAUL O'BRIEN",
-   "jockey": "PAUL O'BRIEN",
-   "entraineur": "HARRY DERHAM",
-   "valeur": 66,
-   "sexe": "H",
-   "age": 6,
-   "couleur": "",
-   "proprietaire": "CHEERIO PARTNERSHIP.",
-   "cote": null,
-   "coteRef": null,
-   "depart": null,
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p1-png",
-   "dernierPassage": "1s1h(25)1h2h",
-   "gains": null,
-   "musique": "1s1h(25)1h2h",
-   "place": null
-  },
-  {
    "num": 2,
    "cheval": "SINNATRA",
    "nom": "SINNATRA",
@@ -57,11 +34,11 @@
    "coteRef": null,
    "depart": null,
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p2-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p2-png-1",
    "dernierPassage": "1s1s2h5h1h",
    "gains": 40197,
    "musique": "1s1s2h5h1h",
-   "place": null
+   "place": "01"
   },
   {
    "num": 3,
@@ -80,13 +57,40 @@
    "coteRef": null,
    "depart": null,
    "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p3-png",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p3-png-1",
    "dernierPassage": "1sTsTs1s6h",
    "gains": 2396.06,
    "musique": "1sTsTs1s6h",
+   "place": "02"
+  },
+  {
+   "num": 1,
+   "cheval": "KLUB DE REVE",
+   "nom": "KLUB DE REVE",
+   "poids": 71.5,
+   "driver": "PAUL O'BRIEN",
+   "jockey": "PAUL O'BRIEN",
+   "entraineur": "HARRY DERHAM",
+   "valeur": 66,
+   "sexe": "H",
+   "age": 6,
+   "couleur": "",
+   "proprietaire": "CHEERIO PARTNERSHIP.",
+   "cote": null,
+   "coteRef": null,
+   "depart": null,
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261226-r6c2p1-png-1",
+   "dernierPassage": "1s1h(25)1h2h",
+   "gains": null,
+   "musique": "1s1h(25)1h2h",
    "place": null
   }
  ],
- "arrivee": [],
- "collecteLe": "2026-12-25T23:16:06.178Z"
+ "arrivee": [
+  2,
+  3
+ ],
+ "collecteLe": "2026-12-26T16:25:00.127Z",
+ "collecteApresCourse": true
 }
