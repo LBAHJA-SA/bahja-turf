@@ -261,9 +261,10 @@ export default function GenerateurBahjaTurf() {
           }
         } catch { /* NP inconnus : génération normale */ }
       }
-      const exclusAuto = [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => Number(x.num)).filter(Number.isFinite)
+      /* ⭐ 26/12/2026 — les Délaissés sont une SUGGESTION, jamais une
+       * exclusion automatique (§18.3) : seuls les numéros ignorés à la main
+       * et les NP sortent du choix. `exclusionsAuto` reste affiché plus bas. */
       const exclusSet = new Set([...ignores].map(Number))
-      for (const n of exclusAuto) exclusSet.add(n)
       const pred = (data?.ordre?.length && db)
         ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: coursesActuelles, hippodrome: hip, distance: dist, dateCourse: date, nonPartants: [...new Set([...(nonPartants||[]), ...exclusSet])], cotes: cotesJour })
         : null
@@ -272,11 +273,9 @@ export default function GenerateurBahjaTurf() {
       const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...exclusSet], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       // Ordre d'arrivée attendu (stats type course) — pas presse, pas cote.
-      // Délaissés (par type de course) : exclus de LE GAGNANT/BASE TRIO + BASE 1 (ticket moteur) uniquement.
-      const exclusAutoTicket = [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => Number(x.num)).filter(Number.isFinite)
+      // BASE 1 : ignorés manuels seulement — les Délaissés restent une suggestion (§18.3).
       const manualIgnSet = new Set([...ignores].map(Number))
       const ticketExclSet = new Set(manualIgnSet)
-      for (const n of exclusAutoTicket) ticketExclSet.add(n)
       const synthNumsAll = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }

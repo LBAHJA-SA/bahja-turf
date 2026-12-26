@@ -289,9 +289,10 @@ export default function GenerateurCourses() {
       const hip = data?.hippodrome || null
       const dist = data?.distance ?? null
       const cotesJour = cotesMap
-      const exclusAuto = [...(exclusionsAuto.p1p6 || []), ...(exclusionsAuto.p7p14 || [])].map((x) => Number(x.num)).filter(Number.isFinite)
+      /* ⭐ 26/12/2026 — les Délaissés sont une SUGGESTION, jamais une
+       * exclusion automatique (§18.3) : seuls les numéros ignorés à la main
+       * sortent du choix. `exclusionsAuto` reste affiché plus bas. */
       const exclusSet = new Set([...ignores].map(Number))
-      for (const n of exclusAuto) exclusSet.add(n)
       const pred = (data?.ordre?.length && db)
         ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: undefined, hippodrome: hip, distance: dist, dateCourse: date, nonPartants: [...new Set([...exclusSet])], cotes: cotesJour })
         : null
