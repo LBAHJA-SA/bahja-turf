@@ -99,7 +99,11 @@
    "age": 3,
    "couleur": "",
 <<<<<<< HEAD
+<<<<<<< HEAD
    "proprietaire": "J.PLANQUE(S)/R.RODRIGUES LOPES",
+=======
+   "proprietaire": "J.J.PLANQUE (S)",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
    "proprietaire": "J.J.PLANQUE (S)",
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -126,7 +130,11 @@
    "age": 3,
    "couleur": "",
 <<<<<<< HEAD
+<<<<<<< HEAD
    "proprietaire": "J.PLANQUE(S)/R.RODRIGUES LOPES",
+=======
+   "proprietaire": "J.J.PLANQUE (S)",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
    "proprietaire": "J.J.PLANQUE (S)",
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -365,7 +373,11 @@
   6
  ],
 <<<<<<< HEAD
+<<<<<<< HEAD
  "collecteLe": "2026-12-22T22:34:38.328Z",
+=======
+ "collecteLe": "2026-12-22T17:14:00.206Z",
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
  "collecteLe": "2026-12-22T17:14:00.206Z",
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
