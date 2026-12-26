@@ -12,8 +12,7 @@
  * ════════════════════════════════════════════════════════════════════════ */
 import { useEffect, useMemo, useState } from 'react'
 import { fetchArchiveDb } from './synthese.js'
-import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, ticketArchive53, ticketArrivee53 } from '../../src/lib/quinte.js'
-import { exclusionsParStats } from './moteur.js'
+import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, ticketArchive53 } from '../../src/lib/quinte.js'
 
 const OR = {
   bord: 'rgba(218,165,32,.4)',
@@ -144,7 +143,7 @@ export default function GenDonnees({ vue = 'archive' }) {
             <b style={{ color: OR.accent }}>{nb}</b> courses · <b style={{ color: OR.accent }}>{clos.length}</b> avec ticket · <b style={{ color: OR.accent }}>{withArr.length}</b> avec arrivée
           </span>
           <span style={{ fontSize: 11, color: OR.muted }}>
-            Les tickets existants sont affichés à 8 chevaux (5 de P1-P8 + 3 de P9-P16, selon les statistiques du type de course), sans jamais modifier l’archive.
+            Tickets affichés à 8 chevaux (5 de P1-P8 + 3 de P9-P16, selon les statistiques du type de course) : identiques au « Ticket archivé · copie », sans jamais modifier l’archive ni exclure les Délaissés (suggestion seule).
           </span>
         </div>
         <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
@@ -163,13 +162,12 @@ export default function GenDonnees({ vue = 'archive' }) {
                  *   pour les courses qui en ont une ; l'ANCIENNE tiquette Quinté
                  *   (bronce, 'ex') pour toutes les autres. Rien ne disparaît. */
                 const gt = Array.isArray(a.genTicket) ? a.genTicket : []
-                const ordreRec = Array.isArray(a.synthese) ? a.synthese.map((n, i) => ({ num: Number(n), slot: i + 1 })) : []
-                let delaissesSet = new Set()
-                try {
-                  const ex = exclusionsParStats({ ordre: ordreRec, discipline: a.discipline, disciplineCourse: a.discipline, db, dateCourse: a.date })
-                  delaissesSet = new Set([...(ex?.p1p6||[]), ...(ex?.p7p14||[])].map((x) => Number(x.num)).filter(Number.isFinite))
-                } catch {}
-                const oldT = ticketArrivee53(a.synthese || [], statsByDiscipline, a.discipline, 5, 3, delaissesSet)
+                /* ⭐ 26/12/2026 — MÊME ticket que « Ticket archivé · copie » :
+                 * ticketArchive53 (5 P1-P8 + 3 P9-P16 par type de course).
+                 * Les Délaissés ne sont jamais une exclusion automatique (§18.3) :
+                 * les passer en `ignored` retirait 9 du 26/12 et faisait perdre
+                 * le 5/5 (12·10·6·7·4·14·3·5 au lieu de …·9). */
+                const oldT = ticketArchive53(a, statsByDiscipline)
                 const isGen = gt.length > 0
                 const ticket = isGen ? gt : oldT
                 const tSet = new Set(ticket)
