@@ -282,7 +282,7 @@
    "sexe": "M",
    "age": 5,
    "couleur": "",
-   "proprietaire": "STALL SOFO (SWE)",
+   "proprietaire": "STALL SOFO",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -433,5 +433,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-25T23:19:22.308Z"
+ "collecteLe": "2026-12-26T19:18:30.529Z"
 }

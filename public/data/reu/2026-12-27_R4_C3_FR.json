@@ -144,7 +144,7 @@
    "sexe": "H",
    "age": 6,
    "couleur": "",
-   "proprietaire": "STEVE FARRUGIA",
+   "proprietaire": "STEVE FARRUGIA (MAL)",
    "cote": null,
    "coteRef": null,
    "depart": "6",
@@ -387,5 +387,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-25T23:19:40.251Z"
+ "collecteLe": "2026-12-26T19:18:47.130Z"
 }

@@ -75,7 +75,7 @@
    "sexe": "M",
    "age": 5,
    "couleur": "",
-   "proprietaire": "STALL COURANT AB (SWE)",
+   "proprietaire": "STALL COURANT AB",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -272,5 +272,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-25T23:19:15.526Z"
+ "collecteLe": "2026-12-26T19:18:24.746Z"
 }

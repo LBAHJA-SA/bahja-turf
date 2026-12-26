@@ -23,6 +23,87 @@
    ]
   },
   {
+   "hippodrome": "GERALDTON AUSTRALIE",
+   "pays": "AU",
+   "courses": [
+    {
+     "date": "2026-12-27",
+     "reunion": "R7",
+     "code": "C4",
+     "pays": "AU",
+     "nom": "FAREWELL ETHAN AND GOOD LUCK HANDICAP (1600 METRES)",
+     "heure": "07:50",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 9,
+     "hippodrome": "GERALDTON AUSTRALIE",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-27",
+     "reunion": "R7",
+     "code": "C5",
+     "pays": "AU",
+     "nom": "GREENFIELD TECHNICAL SERVICES HANDICAP (1600 METRES)",
+     "heure": "08:24",
+     "distance": 1600,
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "GERALDTON AUSTRALIE",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-27",
+     "reunion": "R7",
+     "code": "C6",
+     "pays": "AU",
+     "nom": "DON HAMMARQUIST MEMORIAL HANDICAP (1400 METRES)",
+     "heure": "08:59",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 15,
+     "hippodrome": "GERALDTON AUSTRALIE",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-27",
+     "reunion": "R7",
+     "code": "C7",
+     "pays": "AU",
+     "nom": "MDF SERVICES HANDICAP (1400 METRES)",
+     "heure": "09:35",
+     "distance": 1400,
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
+     "hippodrome": "GERALDTON AUSTRALIE",
+     "source": "Equidia",
+     "arrivee": null
+    },
+    {
+     "date": "2026-12-27",
+     "reunion": "R7",
+     "code": "C8",
+     "pays": "AU",
+     "nom": "MOUNT AUGUSTUS TOURIST PARK WALKAWAY CUP (2100 METRES)",
+     "heure": "10:10",
+     "distance": 2100,
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
+     "hippodrome": "GERALDTON AUSTRALIE",
+     "source": "Equidia",
+     "arrivee": null
+    }
+   ]
+  },
+  {
    "hippodrome": "KRIEAU (VIENNE)",
    "pays": "AT",
    "courses": [
@@ -668,5 +749,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-25T23:20:11.948Z"
+ "collecteLe": "2026-12-26T19:19:22.124Z"
 }

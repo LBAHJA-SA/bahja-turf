@@ -24,6 +24,7 @@
       3
     ],
     "runners": [
+      1,
       2,
       3,
       4,
@@ -42,9 +43,9 @@
       17,
       18
     ],
-    "nbPartants": 17,
-    "discipline": "ATTELE",
-    "hippodrome": "VINCENNES",
+    "nbPartants": 18,
+    "discipline": "Attelé",
+    "hippodrome": "PARIS-VINCENNES",
     "distance": 2700,
     "courseId": "2026-12-27_R1_C4",
     "arrivee": null,
@@ -96,7 +97,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-26T16:38:02.793Z",
+    "collecte": "2026-12-26T19:17:37.720Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-26T16:38:02.793Z",
     "ticketMatin": [
@@ -158,8 +159,8 @@
       14
     ],
     "nbPartants": 14,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-12-26_R1_C4",
     "arrivee": [
@@ -227,7 +228,7 @@
       10,
       14
     ],
-    "cloture": "2026-12-26T16:37:46.388Z",
+    "cloture": "2026-12-26T19:17:35.030Z",
     "scores": null,
     "collecte": "2026-12-25T23:15:16.982Z"
   },
@@ -334,7 +335,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-25T23:15:13.107Z",
+    "cloture": "2026-12-26T19:14:06.986Z",
     "collecte": "2026-12-25T22:15:00.327Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-24T19:55:05.630Z",

@@ -213,7 +213,7 @@
    "sexe": "F",
    "age": 4,
    "couleur": "",
-   "proprietaire": "MAXIME LESTIENNE",
+   "proprietaire": "MAXIME LESTIENNE (BEL)",
    "cote": null,
    "coteRef": null,
    "depart": null,
@@ -249,5 +249,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-25T23:19:33.560Z"
+ "collecteLe": "2026-12-26T19:18:40.651Z"
 }
