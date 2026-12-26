@@ -1363,11 +1363,11 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
       }
     }
     out[id] = final
-    /* ⭐ 17/12/2026 — LE TRIO SORT DE LA BASE 1, ORDONNÉ PAR LE TYPE DE COURSE.
-     * `[g1, g2, t3]` : les deux choix de LE GAGNANT (dans l'ordre affiché)
-     * + le meilleur P9-P18 restant de la BASE par top3R de la discipline,
-     * repli sur tout autre numéro de la BASE. Chaque numéro du trio est donc
-     * dans la BASE, et le contrôle ci-dessus le retrouve dans les
+    /* ⭐ 26/12/2026 — LE TRIO SORT DE LA BASE 1, SUR LA FORME 2·1·0·0.
+     * `[g1, g2, t3]` : les deux choix de LE GAGNANT (2 de G1, dans l'ordre
+     * affiché) + le meilleur G2 (P5-P8) restant de la BASE par top3R du type
+     * de course ; repli P9-P18 puis BASE entière. Chaque numéro du trio est
+     * donc dans la BASE, et le contrôle ci-dessus le retrouve dans les
      * combinaisons : g1 partout, g2 et t3 dans 2–3 combinaisons. */
     if (id === 'b1' && trioNums == null) {
       const baseNums = [...new Set([...typedNums, ...final])]
@@ -1388,10 +1388,12 @@ export async function genererMoteur({ ordre, discipline, disciplineCourse, ignor
           ?? classer(baseNums.filter((n) => n !== g1), 'win')[0]
           ?? null
       }
-      /* 3e jambe : meilleur P9–P18 restant de la BASE (constitution
-       * §18.10), statistiques top3R du TYPE DE COURSE ; repli sur la BASE. */
+      /* 3e jambe : meilleur G2 (P5–P8) restant de la BASE, statistiques
+       * top3R du TYPE DE COURSE (forme 2·1·0·0 = 22,6 % des podiums) ;
+       * repli P9–P18 puis BASE entière. */
       const resteBase = baseNums.filter((n) => n !== g1 && n !== g2)
-      const t3 = classer(resteBase.filter((n) => slotByNum[n] >= 9 && slotByNum[n] <= 18), 'top3')[0]
+      const t3 = classer(resteBase.filter((n) => slotByNum[n] >= 5 && slotByNum[n] <= 8), 'top3')[0]
+        ?? classer(resteBase.filter((n) => slotByNum[n] >= 9 && slotByNum[n] <= 18), 'top3')[0]
         ?? classer(resteBase.filter((n) => slotByNum[n] >= 9), 'top3')[0]
         ?? classer(resteBase, 'top3')[0]
         ?? classer(resteBase, 'top5')[0]
@@ -1591,22 +1593,28 @@ export function choisirPredictions({ ordre, discipline, disciplineCourse, db, de
   })
   if (!scored.length) return { trio1: [], trio2: [], gagnant1: undefined, gagnant2: undefined, topWinners: [] }
 
-  /* Le type de course impose 1er/2e/3e selon les statistiques (position d'arrivée
-   * 1..5 dans la quintuple, par discipline). Pas de presse, pas de cote. */
-  const pickPos = (k, pool) => {
-    const key = `p${k}`
-    return pool.slice().sort((a, b) =>
-      (b[key] - a[key])
-      || (a.arrScore - b.arrScore)
-      || (b.top5Score - a.top5Score)
-    )[0] || null
-  }
-
-  const g1o = pickPos(1, scored)
+  /* ⭐ 26/12/2026 — LE TRIO SUIT LA FORME RÉELLE DU PODIUM : 2·1·0·0.
+   * Sur 1088 courses, la forme 3·0·0·0 (P1·P2·P3) n'est que 8,4 % des podiums,
+   * contre 22,6 % pour 2·1·0·0 (2 de G1 + 1 de G2) ; P9+ figure dans 57,1 %
+   * des podiums. Mesure walk-forward (788 courses, pool discipline strictement
+   * antérieur) : 2 de G1 (P1-P4) par winScore + 1 de G2 (P5-P8) par top3Score
+   * → trio exact 3,3 % (ATTELÉ 4,5 % · PLAT 2,7 %) contre 2,3 % pour l'ancien
+   * pickPos(1/2/3), et ne reproduit jamais P1·P2·P3. */
+  const rang = (pool, crit) => pool.slice().sort((a, b) =>
+    (b[crit] - a[crit])
+    || (b.top5Score - a.top5Score)
+    || (a.arrScore - b.arrScore)
+    || (a.slot - b.slot)
+    || (a.num - b.num))
+  const g1List = rang(scored.filter((x) => x.slot >= 1 && x.slot <= 4), 'winScore')
+  const g2List = rang(scored.filter((x) => x.slot >= 5 && x.slot <= 8), 'top3Score')
+  const g1o = g1List[0] || rang(scored, 'winScore')[0] || null
   const reste1 = scored.filter((x) => x.num !== g1o?.num)
-  const g2o = pickPos(2, reste1) || pickPos(1, reste1)
+  const g2o = g1List.find((x) => x.num !== g1o?.num)
+    || rang(reste1, 'winScore')[0] || null
   const reste2 = reste1.filter((x) => x.num !== g2o?.num)
-  const t3o = pickPos(3, reste2) || pickPos(2, reste2) || pickPos(1, reste2)
+  const t3o = g2List.find((x) => x.num !== g1o?.num && x.num !== g2o?.num)
+    || rang(reste2, 'top3Score')[0] || null
 
   const trioNums = [g1o?.num, g2o?.num, t3o?.num].filter((n, i, a) => Number.isFinite(n) && a.indexOf(n) === i)
   const trio1 = trioNums.slice(0, 3)
