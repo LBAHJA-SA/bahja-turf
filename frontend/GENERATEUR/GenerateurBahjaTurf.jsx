@@ -287,15 +287,24 @@ export default function GenerateurBahjaTurf() {
       const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !manualIgnSet.has(Number(n)))
       const rankA = ordonnerParArrivee(bandA, synthNumsAll, statsByDiscipline, discCourse)
       const rankB = ordonnerParArrivee(bandB, synthNumsAll, statsByDiscipline, discCourse)
+      /* ⭐ 26/12/2026 — LE GAGNANT 1 est l'ancre des 5 combinaisons :
+       * il entre dans CHACUNE d'elles (comme dans le moteur, gagnant1Combos = 5).
+       * La rotation A/B ne pourvoit que les places restantes (3 P1-8 + 2 P9-16). */
+      const g1 = gagnants[0]
+      const g1Band = Number.isFinite(Number(g1)) && synthNumsAll.slice(0, 8).includes(Number(g1)) ? 'A'
+        : Number.isFinite(Number(g1)) && synthNumsAll.slice(8, 16).includes(Number(g1)) ? 'B' : null
       const pickCombo = (i) => {
-        // varier les choix A/B par rotation pour éviter les doublons
-        const a = [0,1,2].map((j, idx) => rankA[(i + j + (idx===2?i%2:0)) % Math.max(1, rankA.length)]).filter((n) => Number.isFinite(Number(n)))
-        const b = [0,1].map((j) => rankB[(i + j) % Math.max(1, rankB.length)]).filter((n) => Number.isFinite(Number(n)))
-        // dédupliquer en conservant l'ordre
         const seen = new Set(); const combo = []
-        for (const n of [...a, ...b]) { const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
+        const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
+        if (Number.isFinite(Number(g1))) add(g1)
+        // varier les choix A/B par rotation pour éviter les doublons
+        const nA = g1Band === 'A' ? 2 : 3
+        const nB = g1Band === 'B' ? 1 : 2
+        const a = Array.from({ length: nA }, (_, j) => rankA[(i + j + (j === 2 ? i % 2 : 0)) % Math.max(1, rankA.length)])
+        const b = Array.from({ length: nB }, (_, j) => rankB[(i + j) % Math.max(1, rankB.length)])
+        for (const n of [...a, ...b]) add(n)
         // compléter si dédup a réduit (en respectant les ignorés manuels)
-        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]) { if (combo.length >= 5) break; const v = Number(n); if (!seen.has(v)) { seen.add(v); combo.push(v) } }
+        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]) { if (combo.length >= 5) break; add(n) }
         return ordonnerParArrivee(combo.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
