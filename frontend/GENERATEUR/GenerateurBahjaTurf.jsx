@@ -300,8 +300,13 @@ export default function GenerateurBahjaTurf() {
         // varier les choix A/B par rotation pour éviter les doublons
         const nA = g1Band === 'A' ? 2 : 3
         const nB = g1Band === 'B' ? 1 : 2
-        const a = Array.from({ length: nA }, (_, j) => rankA[(i + j + (j === 2 ? i % 2 : 0)) % Math.max(1, rankA.length)])
-        const b = Array.from({ length: nB }, (_, j) => rankB[(i + j) % Math.max(1, rankB.length)])
+        // profils divers (identité mix): chaque combo pioche à des profondeurs différentes
+        const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5]]
+        const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5]]
+        const pa = patA[i % patA.length] || [i, i+1, i+2]
+        const pb = patB[i % patB.length] || [i, i+1, i+2]
+        const a = pa.slice(0, nA).map((j) => rankA[j % Math.max(1, rankA.length)])
+        const b = pb.slice(0, nB).map((j) => rankB[j % Math.max(1, rankB.length)])
         for (const n of [...a, ...b]) add(n)
         // compléter si dédup a réduit (en respectant les ignorés manuels)
         for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]) { if (combo.length >= 5) break; add(n) }
