@@ -6,6 +6,7 @@ import { oublier as oublierMaroc } from './morocco.js'
 import { aujourdhui, fetchArchiveDb, normDiscipline } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats, attributionSlots } from './moteur.js'
 import { statsParDiscipline, ordonnerParArrivee, ticketArrivee53 } from '../../src/lib/quinte.js'
+import { loadParticipants2026, rankReality, pickIdentityMix } from '../GENERATEUR/reality.js'
 import { useNow, raceStatus, statusChip } from '../../src/lib/raceStatus.jsx'
 import { chargerArchive, ajouterArchive, supprimerArchive, telechargerArchive } from './archive.js'
 import './dna.css'
@@ -80,6 +81,7 @@ export default function GenerateurCourses() {
   const [ignores, setIgnores] = useState(() => new Set())
   const [discipline, setDiscipline] = useState(null)
   const [gen, setGen] = useState({})
+  const [realG, setRealG] = useState(null)
   const [genBusy, setGenBusy] = useState(false)
   const [maquetteNote, setMaquetteNote] = useState('')
   const [nums, setNums] = useState({ b1: ['', '', '', '', ''], n1: [], n2: [], n3: [], n4: [], n5: [] })
@@ -296,22 +298,58 @@ export default function GenerateurCourses() {
       const pred = (data?.ordre?.length && db)
         ? choisirPredictions({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, db, departs: undefined, hippodrome: hip, distance: dist, dateCourse: date, nonPartants: [...new Set([...exclusSet])], cotes: cotesJour })
         : null
-      const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
+      let gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...exclusSet], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: undefined, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants: [] })
-      const ticketExclSet = new Set(exclusSet)
+      const manualIgnSet = new Set([...ignores].map(Number))
+      const ticketExclSet = new Set(manualIgnSet)
       const synthNumsAll = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
+
+      // RÉALITÉ (PMU): quand disponible, on classe par facteurs réels et on applique l'identité mix.
+      let realityNote = ''
+      const p2026 = await loadParticipants2026()
+      const pRec = p2026 && p2026[date]
+      const reality = pRec ? rankReality(pRec.partants, { ...pRec, discipline: pRec.discipline || discCourse, distance: pRec.distance || rec?.distance }) : null
+      const rankReal = reality ? reality.map((r) => r.num).filter((n) => !manualIgnSet.has(Number(n))) : null
+
+      if (rankReal && rankReal.length >= 8) {
+        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono)'
+        const gReal = rankReal.slice(0, 2)
+        gagnants = [gReal[0], gReal[1]]
+        const mixBaseSpec = [{ from: 1, to: 4, count: 2 }, { from: 5, to: 8, count: 3 }, { from: 9, to: 12, count: 2 }, { from: 13, to: 16, count: 1 }]
+        const baseMix = []
+        const addB = (n) => { const v = Number(n); if (Number.isFinite(v) && !manualIgnSet.has(v) && !baseMix.includes(v)) baseMix.push(v) }
+        for (const { from, to, count } of mixBaseSpec) { for (const n of rankReal.slice(from - 1, to).slice(0, count)) addB(n) }
+        for (const n of rankReal) { if (baseMix.length >= 8) break; addB(n) }
+        if (Array.isArray(outOrd.b1)) outOrd.b1 = baseMix.slice(0, 8)
+
+        const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
+        const combos = pickIdentityMix(reality, gReal[0], manualIgnSet)
+        comboKeys.forEach((k, i) => {
+          const c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
+          const ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b))
+          outOrd[k] = ordered.slice(0, 5)
+        })
+        for (const k of Object.keys(outOrd)) {
+          if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
+            outOrd[k] = outOrd[k].filter(n=>!manualIgnSet.has(Number(n))).sort((a,b)=>rankReal.indexOf(a)-rankReal.indexOf(b))
+          }
+        }
+        setGen(outOrd)
+        const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
+        setRealG({ g1: gReal[0], g2: gReal[1] })
+        setMaquetteNote('✅ Génération réussie.' + (out.info ? ' · ' + out.info : '') + realityNote + noteG)
+        return
+      }
+
+      // Fallback (pas de données réalité) : ancien comportement P-stats
       if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ticketExclSet)
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
-      const manualIgnSet = new Set([...ignores].map(Number))
       const bandA = synthNumsAll.filter((n, i) => i < 8 && !manualIgnSet.has(Number(n)))
       const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !manualIgnSet.has(Number(n)))
       const rankA = ordonnerParArrivee(bandA, synthNumsAll, statsByDiscipline, discCourse)
       const rankB = ordonnerParArrivee(bandB, synthNumsAll, statsByDiscipline, discCourse)
-      /* ⭐ 26/12/2026 — LE GAGNANT 1 est l'ancre des 5 combinaisons :
-       * il entre dans CHACUNE d'elles (comme dans le moteur, gagnant1Combos = 5).
-       * La rotation A/B ne pourvoit que les places restantes (3 P1-8 + 2 P9-16). */
       const g1 = gagnants[0]
       const g1Band = Number.isFinite(Number(g1)) && synthNumsAll.slice(0, 8).includes(Number(g1)) ? 'A'
         : Number.isFinite(Number(g1)) && synthNumsAll.slice(8, 16).includes(Number(g1)) ? 'B' : null
@@ -319,10 +357,8 @@ export default function GenerateurCourses() {
         const seen = new Set(); const combo = []
         const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
         if (Number.isFinite(Number(g1))) add(g1)
-        // varier les choix A/B par rotation pour éviter les doublons
         const nA = g1Band === 'A' ? 2 : 3
         const nB = g1Band === 'B' ? 1 : 2
-        // profils divers (identité mix): chaque combo pioche à des profondeurs différentes
         const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4]]
         const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5],[0,1,3],[0,4,5]]
         const pa = patA[i % patA.length] || [i, i+1, i+2]
@@ -337,6 +373,7 @@ export default function GenerateurCourses() {
         return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
+      setRealG(null)
       setGen(outOrd)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
       setMaquetteNote(`✓ Génération réussie · base : marché (cotes)${noteG}`)
@@ -632,7 +669,7 @@ export default function GenerateurCourses() {
             {/* Panneau droit */}
             <section className="gen-panneau" style={{ padding: 'clamp(12px, 2vw, 16px)', borderRadius: 18, border: '1px solid ' + T.bord, background: 'linear-gradient(165deg, rgba(16,30,38,.62) 0%, rgba(8,18,24,.88) 100%)', boxShadow: '0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,215,0,.15)', display: 'grid', gap: 10, alignContent: 'start' }}>
               <span style={{ display: 'block', padding: '6px 10px', textAlign: 'center', border: '1.5px solid #ffb79f', borderRadius: 6, color: '#ffd3c7', background: 'rgba(255,122,89,.06)', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap' }}>LE GAGNANT</span>
-              {[{ txt: '1ER CHOIX', val: predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: predictions?.gagnant2 }].map(({ txt, val }) => (
+              {[{ txt: '1ER CHOIX', val: realG?.g1 ?? predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: realG?.g2 ?? predictions?.gagnant2 }].map(({ txt, val }) => (
                 <div key={txt} style={{ display: 'grid', gridTemplateColumns: '1fr 52px', gap: 6, alignItems: 'center' }}>
                   <div style={{ padding: '0 10px', height: 44, display: 'flex', alignItems: 'center', border: '1.5px solid rgba(255,122,89,.35)', borderRadius: 8, background: 'rgba(255,122,89,.06)', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 10, letterSpacing: '.12em', whiteSpace: 'nowrap' }}>{txt}</div>
                   <div style={{ width: 52, height: 44, borderRadius: 8, border: '1.5px solid rgba(255,122,89,.55)', background: 'radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 60%), linear-gradient(160deg, #6a2d22 0%, #3e1b14 100%)', boxShadow: 'inset 0 1px 0 rgba(255,122,89,.28), 0 3px 8px rgba(0,0,0,.45)', display: 'grid', placeItems: 'center', color: '#ffd3c7', fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800, fontSize: 20 }}>{Number.isFinite(val) ? val : '?'}</div>

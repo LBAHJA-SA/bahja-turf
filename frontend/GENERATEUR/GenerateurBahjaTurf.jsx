@@ -6,6 +6,7 @@ import {
 import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
 import { chargerParticipants, chargerCotes } from './participants.js'
 import { statsParDiscipline, ticketArchive53, ordonnerParArrivee, ticketArrivee53 } from '../../src/lib/quinte.js'
+import { loadParticipants2026, rankReality, pickIdentityMix } from './reality.js'
 import GenDonnees from './GenDonnees.jsx'
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -83,6 +84,7 @@ export default function GenerateurBahjaTurf() {
   /* ⭐ 13/12/2026 — le marché du jour, gardé par date (une seule requête). */
   const [cotes, setCotes] = useState(null)
   const [cotesDate, setCotesDate] = useState(null)
+  const [realG, setRealG] = useState(null)
   /* ⭐ 17/12/2026 — LE MARCHÉ CHOISIT LE GAGNANT (tools/exp-refonte.mjs) :
    * le panneau LE GAGNANT et la BASE TRIO lisent le même choix que le
    * moteur, cotes du jour incluses ; sans cotes, repli winR de discipline. */
@@ -270,7 +272,7 @@ export default function GenerateurBahjaTurf() {
         : null
       /* ⭐ dédoublonnés (15/12) : si choisirPredictions retombe sur g1 pour
        * g2 (petit peloton), le même numéro ne doit pas être envoyé deux fois. */
-      const gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
+      let gagnants = [...new Set([pred?.gagnant1, pred?.gagnant2].filter((n) => Number.isFinite(n)))]
       const out = await genererMoteur({ ordre: data.ordre, discipline, disciplineCourse: data.discipline, ignored: [...exclusSet], lignes: lignesCfg, db, diversify: ['n1', 'n2', 'n3', 'n4', 'n5'], departs: coursesActuelles, hippodrome: hip, distance: dist, cotes: cotesJour, gagnants, dateCourse: date, nonPartants })
       // Ordre d'arrivée attendu (stats type course) — pas presse, pas cote.
       // BASE 1 : ignorés manuels seulement — les Délaissés restent une suggestion (§18.3).
@@ -279,17 +281,56 @@ export default function GenerateurBahjaTurf() {
       const synthNumsAll = (data?.ordre || []).map((x) => x.num)
       const discCourse = data?.discipline || discipline
       const outOrd = { ...out }
-      // BASE 1 : 4 P1-8 + 3 P9-16 (7 chevaux), ordre d'arrivée attendu (P-rangs conservés)
+
+      // ⭐ RÉALITÉ (PMU): quand disponible, on classe par facteurs réels et on applique l'identité mix.
+      let realityNote = ''
+      const p2026 = await loadParticipants2026()
+      const pRec = p2026 && p2026[date]
+      const reality = pRec ? rankReality(pRec.partants, { ...pRec, discipline: pRec.discipline || discCourse, distance: pRec.distance || rec?.distance }) : null
+      const rankReal = reality ? reality.map((r) => r.num).filter((n) => !manualIgnSet.has(Number(n))) : null
+
+      if (rankReal && rankReal.length >= 8) {
+        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono)'
+        // gagnants = 2 meilleurs réalité (pas P-stats)
+        const gReal = rankReal.slice(0, 2)
+        gagnants = [gReal[0], gReal[1]]
+        // BASE 1 = identité mix (2 fort + 3 moyen + 2 faible + 1 surprise) depuis rang réel
+        const mixBaseSpec = [{ from: 1, to: 4, count: 2 }, { from: 5, to: 8, count: 3 }, { from: 9, to: 12, count: 2 }, { from: 13, to: 16, count: 1 }]
+        const baseMix = []
+        const addB = (n) => { const v = Number(n); if (Number.isFinite(v) && !manualIgnSet.has(v) && !baseMix.includes(v)) baseMix.push(v) }
+        for (const { from, to, count } of mixBaseSpec) { for (const n of rankReal.slice(from - 1, to).slice(0, count)) addB(n) }
+        for (const n of rankReal) { if (baseMix.length >= 8) break; addB(n) }
+        if (Array.isArray(outOrd.b1)) outOrd.b1 = baseMix.slice(0, 8)
+
+        // Combos = identité mix diversifiée (g1 dans 2-3 combos, pas 5/5), ordre par rang réel
+        const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
+        const combos = pickIdentityMix(reality, gReal[0], manualIgnSet)
+        comboKeys.forEach((k, i) => {
+          const c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
+          // ordonner par rang réel (meilleur en premier)
+          const ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b))
+          outOrd[k] = ordered.slice(0, 5)
+        })
+        // autres lignes numériques : ranger par réalité
+        for (const k of Object.keys(outOrd)) {
+          if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
+            outOrd[k] = outOrd[k].filter(n=>!manualIgnSet.has(Number(n))).sort((a,b)=>rankReal.indexOf(a)-rankReal.indexOf(b))
+          }
+        }
+        setGen(outOrd)
+        const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
+        setRealG({ g1: gReal[0], g2: gReal[1] })
+        setMaquetteNote('✅ Génération réussie.' + (out.info ? ' · ' + out.info : '') + realityNote + noteG)
+        return
+      }
+
+      // Fallback (pas de données réalité) : ancien comportement P-stats
       if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ticketExclSet)
-      // Combinaisons (5 chevaux) : 3 P1-8 + 2 P9-16, diversifiées (pas identiques) — ignorés manuels seulement
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
       const bandA = synthNumsAll.filter((n, i) => i < 8 && !manualIgnSet.has(Number(n)))
       const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !manualIgnSet.has(Number(n)))
       const rankA = ordonnerParArrivee(bandA, synthNumsAll, statsByDiscipline, discCourse)
       const rankB = ordonnerParArrivee(bandB, synthNumsAll, statsByDiscipline, discCourse)
-      /* ⭐ 26/12/2026 — LE GAGNANT 1 est l'ancre des 5 combinaisons :
-       * il entre dans CHACUNE d'elles (comme dans le moteur, gagnant1Combos = 5).
-       * La rotation A/B ne pourvoit que les places restantes (3 P1-8 + 2 P9-16). */
       const g1 = gagnants[0]
       const g1Band = Number.isFinite(Number(g1)) && synthNumsAll.slice(0, 8).includes(Number(g1)) ? 'A'
         : Number.isFinite(Number(g1)) && synthNumsAll.slice(8, 16).includes(Number(g1)) ? 'B' : null
@@ -297,10 +338,8 @@ export default function GenerateurBahjaTurf() {
         const seen = new Set(); const combo = []
         const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
         if (Number.isFinite(Number(g1))) add(g1)
-        // varier les choix A/B par rotation pour éviter les doublons
         const nA = g1Band === 'A' ? 2 : 3
         const nB = g1Band === 'B' ? 1 : 2
-        // profils divers (identité mix): chaque combo pioche à des profondeurs différentes
         const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4]]
         const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5],[0,1,3],[0,4,5]]
         const pa = patA[i % patA.length] || [i, i+1, i+2]
@@ -310,19 +349,17 @@ export default function GenerateurBahjaTurf() {
         const a = pa.slice(0, nA).map((j) => poolA[j % Math.max(1, poolA.length)])
         const b = pb.slice(0, nB).map((j) => poolB[j % Math.max(1, poolB.length)])
         for (const n of [...a, ...b]) add(n)
-        // compléter si dédup a réduit (en respectant les ignorés manuels)
         const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
         for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
-        // dernier recours: si pool trop petit (beaucoup d'ignorés), ne pas dupliquer
         return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
-      // toute autre ligne numérique : réordonner par arrivée attendue (ignorés manuels seulement)
       for (const k of Object.keys(outOrd)) {
         if (!/^(b1|n\d+)$/.test(k) && Array.isArray(outOrd[k]) && outOrd[k].every(v=>Number.isFinite(Number(v)))) {
           outOrd[k] = ordonnerParArrivee(outOrd[k].filter(n=>!manualIgnSet.has(Number(n))), synthNumsAll, statsByDiscipline, discCourse)
         }
       }
+      setRealG(null)
       setGen(outOrd)
       const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
       setMaquetteNote((cotesJour ? `${TXT_GENERE} · base : marché × discipline (${Object.keys(cotesJour).length} cotes)` : TXT_GENERE) + noteG)
@@ -622,7 +659,7 @@ export default function GenerateurBahjaTurf() {
               fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 800,
               letterSpacing: '.2em', fontSize: 10, textIndent: '.2em', whiteSpace: 'nowrap',
             }}>LE GAGNANT</span>
-            {[{ txt: '1ER CHOIX', val: predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: predictions?.gagnant2 }].map(({ txt, val }) => (
+            {[{ txt: '1ER CHOIX', val: realG?.g1 ?? predictions?.gagnant1 }, { txt: '2ÈME CHOIX', val: realG?.g2 ?? predictions?.gagnant2 }].map(({ txt, val }) => (
               <div key={txt} style={{ display: 'grid', gridTemplateColumns: '1fr 52px', gap: 6, alignItems: 'center' }}>
                 <div style={{
                   padding: '0 10px', height: 44, display: 'flex', alignItems: 'center',
