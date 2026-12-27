@@ -355,11 +355,11 @@
      "nom": "PRIX D'AMIENS 2050",
      "heure": "19:27",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 10,
+     "type": "ATTELE",
+     "dist": 2400,
+     "partants": 15,
      "hippodrome": "AMIENS",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -370,11 +370,11 @@
      "nom": "PRIX DE LA VALLEE DE LA SOMME",
      "heure": "19:59",
      "distance": 2400,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 11,
+     "type": "ATTELE",
+     "dist": 2400,
+     "partants": 16,
      "hippodrome": "AMIENS",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -481,11 +481,11 @@
      "nom": "PRIX ASSOCIATION ES PORNICHET FOOTBALL",
      "heure": "19:43",
      "distance": 1700,
-     "type": "Plat",
-     "dist": null,
-     "partants": 11,
+     "type": "PLAT",
+     "dist": 1700,
+     "partants": 14,
      "hippodrome": "PORNICHET",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -713,5 +713,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-27T20:34:57.053Z"
+ "collecteLe": "2026-12-27T21:43:04.097Z"
 }

@@ -133,29 +133,6 @@
    "place": "05"
   },
   {
-   "num": 2,
-   "cheval": "TECA TECA",
-   "nom": "TECA TECA",
-   "poids": 57,
-   "driver": "LUCAS URRUZMENDI",
-   "jockey": "LUCAS URRUZMENDI",
-   "entraineur": "LIBER ALVARO MESA",
-   "valeur": null,
-   "sexe": "M",
-   "age": 4,
-   "couleur": "",
-   "proprietaire": "EL PORTUGUES",
-   "cote": null,
-   "coteRef": null,
-   "depart": "2",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261227-r5c7p2-png-1",
-   "dernierPassage": "6p8p4p6p0p",
-   "gains": null,
-   "musique": "6p8p4p6p0p",
-   "place": null
-  },
-  {
    "num": 8,
    "cheval": "TOTAL LECA",
    "nom": "TOTAL LECA",
@@ -176,7 +153,7 @@
    "dernierPassage": "6p0p7p6p",
    "gains": null,
    "musique": "6p0p7p6p",
-   "place": null
+   "place": "06"
   },
   {
    "num": 9,
@@ -199,7 +176,30 @@
    "dernierPassage": "8p7p5p0p4p",
    "gains": 9539,
    "musique": "8p7p5p0p4p",
-   "place": null
+   "place": "07"
+  },
+  {
+   "num": 2,
+   "cheval": "TECA TECA",
+   "nom": "TECA TECA",
+   "poids": 57,
+   "driver": "LUCAS URRUZMENDI",
+   "jockey": "LUCAS URRUZMENDI",
+   "entraineur": "LIBER ALVARO MESA",
+   "valeur": null,
+   "sexe": "M",
+   "age": 4,
+   "couleur": "",
+   "proprietaire": "EL PORTUGUES",
+   "cote": null,
+   "coteRef": null,
+   "depart": "2",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261227-r5c7p2-png-1",
+   "dernierPassage": "6p8p4p6p0p",
+   "gains": null,
+   "musique": "6p8p4p6p0p",
+   "place": "08"
   },
   {
    "num": 7,
@@ -222,7 +222,7 @@
    "dernierPassage": "8p7p5p4p",
    "gains": null,
    "musique": "8p7p5p4p",
-   "place": null
+   "place": "Non partant"
   }
  ],
  "arrivee": [
@@ -230,8 +230,12 @@
   1,
   5,
   4,
-  3
+  3,
+  8,
+  9,
+  2,
+  7
  ],
- "collecteLe": "2026-12-27T20:30:39.305Z",
+ "collecteLe": "2026-12-27T21:37:57.453Z",
  "collecteApresCourse": true
 }

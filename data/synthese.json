@@ -102,8 +102,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut+marche",
-    "cloture": "2026-12-27T20:33:23.000Z",
-    "collecte": "2026-12-27T20:30:26.884Z",
+    "cloture": "2026-12-27T21:40:55.889Z",
+    "collecte": "2026-12-27T21:37:42.866Z",
     "ticketSource": "final",
     "ticketPoseLe": "2026-12-27T13:29:47.790Z",
     "ticketMatin": [
@@ -234,7 +234,7 @@
       10,
       14
     ],
-    "cloture": "2026-12-27T20:30:25.029Z",
+    "cloture": "2026-12-27T21:37:40.470Z",
     "scores": null,
     "collecte": "2026-12-25T23:15:16.982Z"
   },
