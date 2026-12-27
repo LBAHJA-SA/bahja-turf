@@ -108,7 +108,23 @@ function scoreRunner(p) {
     } else reasons.push('reducKm N/D')
     const dh = Number(p.distanceHandicap), d0 = Number(rec.distance) || 0
     if (dh && d0) { const bonus = dh > d0 ? clamp((dh - d0) / 25 * 3, 0, 6) : 0; if (bonus > 0) { s += bonus; reasons.push(`recul +${dh - d0}m(+${bonus.toFixed(1)})`) } else reasons.push(`dep ${dh}m`) }
-    reasons.push('fers N/D(source PMU)') // déférre important en attelé mais absent de cette source
+    // déferrage (source Equidia archive fusionnée)
+    const def = String(p.deferre || '').trim().toLowerCase()
+    if (def) {
+      let ds = 0
+      if (def.includes('déferré des 4') || def.includes('deferré des 4')) ds = 10
+      else {
+        const antDef = def.includes('déf. ant') || def.includes('def. ant')
+        const postDef = def.includes('déf. post') || def.includes('def. post')
+        if (antDef && postDef) ds = 10
+        else if (postDef) ds = 7
+        else if (antDef) ds = 5
+        else if (def.includes('plaqué des 4') || def.includes('plaque des 4')) ds = 4
+        else if (def.includes('plaq. ant') || def.includes('plaq. post')) ds = 2
+        else if (def.includes('ferré des 4') || def.includes('ferre des 4')) ds = 0
+      }
+      s += ds; reasons.push(`fers:${p.deferre}(+${ds})`)
+    } else reasons.push('fers N/D')
   }
   // OBSTACLE
   else if (isObs) {
@@ -126,7 +142,7 @@ const ranked = partants
 
 console.log(`\n=== REALITE DU CHEVAL — ${date} ===`)
 console.log(`${rec.hippodrome || '?'} | ${rec.discipline || '?'} | ${rec.distance || '?'}m | course ${rec.courseId || '?'} | ${ranked.length} partants`)
-console.log(`Source facteurs: PMU (officiel). ${isTrot ? 'ATTELE: pas de corde/poids/valeur ; fers/deferrage N/D (source PMU).' : isPlat ? 'PLAT: corde/poids/valeur inclus.' : ''}`)
+console.log(`Source facteurs: PMU + Equidia (déferrage). ${isTrot ? 'ATTELE: pas de corde/poids/valeur ; déferrage Equidia inclus.' : isPlat ? 'PLAT: corde/poids/valeur inclus.' : ''}`)
 console.log('')
 
 const arrivee = Array.isArray(rec.arrivee) ? rec.arrivee : []

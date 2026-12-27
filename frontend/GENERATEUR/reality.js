@@ -20,6 +20,23 @@ export function formScore(mus) {
 }
 function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)) }
 
+export function deferreScore(deferre) {
+  const d = String(deferre || '').trim().toLowerCase()
+  if (!d) return null
+  if (d.includes('déferré des 4') || d.includes('deferré des 4')) return 10
+  const antDef = d.includes('déf. ant') || d.includes('def. ant')
+  const postDef = d.includes('déf. post') || d.includes('def. post')
+  const antPlaq = d.includes('plaq. ant') || d.includes('plaqué ant')
+  const postPlaq = d.includes('plaq. post') || d.includes('plaqué post')
+  if (antDef && postDef) return 10
+  if (postDef) return 7   // postérieurs déferrés (signal fort en trot)
+  if (antDef) return 5
+  if (d.includes('plaqué des 4') || d.includes('plaque des 4')) return 4
+  if (antPlaq || postPlaq) return 2
+  if (d.includes('ferré des 4') || d.includes('ferre des 4')) return 0
+  return null
+}
+
 export function scoreRunner(p, partants, rec) {
   const disc = String(rec?.discipline || '').toUpperCase()
   const isPlat = disc.includes('PLAT')
@@ -60,6 +77,8 @@ export function scoreRunner(p, partants, rec) {
     }
     const dh = Number(p.distanceHandicap), d0 = Number(rec?.distance) || 0
     if (dh && d0 && dh > d0) s += clamp((dh - d0) / 25 * 3, 0, 6)
+    const def = deferreScore(p.deferre)
+    if (def != null) s += def
   }
   return +s.toFixed(2)
 }
