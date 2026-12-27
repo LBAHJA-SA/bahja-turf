@@ -248,29 +248,6 @@
    "place": null
   },
   {
-   "num": 8,
-   "cheval": "NECTAR DU BOCAGE",
-   "nom": "NECTAR DU BOCAGE",
-   "poids": null,
-   "driver": "M. GRASSET",
-   "jockey": "M. GRASSET",
-   "entraineur": "C. BUHIGNE",
-   "valeur": null,
-   "sexe": "H",
-   "age": 3,
-   "couleur": "",
-   "proprietaire": "TH. DEUIL",
-   "cote": 4.2,
-   "coteRef": 4.2,
-   "depart": "8",
-   "def": "",
-   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261227-r4c1p8-png-1",
-   "dernierPassage": "4a9a2aDaDa8a2a4a1a3a",
-   "gains": 36050,
-   "musique": "4a9a2aDaDa8a2a4a1a3a",
-   "place": null
-  },
-  {
    "num": 12,
    "cheval": "NORGAFLORE",
    "nom": "NORGAFLORE",
@@ -315,6 +292,29 @@
    "gains": 28405,
    "musique": "4a4a1aDa1a2a",
    "place": null
+  },
+  {
+   "num": 8,
+   "cheval": "NECTAR DU BOCAGE",
+   "nom": "NECTAR DU BOCAGE",
+   "poids": null,
+   "driver": "M. GRASSET",
+   "jockey": "M. GRASSET",
+   "entraineur": "C. BUHIGNE",
+   "valeur": null,
+   "sexe": "H",
+   "age": 3,
+   "couleur": "",
+   "proprietaire": "TH. DEUIL",
+   "cote": 4.2,
+   "coteRef": 4.2,
+   "depart": "8",
+   "def": "",
+   "silk": "https://media.equidia.fr/unsafe/fit-in/1920x0/filters:format(webp)/https://api.equidia.fr/api/public/media/original/20261227-r4c1p8-png-1",
+   "dernierPassage": "4a9a2aDaDa8a2a4a1a3a",
+   "gains": 36050,
+   "musique": "4a9a2aDaDa8a2a4a1a3a",
+   "place": null
   }
  ],
  "arrivee": [
@@ -328,6 +328,6 @@
   5,
   2
  ],
- "collecteLe": "2026-12-27T19:21:41.229Z",
+ "collecteLe": "2026-12-27T20:31:54.430Z",
  "collecteApresCourse": true
 }

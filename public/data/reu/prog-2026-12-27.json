@@ -63,7 +63,7 @@
      "partants": 12,
      "hippodrome": "MARONAS",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "1-9-8-10-4-6-5-2-7-11-3-12"
     },
     {
      "date": "2026-12-27",
@@ -78,7 +78,7 @@
      "partants": 7,
      "hippodrome": "MARONAS",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "2-6-5-1-4-3-7"
     },
     {
      "date": "2026-12-27",
@@ -93,7 +93,7 @@
      "partants": 9,
      "hippodrome": "MARONAS",
      "source": "Equidia",
-     "arrivee": null
+     "arrivee": "6-1-5-4-3"
     },
     {
      "date": "2026-12-27",
@@ -654,7 +654,7 @@
      "partants": 13,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": "8-1-5-11-2-3-7-13-9-12"
+     "arrivee": "8-1-5-11-2-3-7-13-9-12-10"
     },
     {
      "date": "2026-12-27",
@@ -744,10 +744,10 @@
      "partants": 14,
      "hippodrome": "CAGNES/MER",
      "source": "Equidia",
-     "arrivee": "10-3-13-5-12-11-6-14-9-2-1"
+     "arrivee": "10-3-13-5-12-11-6-14-9-2-1-8"
     }
    ]
   }
  ],
- "collecteLe": "2026-12-27T19:21:58.212Z"
+ "collecteLe": "2026-12-27T20:32:10.766Z"
 }
