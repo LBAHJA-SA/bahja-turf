@@ -301,16 +301,20 @@ export default function GenerateurBahjaTurf() {
         const nA = g1Band === 'A' ? 2 : 3
         const nB = g1Band === 'B' ? 1 : 2
         // profils divers (identité mix): chaque combo pioche à des profondeurs différentes
-        const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5]]
-        const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5]]
+        const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4]]
+        const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5],[0,1,3],[0,4,5]]
         const pa = patA[i % patA.length] || [i, i+1, i+2]
         const pb = patB[i % patB.length] || [i, i+1, i+2]
-        const a = pa.slice(0, nA).map((j) => rankA[j % Math.max(1, rankA.length)])
-        const b = pb.slice(0, nB).map((j) => rankB[j % Math.max(1, rankB.length)])
+        const poolA = rankA.length ? rankA : rankB
+        const poolB = rankB.length ? rankB : rankA
+        const a = pa.slice(0, nA).map((j) => poolA[j % Math.max(1, poolA.length)])
+        const b = pb.slice(0, nB).map((j) => poolB[j % Math.max(1, poolB.length)])
         for (const n of [...a, ...b]) add(n)
         // compléter si dédup a réduit (en respectant les ignorés manuels)
-        for (const n of [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]) { if (combo.length >= 5) break; add(n) }
-        return ordonnerParArrivee(combo.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
+        const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
+        for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
+        // dernier recours: si pool trop petit (beaucoup d'ignorés), ne pas dupliquer
+        return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
       // toute autre ligne numérique : réordonner par arrivée attendue (ignorés manuels seulement)
