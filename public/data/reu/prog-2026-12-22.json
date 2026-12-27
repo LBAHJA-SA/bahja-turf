@@ -4,6 +4,7 @@
   {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
    "hippodrome": "SON PARDO",
    "pays": "ES",
    "courses": [
@@ -341,6 +342,8 @@
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
    "hippodrome": "PORNICHET",
    "pays": "FR",
    "courses": [
@@ -354,12 +357,16 @@
      "distance": 3100,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "1-12-5-3-4-9-8-2-11-14-13-10-7-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -377,12 +384,16 @@
      "distance": 1700,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "13-7-14-9-1-3-11-6-4-5-10-12-8"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -400,12 +411,16 @@
      "distance": 1700,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "1-7-4-9-2-3-5-12-10-13-8-11-6-14"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -423,12 +438,16 @@
      "distance": 1700,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "3-5-11-7-10-6-2-12-4-14-9-8-13-1"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -446,12 +465,16 @@
      "distance": 1700,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 14,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "4-2-1-6-5-10-7-12-13-9-14-8-3-11"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -465,6 +488,7 @@
      "code": "C6",
      "pays": "FR",
      "nom": "PRIX DES MARCHES DE NOEL",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "19:28",
@@ -485,6 +509,11 @@
      "distance": 1700,
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "19:27",
+     "distance": 1700,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -492,6 +521,7 @@
      "code": "C7",
      "pays": "FR",
      "nom": "PRIX DU SAPIN DE NOEL",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "20:00",
@@ -502,6 +532,11 @@
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "5-1-6-8-2-4-7-3"
+=======
+     "heure": "19:59",
+     "distance": 2400,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "heure": "19:59",
      "distance": 2400,
@@ -523,12 +558,16 @@
      "distance": 2100,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "PORNICHET",
      "source": "Equidia",
      "arrivee": "5-2-8-1-7-9-6-3-4"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -552,12 +591,16 @@
      "distance": 2300,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Attelé",
      "dist": null,
      "partants": 12,
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "11-9-7-10-4-3-1-6"
+=======
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -571,6 +614,7 @@
      "code": "C2",
      "pays": "BE",
      "nom": "PRIX HAWAI                              BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "19:14",
@@ -591,6 +635,11 @@
      "distance": 2300,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "19:11",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -598,6 +647,7 @@
      "code": "C3",
      "pays": "BE",
      "nom": "PRIX WWW.EUROTIERCE.BE                  BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "19:45",
@@ -618,6 +668,11 @@
      "distance": 2300,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "19:43",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -625,6 +680,7 @@
      "code": "C4",
      "pays": "BE",
      "nom": "PRIX ZETURF                             BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "20:16",
@@ -645,6 +701,11 @@
      "distance": 2300,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "20:15",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -652,6 +713,7 @@
      "code": "C5",
      "pays": "BE",
      "nom": "PRIX TAHITI                             BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "20:48",
@@ -672,6 +734,11 @@
      "distance": 2300,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "20:47",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -679,6 +746,7 @@
      "code": "C6",
      "pays": "BE",
      "nom": "PRIX REUNION                            BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "21:29",
@@ -699,6 +767,11 @@
      "distance": 1750,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "21:15",
+     "distance": 1750,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -706,6 +779,7 @@
      "code": "C7",
      "pays": "BE",
      "nom": "CRITERIUM DES 5 & 6 ANS                 BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "21:56",
@@ -726,6 +800,11 @@
      "distance": 2300,
      "type": "ATTELE"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
+     "heure": "21:45",
+     "distance": 2300,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
     },
     {
      "date": "2026-12-22",
@@ -733,6 +812,7 @@
      "code": "C8",
      "pays": "BE",
      "nom": "PRIX MAURICE                            BELGIQUE",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
      "heure": "22:26",
@@ -743,6 +823,11 @@
      "hippodrome": "MONS (GHLIN)",
      "source": "Equidia",
      "arrivee": "7-4-5-1-2-3-8"
+=======
+     "heure": "22:15",
+     "distance": 2840,
+     "type": "ATTELE"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "heure": "22:15",
      "distance": 2840,
@@ -768,6 +853,7 @@
      "nom": "BRAVAZA",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "heure": "21:07",
      "distance": 1000,
      "type": "Plat",
@@ -776,6 +862,11 @@
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "6-2-1-4-9-8-3-7-5"
+=======
+     "heure": "21:00",
+     "distance": 1000,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "heure": "21:00",
      "distance": 1000,
@@ -795,6 +886,7 @@
      "nom": "BOSFORO",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "heure": "21:40",
      "distance": 1100,
      "type": "Plat",
@@ -803,6 +895,11 @@
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "4-7-1-8-9-6-2-3-5"
+=======
+     "heure": "21:30",
+     "distance": 1100,
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "heure": "21:30",
      "distance": 1100,
@@ -824,12 +921,16 @@
      "distance": 1100,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "5-6-4-3-9-8-2-1-7"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -847,12 +948,16 @@
      "distance": 1100,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 9,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "4-3-5-7-9-8-2-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -870,12 +975,16 @@
      "distance": 1100,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 11,
      "hippodrome": "CONCEPCION",
      "source": "Equidia",
      "arrivee": "7-8-5-9-10-11-4-1-2-3-6"
+=======
+     "type": "PLAT"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
      "type": "PLAT"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -893,6 +1002,7 @@
      "distance": 1000,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      "type": "Plat",
      "dist": null,
      "partants": 13,
@@ -900,6 +1010,8 @@
      "source": "Equidia",
      "arrivee": null
 =======
+=======
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
      "type": "PLAT"
@@ -1132,6 +1244,9 @@
      "distance": 2700,
      "type": "ATTELE"
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
+=======
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
@@ -1141,7 +1256,11 @@
  ],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  "collecteLe": "2026-12-22T22:35:19.131Z"
+=======
+ "collecteLe": "2026-12-22T17:13:58.907Z"
+>>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)
 =======
  "collecteLe": "2026-12-22T17:13:58.907Z"
 >>>>>>> 951e5731 (donnees : archive 1087 dates (2024-01-01 → 2026-12-23) · 2 fichiers)

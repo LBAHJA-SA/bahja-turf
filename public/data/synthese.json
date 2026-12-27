@@ -55,8 +55,8 @@
       6,
       7,
       8,
+      11,
       14,
-      16,
       17
     ],
     "groupes": [
@@ -71,9 +71,9 @@
       {
         "id": "G2",
         "pris": [
-          16,
           7,
-          4
+          4,
+          11
         ]
       },
       {
@@ -95,11 +95,11 @@
     ],
     "scores": [],
     "surprises": [],
-    "ticketMode": "defaut",
+    "ticketMode": "defaut+marche",
     "cloture": null,
-    "collecte": "2026-12-26T22:36:30.737Z",
-    "ticketSource": "auto",
-    "ticketPoseLe": "2026-12-26T16:38:02.793Z",
+    "collecte": "2026-12-27T13:29:47.803Z",
+    "ticketSource": "final",
+    "ticketPoseLe": "2026-12-27T13:29:47.790Z",
     "ticketMatin": [
       18,
       4,
@@ -116,8 +116,8 @@
       6,
       7,
       8,
+      11,
       14,
-      16,
       17
     ]
   },
