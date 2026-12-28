@@ -1720,66 +1720,32 @@ export function ticketArchive53(rec, statsByDiscipline) {
     return e
   }
 
+  // Bandes (structure 8 chevaux = 5 de P1-8 + 3 de P9-16)
   const bandA = [] // P1-P8
   for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1] })
   const bandB = [] // P9-P16
   for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1] })
 
-  // où la bande B (P9-P16) arrive-t-elle le plus, par position d'arrivée 1..5 ?
-  const shareB = []
-  for (let k = 1; k <= 5; k++) {
-    const sA = bandA.reduce((a, x) => a + probPos(x.p, k), 0)
-    const sB = bandB.reduce((a, x) => a + probPos(x.p, k), 0)
-    const tot = sA + sB
-    shareB.push({ k, share: tot > 0 ? sB / tot : 0 })
-  }
-  // les 3 positions d'arrivée (parmi 1..5) les plus favorables à la bande B
-  const slotsB = shareB.slice().sort((a, b) => (b.share - a.share) || (b.k - a.k)).slice(0, 3).map((x) => x.k)
-  const isB = new Set(slotsB)
+  // ⭐ Identité réelle (preuve archive): le gagnant vient souvent de P5-P12 ("zone bonheur"), pas d'un ticket 100% P1-P4.
+  // Donc: 2 de P1-P4 + 3 de P5-P8 + 3 de P9-P16 (mix), choisis par score d'arrivée stat (pas par rang presse).
+  const A1 = bandA.filter(x => x.p >= 1 && x.p <= 4).sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
+  const A2 = bandA.filter(x => x.p >= 5 && x.p <= 8).sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
+  const B  = bandB.slice().sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
 
   const used = new Set()
   const out = []
-
-  // slots 1..5 : position d'arrivée k, bande imposée par la stat du type de course
-  for (let k = 1; k <= 5; k++) {
-    const band = isB.has(k) ? bandB : bandA
-    let best = null
-    for (const c of band) {
-      if (used.has(c.n)) continue
-      const pr = probPos(c.p, k)
-      if (!best || pr > best.pr || (pr === best.pr && scoreArrivee(c.p) < scoreArrivee(best.p))) best = { ...c, pr }
-    }
-    // repli: autre bande
-    if (!best) {
-      const other = isB.has(k) ? bandA : bandB
-      for (const c of other) {
-        if (used.has(c.n)) continue
-        const pr = probPos(c.p, k)
-        if (!best || pr > best.pr || (pr === best.pr && scoreArrivee(c.p) < scoreArrivee(best.p))) best = { ...c, pr }
-      }
-    }
-    if (best) { used.add(best.n); out.push(best.n) }
-  }
-
-  // slots 6..8 : compléter (2 restants de A, 1 restant de B) par score d'arrivée attendu
-  const rest = [...bandA, ...bandB].filter((c) => !used.has(c.n))
+  const take = (arr, n) => { for (const c of arr) { if (out.length >= 8 || n <= 0) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n); n-- } }
+  take(A1, 2)
+  take(A2, 3)
+  take(B, 3)
+  // compléter si bande incomplète (course courte) en gardant le mix
+  const rest = [...A2, ...A1, ...B, ...bandA, ...bandB].filter((c) => !used.has(c.n))
     .sort((a, b) => (scoreArrivee(a.p) - scoreArrivee(b.p)) || (a.p - b.p))
-  for (const c of rest) { if (out.length >= 8) break; out.push(c.n); used.add(c.n) }
-
-  // sécurité : compléter si synthèse courte
+  for (const c of rest) { if (out.length >= 8) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n) }
   for (const n of synthese) { if (out.length >= 8) break; if (!out.includes(n)) out.push(n) }
   return out.slice(0, 8)
 }
 
-/**
- * `ticketAffiche(ticket, rempli)` = le ticket AFFICHÉ (§11.17).
- *
- * Même règle : les numéros absents de la grille du jour sont des fantômes,
- * on les retire. Mais ici on COMPLÈTE — la place libérée est reprise par la
- * case que le moteur a retenue dans ce groupe, sans jamais dépasser le quota
- * (§11.19) ni prendre deux fois le même cheval. Le ticket jouable garde donc
- * sa taille (la somme des quotas — 9 avec 4-3-1-1-0), et chaque groupe son quota.
- */
 export function ticketAffiche(ticket, rempli, complet = true) {
   const base = (ticket || []).map(Number).filter(Number.isFinite)
   if (!rempli || !Array.isArray(rempli.detail)) return base
