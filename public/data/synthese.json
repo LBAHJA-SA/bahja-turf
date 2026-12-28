@@ -138593,5 +138593,118 @@
     ],
     "cloture": "2026-12-28T16:26:44.794Z",
     "scores": null
+  },
+  "2026-12-29": {
+    "date": "2026-12-29",
+    "found": true,
+    "placeholder": false,
+    "source": "proprietaire",
+    "synthese": [
+      5,
+      11,
+      2,
+      1,
+      4,
+      9,
+      10,
+      8,
+      6,
+      12,
+      13,
+      7,
+      3
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "nbPartants": 13,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2026-12-29_R1_C1",
+    "arrivee": null,
+    "ticket": [
+      5,
+      1,
+      2,
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          5,
+          2,
+          11
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          1,
+          10,
+          9
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          12
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "scores": [],
+    "surprises": [],
+    "ticketMode": "defaut",
+    "cloture": null,
+    "collecte": "2026-12-28T18:06:57.265Z",
+    "ticketSource": "auto",
+    "ticketPoseLe": "2026-12-28T18:06:57.265Z",
+    "ticketMatin": [
+      5,
+      1,
+      2,
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "ticketMoteur": [
+      5,
+      1,
+      2,
+      6,
+      9,
+      10,
+      11,
+      12
+    ]
   }
 }
