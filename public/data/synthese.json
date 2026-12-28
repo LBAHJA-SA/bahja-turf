@@ -138496,15 +138496,102 @@
       5,
       4
     ],
-    "arrivee": null,
+    "arrivee": [
+      13,
+      8,
+      17,
+      16,
+      1
+    ],
     "nb": 17,
     "source": "pronostics-turf.info",
-    "collecte": "2026-12-28T12:20:06.590Z",
-    "courseId": "2026-12-28_R1_C5",
-    "r": 1,
-    "c": 5,
-    "distance": 3500,
+    "collecte": "2026-12-28T13:00:07.620Z",
+    "found": true,
+    "placeholder": false,
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "nbPartants": 18,
+    "discipline": "HAIE",
     "hippodrome": "PAU",
-    "discipline": "HAIE"
+    "distance": 3500,
+    "courseId": "2026-12-28_R1_C5",
+    "ticket": [
+      8,
+      2,
+      4,
+      6,
+      9,
+      13,
+      14,
+      16
+    ],
+    "ticketMode": "defaut+marche",
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          8,
+          13,
+          2
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          4,
+          6,
+          9
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          16
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          14
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "ticketSource": "auto",
+    "surprises": [],
+    "ticketPoseLe": "2026-12-28T13:00:07.619Z",
+    "ticketMoteur": [
+      8,
+      2,
+      4,
+      6,
+      9,
+      13,
+      14,
+      16
+    ],
+    "cloture": "2026-12-28T16:26:44.794Z",
+    "scores": null
   }
 }
