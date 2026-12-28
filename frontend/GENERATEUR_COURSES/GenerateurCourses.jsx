@@ -314,9 +314,17 @@ export default function GenerateurCourses() {
       const rankReal = reality ? reality.map((r) => r.num).filter((n) => !manualIgnSet.has(Number(n))) : null
 
       if (rankReal && rankReal.length >= 8) {
-        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono)'
-        const gReal = rankReal.slice(0, 2)
-        gagnants = [gReal[0], gReal[1]]
+        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono/déférre)'
+        // ⭐ GAGNANT "bonheur" = meilleur réalité dans la zone P5-P12 (preuve archive: gagnant vient souvent de P7-P12)
+        // GAGNANT "favori" = meilleur réalité dans P1-P4.
+        const pOf = (n) => { const i = synthNumsAll.indexOf(Number(n)); return i >= 0 ? i + 1 : 99 }
+        const gFav = rankReal.find((n) => pOf(n) >= 1 && pOf(n) <= 4) ?? rankReal[0]
+        const gHappy = rankReal.find((n) => pOf(n) >= 5 && pOf(n) <= 12 && Number(n) !== Number(gFav))
+          ?? rankReal.find((n) => pOf(n) >= 5 && pOf(n) <= 16 && Number(n) !== Number(gFav))
+          ?? rankReal.find((n) => Number(n) !== Number(gFav)) ?? rankReal[0]
+        const g1 = gHappy
+        const g2 = gFav
+        gagnants = [g1, g2]
         const mixBaseSpec = [{ from: 1, to: 4, count: 2 }, { from: 5, to: 8, count: 3 }, { from: 9, to: 12, count: 2 }, { from: 13, to: 16, count: 1 }]
         const baseMix = []
         const addB = (n) => { const v = Number(n); if (Number.isFinite(v) && !manualIgnSet.has(v) && !baseMix.includes(v)) baseMix.push(v) }
@@ -325,7 +333,7 @@ export default function GenerateurCourses() {
         if (Array.isArray(outOrd.b1)) outOrd.b1 = baseMix.slice(0, 8)
 
         const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
-        const combos = pickIdentityMix(reality, gReal[0], manualIgnSet)
+        const combos = pickIdentityMix(reality, g1, manualIgnSet)
         comboKeys.forEach((k, i) => {
           const c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
           const ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b))
@@ -338,7 +346,7 @@ export default function GenerateurCourses() {
         }
         setGen(outOrd)
         const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
-        setRealG({ g1: gReal[0], g2: gReal[1] })
+        setRealG({ g1, g2 })
         setMaquetteNote('✅ Génération réussie.' + (out.info ? ' · ' + out.info : '') + realityNote + noteG)
         return
       }

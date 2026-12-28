@@ -290,10 +290,17 @@ export default function GenerateurBahjaTurf() {
       const rankReal = reality ? reality.map((r) => r.num).filter((n) => !manualIgnSet.has(Number(n))) : null
 
       if (rankReal && rankReal.length >= 8) {
-        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono)'
-        // gagnants = 2 meilleurs réalité (pas P-stats)
-        const gReal = rankReal.slice(0, 2)
-        gagnants = [gReal[0], gReal[1]]
+        realityNote = ' · réalité PMU (forme/corde/âge/gains/chrono/déférre)'
+        // ⭐ GAGNANT "bonheur" = meilleur réalité dans la zone P5-P12 (preuve archive: gagnant vient souvent de P7-P12)
+        // GAGNANT "favori" = meilleur réalité dans P1-P4. (pas l'inverse)
+        const pOf = (n) => { const i = synthNumsAll.indexOf(Number(n)); return i >= 0 ? i + 1 : 99 }
+        const gFav = rankReal.find((n) => pOf(n) >= 1 && pOf(n) <= 4) ?? rankReal[0]
+        const gHappy = rankReal.find((n) => pOf(n) >= 5 && pOf(n) <= 12 && Number(n) !== Number(gFav))
+          ?? rankReal.find((n) => pOf(n) >= 5 && pOf(n) <= 16 && Number(n) !== Number(gFav))
+          ?? rankReal.find((n) => Number(n) !== Number(gFav)) ?? rankReal[0]
+        const g1 = gHappy
+        const g2 = gFav
+        gagnants = [g1, g2]
         // BASE 1 = identité mix (2 fort + 3 moyen + 2 faible + 1 surprise) depuis rang réel
         const mixBaseSpec = [{ from: 1, to: 4, count: 2 }, { from: 5, to: 8, count: 3 }, { from: 9, to: 12, count: 2 }, { from: 13, to: 16, count: 1 }]
         const baseMix = []
@@ -304,7 +311,7 @@ export default function GenerateurBahjaTurf() {
 
         // Combos = identité mix diversifiée (g1 dans 2-3 combos, pas 5/5), ordre par rang réel
         const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
-        const combos = pickIdentityMix(reality, gReal[0], manualIgnSet)
+        const combos = pickIdentityMix(reality, g1, manualIgnSet)
         comboKeys.forEach((k, i) => {
           const c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
           // ordonner par rang réel (meilleur en premier)
@@ -319,7 +326,7 @@ export default function GenerateurBahjaTurf() {
         }
         setGen(outOrd)
         const noteG = gagnants.length === 2 ? ` · gagnants ${gagnants[0]}·${gagnants[1]}` : ''
-        setRealG({ g1: gReal[0], g2: gReal[1] })
+        setRealG({ g1, g2 })
         setMaquetteNote('✅ Génération réussie.' + (out.info ? ' · ' + out.info : '') + realityNote + noteG)
         return
       }
