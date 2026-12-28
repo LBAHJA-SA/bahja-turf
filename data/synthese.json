@@ -138499,6 +138499,12 @@
     "arrivee": null,
     "nb": 17,
     "source": "pronostics-turf.info",
-    "collecte": "2026-12-28T12:20:06.590Z"
+    "collecte": "2026-12-28T12:20:06.590Z",
+    "courseId": "2026-12-28_R1_C5",
+    "r": 1,
+    "c": 5,
+    "distance": 3500,
+    "hippodrome": "PAU",
+    "discipline": "HAIE"
   }
 }
