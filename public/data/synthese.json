@@ -41,8 +41,8 @@
       16
     ],
     "nbPartants": 16,
-    "discipline": "PLAT",
-    "hippodrome": "DEAUVILLE",
+    "discipline": "Plat",
+    "hippodrome": "DEAUVILLE-LA TOUQUES",
     "distance": 1900,
     "courseId": "2026-12-30_R1_C1",
     "arrivee": null,
@@ -94,7 +94,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-29T18:26:39.692Z",
+    "collecte": "2026-12-29T21:44:18.395Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-29T18:26:39.692Z",
     "ticketMatin": [
@@ -212,7 +212,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-29T13:48:14.193Z",
+    "cloture": "2026-12-29T21:44:15.003Z",
     "collecte": "2026-12-28T18:06:57.265Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-28T18:06:57.265Z",
@@ -373,7 +373,7 @@
       14,
       16
     ],
-    "cloture": "2026-12-29T02:07:19.186Z",
+    "cloture": "2026-12-29T21:40:27.684Z",
     "scores": null
   },
   "2026-12-27": {
