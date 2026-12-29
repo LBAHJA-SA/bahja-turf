@@ -13,11 +13,11 @@
      "nom": "PRIX CHAMPIONNAT DES AMATEURS",
      "heure": "11:03",
      "distance": 2300,
-     "type": "PLAT",
-     "dist": 2300,
-     "partants": 12,
+     "type": "Plat",
+     "dist": null,
+     "partants": 10,
      "hippodrome": "MONS (GHLIN)",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -43,11 +43,11 @@
      "nom": "PRIX CYCLAMEN",
      "heure": "12:07",
      "distance": 2100,
-     "type": "PLAT",
-     "dist": 2100,
-     "partants": 13,
+     "type": "Plat",
+     "dist": null,
+     "partants": 12,
      "hippodrome": "MONS (GHLIN)",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -809,5 +809,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-29T22:12:40.203Z"
+ "collecteLe": "2026-12-29T22:59:49.948Z"
 }
