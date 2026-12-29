@@ -13,11 +13,11 @@
      "nom": "PRIX CHAMPIONNAT DES AMATEURS",
      "heure": "11:03",
      "distance": 2300,
-     "type": "Plat",
-     "dist": null,
-     "partants": 10,
+     "type": "PLAT",
+     "dist": 2300,
+     "partants": 12,
      "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -43,11 +43,11 @@
      "nom": "PRIX CYCLAMEN",
      "heure": "12:07",
      "distance": 2100,
-     "type": "Plat",
-     "dist": null,
-     "partants": 12,
+     "type": "PLAT",
+     "dist": 2100,
+     "partants": 13,
      "hippodrome": "MONS (GHLIN)",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -184,11 +184,11 @@
      "nom": "PRIX YVES ET JEAN MOYON",
      "heure": "13:59",
      "distance": 2800,
-     "type": "MONTE",
-     "dist": 2800,
-     "partants": 10,
+     "type": "Monté",
+     "dist": null,
+     "partants": 16,
      "hippodrome": "PONTCHATEAU",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -199,11 +199,11 @@
      "nom": "PRIX DES AMATEURS",
      "heure": "14:31",
      "distance": 2800,
-     "type": "ATTELE",
-     "dist": 2800,
-     "partants": 10,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 14,
      "hippodrome": "PONTCHATEAU",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     }
    ]
@@ -235,11 +235,11 @@
      "nom": "PRIX DE SAINT JEANNET",
      "heure": "14:05",
      "distance": 2925,
-     "type": "ATTELE",
-     "dist": 2925,
-     "partants": 12,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 15,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -250,11 +250,11 @@
      "nom": "PRIX DU BAOU",
      "heure": "14:35",
      "distance": 2700,
-     "type": "ATTELE",
-     "dist": 2700,
-     "partants": 12,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 16,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -331,11 +331,11 @@
      "nom": "PRIX DE GIVERNY",
      "heure": "13:55",
      "distance": 1900,
-     "type": "PLAT",
-     "dist": 1900,
-     "partants": 13,
+     "type": "Plat",
+     "dist": null,
+     "partants": 16,
      "hippodrome": "DEAUVILLE",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -487,11 +487,11 @@
      "nom": "PRIX DE THOISSEY",
      "heure": "15:22",
      "distance": 2175,
-     "type": "MONTE",
-     "dist": 2175,
-     "partants": 12,
+     "type": "Monté",
+     "dist": null,
+     "partants": 8,
      "hippodrome": "VINCENNES",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -809,5 +809,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-29T21:46:56.091Z"
+ "collecteLe": "2026-12-29T22:12:40.203Z"
 }

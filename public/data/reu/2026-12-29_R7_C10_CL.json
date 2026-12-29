@@ -137,8 +137,8 @@
    "cheval": "GREYHOUND",
    "nom": "GREYHOUND",
    "poids": 55,
-   "driver": "ANYELO GERMAN SOTO GARCES",
-   "jockey": "ANYELO GERMAN SOTO GARCES",
+   "driver": "GERSON  PEREDA",
+   "jockey": "GERSON  PEREDA",
    "entraineur": "HECTOR CH ARTEAGA",
    "valeur": null,
    "sexe": "M",
@@ -275,8 +275,8 @@
    "cheval": "GOLDEN WARRIOR",
    "nom": "GOLDEN WARRIOR",
    "poids": 56,
-   "driver": "ALEXIS EDUARDO CORDERO MESIAS",
-   "jockey": "ALEXIS EDUARDO CORDERO MESIAS",
+   "driver": "JELY BRAYAN BARRIL CURIN",
+   "jockey": "JELY BRAYAN BARRIL CURIN",
    "entraineur": "ALEX S. CEA",
    "valeur": null,
    "sexe": "M",
@@ -318,5 +318,5 @@
   }
  ],
  "arrivee": [],
- "collecteLe": "2026-12-29T21:40:48.692Z"
+ "collecteLe": "2026-12-29T22:08:43.480Z"
 }
