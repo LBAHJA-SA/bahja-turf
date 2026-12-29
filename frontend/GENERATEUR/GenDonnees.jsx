@@ -38,7 +38,8 @@ const DISC_LABEL = { all: 'Tout', plat: 'Plat', attelé: 'Attelé', monté: 'Mon
 export default function GenDonnees({ vue = 'archive' }) {
   const [db, setDb] = useState(null)
   const [chargement, setChargement] = useState(true)
-  const [discipline, setDiscipline] = useState('all')   // identique à Quinté
+  const [discipline, setDiscipline] = useState('all')   // identique
+  const [hippodrome, setHippodrome] = useState('all')   // filtre hippodrome à Quinté
   const [toutLesP, setToutLesP] = useState(true)        // P1-P5 seulement
   const [departs, setDeparts] = useState(null)
 
@@ -74,15 +75,26 @@ export default function GenDonnees({ vue = 'archive' }) {
     if (m) { const k = `${m[1]}_R${m[2]}_C${m[3]}`; if (c[k]) return c[k] }
     return null
   }
+  const normHip = (a) => String(a?.hippodrome || a?.race?.hippodrome || '').trim().toUpperCase()
+  const hippodromes = useMemo(() => {
+    const m = new Map()
+    for (const a of recsBrut) {
+      const h = normHip(a)
+      if (!h) continue
+      m.set(h, (m.get(h) || 0) + 1)
+    }
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, n]) => ({ name, n }))
+  }, [recsBrut])
   const recs = useMemo(() => {
     let base = recsBrut
     if (discipline === 'autostart') {
-      base = base.filter((a) => normDisc(a.discipline) === 'attelé' && typeTrot(a)?.depart === 'autostart')
+      base = base.filter((a) => normDisc(a.discipline) === 'attel?' && typeTrot(a)?.depart === 'autostart')
     } else if (discipline !== 'all') {
       base = base.filter((a) => normDisc(a.discipline) === discipline)
     }
+    if (hippodrome !== 'all') base = base.filter((a) => normHip(a) === hippodrome)
     return base
-  }, [recsBrut, discipline, departs])
+  }, [recsBrut, discipline, departs, hippodrome])
 
   const stats = useMemo(() => (recs.length ? computeStats(recs) : null), [recs])
   const statsByDiscipline = useMemo(() => statsParDiscipline(recsBrut), [recsBrut])
@@ -117,6 +129,15 @@ export default function GenDonnees({ vue = 'archive' }) {
           </button>
         )
       })}
+      <span style={{ fontSize: 12, color: OR.muted, fontWeight: 700, marginLeft: 8 }}>Hippodrome :</span>
+      <select value={hippodrome} onChange={(e) => setHippodrome(e.target.value)}
+        title="Filtrer par hippodrome"
+        style={{ padding: '4px 10px', borderRadius: 999, border: '1px solid ' + OR.bord, background: hippodrome !== 'all' ? OR.accent : '#1d1608', color: hippodrome !== 'all' ? '#241a02' : OR.accent, cursor: 'pointer', fontSize: 12, fontWeight: 700, maxWidth: 260 }}>
+        <option value="all">Tous ({recsBrut.length})</option>
+        {hippodromes.map((h) => (
+          <option key={h.name} value={h.name}>{h.name} ({h.n})</option>
+        ))}
+      </select>
     </div>
   )
 
