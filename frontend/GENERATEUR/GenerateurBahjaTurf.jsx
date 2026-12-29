@@ -319,10 +319,10 @@ export default function GenerateurBahjaTurf() {
         const p1p4set = new Set(synthNumsAll.slice(0,4).map(Number))
         comboKeys.forEach((k, i) => {
           let c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
-          // règle identité: pas plus de 2 chevaux de P1-P4 dans une même combinaison
+          // règle identité: pas plus de 3 chevaux de P1-P4 dans une même combinaison
           const inP = c.filter(n=>p1p4set.has(Number(n)))
-          if (inP.length > 2) {
-            const keep = new Set(inP.slice(0,2).map(Number))
+          if (inP.length > 3) {
+            const keep = new Set(inP.slice(0,3).map(Number))
             c = c.filter(n => !p1p4set.has(Number(n)) || keep.has(Number(n)))
             for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v) && !p1p4set.has(v)) c.push(v) }
             for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v)) c.push(v) }
@@ -376,11 +376,11 @@ export default function GenerateurBahjaTurf() {
         for (const n of [...a, ...b]) add(n)
         const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
         for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
-        // règle identité: pas plus de 2 chevaux de P1-P4 dans une même combinaison
+        // règle identité: pas plus de 3 chevaux de P1-P4 dans une même combinaison
         const p1p4 = new Set(synthNumsAll.slice(0,4).map(Number))
         let inP1P4 = combo.filter(n=>p1p4.has(Number(n)))
-        if (inP1P4.length > 2) {
-          const keep = new Set(inP1P4.slice(0,2).map(Number))
+        if (inP1P4.length > 3) {
+          const keep = new Set(inP1P4.slice(0,3).map(Number))
           const trimmed = combo.filter(n => !p1p4.has(Number(n)) || keep.has(Number(n)))
           for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v) && !p1p4.has(v)) trimmed.push(v) }
           for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v)) trimmed.push(v) }
