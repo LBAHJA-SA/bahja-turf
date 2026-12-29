@@ -667,7 +667,7 @@ export default function GenerateurBahjaTurf() {
                   return (
                     <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + BRONZE.bord, background: BRONZE.carte }}>
                       <span style={{ display: 'block', fontSize: 10, letterSpacing: '.14em', color: BRONZE.muted, fontWeight: 800, textTransform: 'uppercase' }}>
-                        Ticket archivé · copie (8 chevaux · 5 P1-8 + 3 P9-16 par type)
+                        Ticket archivé · copie (8 chevaux · DNA hippodrome)
                       </span>
                       <div style={{ marginTop: 4, fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 16, fontWeight: 800, color: '#ffd766', letterSpacing: '.04em' }}>
                         {t8.join(' · ')}

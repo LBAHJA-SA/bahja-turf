@@ -1699,39 +1699,18 @@ export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5,
   if (!syn.length) return []
   const ign = new Set([...(ignored || [])].map(Number))
   const stats = resolveStats({ statsByDiscipline, statsByHippo, discipline, hippodrome }) || (statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null)
-  const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
-  const probPos = (r, k) => {
-    const st = pp ? pp[r - 1] : null
-    if (!st) return 0
-    const t5 = (Number(st.top5) || 0) / 100
-    const dist = Array.isArray(st.p) ? st.p : null
-    const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
-    return t5 * pk
+  const slotsCount = Math.max(1, (Number(nA) || 0) + (Number(nB) || 0))
+  // DNA hippodrome : classer tous les P par score d'arrivée attendu, sans quotas de bandes.
+  const cands = []
+  for (let p = 1; p <= Math.min(16, syn.length); p++) {
+    const n = syn[p - 1]
+    if (!ign.has(n)) cands.push({ p, n })
   }
-  const scoreA = (r) => scoreArriveeP(r, stats)
-  const bandA = []; for (let p = 1; p <= Math.min(8, syn.length); p++) { const n = syn[p - 1]; if (!ign.has(n)) bandA.push({ p, n }) }
-  const bandB = []; for (let p = 9; p <= Math.min(16, syn.length); p++) { const n = syn[p - 1]; if (!ign.has(n)) bandB.push({ p, n }) }
-  const shareB = []
-  for (let k = 1; k <= 5; k++) {
-    const sA = bandA.reduce((a, x) => a + probPos(x.p, k), 0)
-    const sB = bandB.reduce((a, x) => a + probPos(x.p, k), 0)
-    const tot = sA + sB
-    shareB.push({ k, share: tot > 0 ? sB / tot : 0 })
-  }
-  const slotsCount = nA + nB
-  const bSlots = shareB.slice().sort((a, b) => (b.share - a.share) || (b.k - a.k)).slice(0, Math.max(0, Math.min(nB, 5))).map(x => x.k)
-  const isB = new Set(bSlots)
-  const used = new Set(); const out = []
-  for (let k = 1; k <= Math.min(5, slotsCount); k++) {
-    const band = isB.has(k) ? bandB : bandA
-    let best = null
-    for (const c of band) { if (used.has(c.n)) continue; const pr = probPos(c.p, k); if (!best || pr > best.pr || (pr === best.pr && scoreA(c.p) < scoreA(best.p))) best = { ...c, pr } }
-    if (!best) { const other = isB.has(k) ? bandA : bandB; for (const c of other) { if (used.has(c.n)) continue; const pr = probPos(c.p, k); if (!best || pr > best.pr || (pr === best.pr && scoreA(c.p) < scoreA(best.p))) best = { ...c, pr } } }
-    if (best) { used.add(best.n); out.push(best.n) }
-  }
-  const rest = [...bandA, ...bandB].filter((c) => !used.has(c.n)).sort((a,b) => scoreA(a.p)-scoreA(b.p) || a.p-b.p)
-  for (const c of rest) { if (out.length >= slotsCount) break; out.push(c.n); used.add(c.n) }
-  for (const n of syn) { if (out.length >= slotsCount) break; if (ign.has(n) || used.has(n)) continue; out.push(n); used.add(n) }
+  cands.sort((a, b) => (scoreArriveeP(a.p, stats) - scoreArriveeP(b.p, stats)) || (a.p - b.p))
+  const out = []
+  const used = new Set()
+  for (const c of cands) { if (out.length >= slotsCount) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n) }
+  for (const n of syn) { if (out.length >= slotsCount) break; if (ign.has(n) || used.has(n)) continue; used.add(n); out.push(n) }
   return out.slice(0, slotsCount)
 }
 
@@ -1739,51 +1718,15 @@ export function ticketArchive53(rec, statsByDiscipline, statsByHippo = null) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
   const stats = resolveStats({ statsByDiscipline, statsByHippo, discipline: rec?.discipline, hippodrome: rec?.hippodrome || rec?.race?.hippodrome }) || (statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null)
-  const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
 
-  const probPos = (r, k) => { // proba que le rang P=r finisse à la position k (1..5)
-    const st = pp ? pp[r - 1] : null
-    if (!st) return 0
-    const t5 = (Number(st.top5) || 0) / 100
-    const dist = Array.isArray(st.p) ? st.p : null
-    const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2
-    return t5 * pk
-  }
-  // score global d'arrivée (petit = attendu plus tôt) pour les slots de réserve
-  const scoreArrivee = (r) => {
-    const st = pp ? pp[r - 1] : null
-    if (!st) return 100 + r
-    const t5 = (Number(st.top5) || 0) / 100
-    const dist = Array.isArray(st.p) ? st.p : null
-    let e = 0
-    for (let k = 1; k <= 5; k++) { const pk = dist ? ((Number(dist[k - 1]) || 0) / 100) : 0.2; e += k * t5 * pk }
-    e += 6 * (1 - t5)
-    return e
-  }
-
-  // Bandes (structure 8 chevaux = 5 de P1-8 + 3 de P9-16)
-  const bandA = [] // P1-P8
-  for (let p = 1; p <= Math.min(8, synthese.length); p++) bandA.push({ p, n: synthese[p - 1] })
-  const bandB = [] // P9-P16
-  for (let p = 9; p <= Math.min(16, synthese.length); p++) bandB.push({ p, n: synthese[p - 1] })
-
-  // ⭐ Identité réelle (preuve archive): le gagnant vient souvent de P5-P12 ("zone bonheur"), pas d'un ticket 100% P1-P4.
-  // Donc: 2 de P1-P4 + 3 de P5-P8 + 3 de P9-P16 (mix), choisis par score d'arrivée stat (pas par rang presse).
-  const A1 = bandA.filter(x => x.p >= 1 && x.p <= 4).sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
-  const A2 = bandA.filter(x => x.p >= 5 && x.p <= 8).sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
-  const B  = bandB.slice().sort((a,b)=>scoreArrivee(a.p)-scoreArrivee(b.p)||a.p-b.p)
-
-  const used = new Set()
+  // DNA hippodrome : classer tous les P par score d'arrivée attendu (petit = attendu plus tôt), sans quotas de bandes.
+  const cands = []
+  for (let p = 1; p <= Math.min(16, synthese.length); p++) cands.push({ p, n: synthese[p - 1] })
+  cands.sort((a, b) => (scoreArriveeP(a.p, stats) - scoreArriveeP(b.p, stats)) || (a.p - b.p))
   const out = []
-  const take = (arr, n) => { for (const c of arr) { if (out.length >= 8 || n <= 0) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n); n-- } }
-  take(A1, 2)
-  take(A2, 3)
-  take(B, 3)
-  // compléter si bande incomplète (course courte) en gardant le mix
-  const rest = [...A2, ...A1, ...B, ...bandA, ...bandB].filter((c) => !used.has(c.n))
-    .sort((a, b) => (scoreArrivee(a.p) - scoreArrivee(b.p)) || (a.p - b.p))
-  for (const c of rest) { if (out.length >= 8) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n) }
-  for (const n of synthese) { if (out.length >= 8) break; if (!out.includes(n)) out.push(n) }
+  const used = new Set()
+  for (const c of cands) { if (out.length >= 8) break; if (used.has(c.n)) continue; used.add(c.n); out.push(c.n) }
+  for (const n of synthese) { if (out.length >= 8) break; if (!used.has(n)) { used.add(n); out.push(n) } }
   return out.slice(0, 8)
 }
 

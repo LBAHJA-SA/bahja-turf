@@ -165,7 +165,7 @@ export default function GenDonnees({ vue = 'archive' }) {
             <b style={{ color: OR.accent }}>{nb}</b> courses · <b style={{ color: OR.accent }}>{clos.length}</b> avec ticket · <b style={{ color: OR.accent }}>{withArr.length}</b> avec arrivée
           </span>
           <span style={{ fontSize: 11, color: OR.muted }}>
-            Tickets affichés à 8 chevaux (5 de P1-P8 + 3 de P9-P16, selon les statistiques du type de course) : identiques au « Ticket archivé · copie », sans jamais modifier l’archive ni exclure les Délaissés (suggestion seule).
+            Tickets affichés à 8 chevaux (DNA du hippodrome (stats d'arrivée du terrain)) : identiques au « Ticket archivé · copie », sans jamais modifier l’archive ni exclure les Délaissés (suggestion seule).
           </span>
         </div>
         <div className="gen-table-scroll" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%', borderRadius: 12, border: '1px solid ' + OR.bord, background: OR.carte }}>
@@ -324,11 +324,8 @@ export default function GenDonnees({ vue = 'archive' }) {
   }
 
   const cards = [
-    ['winnerList', 'VAINQUEUR — POSITIONS P (LE 1ER UNIQUEMENT)', "La position P du vainqueur (le cheval arrivé premier) dans l'archive.", 'Position (P)', 'Pas encore de données vainqueur.'],
-    ['coupleList', 'COUPÉ — COMBINAISONS DE POSITIONS P (LES 2 PREMIERS)', "Les combinaisons (1er · 2e) formées dans l'archive — comptées au désordre, affichées dans l'ordre d'arrivée (le 1er à gauche).", null, 'Pas encore de données Couplé.'],
-    ['trioList', 'TRIO — COMBINAISONS DE POSITIONS P (LES 3 PREMIERS)', "Les combinaisons (1er · 2e · 3e) formées dans l'archive — comptées au désordre, affichées dans l'ordre d'arrivée (le 1er à gauche).", null, 'Pas encore de données Trio.'],
-    ['quarteList', 'QUARTÉ — COMBINAISONS DE POSITIONS P (LES 4 PREMIERS)', "Les combinaisons (1er · 2e · 3e · 4e) formées dans l'archive — comptées au désordre, affichées dans l'ordre d'arrivée (le 1er à gauche).", null, 'Pas encore de données Quarté.'],
-    ['quinteList', 'QUINTÉ — COMBINAISONS DE POSITIONS P (LES 5 PREMIERS)', "Les combinaisons (1er · 2e · 3e · 4e · 5e) formées dans l'archive — affichées dans l'ordre d'arrivée (le 1er à gauche).", null, 'Pas encore de données Quinté.'],
+    ['trioList', "TRIO — COMBINAISONS DE POSITIONS P (LES 3 PREMIERS)", "Les combinaisons (1er · 2e · 3e) formées dans l'archive — comptées au désordre, affichées dans l'ordre d'arrivée (le 1er à gauche).", null, "Pas encore de données Trio."],
+    ['quinteList', "QUINTÉ — COMBINAISONS DE POSITIONS P (LES 5 PREMIERS)", "Les combinaisons (1er · 2e · 3e · 4e · 5e) formées dans l'archive — affichées dans l'ordre d'arrivée (le 1er à gauche).", null, "Pas encore de données Quinté."],
   ]
 
   return (
@@ -347,31 +344,6 @@ export default function GenDonnees({ vue = 'archive' }) {
         <CombosP key={key} titre={titre} note={note} combos={stats?.[key] || []} nbCourses={nb} vide={vide} entete={entete} />
       ))}
 
-      {/* Le podium vient de… */}
-      {stats?.podiumBloc && (
-        <div style={{ borderRadius: 10, border: '1px solid ' + OR.bord, background: OR.carte, padding: 12, marginTop: 16 }}>
-          <b style={{ color: OR.accent, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase' }}>LE PODIUM (1ER + 2E + 3E) VIENT DE…</b>
-          <div style={{ marginTop: 8 }}>
-            {stats.podiumBloc.map((b) => {
-              const vals = (b.detail || []).map((d) => d.n)
-              const mx = vals.length ? Math.max(...vals) : 0
-              const coul = (v) => v === mx ? OR.good : v < 1 ? OR.bad : OR.meh
-              return (
-                <div key={b.id} style={{ marginBottom: 6 }}>
-                  <span style={{ marginRight: 12, fontSize: 12 }}><b>{b.id}</b> : {b.n}/{nb} = {b.pct}%</span>
-                  <span style={{ fontSize: 12 }}>
-                    {(b.detail || []).map((d) => (
-                      <span key={d.p} style={{ fontSize: 12, fontWeight: 800, padding: '1px 7px', borderRadius: 10, marginRight: 6, color: coul(d.n), background: 'rgba(255,215,0,.06)' }}>
-                        P{d.p} : {d.n}/{nb}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      )}
     </div>
   )
 }
