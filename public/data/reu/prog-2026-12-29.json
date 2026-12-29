@@ -154,11 +154,11 @@
      "nom": "PRIX GOODEA",
      "heure": "14:12",
      "distance": 3300,
-     "type": "HAIE",
-     "dist": 3300,
+     "type": "Haies",
+     "dist": null,
      "partants": 14,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -169,11 +169,11 @@
      "nom": "PRIX DE LA BOURGOGNE",
      "heure": "14:47",
      "distance": 4000,
-     "type": "HAIE",
-     "dist": 4000,
+     "type": "Haies",
+     "dist": null,
      "partants": 10,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -250,11 +250,11 @@
      "nom": "PRIX DE GENCAY",
      "heure": "15:40",
      "distance": 2700,
-     "type": "MONTE",
-     "dist": 2700,
+     "type": "Monté",
+     "dist": null,
      "partants": 9,
      "hippodrome": "VINCENNES",
-     "source": "pro.casacourses.com (fallback)",
+     "source": "Equidia",
      "arrivee": null
     },
     {
@@ -668,5 +668,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-29T00:36:40.515Z"
+ "collecteLe": "2026-12-29T01:20:57.289Z"
 }
