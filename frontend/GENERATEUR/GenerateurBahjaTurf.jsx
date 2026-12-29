@@ -344,7 +344,7 @@ export default function GenerateurBahjaTurf() {
       const pickCombo = (i) => {
         const seen = new Set(); const combo = []
         const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
-        if (Number.isFinite(Number(g1))) add(g1)
+        if (Number.isFinite(Number(g1)) && i < 3) add(g1) // g1 dans 3 combos, pas 5/5
         const nA = g1Band === 'A' ? 2 : 3
         const nB = g1Band === 'B' ? 1 : 2
         const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4]]
