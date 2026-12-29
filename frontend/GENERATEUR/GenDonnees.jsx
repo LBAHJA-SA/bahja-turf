@@ -146,7 +146,7 @@ export default function GenDonnees({ vue = 'archive' }) {
     <div className="gen-donnees" style={{ minWidth: 0, maxWidth: '100%' }}>
       {filtres}
       <div style={{ color: OR.muted, fontSize: 13, padding: 16 }}>
-        {recsBrut.length ? 'Aucune course pour ce type de course.' : 'Archive vide.'}
+        {recsBrut.length ? 'Aucune course pour ce filtre.' : 'Archive vide.'}
       </div>
     </div>
   )
