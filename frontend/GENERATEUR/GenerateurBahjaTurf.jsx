@@ -5,7 +5,7 @@ import {
 } from './synthese.js'
 import { genererMoteur, choisirPredictions, exclusionsParStats } from './moteur.js'
 import { chargerParticipants, chargerCotes } from './participants.js'
-import { statsParDiscipline, ticketArchive53, ordonnerParArrivee, ticketArrivee53 } from '../../src/lib/quinte.js'
+import { statsParDiscipline, statsParHippodrome, ticketArchive53, ordonnerParArrivee, ticketArrivee53 } from '../../src/lib/quinte.js'
 import { loadParticipants2026, rankReality, pickIdentityMix } from './reality.js'
 import GenDonnees from './GenDonnees.jsx'
 
@@ -78,7 +78,9 @@ export default function GenerateurBahjaTurf() {
     return e.arrivee.filter((n) => Number.isFinite(n) && n > 0)
   }, [archiveDb, date])
   const metaJour = useMemo(() => archiveDb?.[date] || null, [archiveDb, date])
-  const statsByDiscipline = useMemo(() => statsParDiscipline(Object.values(archiveDb || {}).filter((e) => e && Array.isArray(e.synthese) && e.synthese.length)), [archiveDb])
+  const archiveRecs = useMemo(() => Object.values(archiveDb || {}).filter((e) => e && Array.isArray(e.synthese) && e.synthese.length), [archiveDb])
+  const statsByDiscipline = useMemo(() => statsParDiscipline(archiveRecs), [archiveRecs])
+  const statsByHippo = useMemo(() => statsParHippodrome(archiveRecs), [archiveRecs])
   const hippodrome = metaJour?.hippodrome || null
   const distanceCourse = metaJour?.distance ?? null
   /* ⭐ 13/12/2026 — le marché du jour, gardé par date (une seule requête). */
@@ -347,7 +349,7 @@ export default function GenerateurBahjaTurf() {
       // Fallback (pas de données réalité) : ancien comportement P-stats
       if (Array.isArray(outOrd.b1)) {
         const typedB1 = new Set((nums.b1 || []).map(v=>Number(v)).filter(Number.isFinite))
-        const fullB1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, new Set([...ticketExclSet, ...typedB1]))
+        const fullB1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, new Set([...ticketExclSet, ...typedB1]), hip, statsByHippo)
         const needB1 = Math.max(0, 9 - typedB1.size)
         outOrd.b1 = fullB1.filter(n => !typedB1.has(Number(n))).slice(0, needB1)
       }
@@ -660,7 +662,7 @@ export default function GenerateurBahjaTurf() {
                 </div>
                 {/* Copie du ticket archivé (8 chevaux) sous la Synthèse */}
                 {(() => {
-                  const t8 = ticketArchive53(metaJour, statsByDiscipline)
+                  const t8 = ticketArchive53(metaJour, statsByDiscipline, statsByHippo)
                   if (!t8.length) return null
                   return (
                     <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, border: '1px solid ' + BRONZE.bord, background: BRONZE.carte }}>

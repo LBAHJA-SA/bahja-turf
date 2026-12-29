@@ -1613,6 +1613,47 @@ export function statsParDiscipline(records) {
   return m
 }
 
+/** Normalise le nom d'hippodrome pour la cl? DNA (m?me logique que l'UI). */
+export function normHippo(v) {
+  return String(v || '').trim().toUpperCase()
+}
+
+/**
+ * Stats par hippodrome (DNA du terrain). Cl? = nom hippodrome normalis?.
+ * Option: si on passe discipline, on filtre par discipline aussi (hip+disc).
+ */
+export function statsParHippodrome(records, discipline = null) {
+  const by = {}
+  for (const r of (records || [])) {
+    if (!r) continue
+    const h = normHippo(r.hippodrome || r.race?.hippodrome)
+    if (!h) continue
+    if (discipline) {
+      const d = normDStat(r.discipline)
+      const want = normDStat(discipline)
+      if (d !== want) continue
+    }
+    ;(by[h] ||= []).push(r)
+  }
+  const m = new Map()
+  for (const [h, rs] of Object.entries(by)) m.set(h, { stats: computeStats(rs), n: rs.length })
+  return m
+}
+
+/** R?sout les meilleurs stats pour un ticket: hippodrome (DNA) > discipline > global. */
+export function resolveStats({ statsByDiscipline, statsByHippo, discipline, hippodrome, minHip = 12 }) {
+  const hip = normHippo(hippodrome)
+  if (hip && statsByHippo) {
+    const hit = statsByHippo.get(hip)
+    if (hit && (hit.n || 0) >= minHip && hit.stats) return hit.stats
+  }
+  if (statsByDiscipline) {
+    const byD = statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)
+    if (byD) return byD
+  }
+  return null
+}
+
 /**
  * `ticketArchive53(rec, statsByDiscipline)` = ticket d'archive AFFICHÉ (8 chevaux),
  * structure 5+3 par type de course, sans réécrire l'archive.
@@ -1642,8 +1683,8 @@ export function scoreArriveeP(rangP, stats) {
 }
 
 /** Réordonne une liste de numéros par ordre d'arrivée attendu (stats type course). */
-export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline) {
-  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null
+export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline, hippodrome = null, statsByHippo = null) {
+  const stats = resolveStats({ statsByDiscipline, statsByHippo, discipline, hippodrome }) || (statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null)
   const pos = new Map((synthese || []).map((n, i) => [Number(n), i + 1]))
   return (nums || []).slice().sort((a, b) => {
     const ra = pos.get(Number(a)) || 999
@@ -1653,11 +1694,11 @@ export function ordonnerParArrivee(nums, synthese, statsByDiscipline, discipline
 }
 
 /** Sélection + ordre d'arrivée attendu, structure 5 P1-8 + 3 P9-16 (ou ratio adapté). */
-export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5, nB = 3, ignored = null) {
+export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5, nB = 3, ignored = null, hippodrome = null, statsByHippo = null) {
   const syn = (synthese || []).map(Number).filter(Number.isFinite)
   if (!syn.length) return []
   const ign = new Set([...(ignored || [])].map(Number))
-  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null
+  const stats = resolveStats({ statsByDiscipline, statsByHippo, discipline, hippodrome }) || (statsByDiscipline ? (statsByDiscipline.get(normDStat(discipline)) || statsByDiscipline.get(discipline)) : null)
   const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
   const probPos = (r, k) => {
     const st = pp ? pp[r - 1] : null
@@ -1694,10 +1735,10 @@ export function ticketArrivee53(synthese, statsByDiscipline, discipline, nA = 5,
   return out.slice(0, slotsCount)
 }
 
-export function ticketArchive53(rec, statsByDiscipline) {
+export function ticketArchive53(rec, statsByDiscipline, statsByHippo = null) {
   const synthese = (rec?.synthese || []).map(Number).filter(Number.isFinite)
   if (!synthese.length) return []
-  const stats = statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null
+  const stats = resolveStats({ statsByDiscipline, statsByHippo, discipline: rec?.discipline, hippodrome: rec?.hippodrome || rec?.race?.hippodrome }) || (statsByDiscipline ? (statsByDiscipline.get(normDStat(rec?.discipline)) || statsByDiscipline.get(rec?.discipline)) : null)
   const pp = (stats && Array.isArray(stats.parPlace)) ? stats.parPlace : null
 
   const probPos = (r, k) => { // proba que le rang P=r finisse à la position k (1..5)

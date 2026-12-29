@@ -98,6 +98,7 @@ export default function GenDonnees({ vue = 'archive' }) {
 
   const stats = useMemo(() => (recs.length ? computeStats(recs) : null), [recs])
   const statsByDiscipline = useMemo(() => statsParDiscipline(recsBrut), [recsBrut])
+  const statsByHippo = useMemo(() => statsParHippodrome(recsBrut), [recsBrut])
 
   /* ⭐ 10/12/2026 — « TYPE DE COURSE » (demande du propriétaire).
    *  Une colonne lisible dans l'archive + le filtre déjà utilisé par les
@@ -188,7 +189,7 @@ export default function GenDonnees({ vue = 'archive' }) {
                  * Les Délaissés ne sont jamais une exclusion automatique (§18.3) :
                  * les passer en `ignored` retirait 9 du 26/12 et faisait perdre
                  * le 5/5 (12·10·6·7·4·14·3·5 au lieu de …·9). */
-                const oldT = ticketArchive53(a, statsByDiscipline)
+                const oldT = ticketArchive53(a, statsByDiscipline, statsByHippo)
                 const isGen = gt.length > 0
                 const ticket = isGen ? gt : oldT
                 const tSet = new Set(ticket)
