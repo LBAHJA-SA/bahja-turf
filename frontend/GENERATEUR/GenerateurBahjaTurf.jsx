@@ -307,13 +307,26 @@ export default function GenerateurBahjaTurf() {
         const addB = (n) => { const v = Number(n); if (Number.isFinite(v) && !manualIgnSet.has(v) && !baseMix.includes(v)) baseMix.push(v) }
         for (const { from, to, count } of mixBaseSpec) { for (const n of rankReal.slice(from - 1, to).slice(0, count)) addB(n) }
         for (const n of rankReal) { if (baseMix.length >= 8) break; addB(n) }
-        if (Array.isArray(outOrd.b1)) outOrd.b1 = baseMix.slice(0, 8)
+        // ne pas remettre les numéros saisis à la main (avant R) après R
+        const typedB1 = new Set((nums.b1 || []).map(v=>Number(v)).filter(Number.isFinite))
+        const restB1 = baseMix.filter(n => !typedB1.has(Number(n)))
+        const needB1 = Math.max(0, 9 - typedB1.size)
+        if (Array.isArray(outOrd.b1)) outOrd.b1 = restB1.slice(0, needB1)
 
         // Combos = identité mix diversifiée (g1 dans 2-3 combos, pas 5/5), ordre par rang réel
         const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
         const combos = pickIdentityMix(reality, g1, manualIgnSet)
+        const p1p4set = new Set(synthNumsAll.slice(0,4).map(Number))
         comboKeys.forEach((k, i) => {
-          const c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
+          let c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
+          // règle identité: pas plus de 2 chevaux de P1-P4 dans une même combinaison
+          const inP = c.filter(n=>p1p4set.has(Number(n)))
+          if (inP.length > 2) {
+            const keep = new Set(inP.slice(0,2).map(Number))
+            c = c.filter(n => !p1p4set.has(Number(n)) || keep.has(Number(n)))
+            for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v) && !p1p4set.has(v)) c.push(v) }
+            for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v)) c.push(v) }
+          }
           // ordonner par rang réel (meilleur en premier)
           const ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b))
           outOrd[k] = ordered.slice(0, 5)
@@ -332,7 +345,12 @@ export default function GenerateurBahjaTurf() {
       }
 
       // Fallback (pas de données réalité) : ancien comportement P-stats
-      if (Array.isArray(outOrd.b1)) outOrd.b1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, ticketExclSet)
+      if (Array.isArray(outOrd.b1)) {
+        const typedB1 = new Set((nums.b1 || []).map(v=>Number(v)).filter(Number.isFinite))
+        const fullB1 = ticketArrivee53(synthNumsAll, statsByDiscipline, discCourse, 4, 3, new Set([...ticketExclSet, ...typedB1]))
+        const needB1 = Math.max(0, 9 - typedB1.size)
+        outOrd.b1 = fullB1.filter(n => !typedB1.has(Number(n))).slice(0, needB1)
+      }
       const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
       const bandA = synthNumsAll.filter((n, i) => i < 8 && !manualIgnSet.has(Number(n)))
       const bandB = synthNumsAll.filter((n, i) => i >= 8 && i < 16 && !manualIgnSet.has(Number(n)))
@@ -358,6 +376,16 @@ export default function GenerateurBahjaTurf() {
         for (const n of [...a, ...b]) add(n)
         const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
         for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
+        // règle identité: pas plus de 2 chevaux de P1-P4 dans une même combinaison
+        const p1p4 = new Set(synthNumsAll.slice(0,4).map(Number))
+        let inP1P4 = combo.filter(n=>p1p4.has(Number(n)))
+        if (inP1P4.length > 2) {
+          const keep = new Set(inP1P4.slice(0,2).map(Number))
+          const trimmed = combo.filter(n => !p1p4.has(Number(n)) || keep.has(Number(n)))
+          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v) && !p1p4.has(v)) trimmed.push(v) }
+          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v)) trimmed.push(v) }
+          return ordonnerParArrivee(trimmed.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
+        }
         return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })

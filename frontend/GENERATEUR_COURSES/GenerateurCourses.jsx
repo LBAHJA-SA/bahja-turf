@@ -376,8 +376,18 @@ export default function GenerateurCourses() {
         const a = pa.slice(0, nA).map((j) => poolA[j % Math.max(1, poolA.length)])
         const b = pb.slice(0, nB).map((j) => poolB[j % Math.max(1, poolB.length)])
         for (const n of [...a, ...b]) add(n)
-        const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter((x) => !manualIgnSet.has(Number(x)))]
+        const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
         for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
+        // règle identité: pas plus de 2 chevaux de P1-P4 dans une même combinaison
+        const p1p4 = new Set(synthNumsAll.slice(0,4).map(Number))
+        let inP1P4 = combo.filter(n=>p1p4.has(Number(n)))
+        if (inP1P4.length > 2) {
+          const keep = new Set(inP1P4.slice(0,2).map(Number))
+          const trimmed = combo.filter(n => !p1p4.has(Number(n)) || keep.has(Number(n)))
+          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v) && !p1p4.has(v)) trimmed.push(v) }
+          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v)) trimmed.push(v) }
+          return ordonnerParArrivee(trimmed.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
+        }
         return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
