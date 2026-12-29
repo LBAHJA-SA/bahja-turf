@@ -146,7 +146,13 @@
     "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-12-29_R1_C1",
-    "arrivee": null,
+    "arrivee": [
+      5,
+      2,
+      11,
+      1,
+      9
+    ],
     "ticket": [
       5,
       1,
@@ -194,7 +200,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": null,
+    "cloture": "2026-12-29T13:48:14.193Z",
     "collecte": "2026-12-28T18:06:57.265Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-28T18:06:57.265Z",
