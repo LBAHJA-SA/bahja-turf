@@ -138831,5 +138831,122 @@
         ]
       }
     ]
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "found": true,
+    "placeholder": false,
+    "source": "proprietaire",
+    "synthese": [
+      10,
+      14,
+      9,
+      4,
+      5,
+      12,
+      6,
+      8,
+      3,
+      13,
+      15,
+      1,
+      7,
+      11,
+      2
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nbPartants": 15,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2026-12-31_R1_C6",
+    "arrivee": null,
+    "ticket": [
+      10,
+      14,
+      9,
+      5,
+      4,
+      6,
+      12,
+      8
+    ],
+    "groupes": [
+      {
+        "id": "G1",
+        "pris": [
+          10,
+          9,
+          14
+        ]
+      },
+      {
+        "id": "G2",
+        "pris": [
+          4,
+          3,
+          12
+        ]
+      },
+      {
+        "id": "G3",
+        "pris": [
+          6
+        ]
+      },
+      {
+        "id": "G4",
+        "pris": [
+          8
+        ]
+      },
+      {
+        "id": "G5",
+        "pris": []
+      }
+    ],
+    "scores": [],
+    "surprises": [],
+    "ticketMode": "defaut",
+    "cloture": null,
+    "collecte": "2026-12-30T18:58:58.218Z",
+    "ticketSource": "dna-hippodrome",
+    "ticketPoseLe": "2026-12-30T18:58:58.218Z",
+    "ticketMatin": [
+      10,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ],
+    "ticketMoteur": [
+      10,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12,
+      14
+    ]
   }
 }
