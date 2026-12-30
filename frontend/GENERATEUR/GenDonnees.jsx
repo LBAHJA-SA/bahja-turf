@@ -12,7 +12,7 @@
  * ════════════════════════════════════════════════════════════════════════ */
 import { useEffect, useMemo, useState } from 'react'
 import { fetchArchiveDb } from './synthese.js'
-import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, ticketArchive53 } from '../../src/lib/quinte.js'
+import { computeStats, buildGrid, ticketValide, ticketArchive8, statsParDiscipline, statsParHippodrome, ticketArchive53 } from '../../src/lib/quinte.js'
 
 const OR = {
   bord: 'rgba(218,165,32,.4)',
