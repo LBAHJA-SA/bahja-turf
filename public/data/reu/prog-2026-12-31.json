@@ -169,12 +169,12 @@
      "nom": "PRIX DE BIRMINGHAM",
      "heure": "13:42",
      "distance": 3400,
-     "type": "HAIE",
-     "dist": 3400,
+     "type": "Haies",
+     "dist": null,
      "partants": 13,
      "hippodrome": "CAGNES/MER",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "4-2-13-11-3-7-5-6-8-12-10"
     },
     {
      "date": "2026-12-31",
@@ -184,12 +184,12 @@
      "nom": "PRIX DE LA VENDEE",
      "heure": "14:15",
      "distance": 4200,
-     "type": "Steeple Chase",
-     "dist": null,
+     "type": "STEEPLECHASE",
+     "dist": 4200,
      "partants": 7,
      "hippodrome": "CAGNES/MER",
-     "source": "Equidia",
-     "arrivee": "1-4-2-3-7-5"
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
     },
     {
      "date": "2026-12-31",
@@ -265,12 +265,12 @@
      "nom": "PRIX ETRENNES                           BELGIQUE",
      "heure": "16:40",
      "distance": 1750,
-     "type": "ATTELE",
-     "dist": 1750,
+     "type": "Attelé",
+     "dist": null,
      "partants": 6,
      "hippodrome": "MONS (GHLIN)",
-     "source": "pro.casacourses.com (fallback)",
-     "arrivee": null
+     "source": "Equidia",
+     "arrivee": "6-3-4-5-2"
     },
     {
      "date": "2026-12-31",
@@ -361,12 +361,12 @@
      "nom": "PRIX HAPPY NEW YEAR                     PAYS BAS",
      "heure": "16:47",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
+     "type": "ATTELE",
+     "dist": 2100,
      "partants": 9,
      "hippodrome": "WOLVEGA",
-     "source": "Equidia",
-     "arrivee": "9-4-1-3-7-8"
+     "source": "pro.casacourses.com (fallback)",
+     "arrivee": null
     },
     {
      "date": "2026-12-31",
@@ -431,5 +431,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-31T21:10:28.551Z"
+ "collecteLe": "2026-12-31T21:48:46.724Z"
 }

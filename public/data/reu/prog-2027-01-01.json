@@ -510,9 +510,13 @@
      "pays": "DE",
      "nom": "STEPPING HARRY-RENNEN                   ALLEMAGNE",
      "heure": "19:12",
-     "distance": null,
-     "type": "",
-     "partants": null
+     "distance": 2000,
+     "type": "Attelé",
+     "dist": null,
+     "partants": 8,
+     "hippodrome": "GELSENKIRCHEN",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2027-01-01",
@@ -547,5 +551,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-31T21:13:08.351Z"
+ "collecteLe": "2026-12-31T21:51:21.468Z"
 }
