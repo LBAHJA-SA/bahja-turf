@@ -105,7 +105,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-31T21:49:54.517Z"
+    "collecte": "2026-12-31T22:56:21.380Z"
   },
   "2026-12-31": {
     "date": "2026-12-31",
@@ -205,8 +205,8 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-31T21:49:51.209Z",
-    "collecte": "2026-12-31T21:47:35.917Z",
+    "cloture": "2026-12-31T22:56:17.392Z",
+    "collecte": "2026-12-31T22:54:07.196Z",
     "ticketSource": "dna-hippodrome",
     "ticketPoseLe": "2026-12-30T18:58:58.218Z",
     "ticketMatin": [
@@ -330,7 +330,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-31T21:47:34.214Z",
+    "cloture": "2026-12-31T22:54:04.659Z",
     "collecte": "2026-12-30T13:56:16.544Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-29T18:26:39.692Z",

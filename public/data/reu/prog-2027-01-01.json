@@ -102,13 +102,9 @@
      "pays": "FR",
      "nom": "PRIX DE LA CHALOSSE",
      "heure": "15:32",
-     "distance": 3500,
-     "type": "Haies",
-     "dist": null,
-     "partants": 16,
-     "hippodrome": "PAU",
-     "source": "Equidia",
-     "arrivee": null
+     "distance": null,
+     "type": "",
+     "partants": null
     },
     {
      "date": "2027-01-01",
@@ -139,11 +135,11 @@
      "nom": "PRIX DE BEAUMONT-LE-ROGER",
      "heure": "12:13",
      "distance": 2200,
-     "type": "Monté",
-     "dist": null,
-     "partants": 15,
+     "type": "MONTE",
+     "dist": 2200,
+     "partants": 10,
      "hippodrome": "VINCENNES",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -169,11 +165,11 @@
      "nom": "PRIX DE BRIOUZE",
      "heure": "13:23",
      "distance": 2175,
-     "type": "Monté",
-     "dist": null,
+     "type": "MONTE",
+     "dist": 2175,
      "partants": 12,
      "hippodrome": "VINCENNES",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -551,5 +547,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-31T21:51:21.468Z"
+ "collecteLe": "2026-12-31T22:58:24.031Z"
 }
