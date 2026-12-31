@@ -319,6 +319,7 @@ export default function GenerateurBahjaTurf() {
         const comboKeys = Object.keys(outOrd).filter((k) => /^n\d+$/.test(k) && Array.isArray(outOrd[k]))
         const combos = pickIdentityMix(reality, g1, manualIgnSet)
         const p1p4set = new Set(synthNumsAll.slice(0,4).map(Number))
+        const usedComboKeys = new Set()
         comboKeys.forEach((k, i) => {
           let c = combos[i] || combos[combos.length - 1] || rankReal.slice(0, 5)
           // règle identité: pas plus de 3 chevaux de P1-P4 dans une même combinaison
@@ -329,8 +330,20 @@ export default function GenerateurBahjaTurf() {
             for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v) && !p1p4set.has(v)) c.push(v) }
             for (const n of rankReal) { if (c.length >= 5) break; const v=Number(n); if(!c.includes(v)) c.push(v) }
           }
-          // ordonner par rang réel (meilleur en premier)
-          const ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b))
+          let ordered = [...c].sort((a, b) => rankReal.indexOf(a) - rankReal.indexOf(b)).slice(0, 5)
+          const keyOf = (arr) => arr.map(Number).slice().sort((x,y)=>x-y).join('-')
+          let ck = keyOf(ordered)
+          if (usedComboKeys.has(ck)) {
+            for (let rep = ordered.length - 1; rep >= 0 && usedComboKeys.has(ck); rep--) {
+              for (const cand of rankReal) {
+                const v = Number(cand); if (!Number.isFinite(v) || ordered.includes(v)) continue
+                const trial = ordered.slice(); trial[rep] = v
+                const tk = keyOf(trial)
+                if (!usedComboKeys.has(tk)) { ordered = trial.sort((a,b)=>rankReal.indexOf(a)-rankReal.indexOf(b)); ck = tk; break }
+              }
+            }
+          }
+          usedComboKeys.add(ck)
           outOrd[k] = ordered.slice(0, 5)
         })
         // autres lignes numériques : ranger par réalité
@@ -361,34 +374,60 @@ export default function GenerateurBahjaTurf() {
       const g1 = gagnants[0]
       const g1Band = Number.isFinite(Number(g1)) && synthNumsAll.slice(0, 8).includes(Number(g1)) ? 'A'
         : Number.isFinite(Number(g1)) && synthNumsAll.slice(8, 16).includes(Number(g1)) ? 'B' : null
+      const usedComboKeys = new Set()
       const pickCombo = (i) => {
-        const seen = new Set(); const combo = []
-        const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
-        if (Number.isFinite(Number(g1)) && i < 3) add(g1) // g1 dans 3 combos, pas 5/5
-        const nA = g1Band === 'A' ? 2 : 3
-        const nB = g1Band === 'B' ? 1 : 2
-        const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4]]
-        const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5],[0,1,3],[0,4,5]]
-        const pa = patA[i % patA.length] || [i, i+1, i+2]
-        const pb = patB[i % patB.length] || [i, i+1, i+2]
-        const poolA = rankA.length ? rankA : rankB
-        const poolB = rankB.length ? rankB : rankA
-        const a = pa.slice(0, nA).map((j) => poolA[j % Math.max(1, poolA.length)])
-        const b = pb.slice(0, nB).map((j) => poolB[j % Math.max(1, poolB.length)])
-        for (const n of [...a, ...b]) add(n)
-        const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
-        for (const n of poolAll) { if (combo.length >= 5) break; add(n) }
-        // règle identité: pas plus de 3 chevaux de P1-P4 dans une même combinaison
-        const p1p4 = new Set(synthNumsAll.slice(0,4).map(Number))
-        let inP1P4 = combo.filter(n=>p1p4.has(Number(n)))
-        if (inP1P4.length > 3) {
-          const keep = new Set(inP1P4.slice(0,3).map(Number))
-          const trimmed = combo.filter(n => !p1p4.has(Number(n)) || keep.has(Number(n)))
-          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v) && !p1p4.has(v)) trimmed.push(v) }
-          for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v)) trimmed.push(v) }
-          return ordonnerParArrivee(trimmed.slice(0,5), synthNumsAll, statsByDiscipline, discCourse)
+        const build = (shift) => {
+          const seen = new Set(); const combo = []
+          const add = (n) => { const v = Number(n); if (Number.isFinite(v) && !seen.has(v)) { seen.add(v); combo.push(v) } }
+          if (Number.isFinite(Number(g1)) && i < 3) add(g1) // g1 dans 3 combos, pas 5/5
+          const nA = g1Band === 'A' ? 2 : 3
+          const nB = g1Band === 'B' ? 1 : 2
+          const patA = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[0,3,5],[1,4,5],[0,1,4],[0,2,5],[1,3,6]]
+          const patB = [[0,1,2],[1,2,3],[0,2,4],[2,3,4],[1,3,5],[0,1,3],[0,4,5],[1,2,5],[0,3,4]]
+          const pa = patA[(i + shift) % patA.length] || [i, i+1, i+2]
+          const pb = patB[(i + shift) % patB.length] || [i, i+1, i+2]
+          const poolA = rankA.length ? rankA : rankB
+          const poolB = rankB.length ? rankB : rankA
+          const a = pa.slice(0, nA).map((j) => poolA[j % Math.max(1, poolA.length)])
+          const b = pb.slice(0, nB).map((j) => poolB[j % Math.max(1, poolB.length)])
+          for (const n of [...a, ...b]) add(n)
+          const poolAll = [...rankA, ...rankB, ...synthNumsAll.filter(x=>!manualIgnSet.has(Number(x)))]
+          // diversification: essayer de varier avec un offset selon la combo
+          const rotated = poolAll.length ? [...poolAll.slice(i % poolAll.length), ...poolAll.slice(0, i % poolAll.length)] : poolAll
+          for (const n of rotated) { if (combo.length >= 5) break; add(n) }
+          // règle identité: pas plus de 3 chevaux de P1-P4 dans une même combinaison
+          const p1p4 = new Set(synthNumsAll.slice(0,4).map(Number))
+          let inP1P4 = combo.filter(n=>p1p4.has(Number(n)))
+          let base = combo.slice(0, 5)
+          if (inP1P4.length > 3) {
+            const keep = new Set(inP1P4.slice(0,3).map(Number))
+            const trimmed = combo.filter(n => !p1p4.has(Number(n)) || keep.has(Number(n)))
+            for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v) && !p1p4.has(v)) trimmed.push(v) }
+            for (const n of poolAll) { if (trimmed.length >= 5) break; const v=Number(n); if(!trimmed.includes(v)) trimmed.push(v) }
+            base = trimmed.slice(0,5)
+          }
+          // anti-doublon: si la combinaison (même ensemble) existe déjà, remplacer un cheval
+          const keyOf = (arr) => arr.map(Number).slice().sort((x,y)=>x-y).join('-')
+          let outC = base.slice(0,5)
+          let k = keyOf(outC)
+          if (usedComboKeys.has(k)) {
+            const gNum = Number(g1)
+            for (let rep = outC.length - 1; rep >= 0 && usedComboKeys.has(k); rep--) {
+              if (Number(outC[rep]) === gNum && i < 3) continue
+              for (const cand of poolAll) {
+                const v = Number(cand); if (!Number.isFinite(v) || outC.includes(v)) continue
+                const trial = outC.slice(); trial[rep] = v
+                const tk = keyOf(trial)
+                if (!usedComboKeys.has(tk)) { outC = trial; k = tk; break }
+              }
+            }
+          }
+          // si encore doublon, tenter un décalage différent
+          if (usedComboKeys.has(k) && shift < 6) return build(shift + 1)
+          usedComboKeys.add(k)
+          return ordonnerParArrivee(outC.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse, hip, statsByHippo)
         }
-        return ordonnerParArrivee(combo.slice(0, 5), synthNumsAll, statsByDiscipline, discCourse)
+        return build(0)
       }
       comboKeys.forEach((k, i) => { outOrd[k] = pickCombo(i) })
       for (const k of Object.keys(outOrd)) {

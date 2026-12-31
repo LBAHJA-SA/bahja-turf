@@ -102,6 +102,8 @@ export function pickIdentityMix(ranked, g1, ignoredSet) {
     [{ from: 1, to: 4, count: 2 }, { from: 5, to: 8, count: 3 }, { from: 9, to: 12, count: 1 }, { from: 13, to: 18, count: 2 }],
     [{ from: 1, to: 6, count: 3 }, { from: 7, to: 12, count: 3 }, { from: 13, to: 18, count: 2 }],
   ]
+  const keyOf = (arr) => arr.map(Number).slice().sort((x,y)=>x-y).join('-')
+  const usedKeys = new Set()
   const res = []
   for (let i = 0; i < 5; i++) {
     const spec = specs[i % specs.length]
@@ -111,16 +113,35 @@ export function pickIdentityMix(ranked, g1, ignoredSet) {
     if (ok(Number(g1)) && i < 2) add(g1) // g1 dans 2 combos sur 5, pas 5/5
     for (const { from, to, count } of spec) {
       const band = pool.slice(from - 1, to)
-      for (const n of band.slice(0, count)) add(n)
+      // rotation légère pour diversifier quand le pool est contraint
+      const rot = band.length ? (i % band.length) : 0
+      const bandR = [...band.slice(rot), ...band.slice(0, rot)]
+      for (const n of bandR.slice(0, count)) add(n)
     }
     for (const n of pool) { if (combo.length >= 5) break; add(n) }
-    res.push(combo.slice(0, 5))
+    let out = combo.slice(0, 5)
+    let k = keyOf(out)
+    if (usedKeys.has(k)) {
+      for (let rep = out.length - 1; rep >= 0 && usedKeys.has(k); rep--) {
+        for (const cand of pool) {
+          const v = Number(cand); if (!out.includes(v)) { const trial = out.slice(); trial[rep] = v; const tk = keyOf(trial); if (!usedKeys.has(tk)) { out = trial; k = tk; break } }
+        }
+      }
+    }
+    usedKeys.add(k)
+    res.push(out)
   }
   // garantir g1 au moins dans 3 combos
   const g = Number(g1)
   if (ok(g)) {
     let has = res.filter(c => c.includes(g)).length
-    for (let i = 0; i < res.length && has < 3; i++) { if (!res[i].includes(g)) { res[i][res[i].length - 1] = g; has++ } }
+    for (let i = 0; i < res.length && has < 3; i++) {
+      if (!res[i].includes(g)) {
+        const trial = res[i].slice(); trial[trial.length - 1] = g
+        const tk = keyOf(trial)
+        if (!usedKeys.has(tk)) { usedKeys.delete(keyOf(res[i])); res[i] = trial; usedKeys.add(tk); has++ }
+      }
+    }
   }
   return res
 }
