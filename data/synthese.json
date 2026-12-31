@@ -104,7 +104,7 @@
     ],
     "cloture": null,
     "scores": null,
-    "collecte": "2026-12-31T00:00:37.445Z"
+    "collecte": "2026-12-31T00:16:23.693Z"
   },
   "2026-12-31": {
     "date": "2026-12-31",
@@ -146,8 +146,8 @@
       15
     ],
     "nbPartants": 15,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2700,
     "courseId": "2026-12-31_R1_C6",
     "arrivee": null,
@@ -199,7 +199,7 @@
     "surprises": [],
     "ticketMode": "defaut",
     "cloture": null,
-    "collecte": "2026-12-30T23:58:02.172Z",
+    "collecte": "2026-12-31T00:14:09.403Z",
     "ticketSource": "dna-hippodrome",
     "ticketPoseLe": "2026-12-30T18:58:58.218Z",
     "ticketMatin": [
@@ -323,7 +323,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2026-12-30T23:57:56.160Z",
+    "cloture": "2026-12-31T00:14:07.161Z",
     "collecte": "2026-12-30T13:56:16.544Z",
     "ticketSource": "auto",
     "ticketPoseLe": "2026-12-29T18:26:39.692Z",

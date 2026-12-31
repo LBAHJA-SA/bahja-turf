@@ -27,9 +27,13 @@
      "pays": "FR",
      "nom": "PRIX DE THOUARS",
      "heure": "12:48",
-     "distance": null,
-     "type": "",
-     "partants": null
+     "distance": 2175,
+     "type": "Monté",
+     "dist": null,
+     "partants": 13,
+     "hippodrome": "VINCENNES",
+     "source": "Equidia",
+     "arrivee": null
     },
     {
      "date": "2026-12-31",
@@ -427,5 +431,5 @@
    ]
   }
  ],
- "collecteLe": "2026-12-30T23:59:23.038Z"
+ "collecteLe": "2026-12-31T00:15:10.446Z"
 }
