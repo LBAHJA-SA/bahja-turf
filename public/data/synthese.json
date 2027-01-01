@@ -139115,5 +139115,73 @@
         ]
       }
     ]
+  },
+  "2027-01-02": {
+    "date": "2027-01-02",
+    "found": true,
+    "placeholder": false,
+    "source": "proprietaire",
+    "synthese": [
+      18,
+      15,
+      8,
+      10,
+      12,
+      16,
+      13,
+      7,
+      5,
+      17,
+      2,
+      3,
+      6,
+      11,
+      4,
+      14,
+      9,
+      1
+    ],
+    "runners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "nbPartants": 18,
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
+    "distance": 2700,
+    "courseId": "2027-01-02_R1_C4",
+    "arrivee": null,
+    "ticket": [
+      18,
+      8,
+      15,
+      12,
+      10,
+      13,
+      16,
+      7
+    ],
+    "groupes": [],
+    "scores": [],
+    "ticketSource": "dna-hippodrome",
+    "ticketMode": "dna-hippodrome",
+    "hippo": "VINCENNES",
+    "updatedAt": "2027-01-01T20:54:16.406Z"
   }
 }
