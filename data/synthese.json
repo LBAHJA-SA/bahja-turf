@@ -3,7 +3,7 @@
     "date": "2027-01-01",
     "found": true,
     "placeholder": false,
-    "source": "pronostics-turf.info",
+    "source": "proprietaire",
     "synthese": [
       6,
       4,
@@ -19,7 +19,8 @@
       8,
       7,
       13,
-      2
+      2,
+      15
     ],
     "runners": [
       1,
@@ -40,49 +41,55 @@
       16
     ],
     "nbPartants": 16,
-    "discipline": "Attelé",
-    "hippodrome": "PARIS-VINCENNES",
+    "discipline": "ATTELE",
+    "hippodrome": "VINCENNES",
     "distance": 2100,
     "courseId": "2027-01-01_R1_C6",
-    "arrivee": null,
-    "ticket": [
-      10,
-      3,
-      4,
-      6,
-      8,
-      9,
+    "arrivee": [
+      14,
+      16,
+      11,
       12,
-      14
+      10
+    ],
+    "ticket": [
+      6,
+      12,
+      4,
+      14,
+      1,
+      9,
+      3,
+      16
     ],
     "ticketMode": "defaut",
     "groupes": [
       {
         "id": "G1",
         "pris": [
-          10,
-          9,
-          14
+          6,
+          1,
+          4
         ]
       },
       {
         "id": "G2",
         "pris": [
-          4,
-          3,
-          12
+          12,
+          9,
+          14
         ]
       },
       {
         "id": "G3",
         "pris": [
-          6
+          16
         ]
       },
       {
         "id": "G4",
         "pris": [
-          8
+          10
         ]
       },
       {
@@ -90,22 +97,62 @@
         "pris": []
       }
     ],
-    "ticketSource": "auto",
+    "ticketSource": "dna-hippodrome",
     "surprises": [],
-    "ticketPoseLe": "2026-12-30T23:56:16.295Z",
+    "ticketPoseLe": "2026-12-31T17:30:45.699Z",
     "ticketMoteur": [
-      10,
-      3,
-      4,
       6,
-      8,
+      1,
+      4,
       9,
+      10,
       12,
-      14
+      14,
+      16
     ],
-    "cloture": null,
+    "cloture": "2027-01-01T19:02:45.304Z",
     "scores": null,
-    "collecte": "2026-12-31T23:57:18.087Z"
+    "collecte": "2027-01-01T19:02:45.304Z",
+    "synthesePrecedente": {
+      "synthese": [
+        10,
+        14,
+        9,
+        4,
+        5,
+        12,
+        6,
+        8,
+        3,
+        13,
+        15,
+        1,
+        7,
+        11
+      ],
+      "ticket": [
+        10,
+        3,
+        4,
+        6,
+        8,
+        9,
+        12,
+        14
+      ],
+      "ticketPoseLe": "2026-12-30T23:56:16.295Z",
+      "source": "pronostics-turf.info"
+    },
+    "ticketMatin": [
+      6,
+      1,
+      4,
+      9,
+      10,
+      12,
+      14,
+      16
+    ]
   },
   "2026-12-31": {
     "date": "2026-12-31",
