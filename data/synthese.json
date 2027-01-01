@@ -180,7 +180,7 @@
     ],
     "cloture": "2027-01-01T22:07:01.327Z",
     "scores": null,
-    "collecte": "2027-01-01T22:03:30.954Z",
+    "collecte": "2027-01-01T22:57:33.760Z",
     "synthesePrecedente": {
       "synthese": [
         10,
@@ -320,7 +320,7 @@
     "scores": [],
     "surprises": [],
     "ticketMode": "defaut",
-    "cloture": "2027-01-01T22:03:29.102Z",
+    "cloture": "2027-01-01T22:57:31.764Z",
     "collecte": "2026-12-31T22:54:07.196Z",
     "ticketSource": "dna-hippodrome",
     "ticketPoseLe": "2026-12-30T18:58:58.218Z",
