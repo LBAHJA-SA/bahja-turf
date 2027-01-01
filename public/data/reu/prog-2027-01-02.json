@@ -235,11 +235,11 @@
      "nom": "PRIX DE MEYSSAC",
      "heure": "13:23",
      "distance": 2175,
-     "type": "Monté",
-     "dist": null,
-     "partants": 11,
+     "type": "MONTE",
+     "dist": 2175,
+     "partants": 15,
      "hippodrome": "VINCENNES",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -250,11 +250,11 @@
      "nom": "PRIX DE FOUGERES",
      "heure": "13:58",
      "distance": 2100,
-     "type": "Attelé",
-     "dist": null,
-     "partants": 13,
+     "type": "ATTELE",
+     "dist": 2100,
+     "partants": 16,
      "hippodrome": "VINCENNES",
-     "source": "Equidia",
+     "source": "pro.casacourses.com (fallback)",
      "arrivee": null
     },
     {
@@ -824,5 +824,5 @@
    ]
   }
  ],
- "collecteLe": "2027-01-01T21:37:09.391Z"
+ "collecteLe": "2027-01-01T22:10:51.573Z"
 }
