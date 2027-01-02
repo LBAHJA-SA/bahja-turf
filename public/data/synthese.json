@@ -65,7 +65,12 @@
     "ticketSource": "dna-hippodrome",
     "ticketMode": "dna-hippodrome",
     "hippo": "VINCENNES",
-    "updatedAt": "2027-01-01T20:54:16.406Z"
+    "updatedAt": "2027-01-01T20:54:16.406Z",
+    "surprises": [],
+    "ticketPoseLe": null,
+    "ticketMoteur": null,
+    "cloture": null,
+    "collecte": "2027-01-02T00:23:32.112Z"
   },
   "2027-01-01": {
     "date": "2027-01-01",
@@ -178,7 +183,7 @@
       14,
       16
     ],
-    "cloture": "2027-01-01T22:07:01.327Z",
+    "cloture": "2027-01-02T00:23:30.564Z",
     "scores": null,
     "collecte": "2027-01-01T22:57:33.760Z",
     "synthesePrecedente": {
